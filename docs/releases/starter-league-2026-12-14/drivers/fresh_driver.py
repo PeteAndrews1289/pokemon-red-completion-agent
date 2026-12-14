@@ -774,6 +774,27 @@ def run(plan_path):
                         hall_of_fame_checkpoint=str(output), official_completion_candidate=False,
                     )
                     break
+
+                if plan.get("controlled_direct_forest") is True:
+                    claimant = tuple((output/"native/episode").glob("step-*/DIRECT-FOREST-BOULDER-READY.json"))
+                    if claimant:
+                        if (len(claimant)!=1 or reason!="declared_consequence_complete"
+                                or row.get("paired_context_authenticated") is not True
+                                or row.get("field_ready") is not True or row.get("released") is not True
+                                or row.get("error") or "defeat_brock" not in row["completed"]):
+                            raise ValueError("The bounded Forest endpoint lacked a verified paired release")
+                        marked = json.loads(claimant[0].read_bytes())
+                        if marked["terminal_state_sha256"] != context["state_sha256"]:
+                            raise ValueError("The Boulder outcome differs from the released state")
+                        result.update(terminal_reason="controlled_fresh_boulder_ready",
+                            ready=True, passed=True, controlled_boulder=str(claimant[0]),
+                            official_completion_candidate=False)
+                        break
+                    if ordinal >= plan["forest_max_segments"] and (
+                            reason in AUTOMATIC_CONTINUATIONS or reason=="automatic_safe_stop_setback"):
+                        result.update(terminal_reason="controlled_forest_segment_cap",
+                            official_completion_candidate=False)
+                        break
                 if (
                     reason not in AUTOMATIC_CONTINUATIONS
                     and reason != "automatic_safe_stop_setback"
