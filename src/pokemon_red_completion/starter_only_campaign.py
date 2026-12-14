@@ -323,6 +323,36 @@ def nested_field_blackout(outcome, starter_ref):
     return match[0], blackout
 
 
+def _settled_lance_battle(step,episode):
+    """Bind a fitted item to one exact battle under the current segment only."""
+    if not any(decision.get("kind")=="owned_battle_medicine" and
+               (decision.get("medicine") or {}).get("native_use_supplied") is False
+               for decision in episode["decisions"]):
+        return None
+    from pathlib import Path
+    from .provenance import canonical_sha256
+    step=Path(step).resolve(strict=True)
+    segment=step.parents[2]
+    if step.parent.name!="episode" or step.parents[1].name!="native" or not step.name.startswith("step-") or not segment.name.startswith("segment-"):
+        raise ValueError("No current step for the fitted Lance item")
+    candidates=[]
+    for directory in (segment/"league-defeat_lance").glob("battle-*"):
+        if directory.resolve(strict=True)!=directory:
+            raise ValueError("Unexpected Lance battle alias")
+        digest=canonical_sha256(episode)
+        endpoint=json.loads((directory/"endpoint.json").read_bytes())
+        if endpoint["outcome_sha256"]!=digest:
+            continue
+        if (canonical_sha256(json.loads((directory/"outcome.json").read_bytes()))!=digest
+                or sha256((directory/"final.state").read_bytes()).hexdigest()!=endpoint["final_state_sha256"]
+                or endpoint["actor_returned_win"] is not False or episode.get("battle_won") is not False):
+            raise ValueError("Lance loss evidence changed")
+        candidates.append(directory)
+    if len(candidates)!=1:
+        raise ValueError("Need exactly one same-segment fitted Lance loss")
+    return candidates[0]
+
+
 def observe_outcome(step,outcome):
     active=_ACTIVE.get()
     if active is None:
@@ -356,7 +386,7 @@ def observe_outcome(step,outcome):
     if episode.get("stop_reason")!="party_defeated":
         return
     body=json.dumps(episode,sort_keys=True,separators=(",",":")).encode()
-    aftermath=red_battle_aftermath(body,expected_sha256=sha256(body).hexdigest())
+    aftermath=red_battle_aftermath(body,expected_sha256=sha256(body).hexdigest(),fitted_receipt_directory=_settled_lance_battle(step,episode))
     active.workshop.observe_trainer_blackout(outcome,aftermath,active.record)
 
 

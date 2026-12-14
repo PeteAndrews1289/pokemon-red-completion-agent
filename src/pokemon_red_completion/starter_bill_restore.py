@@ -55,6 +55,7 @@ def prefer_progress(active,options,before):
                   available=["advance_story","restore_team"],optional_nurse_deferred=True))
     return answer
 
+FOCUS_MAP=33
 
 # This development arm quotes an already available native option once.
 _base_progress=prefer_progress
@@ -62,8 +63,7 @@ def prefer_progress(active, options, before):
     if active.workshop.target is not None or isinstance(options,RedPlayerSupport):
         return options
     raw=active.runtime.reader.read()
-    FOCUS_MAP=int(raw.map_id)
-    if FOCUS_MAP not in (45,33):
+    if raw.map_id!=FOCUS_MAP:
         return _base_progress(active,options,before)
     facts=before.facts
     token=("evening",FOCUS_MAP)
@@ -88,8 +88,8 @@ def prefer_progress(active, options, before):
         row,selected=story,gate
     else:
         if (raw.badge_bits!=255 or "defeat_giovanni" not in facts["completed_objectives"]
-            or not gate.binding_ref.startswith("pokemon.red:rival-gate:") or water[0].current_pp>6
-            or not 0<raw.first_party_hp<=raw.first_party_max_hp):
+            or not gate.binding_ref.startswith("pokemon.red:rival-gate:") or water[0].current_pp>5
+            or not 0<raw.first_party_hp<raw.first_party_max_hp):
             return options
         nurses=[(r,b) for r,b in pairs if b.kind==GoalKind.RESTORE_TEAM
                 and b.binding_ref.startswith("pokemon.red:routed-restoration:") and 0<b.estimated_effort<=0.05]
