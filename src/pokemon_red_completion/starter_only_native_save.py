@@ -182,6 +182,7 @@ class NativeSaveRecovery:
             raise SaveRecoveryError("save custody observation is incomplete")
         party = PokemonRedPartyReader(self.emulator).read()
         boxes = self.reader.read_all_box_states()
+        pokedex = self.reader.read_pokedex_state()
         snapshot = {
             "field": [raw.map_id, raw.player_y, raw.player_x],
             "refs": list(refs),
@@ -191,7 +192,8 @@ class NativeSaveRecovery:
             "bag": raw.bag_items,
             "badge_bits": raw.badge_bits,
             "event_flags": raw.event_flags.hex(),
-            "pokedex": asdict(self.reader.read_pokedex_state()),
+            "pokedex": {"owned_species": sorted(pokedex.owned_species),
+                        "seen_species": sorted(pokedex.seen_species)},
             "boxes": asdict(boxes),
             "boxed_specimens": [asdict(specimen) for specimen in self.reader.read_box_specimen_identities()],
             "boxed_move_members": [
@@ -293,17 +295,17 @@ class NativeSaveRecovery:
         refs = self._party_refs()
         count = len(refs)
         hp = raw.party_hp or ()
-        if (not raw.game_started or raw.battle_state != 2 or raw.party_count != count
+        if (not raw.game_started or raw.battle_state not in (1, 2) or raw.party_count != count
                 or list(refs) != anchor.snapshot["refs"] or len(hp) != count or not 2 <= count <= 6
                 or raw.active_party_index != 0 or raw.battler_hp != 0 or hp[0] != 0 or not any(hp[1:])
                 or self.reader.read_battle_menu_state(raw).phase is not BattleMenuPhase.UNKNOWN
                 or cursor is None
                 or (cursor.top_x, cursor.top_y, cursor.scroll_offset, cursor.maximum_visible_index) != (0, 1, 0, count-1)
                 or not _forced_party_menu_ready(self.emulator, count)):
-            raise SaveRecoveryError("strict starter faint lacks native forced trainer replacement")
+            raise SaveRecoveryError("strict starter faint lacks native forced replacement")
         # PartyMenuInit makes only A actionable for a mandatory replacement.
         if self.emulator.read_u8(RamAddress.MENU_WATCHED_KEYS) != 1:
-            raise SaveRecoveryError("trainer party selector is not a forced replacement")
+            raise SaveRecoveryError("party selector is not a forced replacement")
         return raw
 
     def _button_event(self, transition, name):
@@ -367,7 +369,11 @@ class NativeSaveRecovery:
                 self._wait()
                 continue
             if phase == "boot":
-                if raw.battle_state != 0 or (raw.game_started and not continue_menu_visible(rows)):
+                reset_observed = (
+                    not raw.game_started and raw.battle_state in (None, 0)
+                    and raw.party_count in (None, 0) and self._clock() == 0
+                )
+                if not continue_menu_visible(rows) and not reset_observed:
                     # The chord must physically leave the forced-party scene.
                     # Let a pending reset settle without pressing individual keys.
                     self._wait()
