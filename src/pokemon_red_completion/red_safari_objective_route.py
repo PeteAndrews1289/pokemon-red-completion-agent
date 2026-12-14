@@ -1,10 +1,12 @@
 """Metered observed Safari travel, including its reward house; no capture policy."""
 
+from dataclasses import replace
+
 from .actions import MacroActionKind
 from .gen1_route_runtime import Gen1TraversalObserver
 from .observation import MapId
 from .red_safari_fishing import SAFARI_FISHING_MAPS, SafariFishingInterruptionHandler
-from .route_executor import execute_route
+from .route_executor import DEFAULT_ROUTE_EXECUTION_LIMITS, execute_route
 from .starter_safari_poison_preflight import require_safari_party_stasis
 
 OBJECTIVE_MAPS = SAFARI_FISHING_MAPS | {int(MapId.SAFARI_ZONE_SECRET_HOUSE)}
@@ -31,7 +33,9 @@ def require_objective_route(plan, session):
         raise ValueError("Safari objective route is unsupported or exceeds paid steps")
 
 
-def route_safari_objective(controller, reader, actions, world, *, map_id, at):
+def route_safari_objective(controller, reader, actions, world, *, map_id, at, use_safari_flee_cap=False):
+    if type(use_safari_flee_cap) is not bool:
+        raise TypeError("Safari flee allowance requires an explicit boolean")
     before = reader.read()
     require_safari_party_stasis(before)
     observer = Gen1TraversalObserver(reader)
@@ -52,7 +56,12 @@ def route_safari_objective(controller, reader, actions, world, *, map_id, at):
         require_objective_route(replacement, reader.read_safari_session_state())
         return replacement
 
-    report = execute_route(plan, actions, observer, interruption_handler=handler, replanner=replan)
+    limits = DEFAULT_ROUTE_EXECUTION_LIMITS
+    if use_safari_flee_cap:
+        limits = replace(limits, max_interruptions=handler.maximum_flees)
+    report = execute_route(
+        plan, actions, observer, interruption_handler=handler, replanner=replan, limits=limits,
+    )
     after = reader.read()
     terminal_session = reader.read_safari_session_state()
     for field in (

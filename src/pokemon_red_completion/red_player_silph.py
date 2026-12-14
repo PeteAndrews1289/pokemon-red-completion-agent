@@ -17,6 +17,7 @@ from .red_silph_learned_phase import (
     silph_card_key_battle_contract,
 )
 from .red_silph_reward import collect_silph_reward
+from .silph import SilphSettledMovementTiming
 from .red_learned_trainer import story_whole_battle_decision_limit
 from .red_story_battle import FrozenStoryBattleController
 
@@ -118,6 +119,7 @@ def silph_card_key_story_option(
             rom=route.rom,
             controller=controller,
             record=record or (lambda *args: None),
+            timing=SilphSettledMovementTiming(),
         )
         result = dict(
             result,

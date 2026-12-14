@@ -368,6 +368,12 @@ class SilphTiming:
                 raise ValueError(f"{name} must be a positive integer")
 
 
+class SilphSettledMovementTiming(SilphTiming):
+    """Case-private opt-in for Card Key movement; ordinary timing is unchanged."""
+
+    __slots__ = ()
+
+
 DEFAULT_SILPH_TIMING = SilphTiming()
 BATTLE_ITEM_SETTLE_PULSES = 720
 
@@ -2965,13 +2971,64 @@ def _move(
 
     wait = min(120, timing.movement_frames) if league_pacing_phase.fuji_reached else timing.movement_frames
     state = reader.read()
+    guarded = isinstance(timing, SilphSettledMovementTiming)
     for direction in directions:
+        before = _silph_settled_field(reader, state) if guarded else None
+        if guarded and before is None:
+            if state.battle_state == 2 or reader.trainer_engagement_active():
+                # Ownership passes to the existing encounter executor. Never
+                # issue another navigation input in an observed trainer phase.
+                return state
+            raise SilphChapterError("Silph route movement lacks a settled native field.")
         actions.execute(MacroAction(MacroActionKind.MOVE, direction))
-        actions.execute(MacroAction(MacroActionKind.WAIT, repeat=wait))
-        state = reader.read()
+        if guarded:
+            state = _silph_wait_after_move(actions, reader, direction, before, wait)
+        else:
+            actions.execute(MacroAction(MacroActionKind.WAIT, repeat=wait))
+            state = reader.read()
+        if state.battle_state == 2 or guarded and reader.trainer_engagement_active():
+            break
+        if guarded and _silph_settled_field(reader, state) is None:
+            raise SilphChapterError("Silph route movement did not settle within its stock wait.")
         if state.battle_state:
             break
     return state
+
+
+def _silph_settled_field(reader, state):
+    if (not state.game_started or state.battle_state != 0
+            or any(type(value) is not int for value in (state.map_id, state.player_x, state.player_y))
+            or not reader.read_input_readiness().ready
+            or reader.trainer_engagement_active() or reader.read_bottom_dialogue_box_visible()):
+        return None
+    screen = reader.read_screen_text_rows()
+    if len(screen) != 18 or any(len(row) != 20 or ">" in row for row in screen):
+        return None
+    return (
+        (state.map_id, state.player_x, state.player_y),
+        (state.party_species_ids, state.party_hp, state.party_status, state.party_pp,
+         state.player_money, state.bag_items, state.event_flags),
+        screen,
+    )
+
+
+def _silph_wait_after_move(actions, reader, direction, before, fallback):
+    state = reader.read()
+    observed = _silph_settled_field(reader, state)
+    delta_x, delta_y = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}[direction]
+    map_id, x, y = before[0]
+    expected = (map_id, x + delta_x, y + delta_y)
+    # Ordinary single steps can be shortened after two ready observations
+    # separated by a real wait. Warps, blockers and scripts keep the stock cap.
+    if (fallback > 8 and observed is not None and observed[0] == expected
+            and before[1] == observed[1]):
+        actions.execute(MacroAction(MacroActionKind.WAIT, repeat=8))
+        state = reader.read()
+        if _silph_settled_field(reader, state) == observed:
+            return state
+        fallback -= 8
+    actions.execute(MacroAction(MacroActionKind.WAIT, repeat=fallback))
+    return reader.read()
 
 
 def _move_verified(

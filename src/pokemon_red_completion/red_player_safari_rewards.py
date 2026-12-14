@@ -83,7 +83,9 @@ def collect_hm_reward(runtime, actions, *, item, events, consumed=None):
     raise RuntimeError("HM reward dialogue did not settle")
 
 
-def safari_approach(runtime, actions, world, *, map_id, target_at, face_target=True):
+def safari_approach(
+    runtime, actions, world, *, map_id, target_at, face_target=True, use_safari_flee_cap=False,
+):
     """Choose a feasible adjacent stance from cartridge terrain and paid timer."""
     reader = runtime.reader
     start = Gen1TraversalObserver(reader).observe()
@@ -103,7 +105,7 @@ def safari_approach(runtime, actions, world, *, map_id, target_at, face_target=T
         raise ValueError("Safari reward has no step-safe interaction stance")
     _, at, facing = min(candidates)
     evidence = route_safari_objective(
-        runtime.emulator, reader, actions, world, map_id=map_id, at=at
+        runtime.emulator, reader, actions, world, map_id=map_id, at=at, use_safari_flee_cap=use_safari_flee_cap
     )
     if face_target:
         face_pc_boundary(actions, reader, facing)
@@ -340,7 +342,8 @@ def safari_rewards_binding(
             retain(
                 "teeth_approach",
                 safari_approach(
-                    runtime, actions, route.route_world, map_id=target.map_id, target_at=target.at
+                    runtime, actions, route.route_world, map_id=target.map_id, target_at=target.at,
+                    use_safari_flee_cap=True,
                 ),
             )
             collect_visible_field_item(actions, reader, target)

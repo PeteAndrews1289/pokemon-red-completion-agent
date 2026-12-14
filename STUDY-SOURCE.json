@@ -1,6 +1,6 @@
 {
   "attack": null,
-  "case": "fresh-dec11-primary-starter-safe-roles",
+  "case": "fresh-dec11-primary-starter-measured-silph-and-safari",
   "control": null,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
@@ -320,12 +320,12 @@
       "public_sha256": "29f01d91c0de3b91ca862b2cd43b144e8646145b9fd795ae02ffe1c76325acbf"
     },
     "src/pokemon_red_completion/red_player_safari_rewards.py": {
-      "original_sha256": "62d12d77b09a4b035b0e6b3477fb850c0116ec2b89afb30e7c2e1d911decf336",
-      "public_sha256": "62d12d77b09a4b035b0e6b3477fb850c0116ec2b89afb30e7c2e1d911decf336"
+      "original_sha256": "ef8870038fbb5de174664d4213729e76b2c05545ab702ede1fbde55a39d2eaf2",
+      "public_sha256": "ef8870038fbb5de174664d4213729e76b2c05545ab702ede1fbde55a39d2eaf2"
     },
     "src/pokemon_red_completion/red_player_silph.py": {
-      "original_sha256": "7a9fee4dd00093186bc4a23cb230c1fbc2fb5a5321f082b39bd1ded13015e93f",
-      "public_sha256": "7a9fee4dd00093186bc4a23cb230c1fbc2fb5a5321f082b39bd1ded13015e93f"
+      "original_sha256": "5246747f56d20767de151ef746eb38837b9899c71612b8d8b9ff2a352aa1f367",
+      "public_sha256": "5246747f56d20767de151ef746eb38837b9899c71612b8d8b9ff2a352aa1f367"
     },
     "src/pokemon_red_completion/red_player_static_approach.py": {
       "original_sha256": "dfb93e242d48254877ac09ceec026031cac26ed0df50534bf3c7b764e4bc348c",
@@ -364,8 +364,8 @@
       "public_sha256": "5d07d1e9e1c10bf5c00dbc24bbd22d4a30c8d2a19645ee1030026a9ba952cc96"
     },
     "src/pokemon_red_completion/red_safari_objective_route.py": {
-      "original_sha256": "4e2bb874602ca10abf7e209653b59e955599e311000868fec12e1c3c34ab9a65",
-      "public_sha256": "4e2bb874602ca10abf7e209653b59e955599e311000868fec12e1c3c34ab9a65"
+      "original_sha256": "954d9ae2a40c01ed738494a7f0bef686985dbb2bf1918e6084aeb6d32c1c997c",
+      "public_sha256": "954d9ae2a40c01ed738494a7f0bef686985dbb2bf1918e6084aeb6d32c1c997c"
     },
     "src/pokemon_red_completion/red_sequence_native_audit.py": {
       "original_sha256": "8e4ece057dd29cfcbcf9a3a62c68c0abf726cdc05b4d52540f84c36349e7663f",
@@ -484,8 +484,8 @@
       "public_sha256": "9783ccd007ef9e8671768396d6283fca4858dbdd4dcd7a4a36fbcfa70c587c08"
     },
     "src/pokemon_red_completion/silph.py": {
-      "original_sha256": "44c833126f82c39a7da13d92280d1b1f29a685e62c455ef6a8b951b64258b180",
-      "public_sha256": "44c833126f82c39a7da13d92280d1b1f29a685e62c455ef6a8b951b64258b180"
+      "original_sha256": "5d76a82a82e9421e62ae7df94a28c79f0ec889ec110aa6879a00c33dfaca167b",
+      "public_sha256": "5d76a82a82e9421e62ae7df94a28c79f0ec889ec110aa6879a00c33dfaca167b"
     },
     "src/pokemon_red_completion/starter_battery_recovery.py": {
       "original_sha256": "cd77117eef5b4a0aca4bfffa60d821826fea31a0f43cd6c5f5c90f5586c9df2b",
@@ -562,6 +562,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "1770ce0edacf7c7aec94ebce0398d4ecf2e60701b3be71bd66af3fdaf0a9fae9",
-  "snapshot": "Earlier 18"
+  "recipe": "e4ec50b55fc7f4a7d103991976d584c4444f7492c8a44431c4fa41587807423e",
+  "snapshot": "Earlier 19"
 }
