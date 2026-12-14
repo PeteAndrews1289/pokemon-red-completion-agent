@@ -4079,6 +4079,10 @@ def assembly(
         from pokemon_red_completion.red_player_story_menu import merge_resource_observer_bindings
 
         deferred = late_collection_deferred(rt, league_first=league_first)
+        from pokemon_red_completion.starter_only_runtime import starter_only_enabled
+        registration_supplies_deferred = deferred or late_collection_deferred(
+            rt, league_first=starter_only_enabled()
+        )
         rows = list(
             postgame_ball_supply_peers(
                 rt,
@@ -4105,7 +4109,7 @@ def assembly(
         )
         rows.extend(safari_admission_income_peers(rt,actions,route.route_world,battler=holder['actor'],route=route,cartridge=cartridge))
         rows.extend(pre_champion_medicine_income_peers(rt, actions, route.route_world))
-        if not deferred:
+        if not registration_supplies_deferred:
             rows.extend(
                 row
                 for row in postgame_corner_options(
@@ -4137,7 +4141,7 @@ def assembly(
             income = postgame_league_income_peer(rt, actions, route=route)
             if income is not None:
                 rows.append(income)
-            if include_early_preparation and not deferred:
+            if include_early_preparation and not registration_supplies_deferred:
 
                 def rod_transport_handler(inner):
                     return EngagedStoryRouteHandler(

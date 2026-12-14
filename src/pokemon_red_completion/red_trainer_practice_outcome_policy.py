@@ -212,10 +212,16 @@ class RedTrainerPracticeOutcomePolicy:
         prior_pp_choices = legal_moves
         legal_moves = _champion_pp_choices(observation, prepared, legal_moves)
         reserve_removed = tuple(slot for slot in prior_pp_choices if slot not in legal_moves)
+        finishing_quotes = ()
         damage_reference = getattr(self.model, "damage_reference", None)
         if damage_reference is not None:
             projected = project_for_head(observation, prepared.features, self.model.move)
-            legal_moves = status_choice_slots(projected, legal_moves, damage_reference)
+            from .starter_finishing_admission import finishing_move_admission
+
+            ordinary_moves = status_choice_slots(projected, legal_moves, damage_reference)
+            legal_moves, finishing_quotes = finishing_move_admission(
+                observation, prepared, self.catalog, legal_moves, ordinary_moves
+            )
         switch_masked = self._pending_attack_masked(history, prepared, legal_moves)
         if productive_reserves:
             # Escape only to a reserve with usable nonimmune ordinary damage.
@@ -476,6 +482,8 @@ class RedTrainerPracticeOutcomePolicy:
                 "supplied_rules_not_learned": True,
             }
         self.history.advance(action, observation)
+        if finishing_quotes:
+            self.last_decision_diagnostics["starter_finishing_admission"] = list(finishing_quotes)
         if reserve_removed:
             self.last_decision_diagnostics["champion_pp_reserve"] = {"original": list(prior_pp_choices), "reserved": list(reserve_removed), "offered": list(legal_moves)}
         return action

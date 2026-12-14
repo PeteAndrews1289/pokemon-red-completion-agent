@@ -413,6 +413,7 @@ def execute_wild_preparation(
     restore_on_return=True,
     allow_health_retreat=False,
     continue_after_nonwinning_exit=False,
+    poison_return_transactions=None,
 ):
     """One knockout and free recovery; caller meters and retains every terminal."""
     if not isinstance(battler, FrozenTrainerBattler):
@@ -743,6 +744,20 @@ def execute_wild_preparation(
                     "authority": "observed_living_escort_to_native_recovery",
                 },
             )
+        expected_return_bag = source_raw.bag_items
+        if poison_return_transactions is not None:
+            from .starter_viridian_poison_return import guard_viridian_return
+
+            previous_transactions = len(poison_return_transactions)
+            guard_viridian_return(
+                route=route, reader=reader, emulator=emulator, adapter=adapter,
+                actions=actions, record=record, plan=plan, trainee_ref=trainee.specimen_ref,
+                home=home, destination=destination, transaction_sink=poison_return_transactions,
+            )
+            if len(poison_return_transactions) > previous_transactions:
+                expected_return_bag = poison_return_transactions[-1].accept_debit(
+                    expected_return_bag
+                )
         recovery_bound = reader.read()
         # Training can change levels, and the verified escort swap changes order.
         # Bind recovery to that verified boundary, not the pre-training roster.
@@ -759,7 +774,7 @@ def execute_wild_preparation(
             (restore_on_return and not _raw_party_fully_restored(final))
             or not recovery_evolution.matches(recovery_bound, final)
             or final.player_money != source_raw.player_money
-            or final.bag_items != source_raw.bag_items
+            or final.bag_items != expected_return_bag
             or final.map_id != home
             or (final.player_y, final.player_x) != ((7, 7) if indigo else (3, 3))
             or final.battle_state

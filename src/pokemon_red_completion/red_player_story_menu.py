@@ -631,6 +631,20 @@ class NativeStoryBranchInventory:
             )
             ordinary = GoalBindingSet((binding.opportunity,) + unavailable, (binding,))
             extra = ()
+        if not any(b.kind is GoalKind.RECOVER_CONTROL for b in ordinary.bindings):
+            from .starter_viridian_precourse_stock import stock_inventory
+
+            stock = stock_inventory(
+                runtime, actions, observation,
+                ordinary.bindings + tuple(row.binding for row in extra),
+            )
+            if stock:
+                refs = [b.binding_ref for b in ordinary.bindings] + [
+                    row.binding.binding_ref for row in extra + stock
+                ]
+                if len(refs) != len(set(refs)) or runtime.emulator.save_state_bytes() != state:
+                    raise ValueError("Viridian stock observer changed native inventory or state")
+                extra += stock
         self._observed = (
             runtime,
             state,

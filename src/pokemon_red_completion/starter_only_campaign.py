@@ -26,6 +26,7 @@ class Campaign:
     recovered_battle_boundaries: dict = field(default_factory=dict)
     last_workshop_save_xp: int | None = None
     pending_lobby_reset: object = None
+    viridian_workout: object = None
 
     def battle_event(self, row):
         self.log.write(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
@@ -65,12 +66,20 @@ def preparation_options(provider,runtime,actions,*,record,**kwargs):
         return provider(runtime,actions,record=record,**kwargs)
     kwargs=dict(kwargs,prepare_transport_escort=False,prefer_highest_encounter_level=True)
     starter_bindings=set()
+    viridian_refs=set()
+    active.viridian_workout=None
     def reflect(event,detail):
         record(event,detail)
         if event=="ordinary-preparation-venue-choice":
             targets=detail["member_target"]
             if len(targets)==1 and targets[0][0]==active.workshop.starter_ref:
-                starter_bindings.add(detail["binding_refs"][detail["selected_index"]])
+                binding=detail["binding_refs"][detail["selected_index"]]
+                starter_bindings.add(binding)
+                chosen=detail["venues"][detail["selected_index"]]
+                from .observation import MapId
+
+                if (chosen["map_id"], chosen["home"]) == (MapId.VIRIDIAN_FOREST, MapId.VIRIDIAN_POKECENTER):
+                    viridian_refs.add(binding)
         if event.startswith("starter-workshop-"):
             active.record(event,detail)
     def venue(runtime,actions,*,record,**selection):
@@ -79,7 +88,14 @@ def preparation_options(provider,runtime,actions,*,record,**kwargs):
             selection=dict(selection,allow_above_reference=False,observed_defeat=None)
         return provider(runtime,actions,record=record,**selection)
     offers=active.workshop.preparation_options(venue,runtime,actions,record=reflect,**kwargs)
-    return tuple((binding,facts) for binding,facts in offers if binding.binding_ref in starter_bindings)
+    accepted=tuple((binding,facts) for binding,facts in offers if binding.binding_ref in starter_bindings)
+    eligible=viridian_refs & {binding.binding_ref for binding,_ in accepted}
+    if eligible and kwargs.get("route") is not None:
+        active.viridian_workout=(
+            runtime,actions,kwargs["route"],frozenset(eligible),
+            sha256(runtime.emulator.save_state_bytes()).hexdigest(),
+        )
+    return accepted
 
 
 def constrain_menu(options,before,step):
@@ -94,7 +110,12 @@ def constrain_menu(options,before,step):
         if lobby_options is not None:
             return lobby_options
         checkpoint=_native_save_binding(active,before)
-        return _support_options(options,checkpoint) if checkpoint is not None else options
+        if checkpoint is not None:
+            return _support_options(options,checkpoint)
+        from .starter_viridian_precourse_stock import stock_peer
+
+        peer=stock_peer(options,active)
+        return options if peer is None else peer
     if isinstance(options,PlayerBudgetStop):
         return options
     readiness = options.readiness if isinstance(options,RedPlayerSupport) else next(
@@ -117,6 +138,14 @@ def constrain_menu(options,before,step):
     needs_pp=any(slot.current_pp<slot.maximum_pp for slot in starter_pp)
     protected = active.workshop.protect_menu(options,before.facts,readiness=readiness,
                                              record=active.record,needs_pp=needs_pp)
+    from .goal_manager import GoalKind
+    if (isinstance(protected,RedPlayerSupport)
+            and protected.binding.kind is GoalKind.DEVELOP_TEAM):
+        from .starter_viridian_precourse_stock import stock_peer
+
+        peer=stock_peer(options,active,protected=protected)
+        if peer is not None:
+            return peer
     if active.workshop.target is None:
         lobby_options = _first_lobby_save_options(active, protected, before)
         if lobby_options is not None:

@@ -254,6 +254,21 @@ def preparation_binding(
     completed_state_sha256 = None
     before_actions, before_frames = actions.actions_executed, runtime.emulator.frame_count
     before_objectives = runtime.adapter.graph.completed_ids(runtime.adapter.observe().game_state)
+    from .starter_only_campaign import _ACTIVE
+
+    active = _ACTIVE.get()
+    poison_return_transactions = (
+        [] if active is not None and raw.party_count == 1
+        and trainee.specimen_ref == active.workshop.starter_ref
+        else None
+    )
+
+    def expected_return_bag():
+        if poison_return_transactions:
+            if len(poison_return_transactions) != 1:
+                raise ValueError("Viridian poison recovery exceeded its medicine allowance")
+            return poison_return_transactions[0].accept_debit(raw.bag_items)
+        return raw.bag_items
 
     def same_or_earned(old, new):
         return new.species_id == old.species_id or level_evolution_matches(
@@ -280,7 +295,7 @@ def preparation_binding(
             and not runtime.reader.read_bottom_dialogue_box_visible()
             and not runtime.emulator.pressed_buttons
             and after.player_money == raw.player_money
-            and after.bag_items == raw.bag_items
+            and after.bag_items == expected_return_bag()
             and runtime.adapter.graph.completed_ids(runtime.adapter.observe().game_state)
             == before_objectives
         )
@@ -328,6 +343,7 @@ def preparation_binding(
                     continue_after_nonwinning_exit=True,
                     minimum_ready_members=minimum_ready_members,
                     prepare_transport_escort=prepare_transport_escort,
+                    poison_return_transactions=poison_return_transactions,
                 )
             except (WildPreparationDefeat, Gen1FieldBlackoutPending) as defeat:
                 field_loss = isinstance(defeat, Gen1FieldBlackoutPending)
@@ -763,7 +779,7 @@ def preparation_binding(
             and not runtime.reader.read_bottom_dialogue_box_visible()
             and not runtime.emulator.pressed_buttons
             and after.raw.player_money == raw.player_money
-            and after.raw.bag_items == raw.bag_items
+            and after.raw.bag_items == expected_return_bag()
             and runtime.adapter.graph.completed_ids(after.game_state) == before_objectives
         ):
             if new[ref].level >= target and new[ref].experience > old[ref].experience:
