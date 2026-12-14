@@ -1,0 +1,32 @@
+{
+  "benchmark": "37:38:57",
+  "fuji_reserve": {
+    "first_clock_past_record": "37:39:30",
+    "earned_splits": {
+      "defeat_lorelei": "33:41:39",
+      "defeat_bruno": "34:37:14",
+      "defeat_agatha": "35:43:13"
+    },
+    "proof": "c27c3697edb991dce130ce6e947afe3ad6fb4d42c08955d2621611992ccb3892"
+  },
+  "single_lance_heal": {
+    "healing_clock": "34:27:06",
+    "before_hp": 73,
+    "after_hp": 198,
+    "hall_clock": "39:45:51",
+    "slower": "2:06:53",
+    "paid_hall": "f222a9f033dd82597dc0a42a4614273e45ed78027f4aff86693c9ff965ee7be8"
+  },
+  "record_reserve_screen": {
+    "choices": 67,
+    "different": 43,
+    "fights": 9,
+    "prior_control_actions": 99,
+    "screen": "6485e1ed188d9289ddd5a3a69fbad58197961f18d79219b7be2ecd5ec2b75481"
+  },
+  "healthy_trainee_stop": {
+    "terminal": "40:05:17",
+    "reason": "Lorelei battle segment still unresolved at 80 decisions",
+    "proof": "f670938d3b0cc9ea6e9eeb10b570e68179c4ce09f7372bf601ae8fb450f917f7"
+  }
+}

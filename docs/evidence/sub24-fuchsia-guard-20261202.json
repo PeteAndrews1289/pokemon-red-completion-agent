@@ -1,0 +1,50 @@
+{
+  "initial_choice": {
+    "original": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-086/native/episode/step-004/outcome.json",
+      "sha256": "add737d446ff1778e7acc7b6852edcd22d42db9641d02acfddcc3e832eda1847"
+    },
+    "child": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-after-surf-quest/runs/segment-086/native/episode/step-004/outcome.json",
+      "sha256": "581576025299dc261fa39752d5956e9d54823bc7c3748cec604471744db60207"
+    },
+    "same_origin": true,
+    "matched_prefix": 4,
+    "original_kind": "develop_team",
+    "child_kind": "advance_story",
+    "original_time": "2:42:07",
+    "child_time": "0:06:12",
+    "choice_difference": "2:35:54",
+    "child_won": "failed",
+    "native_objective": "defeat_koga",
+    "model": "6d635e66436519ae615bb285ff49281c25a8822221db95940bbb52058a427b7b"
+  },
+  "native_followup": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-after-surf-quest/runs/segment-086/native/episode/step-006/outcome.json",
+    "sha256": "5d2c45fd30ec86ac1789139a271382075f2ca048d2c861035644c15cfa2bba29"
+  },
+  "duration": "4:03:11",
+  "target": {
+    "level": 45,
+    "specimen_ref": "red-preparation:adef77f9b5af6bb0d1c0cd30458270a543f97360875dde733f4016952ee0a377"
+  },
+  "battles": 61,
+  "encounters": 64,
+  "trainee_xp": 8310,
+  "switch_screen": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/gym-forced-switch-level/SCREEN.json",
+    "sha256": "8b072f713bfcee84c4c1de80644661cfbc0e5b6b2371f2d9a9225739e9c18d4b"
+  },
+  "switch_replay": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-forced-switch/PLAN.json",
+    "sha256": "7ef2a93960f3e4e890fa47c34fcf6d063cb1e1fa9ab8ec5265a6fe7ddbbf5cf8"
+  },
+  "opening_registration": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/opening-registration-price/SCREEN.json",
+    "sha256": "ce01a0080dc38fef4f684957de30be296abb8cda1a8ab431cf965b0b4af6234b"
+  },
+  "opening_quest": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/opening-registration-price/QUEST-AND-SUCCESS.json",
+    "sha256": "477dd5066651b385d917a86d1ea3024d7d2b2d2d5ad99ff3a00d46b9404140e8"
+  }
+}

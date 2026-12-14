@@ -1,0 +1,120 @@
+{
+  "previous": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/SUB24-1516-PICKUP.json",
+    "sha256": "c9a1d9d46fb039bdfc79f35eebd12dd82622fbc5a21ccc8d22532cf42ea3bdb5"
+  },
+  "first_hall": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-early-strength-champion-surf/ADJUDICATED.json",
+    "sha256": "3b16904b192edbc9b0849c24b8cf63a9cde4094a289c220c945c49c9301eb6d3"
+  },
+  "score": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-early-strength-champion-surf/PRIMARY-SCORE.json",
+    "sha256": "661bd2119f4ce620870affba7b7cc5eeffe25daed796d6ba1a0f63efb4c287c4"
+  },
+  "control": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training/ADJUDICATED.json",
+    "sha256": "7df105ee4bed42f9055cdc284acf7337e429b72823677e553659c9e668dafdaf"
+  },
+  "fresh_cartridge": "35:55:34",
+  "saved": "1:04:56",
+  "split_advantage_ticks": {
+    "receive_pokedex": 0,
+    "reach_pewter": 0,
+    "defeat_brock": 0,
+    "reach_cerulean": 0,
+    "defeat_misty": 0,
+    "help_bill": 0,
+    "reach_vermilion": 0,
+    "obtain_cut": 0,
+    "defeat_surge": 0,
+    "reach_lavender": 0,
+    "reach_celadon": 0,
+    "reach_saffron": 0,
+    "defeat_erika": 0,
+    "clear_rocket_hideout": 0,
+    "obtain_silph_scope": 0,
+    "rescue_fuji": 0,
+    "liberate_silph": 1560733,
+    "defeat_sabrina": 1555142,
+    "reach_fuchsia": 1638438,
+    "obtain_surf": 1641034,
+    "obtain_strength": 1641034,
+    "defeat_koga": 1708254,
+    "reach_cinnabar": 1710436,
+    "obtain_secret_key": 1716286,
+    "defeat_blaine": 1699413,
+    "defeat_giovanni": 1650628,
+    "cross_victory_road": 1778459,
+    "defeat_lorelei": 1302847,
+    "defeat_bruno": 1029376,
+    "defeat_agatha": 1210970,
+    "defeat_lance": 1107686,
+    "enter_hall_of_fame": 233799,
+    "defeat_champion": 233799
+  },
+  "league": {
+    "fresh-sub24-early-strength-champion-surf": {
+      "lorelei": {
+        "wins": 18,
+        "losses": 11
+      },
+      "bruno": {
+        "wins": 12,
+        "losses": 6
+      },
+      "agatha": {
+        "wins": 11,
+        "losses": 1
+      },
+      "lance": {
+        "wins": 6,
+        "losses": 8
+      },
+      "champion": {
+        "wins": 1,
+        "losses": 5
+      }
+    },
+    "fresh-sub24-fuji-training": {
+      "lorelei": {
+        "wins": 11,
+        "losses": 5
+      },
+      "bruno": {
+        "wins": 8,
+        "losses": 3
+      },
+      "agatha": {
+        "wins": 6,
+        "losses": 2
+      },
+      "lance": {
+        "wins": 4,
+        "losses": 4
+      },
+      "champion": {
+        "wins": 1,
+        "losses": 3
+      }
+    }
+  },
+  "repeat": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-early-strength-champion-surf-repeat/PLAN.json",
+    "sha256": "f6d37b1828b81e42b39db8722db42c82f8e0767f55c9e86c5dda85833b9219e0"
+  },
+  "queued": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-early-strength-champion-surf-repeat/QUEUED.json",
+    "sha256": "6943bf356353de342ef7e22890ac9651da49cf546d1630dea171aea1c6ba8688"
+  },
+  "same_seed": true,
+  "same_rules": true,
+  "confirmed": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training-CONFIRMED-RECORD.json",
+    "sha256": "7031be3c6e4f082667caaec059b6586efbc27d6047b5b226a768fa7d0c7c5605"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "next_update_eastern": "2026-12-02 15:25"
+}

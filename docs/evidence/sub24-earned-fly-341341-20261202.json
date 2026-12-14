@@ -1,0 +1,22 @@
+{
+  "hall": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/continued/PAID-HALL.json",
+    "sha256": "dd2ee423d23a53aeaa4ffc756ee7de0c7ca316ebde969fd8a6c67b3547b558a3"
+  },
+  "fresh": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/continued/FRESH-POWERON.json",
+    "sha256": "71a162967c0b5f4e8feb4a1c45f735eaee661ce9afafcc413a65db0d7f84675d"
+  },
+  "route22": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/FIRST-RIVAL-WIN.json",
+    "sha256": "8350ae28148b9d75a0dbd453d4646d5c2a5226694685ec49f8b27daa4df55b3d"
+  },
+  "first_flight": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/FIRST-NATIVE-FLIGHT.json",
+    "sha256": "5ed0e6a07ee45f6d53967ccbe03fd2559bd8953520e811c42683a6865dbba0e0"
+  },
+  "cartridge": "34:13:41",
+  "ahead_best_fresh": "2:46:49",
+  "champion_losses": 1,
+  "scope": "A clean power-on was queued. Credit the projected advantage only when the fresh Hall is independently scored."
+}

@@ -1,0 +1,167 @@
+{
+  "parent": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/PRIMARY-SCORE.json",
+    "sha256": "89cdf53054b11d58ab09b8dc9070af7269a646be2c8b8c871a7b21aace9afbf4"
+  },
+  "target": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-cartridge-budget/WRAP-UNDER24-SPLIT-PLAN.json",
+    "sha256": "963876c684b96624572a4e499133f60cdce2683dc48c3f6c4abc4f0ad2d3154c"
+  },
+  "paired": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/FOUR-ROUTE22-PAIRS.json",
+    "sha256": "be3c13e52d906ec068d47347acf1e77d6d6c8ed795de79eed1db8460f5013a73"
+  },
+  "holdouts": [
+    {
+      "control": {
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/holdouts/single-pair/086-0001-control.json",
+          "sha256": "94ba7d7fcededee71df0b9c75cea2682d5f253668cf42a288ca552f841574b96"
+        },
+        "cartridge_ticks": 70469,
+        "won": true,
+        "changes": 0,
+        "identical": true
+      },
+      "model-finish": {
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/holdouts/single-pair/086-0001-model-finish.json",
+          "sha256": "3a2c084411ec90fc2331c4c26d9435218d0aaeb03c3f76a801903ab22104775e"
+        },
+        "cartridge_ticks": 70469,
+        "won": true,
+        "changes": 0,
+        "identical": true
+      }
+    },
+    {
+      "control": {
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/holdouts/hp-only/085-0001-control.json",
+          "sha256": "622a5a3901c5476118d35a8bc8ca794792cc592ac91fd79092f062ff279f77fd"
+        },
+        "cartridge_ticks": 44666,
+        "won": false,
+        "changes": 0,
+        "identical": true
+      },
+      "model-finish": {
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/holdouts/hp-only/085-0001-model-finish.json",
+          "sha256": "d413dc48ba50bcf669ff68bf54298e3294e996ea791f33785e558e5d881c1aec"
+        },
+        "cartridge_ticks": 37710,
+        "won": false,
+        "changes": 1,
+        "identical": false
+      }
+    },
+    {
+      "control": {
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/holdouts/hp-only/085-0002-control.json",
+          "sha256": "c17985e16c4fe2055e8a998015a94ba37ae12a82e40a4c8e36858d47ea358d2d"
+        },
+        "cartridge_ticks": 65069,
+        "won": true,
+        "changes": 0,
+        "identical": true
+      },
+      "model-finish": {
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/holdouts/hp-only/085-0002-model-finish.json",
+          "sha256": "c6fc72ff5ceec6ed8eda4e7ee801c0ca56fad9a6b67e79f8d4048de0135e2a04"
+        },
+        "cartridge_ticks": 65069,
+        "won": true,
+        "changes": 0,
+        "identical": true
+      }
+    },
+    {
+      "control": {
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/holdouts/earned-fly/082-0001-control.json",
+          "sha256": "bd0a75bbd5c19cb1a772f08490622a17e2dece4f04ac0889088bc06f86f6bd50"
+        },
+        "cartridge_ticks": 18412,
+        "won": false,
+        "changes": 0,
+        "identical": true
+      },
+      "model-finish": {
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/holdouts/earned-fly/082-0001-model-finish.json",
+          "sha256": "8df0d9cd21c2f0c8fa80b019031d2d50c67411089f0185f158a100064f8c4bd6"
+        },
+        "cartridge_ticks": 18412,
+        "won": false,
+        "changes": 0,
+        "identical": true
+      }
+    },
+    {
+      "control": {
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/holdouts/earned-fly/082-0002-control.json",
+          "sha256": "9ea5f40a494aaa99be87bc5206e22d2af705570d9acf60875379d0267103bd96"
+        },
+        "cartridge_ticks": 68729,
+        "won": true,
+        "changes": 0,
+        "identical": true
+      },
+      "model-finish": {
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/holdouts/earned-fly/082-0002-model-finish.json",
+          "sha256": "53c3112fb8081d9882651629f784cb4d0cca42be1fefccfe629904ac0b751975"
+        },
+        "cartridge_ticks": 68729,
+        "won": true,
+        "changes": 0,
+        "identical": true
+      }
+    }
+  ],
+  "holdout_cartridge": "2:26:35",
+  "holdout_ticks": 527734,
+  "total_native_study_cost": "6:59:47",
+  "published_source": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/retained_model_move.py",
+    "sha256": "c55c812b63f0472472854369708b343f55e36a6b32c3ad061f826c5f65a70f74"
+  },
+  "corpus": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-finishing-move/RECORD-ALL-TRAINER-SCREEN.json",
+    "sha256": "c10a9557a4c0469123cef2e5a4454a723aaaf84ff9674652370be481a709dc21"
+  },
+  "continuation": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-route22-retain-lead-through-hall/PLAN.json",
+    "sha256": "83324e85b05437512d97572676b7bafa21bc56abd4653c8a34c767cbdb5ab92a"
+  },
+  "queue": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-route22-retain-lead-through-hall/QUEUED.json",
+    "sha256": "9c7862f77de19e8dc8da46f32aed64119ec6d5b442712511412adeb29d92cafd"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "preparation": {
+    "source": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/runs/segment-080/native/episode/step-004/outcome.json",
+      "sha256": "c14c2d31426428c7f4e835e9f7df90787538f757cbd38c3189f0ec30fbba93fc"
+    },
+    "cost": "0:34:43",
+    "trainee_xp": 0,
+    "party_xp": 330,
+    "doses": 3,
+    "screen": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/FIRST-NO-XP-PER-BOOKING.json",
+      "sha256": "4b860512f1dcaf3909faff0f6572b87a9b3c9b3d065285c1857edf84725e017f"
+    },
+    "distinct_jobs": 12,
+    "later_level": 7,
+    "later_xp": 10
+  },
+  "summary": "Four matched baseline battles plus five alternate-route holdouts, all controls matched to native terminal bytes. One original loss rescued, all four original wins across nine preserved, one alternate loss changed but stayed a loss. All four losses that stayed losses are retained. Every corresponding test cost remains in the ledger."
+}

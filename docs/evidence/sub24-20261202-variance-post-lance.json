@@ -1,0 +1,22 @@
+{
+  "audit": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec02-variance-session/POST-LANCE.json",
+    "sha256": "80bf25b6b61d58b01b54ed5f23f5da2d30b16f2a919dddb60f8d5acb58a9c967"
+  },
+  "draw": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec02-variance-session/DRAW.json",
+    "sha256": "e54b8dee0c16ff6389b8fd51c28c09e1c2fe79380db66a2d39b45119c06eb29c"
+  },
+  "power_loss": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec02-variance-session/power-recovery/INVENTORY.json",
+    "sha256": "b8e71c62558d43fe3a6d7ccb0af34f8c5cd799278f59f0fd20d13d3dc9e8ff35"
+  },
+  "shop_fix": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec02-variance-session/repairs/indigo-sale/NATIVE-VERIFICATION.json",
+    "sha256": "81cb138260e8a126e18de44e60915f6ba94f3057a0c1c6b9337c3bb8b0442a50"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  }
+}

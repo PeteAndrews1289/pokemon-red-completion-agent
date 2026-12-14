@@ -1,0 +1,448 @@
+{
+  "seed": 202611161702301,
+  "clock": "60 cartridge ticks per second with all field choices and retries retained",
+  "baseline": {
+    "liberate_silph": {
+      "clock": "26:36:51",
+      "ticks": 5748688,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-088/native/episode/step-003/outcome.json",
+        "sha256": "b93473f173fecb67a81731be0afa5bff1d9fae5abbcc673e62e8767324b49684"
+      }
+    },
+    "defeat_sabrina": {
+      "clock": "26:48:37",
+      "ticks": 5791047,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-090/native/episode/step-003/outcome.json",
+        "sha256": "99e8975f36d911df42c78da018efd94b0da8badbee1c1fb99ea9e2043ae1234a"
+      }
+    },
+    "reach_fuchsia": {
+      "clock": "27:43:25",
+      "ticks": 5988316,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-096/native/episode/step-001/outcome.json",
+        "sha256": "960ef00fbc7fda2d9ec6d0c541a1d1364d828ce5621236f34b3b801cd43d2e4d"
+      }
+    },
+    "obtain_surf": {
+      "clock": "28:13:08",
+      "ticks": 6095289,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-096/native/episode/step-003/outcome.json",
+        "sha256": "a426e987e2d9e83b87981fca78aa56647ee06ff7f5f762ee526ec70545291c4e"
+      }
+    },
+    "obtain_strength": {
+      "clock": "28:14:27",
+      "ticks": 6100038,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-096/native/episode/step-004/outcome.json",
+        "sha256": "b72d6aa77a7c8d139ac90e6ed89488cb73d6a657412900d5291f15699aa2955e"
+      }
+    },
+    "defeat_koga": {
+      "clock": "28:28:51",
+      "ticks": 6151861,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-097/native/episode/step-001/outcome.json",
+        "sha256": "b2680e4ab927a8038445709743eb9b01950612e309311c7e4332c26c78578fff"
+      }
+    },
+    "reach_cinnabar": {
+      "clock": "28:41:41",
+      "ticks": 6198090,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-099/native/episode/step-001/outcome.json",
+        "sha256": "3865e3249923445214d69266a87aafcee5e6fb70277c3159129cff822e7c775b"
+      }
+    },
+    "obtain_secret_key": {
+      "clock": "28:49:11",
+      "ticks": 6225071,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-100/native/episode/step-000/outcome.json",
+        "sha256": "3238e0c828e2800e2fc03ba4afd8ebf3f45b0461790e3e52054424ae2a3a2574"
+      }
+    },
+    "defeat_blaine": {
+      "clock": "29:05:32",
+      "ticks": 6283924,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-101/native/episode/step-005/outcome.json",
+        "sha256": "c800b1374c3d48c4c4c25a25f436a3d01979ad26abd6e883a66cfa67cf2709a5"
+      }
+    },
+    "defeat_giovanni": {
+      "clock": "29:24:26",
+      "ticks": 6351970,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-102/native/episode/step-005/outcome.json",
+        "sha256": "fa088c3250b1f44b43d21a73b1b474776d6f9dea8181ec1febd12202adbdeec2"
+      }
+    }
+  },
+  "child": {
+    "liberate_silph": {
+      "clock": "20:11:44",
+      "ticks": 4362269,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-077/native/episode/step-005/outcome.json",
+        "sha256": "fedb9df08cc313fd613b9100af1c4c521a7d58a4a82ca2a4f80ea9d1fb596673"
+      }
+    },
+    "defeat_sabrina": {
+      "clock": "20:36:24",
+      "ticks": 4451086,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-079/native/episode/step-005/outcome.json",
+        "sha256": "5dd96c468609c3354b10d835cf964c6414bbf46d2ae075d40789556009536f49"
+      }
+    },
+    "reach_fuchsia": {
+      "clock": "21:57:10",
+      "ticks": 4741853,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-086/native/episode/step-000/outcome.json",
+        "sha256": "0a25a3b8a873e43f78480573495ef63a080424c699aa727c09cccd9282d9a15c"
+      }
+    },
+    "obtain_surf": {
+      "clock": "22:23:41",
+      "ticks": 4837261,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-086/native/episode/step-001/outcome.json",
+        "sha256": "d6fd859e41187259104a04ca63141e646ce75d22a5d99c0c37561fa251f73b28"
+      }
+    },
+    "obtain_strength": {
+      "clock": "22:25:00",
+      "ticks": 4842010,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-086/native/episode/step-002/outcome.json",
+        "sha256": "b2fc2a615145e11e1c4a50b9788bcf56482124acc5be325097f574f5e81c5fe0"
+      }
+    },
+    "defeat_koga": {
+      "clock": "25:31:52",
+      "ticks": 5514728,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-087/native/episode/step-005/outcome.json",
+        "sha256": "1392e1c092b3611513d01117eb0de0067373d895cd01c91f553cfc75b545596a"
+      }
+    },
+    "reach_cinnabar": {
+      "clock": "25:35:18",
+      "ticks": 5527122,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-088/native/episode/step-002/outcome.json",
+        "sha256": "76491499c4efd7ce3612fe05bf6161a2e77637497d4e44aafad752df93de8888"
+      }
+    },
+    "obtain_secret_key": {
+      "clock": "25:40:25",
+      "ticks": 5545553,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-089/native/episode/step-001/outcome.json",
+        "sha256": "92e2f6f673ca23decb85d7545dba4b7cc04202bba4a8b81bcaeded4592099bb1"
+      }
+    },
+    "defeat_blaine": {
+      "clock": "28:57:24",
+      "ticks": 6254691,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-091/native/episode/step-004/outcome.json",
+        "sha256": "488ea12ec5eafcd9fa9473e06dda1164289db7b7d4c0ae481a30be91a1bf9dc4"
+      }
+    },
+    "defeat_giovanni": {
+      "clock": "30:18:18",
+      "ticks": 6545913,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-093/native/episode/step-001/outcome.json",
+        "sha256": "3c5a15690248840b16a8a85f6bf091cb24e36d4679c10d5600695f064d8401c9"
+      }
+    }
+  },
+  "full_silph_to_giovanni": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-control/FRESH-GIOVANNI.json",
+    "sha256": "ac8b3e3f7b43a567a0a6a724d4a058b6f55eeaebfba84d7bc9c7dd1609ce7bab"
+  },
+  "four_training_trips": [
+    {
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-086/native/episode/step-004/outcome.json",
+        "sha256": "add737d446ff1778e7acc7b6852edcd22d42db9641d02acfddcc3e832eda1847"
+      },
+      "original": 15,
+      "elapsed": "2:42:07",
+      "preparation": {
+        "schema": "pokemon.core.option-preparation.v1",
+        "current_level": 14,
+        "target_level": 15,
+        "remaining_xp": 503,
+        "hp_fraction": 1.0,
+        "pp_fraction": 1.0,
+        "existing_combat_intent": false,
+        "undecided_intent": true,
+        "evolution_level": null
+      },
+      "candidates": [
+        {
+          "index": 15,
+          "kind": "develop_team",
+          "score": 5.0416853689433605
+        },
+        {
+          "index": 11,
+          "kind": "develop_team",
+          "score": 5.002864670376435
+        },
+        {
+          "index": 13,
+          "kind": "develop_team",
+          "score": 5.000052854858047
+        },
+        {
+          "index": 2,
+          "kind": "develop_team",
+          "score": 4.979889846222372
+        }
+      ],
+      "alternatives": {
+        "0.025": {
+          "kind": "develop_team",
+          "index": 15
+        },
+        "0.1": {
+          "kind": "advance_story",
+          "index": 4
+        },
+        "0.25": {
+          "kind": "advance_story",
+          "index": 4
+        }
+      },
+      "completed_battles": 7,
+      "xp": 1752,
+      "trainee": {
+        "level": 15,
+        "specimen_ref": "red-preparation:f34535a06c79b689fa57d6348a09f37728cdef925d65887924b1bc1b76df9520"
+      }
+    },
+    {
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-091/native/episode/step-000/outcome.json",
+        "sha256": "2e6d12976eceaeb170b9831207b7854b9c704111414aedca89f3fb5449c4fe46"
+      },
+      "original": 15,
+      "elapsed": "2:43:25",
+      "preparation": {
+        "schema": "pokemon.core.option-preparation.v1",
+        "current_level": 12,
+        "target_level": 15,
+        "remaining_xp": 1457,
+        "hp_fraction": 1.0,
+        "pp_fraction": 1.0,
+        "existing_combat_intent": false,
+        "undecided_intent": true,
+        "evolution_level": 20
+      },
+      "candidates": [
+        {
+          "index": 15,
+          "kind": "develop_team",
+          "score": 7.535689048561698
+        },
+        {
+          "index": 22,
+          "kind": "develop_team",
+          "score": 7.522717274814003
+        },
+        {
+          "index": 4,
+          "kind": "develop_team",
+          "score": 7.5189276549917725
+        },
+        {
+          "index": 19,
+          "kind": "develop_team",
+          "score": 7.461356001229785
+        }
+      ],
+      "alternatives": {
+        "0.025": {
+          "kind": "develop_team",
+          "index": 15
+        },
+        "0.1": {
+          "kind": "develop_team",
+          "index": 15
+        },
+        "0.25": {
+          "kind": "advance_story",
+          "index": 10
+        }
+      },
+      "completed_battles": 27,
+      "xp": 3498,
+      "trainee": {
+        "level": 15,
+        "specimen_ref": "red-preparation:217351512758b0dfa020331ff1e0e90235bf703527de6fd82c053e3be9a6ec6f"
+      }
+    },
+    {
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-092/native/episode/step-002/outcome.json",
+        "sha256": "b9853d30cb1dc1ea0832077a8f2971840befba1b2ddcd201924574150ece7857"
+      },
+      "original": 14,
+      "elapsed": "0:35:47",
+      "preparation": {
+        "schema": "pokemon.core.option-preparation.v1",
+        "current_level": 16,
+        "target_level": 17,
+        "remaining_xp": 342,
+        "hp_fraction": 1.0,
+        "pp_fraction": 1.0,
+        "existing_combat_intent": false,
+        "undecided_intent": true,
+        "evolution_level": null
+      },
+      "candidates": [
+        {
+          "index": 14,
+          "kind": "develop_team",
+          "score": 5.9034064751944335
+        },
+        {
+          "index": 10,
+          "kind": "develop_team",
+          "score": 5.8929847166894245
+        },
+        {
+          "index": 9,
+          "kind": "develop_team",
+          "score": 5.879937476108003
+        },
+        {
+          "index": 24,
+          "kind": "develop_team",
+          "score": 5.85339623826609
+        }
+      ],
+      "alternatives": {
+        "0.025": {
+          "kind": "develop_team",
+          "index": 14
+        },
+        "0.1": {
+          "kind": "develop_team",
+          "index": 14
+        },
+        "0.25": {
+          "kind": "develop_team",
+          "index": 5
+        }
+      },
+      "completed_battles": 2,
+      "xp": 993,
+      "trainee": {
+        "level": 17,
+        "specimen_ref": "red-preparation:f34535a06c79b689fa57d6348a09f37728cdef925d65887924b1bc1b76df9520"
+      }
+    },
+    {
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-092/native/episode/step-005/outcome.json",
+        "sha256": "be2eb875d96ce671127bde618445f137465e76f65968dacd45c6d8c86cef1db3"
+      },
+      "original": 11,
+      "elapsed": "0:29:45",
+      "preparation": {
+        "schema": "pokemon.core.option-preparation.v1",
+        "current_level": 16,
+        "target_level": 17,
+        "remaining_xp": 342,
+        "hp_fraction": 1.0,
+        "pp_fraction": 1.0,
+        "existing_combat_intent": false,
+        "undecided_intent": true,
+        "evolution_level": null
+      },
+      "candidates": [
+        {
+          "index": 11,
+          "kind": "develop_team",
+          "score": 5.30406043281743
+        },
+        {
+          "index": 7,
+          "kind": "develop_team",
+          "score": 5.292216970396259
+        },
+        {
+          "index": 5,
+          "kind": "develop_team",
+          "score": 5.273490507063089
+        },
+        {
+          "index": 24,
+          "kind": "develop_team",
+          "score": 5.212774353460379
+        }
+      ],
+      "alternatives": {
+        "0.025": {
+          "kind": "develop_team",
+          "index": 11
+        },
+        "0.1": {
+          "kind": "develop_team",
+          "index": 11
+        },
+        "0.25": {
+          "kind": "develop_team",
+          "index": 13
+        }
+      },
+      "completed_battles": 3,
+      "xp": 526,
+      "trainee": {
+        "level": 17,
+        "specimen_ref": "red-preparation:f34535a06c79b689fa57d6348a09f37728cdef925d65887924b1bc1b76df9520"
+      }
+    }
+  ],
+  "training_ticks": 1407965,
+  "training_total": "6:31:06",
+  "prospective_test": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-after-surf-quest/PLAN.json",
+    "sha256": "e59561527152e62774b046a1cde5839ac3ad713e2a7df2c8a2b888c13e31dff8"
+  },
+  "opening_test": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/quick-fuji-learned-training/PLAN.json",
+    "sha256": "8e011d28f84bd52a11ae68b67fe74d4a4e118428b00457ecf407a540d1aa93f1"
+  },
+  "sale": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/indigo-sale-quote-admission/NATIVE-SALE.json",
+    "sha256": "7839cb9c70aaf0bb28cf35fb8c3ef599125edf00ff10d6e25a97ad917f31fc26"
+  },
+  "capture": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-unlock-capture/NATIVE-CAPTURE.json",
+    "sha256": "49f1f22ab4dca7abd003e668730e7d0682a7626b7379859723d37294265bf4a1"
+  },
+  "faint": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/field-faint-wild-successor/NATIVE-OUTCOME.json",
+    "sha256": "f0afb105c8a2f6f4998861fdd3d0dab9f5650c31d1dfb200b7ee67207aefab90"
+  },
+  "settled_lorelei_hall": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/option-success-paid-lorelei-loss/SUB24-SCORE.json",
+    "sha256": "3ea51ff33e59622011234038453961e7739c646095761e5707e7eb7652cdb72c"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  }
+}

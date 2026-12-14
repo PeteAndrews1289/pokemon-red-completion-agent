@@ -1,0 +1,69 @@
+{
+  "study_date": "2026-12-01",
+  "seed": 202611161702301,
+  "reference_record": "37:38:57",
+  "normal_training": {
+    "party_hp_below_half": 8,
+    "party_fainted": 11,
+    "party_status": 11,
+    "trainee_target_reached": 1
+  },
+  "switches_in_first_46": 30,
+  "training_coverage": [
+    {
+      "case": "fresh-lorelei-earned",
+      "decisions": 8,
+      "clock": "3:48:03",
+      "openings": {
+        "trainee_lead": 152,
+        "trainee_switched_out": 11,
+        "healthy_recipient_switched_out": 3
+      }
+    },
+    {
+      "case": "fresh-quick-growth",
+      "decisions": 3,
+      "clock": "1:15:03",
+      "openings": {
+        "trainee_lead": 72
+      }
+    }
+  ],
+  "bag": {
+    "item": "Rare Candy",
+    "item_id": 40,
+    "observed_quantity": 1,
+    "current_level": 40,
+    "target": 41,
+    "next_level_xp": 61450,
+    "xp_needed": 4081,
+    "real_consumption_verified": true,
+    "clock": [
+      "19:59:31",
+      "20:02:55"
+    ],
+    "saved": "2:50:44",
+    "xp_after": 61450,
+    "other_party_xp_in_control": 3953
+  },
+  "receipts": {
+    "private_record_sha256": "59ff01c29f9fa3bda274a27f01a45c3039a798ebdfd022c272d291e48270a555",
+    "record_items": 7
+  },
+  "capped_dose_silph": {
+    "paid_clocks": [
+      "30:59:23",
+      "33:13:13",
+      "26:36:51"
+    ],
+    "gain": "2:13:50",
+    "extra_losses_after_checkpoint": 11
+  },
+  "projection": {
+    "private_file_sha256": "6c0b67573cb12b670f0f1fac486c868d71c08d5168838f0d8fbd2300e4fa1f4d",
+    "summarized_fields": [
+      "receipts"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

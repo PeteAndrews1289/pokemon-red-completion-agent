@@ -1,0 +1,38 @@
+{
+  "rock_tunnel": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/ROCK-TUNNEL-CENTER-QUOTES.json",
+    "sha256": "0e21c360776c7b2aae6fb08b35ab646e685da8d59abe98984dc8dd2311d69644"
+  },
+  "onward": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/LAVENDER-ONWARD-EXITS.json",
+    "sha256": "5562f4917d4d24ba017b7cba6d3abef1afb19e143529bc7cb2a0c31d8c0e0832"
+  },
+  "nurse": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/rock-tunnel-local-nurse/ENROLLMENT.json",
+    "sha256": "f97ae8e738dd137b005d3599ae95a5f40506bf17e583b0425424a721f2759564"
+  },
+  "safari_control": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/replacement-level-control/continued/ROUTE-INTERRUPTION.json",
+    "sha256": "957756eb13e0b1ca6144bc09cd74e951adb5c9507f7d53cbfdfee9b1e46df324"
+  },
+  "safari_test": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/safari-paid-interruptions/ROUTE-TESTS.json",
+    "sha256": "1f95d962f180e1269808e581f631484abc002dfe2bb015d6c0e51875c62b2cb7"
+  },
+  "safari_native": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/safari-paid-interruptions/ENROLLMENT.json",
+    "sha256": "53f293af7fa85ed0c81c035b7484e11c24e9c747385e1f4a7401f2926bca3a0d"
+  },
+  "damage_giovanni": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/silph-damage-ranking/continued/THROUGH-GIOVANNI.json",
+    "sha256": "f0188320005cb55e36c8a0a74f5c4c213bb0ab634cbcfe73791f96c72adbe23f"
+  },
+  "priority_screen": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/continued/LORELEI-PRIORITY-FINISH-SCREEN.json",
+    "sha256": "f3f861fe30872861b80ada1d00fb6e662d61b16b1ed428956f565fa826323a3c"
+  },
+  "combined_lesson": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/earned-fly-early-strength/FIRST-CHANGED-LESSON.json",
+    "sha256": "a06b2be7506af959e6e665144c971062d434553e37a8c2536b0fbc297bd85505"
+  }
+}

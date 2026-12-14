@@ -1,0 +1,111 @@
+{
+  "confirmed_record": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-early-strength-champion-surf-repeat-CONFIRMED-RECORD.json",
+    "sha256": "37c8580b1d8a8a9656416be56a155506b8dd4c4b103cd8a6507dc9d17283feb7"
+  },
+  "fresh_best": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/PRIMARY-SCORE.json",
+    "sha256": "89cdf53054b11d58ab09b8dc9070af7269a646be2c8b8c871a7b21aace9afbf4"
+  },
+  "new_paid_hall": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-cartridge-budget/SINGLE-PAIR-PAID-HALL.json",
+    "sha256": "ff5584830ccf19ea5403669c75c1e82add1beeac4ee86ebb3974b00600f749e3"
+  },
+  "fresh_qualification": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-single-pair-champion-hp/PLAN.json",
+    "sha256": "94bbd15001b51388481bf7be80c5775806dd12a2cf9972cb7902a3d45500f7c4"
+  },
+  "fresh_queue": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-single-pair-champion-hp/QUEUED.json",
+    "sha256": "9db4d29869f4fe175cf04dfd3992ad633f45c77b6aada315262c8521eeb863c9"
+  },
+  "earth_badge": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/VERIFIED-EARTH-BADGE.json",
+    "sha256": "55da3bf2fe96f59fc028de6448df25eece3587e0452eab3d93e948293786b932"
+  },
+  "battles": [
+    {
+      "route": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/GYM-TRAINER-ROUTE.json",
+        "sha256": "0ef20da87a0be5a6efba9195b14c01a258bea224e4bffdadfdae4352370b4f68"
+      },
+      "battles": {
+        "control": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/control-battle.json",
+          "sha256": "1ec084869aaefafb50fd38d6184a3a450e7d4aac0672b7088124137ee24445d1"
+        },
+        "candidate": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/candidate-battle.json",
+          "sha256": "d8ba64d2154aec234c04056e1d69b44ac3a5951692849a71f784f8209ec91ba7"
+        }
+      }
+    },
+    {
+      "route": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/second-GYM-TRAINER-ROUTE.json",
+        "sha256": "36adc1a7d1cb9555d715d19762a489efd0c46dde26d362e9f1fd8a8b6c373ca4"
+      },
+      "battles": {
+        "control": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/second-control-battle.json",
+          "sha256": "c988bec8bb50e85932502dfa54d9b57c51f1d9823c53267760929755b7ec88ba"
+        },
+        "candidate": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/second-candidate-battle.json",
+          "sha256": "5ab70705a8021b670471c759b18eefc88414938361c6f5ebc4b58033b31b0018"
+        }
+      }
+    },
+    {
+      "route": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/leader-GYM-TRAINER-ROUTE.json",
+        "sha256": "c3edd888d3e2c98c6ecf08d0c6f62ed210f4d31e6ed8d33d4161899907389d01"
+      },
+      "battles": {
+        "control": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/leader-control-battle.json",
+          "sha256": "2ba2c22caabb449055a42b1d86d42af3d146f844ac87b7230ba2da65b1f4cd3a"
+        },
+        "candidate": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/leader-candidate-battle.json",
+          "sha256": "f9527658fc21acecf931e071674406933f1112b02c44b1e1b6444530c2b464b8"
+        }
+      }
+    }
+  ],
+  "earth_saved_ticks": 133173,
+  "earth_saved": "0:36:59",
+  "diagnostic_chain_ticks": 79740,
+  "extra_reward_verification_ticks": 5022,
+  "known_diagnostic_cartridge": "0:23:32",
+  "older_models": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/EXISTING-FIELD-POLICIES.json",
+    "sha256": "23f46348c4e392de991c94e59ff4282291f704744eb3064888a317ec51b003a8"
+  },
+  "full_route_sensitivity": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/viridian-trainee-return/MEDIUM-POLICY-RECORD-REPLAY.json",
+    "sha256": "c10d74e9e569062cc92a1e43ee919f8602ee3fa2976a01f8af29376b2ab2de0a"
+  },
+  "phase_plan": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-viridian-field-through-hall/PLAN.json",
+    "sha256": "f5fd7bf09574a71d012b3760bde6b0237f8324c2d03cc800d4523cc591d7e24b"
+  },
+  "phase_queue": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-viridian-field-through-hall/QUEUED.json",
+    "sha256": "d9d9c701301f324b58c8d89520f658ca7cb9d285c0ca8b1ee0ac51146ec62430"
+  },
+  "target": {
+    "road": "20:15:00",
+    "post_road": "3:44:59",
+    "paid_road": "22:37:02",
+    "paid_post_road": "6:04:42",
+    "early_gap": "2:22:02",
+    "late_gap": "2:19:43",
+    "largest_late_split": "First Bruno win to first Agatha win (including repeated earlier rooms)",
+    "scope": "Separate measurements; fresh run required. Continue reviewing Slowbro and post-Bruno return costs."
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  }
+}

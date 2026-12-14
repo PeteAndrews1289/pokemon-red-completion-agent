@@ -1,0 +1,23 @@
+{
+  "earned_splits": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-early-strength/PAID-THROUGH-LANCE.json",
+    "sha256": "296c887f50172f6f957be0e9bd981ca4bc4d18a4c73fa4a2da35b65ae6b4ee4d"
+  },
+  "physical_fights": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-early-strength/PAID-LANCE-BATTLES.json",
+    "sha256": "6be30007c638d1ab49d0741abbb28ddea8a9ec49d5dd470c31b6b5653eaf0807"
+  },
+  "silph_fresh": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/FRESH-THROUGH-GIOVANNI.json",
+    "sha256": "f64ae1afab24ab91e363797102aa9044c739a4878f104df7dc2a7ff86ec48655"
+  },
+  "combined": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/replacement-level-control/continued/ENROLLMENT.json",
+    "sha256": "ee647aaeaa28ee9445808d66a824b95184e910d38d1cdc2290c60edc8889451b"
+  },
+  "wild_retreat_probe": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/celadon-ice-choice/retry1/earned-wild-retreat/MISSION.json",
+    "sha256": "918f776073fb1bb4fe16532f81503700cb7b1433d34f6593190b40aa82176233"
+  },
+  "scope": "Fresh Silph and earned Strength are separate runs. This receipt proves the first Lance victory only."
+}

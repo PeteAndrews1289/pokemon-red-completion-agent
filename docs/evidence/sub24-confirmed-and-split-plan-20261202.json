@@ -1,0 +1,46 @@
+{
+  "confirmed": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training-CONFIRMED-RECORD.json",
+    "sha256": "7031be3c6e4f082667caaec059b6586efbc27d6047b5b226a768fa7d0c7c5605"
+  },
+  "first": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training/PRIMARY-SCORE.json",
+    "sha256": "30b4edb41e48ef02b269284db6a1da1d36165fe79e7a9d692b514ec274e5fa14"
+  },
+  "repeat": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training-repeat/PRIMARY-SCORE.json",
+    "sha256": "558e0d0adc14decfcf7abc318c567d51e5e27c7ebd074de568efb2a02a428280"
+  },
+  "earned": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/continued/PAID-HALL.json",
+    "sha256": "dd2ee423d23a53aeaa4ffc756ee7de0c7ca316ebde969fd8a6c67b3547b558a3"
+  },
+  "split_plan": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/continued/SUB24-SPLIT-PLAN.json",
+    "sha256": "cdc8e3522117a4b83806ba9f635bcb15a7fb58c89da73af104e6085b28e9c8d5"
+  },
+  "surf": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/early-strength-champion-surf/PAID-HALL.json",
+    "sha256": "04cce3a0b540c22d6795cc174bd7dcb79625f8ca51b6adc59ce4f049237c49e3"
+  },
+  "surf_poweron": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/early-strength-champion-surf/FRESH-POWERON.json",
+    "sha256": "d04303035b6342c62bdf49f1138f7e63a6c170ca2c07a983a479625f728a1d2c"
+  },
+  "snorlax": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/access-capture-weight/FIRST-NATIVE-CAPTURE.json",
+    "sha256": "2f4a4f5983f3af703ac11aec197cf75c9c21cf0dd432a8a5b2c3bba5bfa88b06"
+  },
+  "candy": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/silph-one-level-candy/PAID-LIBERATION.json",
+    "sha256": "df77735b236dfc33c8d26bd16b68ed47629a992c83e4eecb4a0afa0c2a6595c6"
+  },
+  "damage": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/silph-damage-ranking/PAID-LIBERATION.json",
+    "sha256": "0714f171e678ba1ef1607bc6a06c311f8272375867298324895b3abee9d6c4fa"
+  },
+  "paired_fly_strength": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/earned-fly-early-strength/ENROLLMENT.json",
+    "sha256": "6e7eaea086c7d3b78d34ec609cfb9e5df4cc30855de858520697e26b0a703d7b"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "seed": 202611161702301,
+  "confirmed": "37:38:57",
+  "proofs": [
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/PAID-BRUNO.json",
+      "sha256": "b86dcda860ecca2ce6dad737f3eadb5939a134deca8cf7a747270f20c627b2f2"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-fourfold-pp/PAID-BOOK-REPLAY.json",
+      "sha256": "4f7d89913ece3b4b3201d3e746f08cccbed79c2604069a5e4da2cd283dc67586"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-fourfold-pp/LATER-BRUNO-AGATHA-REPLAY.json",
+      "sha256": "904bafba5cf4277c3a10934a6ad01d45a267fa101fb5814a71faa85c2ab493bf"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-fourfold-pp/ENROLLMENT.json",
+      "sha256": "41815b0739506dc1f9bca6ac41d7ef7be4d4c02e3324cd34a4d10be91637dd36"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-recovery-pressure/FOUR-BRUNO-ENTRIES.json",
+      "sha256": "dbc87bb41fd77695f8e77d2d215dad39aebd45cab240dffef8787231a53a346e"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/short-capture-search/PAID-SURGE.json",
+      "sha256": "e5af4363f12b378e2bf329b6e9e062719f77710d90283642891ec2c2fdd5e17b"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fast-fuji-champion/ACTUAL-DOSE-SELECTION.json",
+      "sha256": "d6f9f00e3e098d8e5a01fc19db5b7c240f5e0fd3b60091a1eac079d8631f4646"
+    }
+  ],
+  "agatha": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fast-fuji-silph-matchup-lead/runs/segment-099/native/episode/step-001/outcome.json",
+    "sha256": "0c5d25d8516fe9d6a1f26d5250ffdc3186788eed4a717d53e4295a30f3a164c3"
+  },
+  "scope": "Paid one-loss Silph route through the first Agatha victory. Retrospective move comparisons use fixed observations. The enrolled native trial measures any real time gain."
+}

@@ -1,0 +1,139 @@
+{
+  "evolution": {
+    "splits": {
+      "liberate_silph": {
+        "candidate": "24:24:17",
+        "control": "28:17:02",
+        "record": "26:36:51",
+        "gain_ticks": 837925,
+        "gain": "3:52:45",
+        "record_lead_ticks": 477239,
+        "record_gap": "2:12:33"
+      },
+      "defeat_sabrina": {
+        "candidate": "25:06:11",
+        "control": "31:51:36",
+        "record": "26:48:37",
+        "gain_ticks": 1459493,
+        "gain": "6:45:24",
+        "record_lead_ticks": 368758,
+        "record_gap": "1:42:25"
+      }
+    },
+    "choice": {
+      "same_selection": true,
+      "elapsed": "0:32:47",
+      "gain": "3:55:11",
+      "battles": 8,
+      "heals": 3,
+      "trainee_xp": 853,
+      "verification": "failed"
+    },
+    "paid_terminal": "26:06:58",
+    "interruption": "party escape terminal did not verify",
+    "same_starter_level_at_sabrina": 47,
+    "receipt": "d0b7471e41e103c0900208d485ac83167c2862c06e3bea5897c59fd05f2d9157"
+  },
+  "league": {
+    "splits": {
+      "defeat_lorelei": {
+        "candidate": "32:00:34",
+        "control": "33:34:59",
+        "record": "32:56:30",
+        "gain_ticks": 339937,
+        "gain": "1:34:25",
+        "record_lead_ticks": 201375,
+        "record_gap": "0:55:56"
+      },
+      "defeat_bruno": {
+        "candidate": "32:05:35",
+        "control": "34:30:34",
+        "record": "33:30:53",
+        "gain_ticks": 521956,
+        "gain": "2:24:59",
+        "record_lead_ticks": 307076,
+        "record_gap": "1:25:17"
+      },
+      "defeat_agatha": {
+        "candidate": "32:13:22",
+        "control": "35:36:33",
+        "record": "34:25:33",
+        "gain_ticks": 731447,
+        "gain": "3:23:10",
+        "record_lead_ticks": 475857,
+        "record_gap": "2:12:10"
+      }
+    },
+    "earlier_paid_ticks": 24001,
+    "shared_observation": "170de5bca4a0d4796003f39236b682c55c08762ebd34270373d39f0f50839a17",
+    "move_decision": 17,
+    "receipt": "aae599e6c2d1f362379bb4f8c1b1cf36584bbbd4a971f1476b6db2665cc06556"
+  },
+  "walking": {
+    "liberate_silph": {
+      "candidate": "26:05:12",
+      "control": "26:36:51",
+      "record": "26:36:51",
+      "gain_ticks": 113910,
+      "gain": "0:31:38",
+      "record_lead_ticks": 113910,
+      "record_gap": "0:31:38"
+    },
+    "defeat_sabrina": {
+      "candidate": "26:21:31",
+      "control": "26:48:37",
+      "record": "26:48:37",
+      "gain_ticks": 97559,
+      "gain": "0:27:05",
+      "record_lead_ticks": 97559,
+      "record_gap": "0:27:05"
+    },
+    "defeat_koga": {
+      "candidate": "27:51:47",
+      "control": "28:28:51",
+      "record": "28:28:51",
+      "gain_ticks": 133393,
+      "gain": "0:37:03",
+      "record_lead_ticks": 133393,
+      "record_gap": "0:37:03"
+    },
+    "defeat_blaine": {
+      "candidate": "28:14:33",
+      "control": "29:05:32",
+      "record": "29:05:32",
+      "gain_ticks": 183493,
+      "gain": "0:50:58",
+      "record_lead_ticks": 183493,
+      "record_gap": "0:50:58"
+    },
+    "defeat_giovanni": {
+      "candidate": "28:42:43",
+      "control": "29:24:26",
+      "record": "29:24:26",
+      "gain_ticks": 150141,
+      "gain": "0:41:42",
+      "record_lead_ticks": 150141,
+      "record_gap": "0:41:42"
+    }
+  },
+  "quest_weight": {
+    "five_chosen_actions": "20:52:47",
+    "recorded_model_selected_evolution": 5,
+    "alternative_selected_story": 5,
+    "future_savings_unknown": true,
+    "receipt": "dd3f297fdeb1020535897d74efcd38ff30aee5bffcdd53c3d73eb829100561d4"
+  },
+  "agatha": {
+    "same_start": "29c1b03a47d0f392a8768b36218fc7b5cd98e53b84c90a477e03cd8c204da434",
+    "old_decisions": 2,
+    "resumed_turn": 3,
+    "charged_slot": [
+      1
+    ],
+    "move_credited": false,
+    "remaining_decisions": 19,
+    "outcome": "party_defeated",
+    "receipt": "955ecddfa013f15b12e47f60ede8438935dfff2153f8289aad855752127b48f1"
+  },
+  "fresh_six_emulator_proof": "d3166bfae094b9fd75feff517b8ce19631c271336326b67f13259a1b33c3e75d"
+}

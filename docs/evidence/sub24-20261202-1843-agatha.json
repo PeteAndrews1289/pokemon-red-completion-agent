@@ -1,0 +1,140 @@
+{
+  "sources": {
+    "private_record_sha256": "e520c45fdc96c1d381e820deab322e87542383cd18934de26e1f2b6b142a3dee",
+    "record_items": 2
+  },
+  "independent_cross_recipe_replays": [
+    {
+      "source": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/runs/segment-099/native/episode/step-002/before.state",
+        "sha256": "e9e649613725e035ccfc1d16ae269e3372a5da5354191bfa5d97f1b84c322f2b"
+      },
+      "field": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-agatha-recovery/holdout-wrap/99-field.json",
+        "sha256": "8270807cfd3ea32b768bd52dddb1f38d356f1d675c7a6ac8896c49d370e695f9"
+      },
+      "control": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-agatha-recovery/holdout-wrap/control-99.json",
+        "sha256": "8ac36e9c9f570efc0ba264b3b9d065a110a4b9bf3f81d57d17e7f3c809cd6e01"
+      },
+      "candidate": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-agatha-recovery/holdout-wrap/heal-99.json",
+        "sha256": "a4366a2c054ed29861f13c37897ea095f017f02cfbaa9d6b0a980507831399dd"
+      },
+      "before_hp": 74,
+      "cap": 223,
+      "level": 71,
+      "stock_before": 4,
+      "control_won": true,
+      "candidate_won": true,
+      "control_cartridge": "28:15:58",
+      "candidate_cartridge": "28:18:38",
+      "candidate_advantage_ticks": -9582,
+      "control_party": [
+        79,
+        46,
+        29,
+        36,
+        65,
+        5
+      ],
+      "candidate_party": [
+        79,
+        46,
+        29,
+        36,
+        65,
+        163
+      ],
+      "separate_diagnostic_ticks": 39206
+    },
+    {
+      "source": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-earned-champion-elixir/runs/segment-104/native/episode/step-002/before.state",
+        "sha256": "46905e3f076d5b838dc90b646e86aa9807cebef2b6012f0f520bb867b87e3f6f"
+      },
+      "field": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-agatha-recovery/holdout-elixir/104-field.json",
+        "sha256": "cbee9b3b4779c889fb398b49bdda06b31d023b2cece7a68b6b6ca6a7a5fade93"
+      },
+      "control": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-agatha-recovery/holdout-elixir/control-104.json",
+        "sha256": "1877dd897e988ab0970530204ca34f6890dd6707e6fe68b34737bcfd1cfde903"
+      },
+      "candidate": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-agatha-recovery/holdout-elixir/heal-104.json",
+        "sha256": "bab7441a17977cac0534f11f15583d2fe8bfeed1d3a788fd66d1702bfa558919"
+      },
+      "before_hp": 84,
+      "cap": 233,
+      "level": 74,
+      "stock_before": 4,
+      "control_won": false,
+      "candidate_won": false,
+      "control_cartridge": "29:28:48",
+      "candidate_cartridge": "29:26:47",
+      "candidate_advantage_ticks": 7250,
+      "control_party": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_party": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "separate_diagnostic_ticks": 111358
+    }
+  ],
+  "same_primary_seed": 202611161702301,
+  "rule_check": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-agatha-recovery/RULE-CHECK.json",
+    "sha256": "1159dc03e7c2c55809a25c59ab846720a05aa53b0c654d1de72fe233ab36dcc0"
+  },
+  "paid_experimental_cartridge": "1:35:59",
+  "paid_experimental_ticks": 345550,
+  "trial": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-agatha-restore-through-hall/PLAN.json",
+    "sha256": "7d4cad68f58a057ebd603388dadaaac77117e4e0cadd73433f00dd6988ec5f33"
+  },
+  "dispatcher": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-agatha-restore-through-hall/QUEUED.json",
+    "sha256": "4ea05c7e7615ae22e25ad7ddb6fa67ac99e02b8356ecd24b4ad99600bedc078a"
+  },
+  "primary_fresh": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-earned-champion-elixir/PRIMARY-SCORE.json",
+    "sha256": "43b6e9778542ca762c30150ccba5f8d46545e7b09bcd881f7ba8134805b3013e"
+  },
+  "primary_fresh_cost": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-earned-champion-elixir/COST.json",
+    "sha256": "7c08b2498e328d8da7fa0d045668600d24ae88bd675aa7b7b2d8740c25814b3d"
+  },
+  "fresh_elixir": {
+    "hall": "33:50:52",
+    "paid_setbacks": 39,
+    "failure_receipts": 43,
+    "road": "21:17:05",
+    "agatha": "27:15:53",
+    "lance": "28:50:43",
+    "champion_losses": 7,
+    "behind_fresh_wrap": "3:41:02"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "projection": {
+    "private_file_sha256": "f000b4a0045aadcfb53ba1eb445832fb748f03c984d59745e7cd11c11ca35ef8",
+    "summarized_fields": [
+      "sources"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

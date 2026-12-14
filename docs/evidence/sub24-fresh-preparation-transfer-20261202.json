@@ -1,0 +1,83 @@
+{
+  "benchmark": "37:38:57",
+  "fresh": {
+    "name": "fresh-sub24-preparation-value",
+    "unchanged_actions": 385,
+    "first_before": "11:01:00",
+    "old_action": "develop_team",
+    "new_action": "advance_story",
+    "old_duration": "2:06:34",
+    "new_duration": "0:00:05",
+    "lavender": {
+      "fresh-sub24-quest-eight": "15:09:40",
+      "fresh-sub24-preparation-value": "11:23:29",
+      "fresh-lorelei-earned": "10:43:43"
+    },
+    "fuji": "16:32:56",
+    "earlier_field_parent": "23:20:17",
+    "record_fuji": "16:52:22",
+    "best_fresh_fuji": "13:40:59",
+    "cartridge_gain_vs_parent": "6:47:20",
+    "cartridge_gain_vs_record": "0:19:25"
+  },
+  "giovanni": {
+    "clock": "27:57:07",
+    "gain_vs_record": "1:27:18",
+    "source": "Continuation from the exact Route 15 stopped cartridge. The uninterrupted fresh recovery is unqualified."
+  },
+  "champion_menu": {
+    "clock": "35:48:35",
+    "starter_level": 68,
+    "starter_hp": 107,
+    "pp": [
+      4,
+      30,
+      1,
+      3
+    ],
+    "owned_elixir": true,
+    "old_scores": [
+      3.679978608569167,
+      7.475523435121928
+    ],
+    "immediate_scores": [
+      3.9799786085691666,
+      3.4221437572744424
+    ],
+    "candidate_scores": [
+      3.679978608569167,
+      3.4755234351219277
+    ],
+    "coefficient": 8.0,
+    "old_action": "challenge",
+    "candidate_action": "owned Elixir",
+    "changed_primary_menus": [
+      "0:36:47",
+      "1:12:10",
+      "1:39:03",
+      "2:34:12",
+      "3:21:10",
+      "8:31:11"
+    ],
+    "changed_matched_trajectory": [
+      "35:48:35"
+    ],
+    "actual_run": "queued"
+  },
+  "closed_gates": {
+    "record-route22-reserve-levels": "37:39:48",
+    "walk-strength-upgrade": "37:39:14"
+  },
+  "paid_censor": "51:29:32",
+  "sources": {
+    "private_record_sha256": "ddc5267792c873a059ec446ecdbc9774070348920f8616871463aa0666008a04",
+    "record_items": 6
+  },
+  "projection": {
+    "private_file_sha256": "c6709aa03fc2e22d3acbeabacccf868347bcdbb4d436a6794982edfa3e372adb",
+    "summarized_fields": [
+      "sources"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

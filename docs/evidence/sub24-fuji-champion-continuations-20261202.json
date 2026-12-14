@@ -1,0 +1,114 @@
+{
+  "record": "37:38:57",
+  "wild_training": {
+    "local": "0:38:11",
+    "silph": "27:26:13",
+    "comparison": "33:13:13",
+    "vs_record": "0:49:22 slower"
+  },
+  "fuji_transfer": {
+    "first_checkpoint": "13:40:59",
+    "earlier_releases": 61,
+    "wild_vectors_each_phase": 17,
+    "field_timing_changed_after_fuji_only": true
+  },
+  "bruno": {
+    "child": "32:54:28",
+    "parent": "36:30:01",
+    "saving": "3:35:33",
+    "reference": "33:30:53",
+    "matched_full_parent": "45:45:40",
+    "new_lesson": {
+      "before_moves": [
+        33,
+        39,
+        91,
+        57
+      ],
+      "item_id": 199,
+      "move_id": 70,
+      "party_slot": 1,
+      "replace_slot": 1,
+      "species_id": 28
+    },
+    "old_lesson": {
+      "before_moves": [
+        35,
+        43,
+        40,
+        0
+      ],
+      "item_id": 199,
+      "move_id": 70,
+      "party_slot": 3,
+      "replace_slot": 4,
+      "species_id": 108
+    }
+  },
+  "elixir": {
+    "lance": "36:18:47",
+    "raw_stop": "36:20:08",
+    "paid": "36:26:48",
+    "before_pp": [
+      0,
+      30,
+      0,
+      0
+    ],
+    "after_pp": [
+      10,
+      30,
+      10,
+      10
+    ],
+    "reason": "no qualified offensive matchup for roster positions (5, 6)",
+    "full_hp": [
+      217,
+      62,
+      32,
+      38,
+      49,
+      82
+    ],
+    "revives": 6,
+    "pp_items": 0,
+    "negative_cases": 8,
+    "next": "Champion recovery from same paid state and the existing learned battler."
+  },
+  "strength_replacement": {
+    "old_slot": 1,
+    "new_slot": 2,
+    "original_remaining_move_pp": [
+      35,
+      30,
+      10,
+      15
+    ],
+    "dry_turns": 52,
+    "dry_turns_reference": 2
+  },
+  "failed_fresh": {
+    "campaign": "fresh-sub24-quest-eight",
+    "stop": "41:24:05",
+    "paid_training": "3:05:08",
+    "encounters": 64,
+    "battles": 50,
+    "trainee_xp": 4297,
+    "registered_during_failed_training": [
+      20
+    ],
+    "old_error": "task terminal claim lacks a clean matching boundary",
+    "native_replay": "queued"
+  },
+  "sources": {
+    "private_record_sha256": "419145beba3eddb824b0373cf44936d3369cf334929bd1f4deb23123f1b2af86",
+    "record_items": 9
+  },
+  "projection": {
+    "private_file_sha256": "0ba69a7cb9ab9977071a7b4b3aad6143201e1de2053631033622932064eaf56d",
+    "summarized_fields": [
+      "sources"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

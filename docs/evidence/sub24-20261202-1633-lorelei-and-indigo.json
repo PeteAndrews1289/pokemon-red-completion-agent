@@ -1,0 +1,55 @@
+{
+  "native_copies": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/lorelei-owned-revive/NATIVE-PAIRS.json",
+    "sha256": "e33e082672fc8e7667796c4f181c9f3e11292fbb71c8b3df6745c6acda7d0320"
+  },
+  "accepted_fights": [
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/lorelei-owned-revive/segment-088-battle-0001-earned-qualified.json",
+      "sha256": "49ed432d3f7da8e603de5223bb8e529c305d6032e58ec02aecdff9a3766ed48f"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/lorelei-owned-revive/segment-089-battle-0003-earned-qualified.json",
+      "sha256": "b38fbaba3119fce69109458b89b815cd8ce2bdf1b1fa279d64bcba3457f0d53b"
+    }
+  ],
+  "revive_declaration": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/lorelei-owned-revive/MISSION.json",
+    "sha256": "dc8f8b5d96ec70ae1665486232db2e1163e81e66ff6d3543619da21d82f19898"
+  },
+  "paid_continuation": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/earned-lorelei-last-opponent-revive-through-hall/PLAN.json",
+    "sha256": "e2eabfb57220b528b1edfe925fa9038a4db93b3a6a231f8c6ca9a4f5a9f00a21"
+  },
+  "pacing_hall": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-arrival-pacing/PAID-HALL-AND-POWERON.json",
+    "sha256": "3074068ecf182236914b011d6c2f9de567e4d66203edb012af26f529261cd737"
+  },
+  "fresh_pacing": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-earned-indigo-pacing/PLAN.json",
+    "sha256": "4cea4c3546ddb79abce23d44e3cdd78803f33b7d77d553b6c2ca9b94cb045c92"
+  },
+  "single_pair_erika": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/vermillion-repel/two-only/ERIKA-PAID.json",
+    "sha256": "31a7c8bf2866541c91d3cc7618114a8f8b77e6e46e45ea14b429e56c59837674"
+  },
+  "snorlax_stop": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/body-slam-access-capture/PAID-SNORLAX-STOP.json",
+    "sha256": "b6b219f965a82b0cdaf89e476bc7703f8cc4acfd2d532bd308afbf0a802a32a4"
+  },
+  "workers": {
+    "private_record_sha256": "5d6fe2ff6b9f4972a307369e8bb8d25a191e11069ec1df7d4bc4550e2cf1a224",
+    "record_items": 6
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "projection": {
+    "private_file_sha256": "12f0c32bc4595cedefd0e8b68cd05db6b3c4086e971b0304e1464b2d063d43bb",
+    "summarized_fields": [
+      "workers"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

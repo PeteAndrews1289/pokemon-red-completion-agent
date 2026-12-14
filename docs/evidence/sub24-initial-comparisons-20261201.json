@@ -1,0 +1,158 @@
+{
+  "incumbent": "37:38:57",
+  "seed": 202611161702301,
+  "goal": "23:59:59",
+  "champion_paid": [
+    {
+      "case": "champion-control",
+      "steps": 33,
+      "matching_steps": 33,
+      "terminal": "timed_hall_of_fame",
+      "result_sha256": "1905e082e90c0fcc535a151c331ccee1fa05a940824ccd9ee170e97b6645b192",
+      "cost_sha256": "0e704b70f8f343763e1827150d5abc867aa9d952599cae0c4a3b4acaac68020c",
+      "wall_seconds": 767.7896268367767,
+      "hall": "42:02:46"
+    },
+    {
+      "case": "champion-heal",
+      "steps": 55,
+      "matching_steps": 2,
+      "terminal": "timed_hall_of_fame",
+      "result_sha256": "5fb665805e26ee2f73d82478ffec08a98ab172219fc86af77f4962a93c8330f4",
+      "cost_sha256": "5312fc2876ab3858d5d4c511614328ac088f86fd0b64f32a81aca2dd96ae7f71",
+      "wall_seconds": 1111.2805910110474,
+      "hall": "43:27:46"
+    }
+  ],
+  "walking": {
+    "parent_frame_cost": 216468,
+    "candidate_frame_cost": 53268,
+    "common_prestate": "20eb6b7456b6afa3ab44156d104e1c61533c900015d0be053e51ef7ec45e5971",
+    "parent": "7ac23e0bc3c22379890cfd91f8d5b91c03f3c92408fd748e929e53534feae1b7",
+    "candidate": "842261a448d5ccdee2bcebaa8f7d9476d78357b8c72cbd566c9368746eab4e70",
+    "parent_clock": "18:03:11",
+    "candidate_clock": "17:17:51",
+    "tests": "570efe418b4c19413d946e1c11ef48a2edae2bb6d60c1ef5c6ef377215768b93"
+  },
+  "field_cost_screen": {
+    "verified_menus": 710,
+    "first_change": {
+      "-0.4": {
+        "step": "runs/segment-010/native/episode/step-001/intent.json",
+        "baseline": [
+          "develop",
+          null,
+          7
+        ],
+        "choices": {
+          "-0.4": [
+            "develop",
+            null,
+            1
+          ],
+          "-1.6": [
+            "develop",
+            null,
+            1
+          ]
+        },
+        "state": "efa0468b31cc31c7b9a4c60e8a5d01b5a9336313e55a668f1fa08022a380c433",
+        "proof": "942615d1c1179af9b2f5ecf217cccd86825fa4007994a808a47c856bb142cacb"
+      },
+      "-1.6": {
+        "step": "runs/segment-010/native/episode/step-001/intent.json",
+        "baseline": [
+          "develop",
+          null,
+          7
+        ],
+        "choices": {
+          "-0.4": [
+            "develop",
+            null,
+            1
+          ],
+          "-1.6": [
+            "develop",
+            null,
+            1
+          ]
+        },
+        "state": "efa0468b31cc31c7b9a4c60e8a5d01b5a9336313e55a668f1fa08022a380c433",
+        "proof": "942615d1c1179af9b2f5ecf217cccd86825fa4007994a808a47c856bb142cacb"
+      }
+    },
+    "transitions": {
+      "-0.4": {
+        "develop -> develop": 2,
+        "restore -> unlock_access": 1,
+        "develop -> unlock_access": 2,
+        "unlock_access -> unlock_access": 4
+      },
+      "-1.6": {
+        "develop -> develop": 2,
+        "unlock_access -> acquire": 1,
+        "restore -> acquire": 3,
+        "restore -> unlock_access": 5,
+        "develop -> unlock_access": 6,
+        "unlock_access -> unlock_access": 12,
+        "unlock_access -> restore": 11
+      }
+    },
+    "paid_training_examples": {
+      "silph-move-120": {
+        "baseline": [
+          "develop",
+          4081,
+          1
+        ],
+        "choices": {
+          "-0.4": [
+            "develop",
+            4081,
+            1
+          ],
+          "-1.6": [
+            "develop",
+            4081,
+            1
+          ]
+        },
+        "state": "2851bf0e0eef98a363568713193245b25635d757d5ca5419d0dd8aed258c61cf",
+        "proof": "5151e496c8746a6071d6f58e29717e29192aa5a0cf6cbc84efc5230c858cd6bd"
+      },
+      "silph-native-offer": {
+        "baseline": [
+          "develop",
+          3761,
+          1
+        ],
+        "choices": {
+          "-0.4": [
+            "develop",
+            3761,
+            1
+          ],
+          "-1.6": [
+            "develop",
+            3761,
+            1
+          ]
+        },
+        "state": "5c82bbfd838a18fa4920fbd2f1abd63cabd2032e8354add5f1c5dca24f1852ef",
+        "proof": "1195e1a22d0e63af0872abc47738e8e1fe7cf6f88b8c4af279bf4f0f94686dbe"
+      }
+    },
+    "child_sha256": {
+      "-0.4": "2208f57a36a667c00517e8caeaac9b300ef7eec4780c1df8ad39f858c62ac1da",
+      "-1.6": "47aa3de51b3ee0e9dd62f0b1c09491aa06e444ef2eb0c334986fb801abf4e263"
+    }
+  },
+  "power_on": {
+    "name": "fresh-sub24-frame-cost-four",
+    "plan": "ea9a17c0babc83b927599e65101e1cf074539d6efba9a9f7bfeac24d7364c8e4",
+    "declaration": "2b2a239c5920ef1cb10f7cd4434faca28a729dea0df3372fb5e8cb109567e238",
+    "state_loads_permitted": 0
+  },
+  "parked_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+}

@@ -1,0 +1,43 @@
+{
+  "surge": {
+    "source": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-041/native/episode/step-002/outcome.json",
+      "sha256": "e790b5f89da0bc0de89c8181866ebc9f1bba94502623a027d8e4345a17f6c7b3"
+    },
+    "child": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-switch-surge/runs/segment-041/native/episode/step-002/outcome.json",
+      "sha256": "74a560dae6fdedd3a26a5ac91c986b8bd319a7366721fd753c7362516dda761a"
+    },
+    "same_before": true,
+    "original_clock": "6:53:39",
+    "child_clock": "6:50:55",
+    "delta_ticks": -9862,
+    "child_decisions": 14,
+    "original_decisions": 22,
+    "same_seed": true,
+    "endpoint": "defeat_surge"
+  },
+  "fast_fuji": {
+    "private_record_sha256": "c806bdfad65aecd308fa4e3886d3d9dac9d089c9e638626cc745d16bb2ef0cb3",
+    "record_items": 7
+  },
+  "route22": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-route22-forced-switch/PLAN.json",
+    "sha256": "f79d6fd14a1544d7017a512f9e1dbf1f95c3c87a3e50c167c1444ed2acab0c3a"
+  },
+  "dungeon": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/quick-fuji-silph-forced-switch/PLAN.json",
+    "sha256": "8f8d34b418d95a14f3d3d92b4445d167e76c7859ce05c3345e64338545c42a9b"
+  },
+  "nugget_hall": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-indigo-sale-quote/SUB24-SCORE.json",
+    "sha256": "1c313b038c81d16cbcb350ea57e51f713b3ec906437ba7de8785f843d931d872"
+  },
+  "projection": {
+    "private_file_sha256": "38e653d534559b3101f004dbb0ed77b03054ef9eee8a58aaec13cbd1762e2dbc",
+    "summarized_fields": [
+      "fast_fuji"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "seed": 202611161702301,
+  "record": "37:38:57",
+  "under24": false,
+  "issue": "One-loss Silph team earned Lorelei at 23:56:13 and crossed 24 before completing the League.",
+  "evidence": [
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/PAID-LORELEI.json",
+      "sha256": "91a1400aa13d099c36f9c710acb5c338e115a0c6ad4cf3beb48437cacbdf9ab5"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/LEVEL54-LORELEI-PAIR.json",
+      "sha256": "d462d30f54c09929fc329a4821542703cfc0d0eb04aadc76c3270a60244518d7"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/lorelei-first-loss-preparation/COST-PER-XP.json",
+      "sha256": "e914eb0043a33af2c213e64ada41d6553df8a68d997c27b448ce3cf1aa7b16c0"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/lorelei-first-loss-preparation/SCORING.json",
+      "sha256": "f5cab445d8579950f735083ff3b2afb36bcf7556a17891895e68f1ad389dee42"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fast-fuji-champion/TERMINAL-PP.json",
+      "sha256": "da0f51eb46ba725feb5a786089a2d790180fcddbae5ff45ec73df7c01d6e18fc"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/rock-tunnel-control/MATCHED-SILPH-OBJECTIVE.json",
+      "sha256": "4739bffa53b028fe4a00f9327f63ab956da91510c611e632c3d5c2a8d5965c29"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fuji-learned-training-pace/FRESH-MATCH-cross_victory_road.json",
+      "sha256": "79cf4cc4783aef84b6cc82e25193587e59635ca788d985caa1179c557d52cc7d"
+    }
+  ]
+}

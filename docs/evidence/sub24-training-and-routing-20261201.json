@@ -1,0 +1,97 @@
+{
+  "seed": 202611161702301,
+  "clock": "native cartridge, elapsed ticks retained before display rounding",
+  "candy": {
+    "rival": "27:47:47",
+    "rival_losses_since_release": 6,
+    "silph": "28:59:34",
+    "normal_allowance_silph": "33:13:13",
+    "gain": "4:13:38",
+    "behind_record_silph": "2:22:43",
+    "first_time_saved": "2:50:44",
+    "other_training_time": "4:53:55",
+    "switches_in_64_openings": 42,
+    "voluntary_decisions": 159,
+    "sabrina": "29:15:48",
+    "sabrina_gain": "4:43:37"
+  },
+  "capped": {
+    "sabrina_time": "34:04:39",
+    "normal_sabrina_time": "33:59:26",
+    "behind_at_sabrina": "0:05:12",
+    "distinct_optional_evolution": "2:42:08",
+    "giovanni_time": "38:00:08"
+  },
+  "damage_ranker": {
+    "rival_win": "32:48:01",
+    "control_rival_win": "31:32:34",
+    "losses": 12,
+    "control_losses": 8,
+    "charged_deficit": "1:15:26"
+  },
+  "cost_model": {
+    "develop_team": {
+      "fit": 30,
+      "held_out": 11,
+      "fitted_minutes_per_xp": 0.007838851266616504,
+      "intercept_minutes": 21.74505129169802,
+      "training_median_minutes": 31.171527777777776,
+      "xp_model_held_out_mae_minutes": 92.78969995667738,
+      "constant_held_out_mae_minutes": 105.40607323232324
+    },
+    "evolve_species": {
+      "fit": 4,
+      "held_out": 3,
+      "fitted_minutes_per_xp": 0,
+      "intercept_minutes": 328.6452777777778,
+      "training_median_minutes": 328.6452777777778,
+      "xp_model_held_out_mae_minutes": 107.84425925925923,
+      "constant_held_out_mae_minutes": 107.84425925925923
+    }
+  },
+  "source_hashes": {
+    "CANDY-RIVAL-COMPARISON.json": "36efb493fc59f782ce12428ee47d1a2cc6f12cd81b839422b87cfaf686809acb",
+    "DOSE-THROUGH-GIOVANNI.json": "aab20189917ea45e2e923b05a85e9eae02bce1d05cb7eadfc8070159dbe26163",
+    "WILD-SWITCH-COSTS.json": "c9b3c1bffc7a06a8d27f4ffbcf027aafd6c2786992c8cc564427baedffec3252",
+    "ROUTE22-DAMAGE-OUTCOME.json": "fecfc6489d3aaa1a5089cfa5309e3af659a5c8be390fe4d68815ec63b6522228",
+    "RESULT.json": "db27d1d5d22f673402d0dbf7cdea3eee3db44e7af235ffbd33c5b79b10dff64c",
+    "PRIMARY-TRANSFER.json": "38eb9917bc5252867116cf468a76786016defd5e3398244f5ca5f27827f94c01",
+    "candy_sabrina": "fdcddb4d27a82f92379ecc86f33feb9dbf55b18bf958567b2e97dec9390b6485",
+    "trainee_stay": "d2fad3c75e233278599e1e6f2cf9d891aab7ecaf29e3412636c041dee4da6cce",
+    "ready_battle_typed": "fd391215f03ce7337302b984b21867600307725690dac14472ac1e11931b0027",
+    "quest_evaluation": "ee4535faef2374d4efa422ce9e06637854c87cb4b309f22a6037b4a00b5d5b73",
+    "route22_matched_control": "2782f4bf72bb2b1b22a33ef75836d2be58e9907f02c66fe0a304f3ea931ea343"
+  },
+  "healthy_trainee": {
+    "time": "0:44:49",
+    "gain": "2:09:19",
+    "opening_attacks": 23,
+    "encounters": 23,
+    "previous": 46,
+    "spent_candies": 0,
+    "trainee_xp": 4085,
+    "other_xp": 177,
+    "baseline_other_xp": 3953
+  },
+  "routing": {
+    "record_conflict": "24:50:13",
+    "dose_branch_conflict": "31:03:37",
+    "typed_replay_checks": 6
+  },
+  "new_field_policy": {
+    "completed_quest_weight": [
+      4,
+      8
+    ],
+    "checked_original_greedy_menus": 710,
+    "changed_first_choices": 15,
+    "first_difference": "1:12:10",
+    "predicted_transition": "restore team to advance story",
+    "tracked_run": "fresh-sub24-quest-eight"
+  },
+  "matched_control": {
+    "ordered_transitions": 99,
+    "exact": 99,
+    "hall": "37:38:57"
+  }
+}

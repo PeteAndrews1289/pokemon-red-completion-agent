@@ -1,0 +1,49 @@
+{
+  "primary_seed": 202611161702301,
+  "records": [
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/safari-fast-exit/PAID-FOUR-CENTER-RETURNS.json",
+      "sha256": "8ac4ae27381ac7c5aac3ec125759905d9df69aec732ddf14b17cff617fa5b385"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/two-repel-safari-exit-through-hall/QUEUED.json",
+      "sha256": "0e95f96e84e0d74708c6f5e6aa8f959b9db055f8daeec647519cc2818d478908"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/locked-league-surviving-opener/PAID-LOCKED-BATTLES.json",
+      "sha256": "e0754685c31418efac5cc5904e91631f46f89267f5a5f46116229fdd5a3a2759"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/locked-surviving-opener-through-hall/QUEUED.json",
+      "sha256": "e5bbedfa5caa514ca79a5728a0125f84280202dc4acd51b7e087892ac48df560"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/indigo-presentation-paid-wrap-through-hall/PAID-HALL.json",
+      "sha256": "f32460a43ed80249c90ba3133271591f981e2611b26afdbf285e2b919974fbce"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-indigo-presentation-wrap/QUEUED.json",
+      "sha256": "617404d57aa03a9ccf4b92616529a16bcd6afab49602c72bb1597cadab60f2d7"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/CHAMPION-HP-PP-CROSS-RECIPE.json",
+      "sha256": "c275b7fb421153b1d711d98ffe3785156f13f659533e5edf7f8bc4caf41d0496"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/CHAMPION-HP-PP-ORDERED-TRAJECTORY.json",
+      "sha256": "9af3922119c3895e7f82cc618cf3258701c45e3b9ffbd5b3bcfb7b276f77411e"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-rival-transit/PAID-ELEVATOR-PANEL.json",
+      "sha256": "0109df9a7f853911a00ae2fd162ba76d2880ed52cf3c57203290711f5687f812"
+    }
+  ],
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "confirmed_record": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-early-strength-champion-surf-repeat-CONFIRMED-RECORD.json",
+    "sha256": "37c8580b1d8a8a9656416be56a155506b8dd4c4b103cd8a6507dc9d17283feb7"
+  }
+}

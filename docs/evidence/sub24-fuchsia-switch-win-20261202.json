@@ -1,0 +1,71 @@
+{
+  "original": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-after-surf-quest/runs/segment-086/native/episode/step-004/outcome.json",
+    "sha256": "581576025299dc261fa39752d5956e9d54823bc7c3748cec604471744db60207"
+  },
+  "child": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-forced-switch/runs/segment-086/native/episode/step-004/outcome.json",
+    "sha256": "93a9c8c45f4e73cef0eee06de97837ef171e27df84a5bf9d0cd789dbbe8fe572"
+  },
+  "same_field_state": "b3ef1fe77f64a01a7c7a600d4a9601580b8dc9d1acb3705220fa66850e2889bf",
+  "same_first_switch_observation": "089d1f97e6f7b48b20af2d43a8305f465db14b55c0ed7a2aa2583b64a202e84b",
+  "prefix_actions": 4,
+  "first_turn_same": true,
+  "probabilities": [
+    {
+      "decision": 2,
+      "legal": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scores": [
+        7.312299233099706e-08,
+        0.4088132792745717,
+        0.4534361211908053,
+        0.0481460942557845,
+        0.08960443215584622
+      ],
+      "chosen": 4,
+      "weight": 0
+    },
+    {
+      "decision": 2,
+      "legal": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scores": [
+        0.813623765980426,
+        0.011002519424898393,
+        0.15786183139047488,
+        0.00883839926878196,
+        0.008673483935418735
+      ],
+      "chosen": 2,
+      "weight": 64.0
+    }
+  ],
+  "original_decisions": 16,
+  "child_decisions": 4,
+  "original_result": "failed",
+  "child_result": "succeeded",
+  "clock": "22:27:26",
+  "elapsed": "0:02:14",
+  "winning_moves": [
+    {
+      "slot": 4,
+      "opponent_hp_after": 73
+    },
+    {
+      "slot": 4,
+      "opponent_hp_after": 0
+    }
+  ],
+  "downstream": "Measure Koga, Giovanni and Hall. Local victory does not prove later speed."
+}

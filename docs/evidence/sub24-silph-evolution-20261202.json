@@ -1,0 +1,85 @@
+{
+  "arms": {
+    "silph-move-120": {
+      "rival_losses_since_release": 6,
+      "splits": {
+        "silph_rival": "32:04:37",
+        "liberate_silph": "33:13:13",
+        "defeat_sabrina": "33:59:26"
+      }
+    },
+    "move-120-dose-eight": {
+      "rival_losses_since_release": 17,
+      "splits": {
+        "silph_rival": "30:18:02",
+        "liberate_silph": "30:59:23",
+        "defeat_sabrina": "34:04:39",
+        "defeat_giovanni": "38:00:08",
+        "cross_victory_road": "40:07:29"
+      }
+    },
+    "silph-owned-candy": {
+      "rival_losses_since_release": 6,
+      "splits": {
+        "silph_rival": "27:47:47",
+        "liberate_silph": "28:59:34",
+        "defeat_sabrina": "29:15:48",
+        "defeat_giovanni": "32:21:18"
+      }
+    },
+    "silph-full-dose-trainee-stay": {
+      "rival_losses_since_release": 4,
+      "splits": {
+        "silph_rival": "22:54:05",
+        "liberate_silph": "28:17:02"
+      }
+    }
+  },
+  "trainee": {
+    "lead_at_rival": "1:52:06",
+    "late_at_silph": "1:40:11",
+    "gain_at_silph_over_matched": "4:56:10",
+    "rival_to_liberation": "5:22:56",
+    "evolution": {
+      "start": "22:59:17",
+      "cost": "4:27:59",
+      "selection": "model_exploration",
+      "probability": 0.041668929298971036,
+      "workload": {
+        "current_level": 13,
+        "remaining_xp": 8059,
+        "schema": "pokemon.core.option-level-workload.v1",
+        "target_level": 22
+      },
+      "battles": 77,
+      "healing_trips": 20,
+      "xp": 8133,
+      "registrations_gained": [
+        "pokemon:national:024"
+      ]
+    }
+  },
+  "candy_giovanni": {
+    "clock": "32:21:18",
+    "record": "29:24:26",
+    "late": "2:56:52",
+    "lead_over_cap": "5:38:49"
+  },
+  "lavender_control": {
+    "verified": 133,
+    "original_switches": 72,
+    "alternative_switches": 62,
+    "baseline_lavender": "10:43:43"
+  },
+  "receipts": {
+    "private_record_sha256": "c8b4b2386c1ce4eb345f282bf37ea07d3dc067a8ae24b475bee8e8be882dd2c2",
+    "record_items": 4
+  },
+  "projection": {
+    "private_file_sha256": "6e62bd6357f3d478ac703baef0d15e74d34cdc88c77e11b1b6da45c8b8aca2e3",
+    "summarized_fields": [
+      "receipts"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

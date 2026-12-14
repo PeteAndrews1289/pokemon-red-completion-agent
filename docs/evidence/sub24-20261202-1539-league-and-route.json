@@ -1,0 +1,201 @@
+{
+  "previous": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/SUB24-1518-POWERON-PICKUP.json",
+    "sha256": "f402643f20f0a30ef625aef79a2e3fb18f9d0666eeb782c9fe612fe0c80f7e06"
+  },
+  "fresh": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-early-strength-champion-surf/PRIMARY-SCORE.json",
+    "sha256": "661bd2119f4ce620870affba7b7cc5eeffe25daed796d6ba1a0f63efb4c287c4"
+  },
+  "fresh_repeat": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-early-strength-champion-surf-repeat/WORKER.json",
+    "sha256": "bce55cbfd72be46319b2d6b51080b83f1a80b1a4a423b8e745e0b08ddaaf3b1f"
+  },
+  "confirmed": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training-CONFIRMED-RECORD.json",
+    "sha256": "7031be3c6e4f082667caaec059b6586efbc27d6047b5b226a768fa7d0c7c5605"
+  },
+  "champion": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/champion-owned-pp-before-entry/revived-lead-hp/MATCHED-HALLS.json",
+    "sha256": "f11d7c620e6e846681e9b7ad71a0049ee667768a103ed120651c23c44a709af6"
+  },
+  "league_budget": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-arrival-pacing/FRESH-LEAGUE-INTERVALS.json",
+    "sha256": "da2d998521f166bd5b62cb674952f2e4c183aa17f02652e7371ad9d1c1a9cb11"
+  },
+  "earlier_pacing": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-arrival-pacing/PAID-LORELEI.json",
+    "sha256": "419c0760701eea1278bc7f382476db347270dae2dae1f9f07400c85ce8a0b752"
+  },
+  "native_settings": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-arrival-presentation/PAID-MENU.json",
+    "sha256": "0f86b7c148577b46f8b0992cf5b21dd37136e4666c77a55a356a42b0767940a4"
+  },
+  "presentation": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-arrival-presentation/PAID-LORELEI.json",
+    "sha256": "1a696d1d013d943cb461430ccabf7035d035b627ce056b9e98a918cd72d55e7d"
+  },
+  "body_slam_through_silph": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/body-slam-silph-fly-strength/FIFTEEN-SILPH-RIVAL-BATTLES.json",
+    "sha256": "8efac1ef0d5bc9d839c5419abb1288fbd8a9fc3a0c60d83e89641770869e5e80"
+  },
+  "access_branch": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/body-slam-access-capture/MISSION.json",
+    "sha256": "64f8eae81c5685cb9802c73c19eda093c549feff222b8ba60d19819e230b5db8"
+  },
+  "blizzard_quote": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/mansion-blizzard/ROUTE-QUOTE.json",
+    "sha256": "d5d8657d174a8ed6d006c29a186a3bf1c8c5c4d31fdd2311e15c672f0cbc4028"
+  },
+  "blizzard_campaign": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/mansion-blizzard-earned-to-hall/PLAN.json",
+    "sha256": "792751820bfc460dcd5cbdc267646c558b5742ae8d0c48c6461db87d2cbc1737"
+  },
+  "repel": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/vermillion-repel/FIRST-EXPIRY.json",
+    "sha256": "db4de4ac7db03b1265d7c418e2e34f25efdb9677a199dfb0567e4d680ba0b2a7"
+  },
+  "repel_fix": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/vermillion-repel/paid-expiry/MISSION.json",
+    "sha256": "7d881a759eee82b9922ce8b5a66d6fc784f1e9027318b22c934bc61369833229"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "physical_lanes": [
+    {
+      "case": "fresh-sub24-early-strength-champion-surf-repeat",
+      "lane": 1,
+      "status": "Running",
+      "clock": "7:05:37",
+      "pid": 3507672,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-early-strength-champion-surf-repeat/WORKER.json",
+        "sha256": "bce55cbfd72be46319b2d6b51080b83f1a80b1a4a423b8e745e0b08ddaaf3b1f"
+      }
+    },
+    {
+      "case": "trial-sub24-fuji-1201/earned-indigo-presentation-through-hall",
+      "lane": 2,
+      "status": "Running",
+      "clock": "24:12:38",
+      "pid": 3510648,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/earned-indigo-presentation-through-hall/WORKER.json",
+        "sha256": "27db86878251a87c70e843e63bdb23d1eb95b05b3fe5d89c0e48dcc8efe61a10"
+      }
+    },
+    {
+      "case": "trial-sub24-fuji-1201/body-slam-fuji-silph-fly-through-hall",
+      "lane": 3,
+      "status": "Running",
+      "clock": "19:25:36",
+      "pid": 3465469,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/body-slam-fuji-silph-fly-through-hall/WORKER.json",
+        "sha256": "398c61122935fcaa255d14a7587c2ceb01a4513ba18dd78340e325f8b55167d1"
+      }
+    },
+    {
+      "case": "trial-sub24-fuji-1201/earned-indigo-pacing-through-hall",
+      "lane": 4,
+      "status": "Running",
+      "clock": "24:07:52",
+      "pid": 3510649,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/earned-indigo-pacing-through-hall/WORKER.json",
+        "sha256": "362158c3ffa3d4f78f5eceffab361bf6fb8aba26ad2cca6eae765f16175c8bce"
+      }
+    },
+    {
+      "case": "fresh-sub24-fly-strength-wrap",
+      "lane": 5,
+      "status": "Running",
+      "clock": "18:07:10",
+      "pid": 3354973,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/WORKER.json",
+        "sha256": "823db288343ef740fe33556a2277eee984b6064a375a654956e7e0b87e6e7618"
+      }
+    },
+    {
+      "case": "fresh-sub24-silph-earned-fly",
+      "lane": 6,
+      "status": "Running",
+      "clock": "33:52:25",
+      "pid": 3031797,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-silph-earned-fly/WORKER.json",
+        "sha256": "baea835d29e201145ddf39efa87e6dbe8aaeb5cde76222e31f03492578d37e2e"
+      }
+    },
+    {
+      "case": "trial-sub24-fuji-1201/body-slam-fuji-access-capture-through-hall",
+      "lane": 2,
+      "status": "Queued",
+      "clock": null,
+      "pid": 3564180,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/body-slam-fuji-access-capture-through-hall/QUEUED.json",
+        "sha256": "160d752d0d30aa84d11bb4cda3d41dcb4c46cd279b3972a4f94327fd8173e866"
+      }
+    },
+    {
+      "case": "trial-sub24-fuji-1201/mansion-blizzard-earned-to-hall",
+      "lane": 5,
+      "status": "Queued",
+      "clock": null,
+      "pid": 3549884,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/mansion-blizzard-earned-to-hall/QUEUED.json",
+        "sha256": "4dd929306cc42612d5162f8165cc0517fb69ae7736ddd3c7020b8626404f7888"
+      }
+    },
+    {
+      "case": "trial-sub24-fuji-1201/vermilion-two-repels-paid-expiry-through-fuji",
+      "lane": 2,
+      "status": "Queued",
+      "clock": null,
+      "pid": 3525938,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/vermilion-two-repels-paid-expiry-through-fuji/QUEUED.json",
+        "sha256": "fabc865d4458835f75fb0a7f5f9e00371f2c360219d396b48a0a0aef63c0b0e4"
+      }
+    },
+    {
+      "case": "fresh-sub24-champion-hp-and-pp",
+      "lane": 3,
+      "status": "Queued",
+      "clock": null,
+      "pid": 3513790,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-champion-hp-and-pp/QUEUED.json",
+        "sha256": "5d749db930f446cb88b2a7f82f79b616ea20d434be20c2c31144dd0cbc9d1849"
+      }
+    },
+    {
+      "case": "fresh-sub24-champion-hp-only",
+      "lane": 4,
+      "status": "Queued",
+      "clock": null,
+      "pid": 3513778,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-champion-hp-only/QUEUED.json",
+        "sha256": "94dcb8f7222ced67619d0efdd7509f9141e3ea11cb361df2c5d91fdab78c84f4"
+      }
+    },
+    {
+      "case": "fresh-sub24-earned-champion-elixir",
+      "lane": 6,
+      "status": "Queued",
+      "clock": null,
+      "pid": 3467215,
+      "handle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-earned-champion-elixir/QUEUED.json",
+        "sha256": "6574bd63554fb7b0d9b92f04572e4743c591b59afcac4fa82481ebcfa3ec65f4"
+      }
+    }
+  ],
+  "next_update_eastern": "2026-12-02 16:25"
+}

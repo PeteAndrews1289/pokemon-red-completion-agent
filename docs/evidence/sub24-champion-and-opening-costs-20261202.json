@@ -1,0 +1,58 @@
+{
+  "seed": 202611161702301,
+  "confirmed_fresh": "37:38:57",
+  "last_qualifying_second": "23:59:59",
+  "required_reduction": "13:38:58",
+  "phase_targets": [
+    "5:45:00",
+    "12:00:00",
+    "17:15:00",
+    "21:10:00",
+    "23:55:00"
+  ],
+  "phase_evidence": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/COMPARABLE-PHASES-0648.json",
+    "sha256": "d4adb57d4a182c73dced44a3c8efb179d0ac25f22f4f359edd93d3dacc3e16f7"
+  },
+  "sum_best": "27:35:45",
+  "remaining_after_hypothetical": "3:35:46",
+  "opening": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/misty-to-bill/TWO-OPENINGS.json",
+    "sha256": "04d0c9990b2eb7fa239d56293d1a8861dabeff3e00d8bb6cd646c646e6e3d529"
+  },
+  "paid_failed_capture_searches": 5,
+  "failed_capture_time": "0:30:53",
+  "search_quest": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/misty-to-bill/EXHAUSTION-CHOICES.json",
+    "sha256": "21790e2b9a46a61759fdabbead3b5d6f3b885b76b933fbaeafdfdb3e25be03ac"
+  },
+  "search_frame": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/misty-to-bill/EXHAUSTION-FRAME-CHOICES.json",
+    "sha256": "7e475dcc22cb8853c996778a56ef5956702dbb50c6c7d6c07602abe507d31e66"
+  },
+  "route22": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-forced-switch-level/ROAD-CROSSING.json",
+    "sha256": "e2cb4a8d1f83eb62686afdec9b5efd90afc756d5658f839b86f0b18129381dda"
+  },
+  "league_stop": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/locked-champion-candy/PAID-STOP.json",
+    "sha256": "5e8a2fae02af0474a740adf4f707207dda7de203444285ba5b950a83f6de39bb"
+  },
+  "candy_menu_check": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/locked-champion-candy/SEALED-MENU-CHECK.json",
+    "sha256": "3359178fcf1d1736685459032ea13dbc010254a742bb5512da72d306fbcb9fb0"
+  },
+  "champion_losses": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fast-fuji-champion/FIRST-TWO-LOSSES.json",
+    "sha256": "2df0e818935962f333dfbf0da3d8ce276dbf748576e5ebdd070403e4768edd3a"
+  },
+  "dose_trial": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fast-fuji-champion-owned-dose/PLAN.json",
+    "sha256": "b075277dae34d73021de6321a44e2f984cf616e5f99b3be4cfc15c21ef6dadfc"
+  },
+  "candy_trial": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-paid-candy-revival/PLAN.json",
+    "sha256": "436fb2905f24c530ef08fec0b4247880b183eac014dd4f2aeade6dc185773aef"
+  },
+  "scope": "The split sum uses physically earned, matching endpoints across different campaigns. Promotion requires a real paid Hall followed by fresh same-seed reproduction."
+}

@@ -1,0 +1,56 @@
+{
+  "mission": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/saffron-card-key-nurse/MISSION.json",
+    "sha256": "90bb87282136a787321dad41e72f4c058a473d19e6aea3275b008d1af002554f"
+  },
+  "plan": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-saffron-nurse-through-koga/PLAN.json",
+    "sha256": "00f82b48813d4b62765a75a14869d20b4364909327287bf11c70e0d1fa157164"
+  },
+  "queued": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-saffron-nurse-through-koga/QUEUED.json",
+    "sha256": "baf2db27c927e98ac6c9f8a62b01dbb573f76e87fb7366ee892e2683052951b1"
+  },
+  "menu_tests": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/saffron-card-key-nurse/TWO-AUTHENTIC-MENUS.json",
+    "sha256": "e3f55c6c44dbfa4a625676e7e117e0273da90b6ee42b81368adab6d6ce93b28c"
+  },
+  "pairs": [
+    {
+      "parent": "record",
+      "battle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/runs/segment-069/native/episode/step-003/execution-started.json",
+        "sha256": "2cc347f3da996977f2dacd3be625e01e6030a4bc2955c50fd9bc34c118310725"
+      },
+      "parent_clock_start": "14:10:44",
+      "parent_to_third": "0:36:11",
+      "nurse": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/saffron-card-key-nurse/nurse-065.json",
+        "sha256": "890705cbb4dfb9f8bd4a77dee2deb1bd07c7224a34589e99e446b1ff0878d12c"
+      },
+      "time_until_third_vs_verified_recovery": "0:35:29"
+    },
+    {
+      "parent": "single-pair",
+      "battle": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-fuji-champion-hp-through-hall/runs/segment-072/native/episode/step-002/execution-started.json",
+        "sha256": "c50c99fb4bdd13ee96b3f16ffd9021c0778b8827c79a023c86fcf169c28ac6ba"
+      },
+      "parent_clock_start": "13:22:39",
+      "parent_to_third": "0:21:16",
+      "nurse": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/saffron-card-key-nurse/nurse-068.json",
+        "sha256": "4419776d2e7f13f12d4ace883eab8aa282801f9c0781541811961ce8aac7e0b4"
+      },
+      "time_until_third_vs_verified_recovery": "0:20:34"
+    }
+  ],
+  "diagnostic_ticks": 7542,
+  "diagnostic_cost": "0:02:05",
+  "accounting": "Two distinct verified 2514-tick field tests. The first was executed twice because writing its report originally failed; duplicate terminal was byte identical. Initial adapter-setup failure spent zero controller actions. No campaign timing synthesized.",
+  "scope": "Arrival and full recovery are verified. Control clock ends at third-floor contract selection. The regional and Hall savings are unproven until the continued player actually selects and wins the later fights. All six emulator campaign lanes busy; replay enqueued on lane 1.",
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  }
+}

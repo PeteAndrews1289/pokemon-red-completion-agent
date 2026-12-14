@@ -1,0 +1,99 @@
+{
+  "agatha_same_train_origin": {
+    "comparison_sha256": "0e248f76b75dc0120f7101a013c0fb7e75ba3d852099bbc49382811d73119cf8",
+    "direct_loss_ticks": 38315,
+    "elixir_win_ticks": 19065,
+    "full_restore_loss_ticks": 55473,
+    "reserve_reoffer_loss_ticks": 48841
+  },
+  "best_paid_primary": {
+    "carry": 0,
+    "case": "trial-dec06-primary-hydro-pump-accepted-to-hall",
+    "fresh": false,
+    "hall": true,
+    "paid": 5197037,
+    "raw": 5197037,
+    "reason": "timed_hall_of_fame",
+    "receipt_sha256": "621c6663a39d6c7438a13d97a18bb1f95a9fb408809731d4c5ac31820a4823f2",
+    "seed": 202611161702301
+  },
+  "date_eastern": "2026-12-07",
+  "fresh_primary": {
+    "carry": 0,
+    "case": "fresh-dec07-primary-silph-safari-healthy-story",
+    "extra_boot_frames": 0,
+    "fresh": true,
+    "hall": true,
+    "paid": 6026469,
+    "raw": 6026469,
+    "reason": "timed_hall_of_fame",
+    "receipt_sha256": "2658cf0412c86ea939b88239190309d8308bf58dfc98a139d020a8f3bfef71d3",
+    "seed": 202611161702301,
+    "state_loads": 0
+  },
+  "fresh_split_ticks": {
+    "defeat_agatha": 5089997,
+    "defeat_bruno": 4153855,
+    "defeat_lance": 5659128,
+    "enter_hall_of_fame": 6026469
+  },
+  "independent_fresh_hall": {
+    "carry": 0,
+    "case": "fresh-dec03-spare-random-0037",
+    "extra_boot_frames": 148,
+    "fresh": true,
+    "hall": true,
+    "paid": 8889546,
+    "raw": 8889546,
+    "reason": "timed_hall_of_fame",
+    "receipt_sha256": "820e802b527d48028beb18bd44d4066bc851f920e942aee6513bd8ebe8aa60be",
+    "seed": 7025858111268654250,
+    "state_loads": 0
+  },
+  "minimum_reduction_if_prefix_matches_ticks": 842470,
+  "new_outputs": {
+    "authority_promotions": 0,
+    "model_fits": 0,
+    "native_starts": 0,
+    "registrations": 0,
+    "train_examples": 0
+  },
+  "paid_post_lance_empty_menu": {
+    "carry": 1720501,
+    "case": "trial-dec07-primary-blaine-requote-ordinary-to-hall",
+    "fresh": false,
+    "hall": false,
+    "paid": 7917835,
+    "raw": 6197334,
+    "reason": "native_admission_error",
+    "receipt_sha256": "58a771a3ccb2da532c52517a55199dbd5c8ed15d45eee2207f22cbd81012abf1",
+    "seed": 202611161702301
+  },
+  "parked_solo_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "post_bruno_strict_budget_ticks": 1030144,
+  "post_bruno_ticks": 1872614,
+  "prior_fresh_primary": {
+    "carry": 0,
+    "case": "fresh-dec03-sub24-safari-exit",
+    "extra_boot_frames": 0,
+    "fresh": true,
+    "hall": true,
+    "paid": 6139955,
+    "raw": 6139955,
+    "reason": "timed_hall_of_fame",
+    "receipt_sha256": "9402fb46fa20d17004a3a7cb1e2b2d3fef291745bab2d152c90e7a89a62b6d14",
+    "seed": 202611161702301,
+    "state_loads": 0
+  },
+  "prior_split_ticks": {
+    "defeat_agatha": 5886734,
+    "defeat_bruno": 5470841,
+    "defeat_lance": 6097857,
+    "enter_hall_of_fame": 6139955
+  },
+  "promotion_gate": "Freeze one scored candidate on independent TRAIN evidence, beat the matched paid Hall with all costs, then verify the exact version via a genuine primary power-on and independent follow-through.",
+  "schema": "pokemon.red.speed-study-continuation.v1",
+  "signed_primary_ranking_sha256": "207a523974ec32b9a5599b4ff0e83c69d451da7e4229896a463513c63ee831b8",
+  "status": "planning complete; admissions held",
+  "strict_target_cartridge_ticks": 5184000
+}

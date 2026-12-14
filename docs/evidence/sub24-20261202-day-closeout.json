@@ -1,0 +1,63 @@
+{
+  "closeout": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/day-review-20261202/CLOSEOUT.json",
+    "sha256": "bd0af0ecfbecd5346010664f29d06af36f1e9dc3569a63f480a4765967743413"
+  },
+  "primary_seed": 202611161702301,
+  "confirmed": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap-CONFIRMED-RECORD.json",
+    "sha256": "465ae4772d7f355da3a1c79a0a6927d906780b4781d06a96a2d70c235c7bf9fc"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "daily_counts": {
+    "completed": 17,
+    "hall": 10,
+    "stopped": 7,
+    "observed_ticks": 120520716,
+    "observed_clock_lower_bound": "557:57:58"
+  },
+  "checkpoint_workers": 135,
+  "checkpoint_halls": 46,
+  "six_at_cutoff": [
+    {
+      "case": "trial-sub24-fuji-1201/wrap-saffron-nurse-through-koga",
+      "time": "19:56:05",
+      "reason": "cartridge_comparison_bound",
+      "fresh": false
+    },
+    {
+      "case": "trial-sub24-fuji-1201/locked-surviving-opener-through-hall",
+      "time": "32:21:53",
+      "reason": "timed_hall_of_fame",
+      "fresh": false
+    },
+    {
+      "case": "trial-sub24-fuji-1201/wrap-viridian-field-through-hall",
+      "time": "33:18:35",
+      "reason": "timed_hall_of_fame",
+      "fresh": false
+    },
+    {
+      "case": "trial-sub24-fuji-1201/elixir-cheap-finisher-through-hall",
+      "time": "33:37:47",
+      "reason": "timed_hall_of_fame",
+      "fresh": false
+    },
+    {
+      "case": "fresh-sub24-fly-strength-wrap-repeat",
+      "time": "33:44:59",
+      "reason": "timed_hall_of_fame",
+      "fresh": true
+    },
+    {
+      "case": "fresh-sub24-earned-indigo-pacing",
+      "time": "33:04:49",
+      "reason": "timed_hall_of_fame",
+      "fresh": true
+    }
+  ],
+  "held": 14
+}

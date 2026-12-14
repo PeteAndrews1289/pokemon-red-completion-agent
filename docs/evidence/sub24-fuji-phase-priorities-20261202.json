@@ -1,0 +1,28 @@
+{
+  "seed": 202611161702301,
+  "confirmed": "37:38:57",
+  "phases": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fuji-learned-training-pace/PHASE-BUDGET-AUDIT.json",
+    "sha256": "c77054cf241f6b989696d27db70aff40897706815334489d50411a35a4aa7fd4"
+  },
+  "terminal_entry": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fast-fuji-champion/FINAL-ENTRY.json",
+    "sha256": "f5e4e27eb271b0f834ea50d6bde9aa77043fa3c463b787272e7bcd6bfbb85108"
+  },
+  "giovanni": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route15-pidgeotto-exit/FOLLOW-THROUGH-defeat_giovanni.json",
+    "sha256": "7ee3ff7a775c75a48a138e0a2f10bbdaf56b6316e94dfdd5a852af4f00699b66"
+  },
+  "lavender_transfer": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/rock-tunnel-control/FOLLOW-THROUGH-rescue_fuji.json",
+    "sha256": "5321ae4ebffed40a56444f1624a9fa0fe2fa7c9ce747f584292e4d55bfb6fa87"
+  },
+  "native_lead": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/NATIVE-FIRST-BATTLE.json",
+    "sha256": "0c17f14f01332f5b860b4bc1bef03b6abef31592a523642c2f285aa12cafc5e9"
+  },
+  "candy_terminal": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/locked-champion-candy/TERMINAL.json",
+    "sha256": "7428c023cf013eb893d5cd1d736f916e262061b34b03ac6cbf63e7a29558bd85"
+  }
+}

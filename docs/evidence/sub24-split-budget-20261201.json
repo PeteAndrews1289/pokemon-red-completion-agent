@@ -1,0 +1,63 @@
+{
+  "incumbent": {
+    "receipt_sha256": "c870468728bdb860fb1c932b62260ad1405ce6b04eed68a88a40098922a24335",
+    "cartridge": "37:38:57"
+  },
+  "legs": [
+    {
+      "leg": "Start → Surge",
+      "record": "7:42:40",
+      "budget": "5:45:00",
+      "target_split": "5:45:00",
+      "population": 14,
+      "best": "6:50:07",
+      "best_case": "fresh-quick",
+      "receipt_sha256": "e0a72d4bee943443f98f8d90a905452590a64e73c09ad17575775c7f72383d52"
+    },
+    {
+      "leg": "Surge → Fuji",
+      "record": "9:09:42",
+      "budget": "6:15:00",
+      "target_split": "12:00:00",
+      "population": 11,
+      "best": "6:50:52",
+      "best_case": "fresh-quick-growth",
+      "receipt_sha256": "c3b08c2f546eed8290c94fafeeaf174f81a962ea6abc72dd185ba5437717b776"
+    },
+    {
+      "leg": "Fuji → Silph liberated",
+      "record": "9:44:29",
+      "budget": "5:15:00",
+      "target_split": "17:15:00",
+      "population": 11,
+      "best": "9:44:29",
+      "best_case": "fresh-celadon-phase",
+      "receipt_sha256": "4e933fb404d24ca35fc5fc08d4289321ddf26553db5c1726b13407e856a71194"
+    },
+    {
+      "leg": "Silph → Victory Road crossed",
+      "record": "5:24:20",
+      "budget": "3:55:00",
+      "target_split": "21:10:00",
+      "population": 9,
+      "best": "4:16:19",
+      "best_case": "fresh-calibrated-league",
+      "receipt_sha256": "c6a047a0f7bcf6698c82fe9f1655163e1a68b008ee48722bd5e516ea6829d02f"
+    },
+    {
+      "leg": "Victory Road → Hall",
+      "record": "5:37:46",
+      "budget": "2:45:00",
+      "target_split": "23:55:00",
+      "population": 7,
+      "best": "5:37:46",
+      "best_case": "fresh-celadon-phase",
+      "receipt_sha256": "4e933fb404d24ca35fc5fc08d4289321ddf26553db5c1726b13407e856a71194"
+    }
+  ],
+  "sum_of_fastest_measured_legs": "33:19:33",
+  "goal": "23:59:59",
+  "parked": {
+    "verified_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  }
+}
