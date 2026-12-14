@@ -18,24 +18,31 @@ def favor_silph_gyarados_attack(observation, prepared, catalog, eligible, ordina
         return ordinary, None
     f = observation["features"]
     battle, party = f["battle"], f["party"]
-    lead, status = party["lead"], battle["status_context"]
+    if (f["world"].get("area_ref") != "pokemon.red.gb.us.rev0:area:silph_co_7f"
+            or battle.get("kind") != "trainer"):
+        return ordinary, None
+    lead = party.get("lead")
+    if not isinstance(lead, dict):
+        return ordinary, None
     if (
-        f["world"]["area_ref"] != "pokemon.red.gb.us.rev0:area:silph_co_7f"
-        or (f["menu"] or {}).get("kind") != "battle_main"
+        (f["menu"] or {}).get("kind") != "battle_main"
         or party["active_index"] != 0
         or lead["species_ref"] != "pokemon.red.gb.us.rev0:species:028"
-        or battle["kind"] != "trainer"
         or battle["opponent_species_ref"] != "pokemon.red.gb.us.rev0:species:022"
         or battle["opponent_level"] != 38 or battle["opponent_party_count"] != 5
         or battle["opponent_remaining_count"] != 4
         or lead["status"] is not None or battle["opponent_status"] is not None
-        or status["player_confused"] is not False or status["opponent_confused"] is not False
-        or tuple(status["player_stages"]) != (0,) * 6 or tuple(status["opponent_stages"]) != (0,) * 6
         or battle["player_accuracy_stage"] != 0 or battle["player_disable_turns"] != 0
         or battle["player_disabled_move_slot"] is not None
         or battle["opponent_using_trapping_move"] is not False
         or not 0 < battle["opponent_hp"] <= battle["opponent_max_hp"]
     ):
+        return ordinary, None
+    status = battle.get("status_context")
+    if (not isinstance(status, dict) or status.get("player_confused") is not False
+            or status.get("opponent_confused") is not False
+            or tuple(status.get("player_stages") or ()) != (0,) * 6
+            or tuple(status.get("opponent_stages") or ()) != (0,) * 6):
         return ordinary, None
     require_public_starter(observation)
     moves = {row["slot_index"]+1: row for row in lead["moves"]}

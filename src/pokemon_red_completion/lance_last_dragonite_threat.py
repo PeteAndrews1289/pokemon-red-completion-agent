@@ -10,21 +10,28 @@ _DRAGON_RAGE = 40
 
 
 def dragonite_heal_window(observation):
-    features = observation["features"]
-    battle, party = features["battle"], features["party"]
-    lead, status = party["lead"], battle["status_context"]
-    own_stages = tuple(status["player_stages"])
-    enemy_stages = tuple(status["opponent_stages"])
+    features = observation.get("features") or {}
+    battle, party = features.get("battle") or {}, features.get("party") or {}
     if (
-        observation["mode"] != "battle"
-        or (features["menu"] or {}).get("kind") != "battle_main"
-        or features["world"]["area_ref"] != "pokemon.red.gb.us.rev0:area:lances_room"
-        or party["active_index"] != 0
-        or battle["kind"] != "trainer"
-        or battle["opponent_species_ref"] != _DRAGONITE
-        or battle["opponent_level"] != 62
-        or battle["opponent_remaining_count"] != 1
-        or lead["species_ref"] != _BLASTOISE
+        observation.get("mode") != "battle"
+        or (features.get("menu") or {}).get("kind") != "battle_main"
+        or (features.get("world") or {}).get("area_ref") != "pokemon.red.gb.us.rev0:area:lances_room"
+        or party.get("active_index") != 0
+        or battle.get("kind") != "trainer"
+        or battle.get("opponent_species_ref") != _DRAGONITE
+        or battle.get("opponent_level") != 62
+        or battle.get("opponent_remaining_count") != 1
+    ):
+        return None
+    status, lead = battle.get("status_context"), party.get("lead")
+    if not isinstance(status, dict) or not isinstance(lead, dict):
+        return None
+    own_stages = tuple(status.get("player_stages") or ())
+    enemy_stages = tuple(status.get("opponent_stages") or ())
+    if len(own_stages) != 6 or len(enemy_stages) != 6:
+        return None
+    if (
+        lead["species_ref"] != _BLASTOISE
         or lead["status"] is not None
         or status["player_confused"] is not False
         or status["opponent_confused"] is not False
