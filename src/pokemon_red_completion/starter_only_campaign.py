@@ -31,6 +31,7 @@ class Campaign:
     indigo_singleton_rom: bytes | None = None
     indigo_boxed_helper: tuple | None = None
     route22_mansion_workshop: object = None
+    bill_progress_quotes: set = field(default_factory=set)
 
     def battle_event(self, row):
         self.log.write(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
@@ -126,7 +127,10 @@ def constrain_menu(options,before,step):
         from .starter_viridian_precourse_stock import stock_peer
 
         peer=stock_peer(options,active)
-        return options if peer is None else peer
+        if peer is not None:
+            return peer
+        from .starter_bill_restore import prefer_progress
+        return prefer_progress(active,options,before)
     if isinstance(options,PlayerBudgetStop):
         return options
     readiness = options.readiness if isinstance(options,RedPlayerSupport) else next(
