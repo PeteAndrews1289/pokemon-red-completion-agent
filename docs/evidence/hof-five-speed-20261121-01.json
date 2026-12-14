@@ -1,0 +1,49 @@
+{
+  "comparisons": [
+    {
+      "alternative": "4:49:14",
+      "baseline": "59:07:22",
+      "endpoint": "cross_victory_road",
+      "pair": "g-2047",
+      "source_hashes": [
+        "9bc1aaac281004c74eab321c39cd49f3ae125b42aa2e7c888a0f52067dc44ba1",
+        "c481c90d6eeb5d075e6a155c4ca335499157feeb9cb8c8ef3ada68ad9295dae9"
+      ]
+    },
+    {
+      "alternative": "3:05:20",
+      "baseline": "20:54:59",
+      "endpoint": "cross_victory_road",
+      "pair": "g-2153",
+      "source_hashes": [
+        "9faadd36c1fe7f507a855758defe90c398af7d67c74843fc5ae335516a465346",
+        "624b70eba147455f20ece2afb80735b065db2bcc8f6e4053aabd3b91ddb12fcf"
+      ]
+    },
+    {
+      "alternative": "9:07:34",
+      "baseline": "10:57:30",
+      "endpoint": "defeat_lance",
+      "pair": "a-3373",
+      "source_hashes": [
+        "21b3dd768ef2c456d2f30976284954b7af97e10554ba54e05805768bead50c7a",
+        "c339a3af2278c82e8f8856877e0e81fd3c6f9ac89807b989af614ecb0a832400"
+      ]
+    }
+  ],
+  "completion_percent": {
+    "Agatha retries through Lance": 40,
+    "Brock and Misty through Surge": 20,
+    "Champion entry through Hall of Fame": 20,
+    "Giovanni preparation through Victory Road": 60,
+    "Goal switching through Silph and Surf": 20
+  },
+  "fits": 0,
+  "fresh_runs": 0,
+  "frozen_candidate_comparisons": 0,
+  "partition": "development",
+  "session": "hof-five-speed-20261121-01",
+  "status": "closed",
+  "summary": "Matched TRAIN timings and retirements through shared endpoints.",
+  "worker_seconds": 12371.57771939601
+}

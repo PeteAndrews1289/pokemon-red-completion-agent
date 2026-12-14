@@ -1,0 +1,105 @@
+{
+  "session": "risk-aware-party-choice-20261125-01",
+  "receipts": {
+    "private_record_sha256": "5396ecef1604b8cf9bdc909516b25f8bb59ad9eee976aef64b3004acb8e95871",
+    "record_items": 11
+  },
+  "parameter_fits": 1,
+  "sources": {
+    "private_record_sha256": "82562bca564b4f0c5d413260be0ff2b8474a31565b66e1f1308bce8f2a9681e8",
+    "record_items": 15
+  },
+  "blocks": {
+    "campaign-openings": {
+      "cost": {
+        "start_unix": 1795660206.4002988,
+        "end_unix": 1795660449.8565104,
+        "wall_seconds": 243.45621156692505,
+        "status": 0,
+        "worker": "b84c2b7d2b6d9db64e62b811cac209148471fe010e30ec6744fa379d0e9a2b6e",
+        "finished_pairs": 34
+      },
+      "receipt": "18f2bbaa8c5e0f1fb9ac459359edfbd4808d64da57bbd7c34185403ec0bbc61c",
+      "plan": "45285b405bdc21faa7614864cd462cf394f2f2e98c30ab914ac09d6341c0051b",
+      "source": "351d0da90b79f41a3ba0cbadc81e5dd423098dc8856c1f28d3b04d4352666be4",
+      "result": "a7b6f1418959324ccd1e48cfda788c01fab277722a6bc053c84593f558677a4f"
+    },
+    "failure-diagnostic": {
+      "cost": {
+        "start_unix": 1795660449.857027,
+        "end_unix": 1795660528.0596569,
+        "wall_seconds": 78.2026298046112,
+        "status": 0,
+        "worker": "dbb88752184733e54c6f56b1a3072958775ed39c035a269fbd963ec97fe45c72",
+        "finished_pairs": 16
+      },
+      "receipt": "5c2ac13774a204c0bd8658eee6a98b68b5a532b728a75108f21d8aeb3e788ed1",
+      "plan": "087072de9e12481be7acd1a68d8baf856502d58cf350de200bf39b2448494cc9",
+      "source": "cdf0997958cf3a5e0b205177b1386f9a53bf0dc55023dffaae5ecc1e0efac37c",
+      "result": "c6fc0e104742736a2246b87855caf20b57ffda27a7498e1f92b76f8e9e92d0b1"
+    },
+    "reserved": {
+      "cost": {
+        "start_unix": 1795659848.9862525,
+        "end_unix": 1795660206.0753713,
+        "wall_seconds": 357.08911871910095,
+        "status": 0,
+        "worker": "4a7c3ab655047727eedfbb606c13edb85d5b0e4fe87b805eeec802c2fac9d1a5",
+        "finished_pairs": 98
+      },
+      "receipt": "03f3e29416bd845b38e980300a720f5b9d92064fb720a0a417fcf3c71dc2a376",
+      "plan": "c38e883aa502a6435ddc2889f113f68ffc399d519f1773824dc94cf5aaedaed2",
+      "source": "c9e7d131b9979ff06b717f5022adb54f1992b248dfadf05c681beafed438efcb",
+      "result": "3c0c2f8c6d58cfcd36bbe473c634a09fb77a325c44337ba7c5a28a9260c7dfff"
+    },
+    "train": {
+      "cost": {
+        "start_unix": 1795659529.9204426,
+        "end_unix": 1795659848.4969223,
+        "wall_seconds": 318.5764796733856,
+        "status": 0,
+        "worker": "a5ecaf22b06cb1210d350559fe0701dd3d1ec85a8d38c01b81e0fff88e2dcb2d",
+        "finished_pairs": 87
+      },
+      "receipt": "9109e6aae78386190ae5a0dd9c61368a82e478a269b93d497b7ff3218861daa1",
+      "plan": "cceadc10f772d2fbac8930a15d8ca3733d3b809fc9e33edebe373ce6125217e7",
+      "source": "68c1da31414fc22d43786b7cf86aa32bc76af3c3e3d426b519d8621314da3978",
+      "result": "c04fac28192dbf12afcdca5ed2e1ae4850dddff63e4d560b6e72408b9a5a722d"
+    }
+  },
+  "attempts": {
+    "private_record_sha256": "aaadbbacf5d8023154a540ba9c3c94312f354c16adb43cfb1bec6028ccf6bb0c",
+    "record_items": 890
+  },
+  "campaign_costs": {
+    "scope": "Every sealed study worker. Real worker seconds include startup and post-Hall receipt writing. Native costs count paid outcomes and include ordinary setbacks. Checkpoint and fresh campaigns retain separate totals. Cash decreases and increases are summed from before/after observations for each paid decision. A compound decision may contain multiple transactions.",
+    "workers": [],
+    "wall_by_type": {},
+    "total_worker_seconds": 0
+  },
+  "worker_seconds": 997.3244397640228,
+  "parked": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "record": {
+    "seed": 202611161702301,
+    "cartridge": "54:10:39",
+    "ticks": 11702347,
+    "wall_seconds": 6443.298593044281,
+    "proof": "32262f565d01d895fe5d335ae3852ac93ee39d234d4ff175542315710416b458",
+    "cost": "25ca5595ada909ef1d73a8adef0df5f9d4143743febb21a0d0e738da49c0b008",
+    "native": "85a43364f28ed903df7f68767d8ebfb1f2e8ac8b8c6609e3855f296c4f7b00b0",
+    "origin": "82aa15051e695e29c4cbe575e34d6dd911feb94106ce02ba85d5c0ad1c8095bb",
+    "previous": "eb2f7d21b227a382f111282701bc12a0de247b6253da54f499d1c464f0d3aff6",
+    "interventions": {
+      "champion_surf_bank": 2
+    }
+  },
+  "projection": {
+    "private_file_sha256": "4b23dc7c98abf482e98927d90b241f1ad7d8aee9c6e90f6d7cdba6c0d9ff0aaa",
+    "summarized_fields": [
+      "receipts",
+      "sources",
+      "attempts"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

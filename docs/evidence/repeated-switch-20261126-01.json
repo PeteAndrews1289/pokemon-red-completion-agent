@@ -1,0 +1,64 @@
+{
+  "study": "repeated-switch-20261126-01",
+  "generated_at": "2026-12-01T00:58:27.726605+00:00",
+  "fresh_benchmark": {
+    "seed": 202611161702301,
+    "cartridge": "45:26:08",
+    "ticks": 9814098,
+    "wall_seconds": 7448.859869718552,
+    "proof": "048db201642d6bc699e9a0fb4868d505fe991db456d33f2a357326cda0652c96",
+    "cost": "797a661000a9ccb51eb46f310b4c3d58728ea37abb45e5d4c1c0eccc14f1db20",
+    "native": "224890f96d32971a08d701f23f4feb2509338f7294ed92f7fd24a43018e2bd86",
+    "origin": "82aa15051e695e29c4cbe575e34d6dd911feb94106ce02ba85d5c0ad1c8095bb",
+    "previous": "99451cb400f8b289e5dcd4dbf02e3432a734e23106bec23fd794f1d1b34f5e87",
+    "recipe": "658e54b420b5367e0da2d08b4e56c2794c41b5c304180a7fb3df34aa86356661",
+    "field": "e82656fd7c0aa078097c08d7e5ccf7086eda17692f8876f49e80349edf45144e",
+    "field_sha256": "7b7ec73febb2cb5b43b9bc01416419ae7f41bb540c779a83d2728d472f3dd9ea",
+    "confirmation": "c305e9b0cff47e8af90537780e452002e194639b7cf66ba9bca3ffb8abaf7426",
+    "confirmation_cartridge": "45:26:08",
+    "confirmation_ticks": 9814098,
+    "confirmation_wall": 7445.185513019562,
+    "identical_trajectory": true,
+    "historical_reference": "99451cb400f8b289e5dcd4dbf02e3432a734e23106bec23fd794f1d1b34f5e87",
+    "breeding_parent": "97edb078bea46edc6a00f0a6e814c5aab65db554278a83ddfd5f892ea672d916",
+    "display": "New fresh primary record 45:26:08. The independent power-on finished at 45:26:08."
+  },
+  "parked_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "active": {
+    "private_record_sha256": "d260bd08327a41cbdb60c6f41af5820f66dea53b4cf318a6f360cf0f0b419fda",
+    "record_items": 271
+  },
+  "review_hourly": {
+    "private_record_sha256": "db51f9e3db24106554140a69bfd192b7a894b5e59c935b0a7b06131d11ce0f7f",
+    "record_items": 12
+  },
+  "pace_pair_progress": null,
+  "adjudications": {
+    "private_record_sha256": "28baeb411b3f3bd215852776bc09e52fced4d1b3aa3349a94b90b20593fa9f4c",
+    "record_items": 486
+  },
+  "costs": {
+    "private_record_sha256": "895aae44d7f2cd677066fe1b1b5a47c154cb4466e2f371d7c5d6a11c36e1a7ca",
+    "record_items": 11
+  },
+  "campaign_costs": {
+    "private_record_sha256": "f898a84069e82ea9e0c55c1a444c2d0e372586f9357c2b9df741198d2d089be5",
+    "record_items": 4
+  },
+  "technical_note": "Raw private cartridges, game inputs and complete journals remain in the local study archive. An in-progress worker has paid time since launch. Sealed costs are reported separately for checkpoint, practice and clean power-on workers.",
+  "session": "repeated-switch-20261126-01",
+  "partition": "development",
+  "status": "closed_battle_comparison_and_fresh_speed_record",
+  "scope": "The repeated-switch and Full Restore study earned the historical 50:16:25 Hall. The current independently repeated primary-seed record is 45:26:08. Each later experiment has its own adjudication.",
+  "projection": {
+    "private_file_sha256": "4d931571d3dca9c0f32454abfe1f2df47c4aee38241dbf9bbfd94b7342d2c602",
+    "summarized_fields": [
+      "active",
+      "review_hourly",
+      "adjudications",
+      "costs",
+      "campaign_costs"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

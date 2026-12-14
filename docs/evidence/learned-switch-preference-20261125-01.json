@@ -1,0 +1,53 @@
+{
+  "session": "learned-switch-preference-20261125-01",
+  "study": {
+    "private_record_sha256": "2134515bdfcc0c0c76c69c036de5dbd3af9603f069aa1f03062cf16fc56ceaee",
+    "record_items": 17
+  },
+  "weights_fitted": 2,
+  "registrations_added": 0,
+  "seed_record": {
+    "seed": 202611161702301,
+    "cartridge": "54:10:39",
+    "ticks": 11702347,
+    "wall_seconds": 6443.298593044281,
+    "proof": "32262f565d01d895fe5d335ae3852ac93ee39d234d4ff175542315710416b458",
+    "cost": "25ca5595ada909ef1d73a8adef0df5f9d4143743febb21a0d0e738da49c0b008",
+    "native": "85a43364f28ed903df7f68767d8ebfb1f2e8ac8b8c6609e3855f296c4f7b00b0",
+    "origin": "82aa15051e695e29c4cbe575e34d6dd911feb94106ce02ba85d5c0ad1c8095bb",
+    "previous": "eb2f7d21b227a382f111282701bc12a0de247b6253da54f499d1c464f0d3aff6",
+    "interventions": {
+      "champion_surf_bank": 2
+    }
+  },
+  "blocks": {
+    "private_record_sha256": "685fb102e2658ced15c5d6cc9ce3cd72ae170624ed03acdee62c3278a3a89a72",
+    "record_items": 18
+  },
+  "all_battle_attempts": {
+    "private_record_sha256": "81256baf96c139c104226530aa1523d8901c1918be303de6bd49a64b9b583521",
+    "record_items": 995
+  },
+  "campaign_cost": {
+    "scope": "Every sealed study worker. Real worker seconds include startup and post-Hall receipt writing. Native costs count paid outcomes and include ordinary setbacks. Checkpoint and fresh campaigns retain separate totals. Cash decreases and increases are summed from before/after observations for each paid decision. A compound decision may contain multiple transactions.",
+    "workers": [],
+    "wall_by_type": {},
+    "total_worker_seconds": 0
+  },
+  "worker_seconds": 1182.4254529476166,
+  "parked": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "sources": {
+    "private_record_sha256": "9996e0856e46f724e771f0e6eff7620818ac106057ffef4b6e4528e34fc718d6",
+    "record_items": 11
+  },
+  "projection": {
+    "private_file_sha256": "4b2bf8aa8f47cf1bf80c4604b3a605676e29fe2dca677f3172e8522765e706b2",
+    "summarized_fields": [
+      "study",
+      "blocks",
+      "all_battle_attempts",
+      "sources"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

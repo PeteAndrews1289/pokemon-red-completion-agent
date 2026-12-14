@@ -1,0 +1,803 @@
+{
+  "study": "lorelei-slowbro-20261124-01",
+  "seed": 202611161702301,
+  "timing": "Native game clock at each first earned milestone, 60 ticks per second. Wall includes host acceleration. Compare full wall only on power-on campaigns.",
+  "unrestricted_record": {
+    "game": "55:36:58",
+    "wall": "1:57:23",
+    "real_seconds": 7043.44916510582,
+    "registrations": 18,
+    "fits": 0,
+    "continuations": 0
+  },
+  "matched_giovanni_parent": {
+    "cartridge": "63:00:37",
+    "wall_to_hall": 7285.464328527451,
+    "registrations": 18,
+    "state_loads": 0,
+    "fits": 0,
+    "terminal": "c3931b8dd7a844ac0468bb25d86860f8e1304c877532c7cb19826ecab280bd59",
+    "recipe": "fd6e8d001ace43cd13dafb056a77a01d87039f2961e039171fd35f2c2df3a7ed"
+  },
+  "laboratory_development_only": true,
+  "surf": {
+    "giovanni": {
+      "verified_choice": "ee7bb1c5cb7cf61edd7b09fc026a7b76d00086e6a957c935fbe56b26548be9c8",
+      "state_at_choice": "3950b26f4c5e4500d67c1991bfc6f62ddec3e3d0fbf7ec489f8e327ffc55283e",
+      "matched_original_scores": true,
+      "decision": 20,
+      "opponent_hp_after": [
+        175,
+        129
+      ],
+      "party_hp_after": [
+        [
+          98,
+          0,
+          40,
+          81,
+          73,
+          41
+        ],
+        [
+          98,
+          42,
+          40,
+          81,
+          73,
+          41
+        ]
+      ],
+      "first_lorelei": {
+        "switch": {
+          "ticks": 10559059,
+          "clock": "48:53:04",
+          "outcome": "129cf6b39cf49086e1e0fbcb05404d742f1f4c5b69cdc99df5464cd5416a396d"
+        },
+        "surf": {
+          "ticks": 10355914,
+          "clock": "47:56:38",
+          "outcome": "b69e67a0f67cd104e59f2de36e88424bf94cf4d81eb900dbd99ca4b2210e1360"
+        },
+        "gain_ticks": 203145,
+        "losses": [
+          10,
+          11
+        ],
+        "paid_training": [
+          {
+            "training_fights": 60
+          },
+          {
+            "training_fights": 35
+          }
+        ],
+        "turns": [
+          {
+            "decisions": 1289,
+            "slowbro_decisions": 1035,
+            "slowbro_attacks": 726,
+            "slowbro_switches": 270
+          },
+          {
+            "decisions": 1289,
+            "slowbro_decisions": 999,
+            "slowbro_attacks": 759,
+            "slowbro_switches": 196
+          }
+        ]
+      },
+      "normal_splits": {
+        "defeat_lorelei": {
+          "ticks": 10559059,
+          "clock": "48:53:04",
+          "outcome": "129cf6b39cf49086e1e0fbcb05404d742f1f4c5b69cdc99df5464cd5416a396d"
+        },
+        "defeat_bruno": {
+          "ticks": 10610216,
+          "clock": "49:07:16",
+          "outcome": "882bcd06f7fd6b34d20a8209ef333092cd892faf442fc0755e7862b5d84a660e"
+        },
+        "defeat_agatha": {
+          "ticks": 10841563,
+          "clock": "50:11:32",
+          "outcome": "8a7e102d7b549b9492c7a2816c00cdbbe8a9f6931bfa5e29ef574cc9b481629e"
+        },
+        "defeat_lance": {
+          "ticks": 12831162,
+          "clock": "59:24:12",
+          "outcome": "561b6e6d59a296e2be147e926bf954d15504d9c9f022bfb38533b942df3ca276"
+        },
+        "defeat_champion": {
+          "ticks": 13610260,
+          "clock": "63:00:37",
+          "outcome": "545bd23f52b3ffc51465cbd6704b0d2d96bf10698e3f943d7b02642236f75ac7"
+        },
+        "enter_hall_of_fame": {
+          "ticks": 13610260,
+          "clock": "63:00:37",
+          "outcome": "545bd23f52b3ffc51465cbd6704b0d2d96bf10698e3f943d7b02642236f75ac7"
+        }
+      },
+      "trial_splits": {
+        "defeat_lorelei": {
+          "ticks": 10355914,
+          "clock": "47:56:38",
+          "outcome": "b69e67a0f67cd104e59f2de36e88424bf94cf4d81eb900dbd99ca4b2210e1360"
+        },
+        "defeat_bruno": {
+          "ticks": 10386994,
+          "clock": "48:05:16",
+          "outcome": "ae00b0dbc058e79108909b59703bc4d8e928adb328c516a648b2235c765fadc7"
+        },
+        "defeat_agatha": {
+          "ticks": 10734957,
+          "clock": "49:41:55",
+          "outcome": "3351fd52c44e890a479b5aa7840dd68eb336c325a6129abb68d7b249bd54accd"
+        },
+        "defeat_lance": {
+          "ticks": 12466364,
+          "clock": "57:42:52",
+          "outcome": "5c085591cc0c11b502e1d192731ae03f54eaeb7b29f24e73ac6ee36bae2a8eda"
+        },
+        "enter_hall_of_fame": {
+          "ticks": 14020225,
+          "clock": "64:54:30",
+          "outcome": "929491d1284d852aac9fa784d8136f49e993544e86e605c1a843f15bd5248197"
+        },
+        "defeat_champion": {
+          "ticks": 14020225,
+          "clock": "64:54:30",
+          "outcome": "929491d1284d852aac9fa784d8136f49e993544e86e605c1a843f15bd5248197"
+        }
+      },
+      "normal_losses_by_opponent": {
+        "defeat_lorelei": 12,
+        "defeat_agatha": 5,
+        "defeat_lance": 4,
+        "defeat_champion": 3
+      },
+      "trial_losses_by_opponent": {
+        "defeat_lorelei": 11,
+        "defeat_agatha": 3,
+        "defeat_lance": 7,
+        "defeat_champion": 1,
+        "defeat_bruno": 1
+      },
+      "trial_fits": 0,
+      "trial_loads": 1,
+      "trial_regs": 18,
+      "qualifies": false,
+      "hall_gain_ticks": -409965,
+      "decision_receipt": "8b6b05dc923fb036e57451f57df30fe19e9577afcbd7d1f2dca3321bee8de48a"
+    },
+    "record": {
+      "verified_choice": "a336fe813d21fce90a5970cd345af05a6d575676fca256d325b3665db5eaf236",
+      "state_at_choice": "64959015fef62a23e1decad1664a55664b95a9aa4bfeabfe4e6ba02800dbc16e",
+      "matched_original_scores": true,
+      "decision": 18,
+      "opponent_hp_after": [
+        175,
+        131
+      ],
+      "party_hp_after": [
+        [
+          89,
+          64,
+          40,
+          36,
+          69,
+          70
+        ],
+        [
+          89,
+          64,
+          40,
+          36,
+          69,
+          70
+        ]
+      ],
+      "first_lorelei": {
+        "switch": {
+          "ticks": 8991418,
+          "clock": "41:37:36",
+          "outcome": "77e4d7fb2d3402eb17c1fe9c00e440d8dd537cf62354279ff43436bf72d33f93"
+        },
+        "surf": {
+          "ticks": 8635051,
+          "clock": "39:58:37",
+          "outcome": "2f3db6eb63bdc6cf2ddaea3c55b34071c2a66bebe8aabf3db60fcd00978ba7b0"
+        },
+        "gain_ticks": 356367,
+        "losses": [
+          4,
+          3
+        ],
+        "paid_training": [
+          {},
+          {}
+        ],
+        "turns": [
+          {
+            "decisions": 706,
+            "slowbro_decisions": 577,
+            "slowbro_attacks": 317,
+            "slowbro_switches": 244
+          },
+          {
+            "decisions": 477,
+            "slowbro_decisions": 386,
+            "slowbro_attacks": 211,
+            "slowbro_switches": 163
+          }
+        ]
+      },
+      "normal_splits": {
+        "defeat_lorelei": {
+          "ticks": 8991418,
+          "clock": "41:37:36",
+          "outcome": "77e4d7fb2d3402eb17c1fe9c00e440d8dd537cf62354279ff43436bf72d33f93"
+        },
+        "defeat_bruno": {
+          "ticks": 9019331,
+          "clock": "41:45:22",
+          "outcome": "d48b74379929bc2231dd41e038f280ce593e68483aa45d6617ab0a54b3a7390d"
+        },
+        "defeat_agatha": {
+          "ticks": 9309568,
+          "clock": "43:05:59",
+          "outcome": "46e2ed872aaa6e33d9e6c1cd0aee1ab0752a9e9a4b7d57b29694d7ff8dcccba8"
+        },
+        "defeat_lance": {
+          "ticks": 10419224,
+          "clock": "48:14:13",
+          "outcome": "e2daf453a527d655b8699f1d9f2dcd8a07a5ac1c85adcc57fa70f100b0e5b87f"
+        },
+        "defeat_champion": {
+          "ticks": 12013112,
+          "clock": "55:36:58",
+          "outcome": "29179e09b799af709be9d9b623600ab657107c137e0537e2afb6e3405209e21f"
+        },
+        "enter_hall_of_fame": {
+          "ticks": 12013112,
+          "clock": "55:36:58",
+          "outcome": "29179e09b799af709be9d9b623600ab657107c137e0537e2afb6e3405209e21f"
+        }
+      },
+      "trial_splits": {
+        "defeat_agatha": {
+          "ticks": 10127973,
+          "clock": "46:53:19",
+          "outcome": "d5719b3ec51fbf67d6e630e6e849af304668fe673fc309aa892c02d79b377c0d"
+        },
+        "defeat_lance": {
+          "ticks": 12249255,
+          "clock": "56:42:34",
+          "outcome": "c65d5f00d190bd60b440e2d76166a4d78ddcd67bebc24378e03bc221be8d7f75"
+        },
+        "enter_hall_of_fame": {
+          "ticks": 13110314,
+          "clock": "60:41:45",
+          "outcome": "72af435a6be46700fa9c2f953a19fb3e6690bc16423ddc9d3e530533795f491c"
+        },
+        "defeat_champion": {
+          "ticks": 13110314,
+          "clock": "60:41:45",
+          "outcome": "72af435a6be46700fa9c2f953a19fb3e6690bc16423ddc9d3e530533795f491c"
+        },
+        "defeat_lorelei": {
+          "ticks": 8635051,
+          "clock": "39:58:37",
+          "outcome": "2f3db6eb63bdc6cf2ddaea3c55b34071c2a66bebe8aabf3db60fcd00978ba7b0"
+        },
+        "defeat_bruno": {
+          "ticks": 8678268,
+          "clock": "40:10:37",
+          "outcome": "e590e6003f8091b7f082496417a2b66a06edac9d31e2769f73a93a59400b334b"
+        }
+      },
+      "normal_losses_by_opponent": {
+        "defeat_lorelei": 5,
+        "defeat_agatha": 2,
+        "defeat_lance": 6,
+        "defeat_champion": 3
+      },
+      "trial_losses_by_opponent": {
+        "defeat_lorelei": 6,
+        "defeat_agatha": 4,
+        "defeat_lance": 5,
+        "defeat_champion": 2
+      },
+      "trial_fits": 0,
+      "trial_loads": 2,
+      "trial_regs": 18,
+      "qualifies": false,
+      "hall_gain_ticks": -1097202,
+      "decision_receipt": "ba100fc227ae218c3d0b51d7616439eb4085e52afe4dfff04be4334bdf68108e"
+    }
+  },
+  "agatha_recovery": {
+    "state": "127e35b5395b55a25e96fc26b8d96f16fcb21e06cb361998334006778b65cf27",
+    "ended": "90afa642b588dc42b6ee21e879c6edfcf5c34630a38f756107eac45f5a47ceff",
+    "outcome": "403529480da5cef51715941b31e5e41728e8344357f46b2609d4f6f399dc2164",
+    "old_admission": "76efa28e4c86f0b232d1df13d3ddc5c1b581d23a2a0420fc99bee8246ba4f35e",
+    "old_cost": "a8ba68f74fe5d0c2c6d7aa70200261c934352a94d2a7b03009bdf78af720ac4c",
+    "native_loss": true,
+    "cash": [
+      11579,
+      5789
+    ],
+    "hp": [
+      [
+        51,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        184,
+        69,
+        40,
+        36,
+        69,
+        78
+      ]
+    ],
+    "ticks": 7413,
+    "battle_decisions": 2,
+    "teacher_queries": 0,
+    "memory_write_actions": 0
+  },
+  "bruno_last_dig": {
+    "scope": "Descriptive low-HP finishes selected after inspecting the exposed Bruno failure. Alternative damage and Hall time require matched gameplay.",
+    "policy": "f18a8ea5f68069c403c19013509c7b6261393dc8d5d3174ed682bdc9073ce2af",
+    "cases": {
+      "record-control": {
+        "battles": 12,
+        "observations": []
+      },
+      "giovanni-control": {
+        "battles": 13,
+        "observations": [
+          {
+            "battle": "b70d2a3756abf9f6e5f5e02d3aa09f61614c2629c0a224890894297dd30b0759",
+            "turn": 5,
+            "opponent_hp": 2,
+            "dig_pp": 6,
+            "strength_pp": 15,
+            "opponent": "pokemon.red.gb.us.rev0:species:034",
+            "candidate_move_slots": [
+              2,
+              3
+            ],
+            "strength_offered": false,
+            "faint": true,
+            "start_ticks": 10579430
+          }
+        ]
+      },
+      "record-surf-prefix": {
+        "battles": 2,
+        "observations": [
+          {
+            "battle": "3f1ddd589a87e00881febad1571b353fd651ae15ff4733500f38de1340295a0f",
+            "turn": 6,
+            "opponent_hp": 7,
+            "dig_pp": 6,
+            "strength_pp": 15,
+            "opponent": "pokemon.red.gb.us.rev0:species:044",
+            "candidate_move_slots": [
+              2,
+              3
+            ],
+            "strength_offered": false,
+            "faint": true,
+            "start_ticks": 9351030
+          },
+          {
+            "battle": "3f1ddd589a87e00881febad1571b353fd651ae15ff4733500f38de1340295a0f",
+            "turn": 10,
+            "opponent_hp": 5,
+            "dig_pp": 3,
+            "strength_pp": 15,
+            "opponent": "pokemon.red.gb.us.rev0:species:043",
+            "candidate_move_slots": [
+              2,
+              3
+            ],
+            "strength_offered": false,
+            "faint": true,
+            "start_ticks": 9351030
+          }
+        ]
+      }
+    }
+  },
+  "league_party_usage": {
+    "scope": "Every recorded paid League attack decision, including repeated fights. Knockouts count on-turn observed opposing faints when present. An attack share describes this run, without proving the fastest possible team.",
+    "cases": {
+      "unrestricted-record": {
+        "pieces": 70,
+        "total_attacks": 1430,
+        "blastoise_attacks": 487,
+        "other_attacks": 943,
+        "attacks": {
+          "028": 487,
+          "005": 65,
+          "165": 61,
+          "186": 468,
+          "045": 330,
+          "038": 19
+        },
+        "knockouts_on_attack_decisions": {
+          "028": 185,
+          "005": 0,
+          "165": 0,
+          "186": 9,
+          "045": 9,
+          "038": 1
+        },
+        "unscored_attack_decisions": {
+          "028": 39
+        },
+        "move_uses": {
+          "028/091": 155,
+          "028/057": 236,
+          "005/019": 64,
+          "165/085": 61,
+          "186/072": 165,
+          "045/044": 311,
+          "186/078": 22,
+          "186/015": 281,
+          "028/039": 10,
+          "045/040": 11,
+          "038/060": 19,
+          "045/035": 3,
+          "028/070": 86,
+          "005/045": 1,
+          "045/043": 5
+        },
+        "voluntary_switches_by_outgoing_species": {
+          "028": 48,
+          "005": 9,
+          "186": 333,
+          "045": 301,
+          "165": 26,
+          "038": 11
+        }
+      },
+      "matched-parent": {
+        "pieces": 85,
+        "total_attacks": 2395,
+        "blastoise_attacks": 683,
+        "other_attacks": 1712,
+        "attacks": {
+          "028": 683,
+          "186": 1118,
+          "165": 110,
+          "108": 143,
+          "038": 42,
+          "005": 120,
+          "045": 179
+        },
+        "knockouts_on_attack_decisions": {
+          "028": 212,
+          "186": 7,
+          "165": 0,
+          "108": 6,
+          "038": 2,
+          "005": 0,
+          "045": 3
+        },
+        "unscored_attack_decisions": {
+          "028": 38,
+          "045": 1
+        },
+        "move_uses": {
+          "028/091": 190,
+          "028/057": 341,
+          "186/079": 327,
+          "186/015": 677,
+          "165/085": 107,
+          "108/072": 72,
+          "108/040": 71,
+          "038/060": 42,
+          "005/019": 115,
+          "005/064": 5,
+          "186/078": 114,
+          "028/039": 47,
+          "028/070": 105,
+          "045/072": 108,
+          "045/040": 59,
+          "045/043": 2,
+          "045/035": 10,
+          "165/098": 3
+        },
+        "voluntary_switches_by_outgoing_species": {
+          "028": 98,
+          "186": 146,
+          "165": 29,
+          "108": 129,
+          "038": 12,
+          "045": 97
+        }
+      },
+      "sabrina": {
+        "pieces": 96,
+        "total_attacks": 2639,
+        "blastoise_attacks": 656,
+        "other_attacks": 1983,
+        "attacks": {
+          "028": 656,
+          "005": 116,
+          "186": 1106,
+          "165": 83,
+          "108": 99,
+          "038": 73,
+          "045": 506
+        },
+        "knockouts_on_attack_decisions": {
+          "028": 232,
+          "005": 0,
+          "186": 4,
+          "165": 0,
+          "108": 4,
+          "038": 3,
+          "045": 9
+        },
+        "unscored_attack_decisions": {
+          "028": 41,
+          "038": 2,
+          "186": 2,
+          "045": 3
+        },
+        "move_uses": {
+          "028/091": 198,
+          "028/057": 329,
+          "028/039": 35,
+          "005/019": 112,
+          "186/079": 281,
+          "186/015": 638,
+          "165/085": 69,
+          "108/072": 37,
+          "108/040": 62,
+          "038/060": 73,
+          "186/078": 167,
+          "028/070": 94,
+          "186/077": 20,
+          "045/072": 139,
+          "045/040": 303,
+          "045/043": 1,
+          "005/045": 4,
+          "165/039": 9,
+          "045/035": 63,
+          "165/098": 5
+        },
+        "voluntary_switches_by_outgoing_species": {
+          "186": 299,
+          "108": 88,
+          "028": 98,
+          "038": 28,
+          "045": 317,
+          "165": 25
+        }
+      }
+    }
+  },
+  "available_record_league_training": {
+    "source": "3e6aa626846aa5ec306e829c6ca5b74538f8553714ef7a842159787a771955c7",
+    "original_choice": 1,
+    "original_kind": "advance_story",
+    "clock": "36:29:30",
+    "state": "222ccc20efbd7af66ed34ee60d9f347e4fdc56675dd74e2b8cabfb8bb05139a2",
+    "options": [
+      {
+        "index": 2,
+        "binding_ref": "pokemon.red:member-preparation:72a20d3d42e47b8e68f526dfd821406a4d89087b9aeb6646e7e18f1e08098f41",
+        "quote": {
+          "availability": "available",
+          "level_workload": {
+            "current_level": 51,
+            "remaining_xp": 21411,
+            "schema": "pokemon.core.option-level-workload.v1",
+            "target_level": 54
+          },
+          "preparation": {
+            "current_level": 51,
+            "evolution_level": null,
+            "existing_combat_intent": true,
+            "hp_fraction": 1.0,
+            "pp_fraction": 1.0,
+            "remaining_xp": 21411,
+            "schema": "pokemon.core.option-preparation.v1",
+            "target_level": 54,
+            "undecided_intent": false
+          },
+          "readiness": {
+            "names": [
+              "recent.won",
+              "recent.lost",
+              "recent.unresolved",
+              "recent.opposition_coverage",
+              "recent.defeated_fraction",
+              "recent.engaged_level_gap",
+              "recent.fainted_fraction",
+              "recent.hp_fraction",
+              "recent.pp_spent_fraction",
+              "recent.exhausted_move_fraction",
+              "recent.voluntary_switch_fraction",
+              "recent.suppressed_attack_fraction",
+              "recent.last_opponent_hp_known",
+              "recent.last_opponent_hp_fraction",
+              "current.median_combat_level_gap",
+              "current.lowest_combat_level_gap",
+              "current.combat_level_spread",
+              "current.hp_fraction",
+              "current.fainted_fraction",
+              "current.status_fraction",
+              "current.pp_known",
+              "current.pp_fraction",
+              "budget.attempts",
+              "budget.actions",
+              "budget.frames",
+              "budget.seconds",
+              "budget.heals"
+            ],
+            "schema": "pokemon.core.player-readiness.v1",
+            "values": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.23,
+              0.6666666666666666,
+              0.15192743764172337,
+              0.06495726495726496,
+              0.0,
+              0.09090909090909091,
+              0.05,
+              0.0,
+              0.0,
+              -0.04,
+              -0.04,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.5,
+              0.9957333333333334,
+              0.995968,
+              0.9863731623867837,
+              1.0
+            ]
+          },
+          "unavailable_reason": null
+        }
+      },
+      {
+        "index": 13,
+        "binding_ref": "pokemon.red:member-preparation:133316291ae639b568fa155fa9bcd96bceeb19597c43e5fe597ae256baeeba55",
+        "quote": {
+          "availability": "available",
+          "level_workload": {
+            "current_level": 51,
+            "remaining_xp": 4164,
+            "schema": "pokemon.core.option-level-workload.v1",
+            "target_level": 52
+          },
+          "preparation": {
+            "current_level": 51,
+            "evolution_level": null,
+            "existing_combat_intent": true,
+            "hp_fraction": 1.0,
+            "pp_fraction": 1.0,
+            "remaining_xp": 4164,
+            "schema": "pokemon.core.option-preparation.v1",
+            "target_level": 52,
+            "undecided_intent": false
+          },
+          "readiness": {
+            "names": [
+              "recent.won",
+              "recent.lost",
+              "recent.unresolved",
+              "recent.opposition_coverage",
+              "recent.defeated_fraction",
+              "recent.engaged_level_gap",
+              "recent.fainted_fraction",
+              "recent.hp_fraction",
+              "recent.pp_spent_fraction",
+              "recent.exhausted_move_fraction",
+              "recent.voluntary_switch_fraction",
+              "recent.suppressed_attack_fraction",
+              "recent.last_opponent_hp_known",
+              "recent.last_opponent_hp_fraction",
+              "current.median_combat_level_gap",
+              "current.lowest_combat_level_gap",
+              "current.combat_level_spread",
+              "current.hp_fraction",
+              "current.fainted_fraction",
+              "current.status_fraction",
+              "current.pp_known",
+              "current.pp_fraction",
+              "budget.attempts",
+              "budget.actions",
+              "budget.frames",
+              "budget.seconds",
+              "budget.heals"
+            ],
+            "schema": "pokemon.core.player-readiness.v1",
+            "values": [
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.23,
+              0.6666666666666666,
+              0.15192743764172337,
+              0.06495726495726496,
+              0.0,
+              0.09090909090909091,
+              0.05,
+              0.0,
+              0.0,
+              -0.04,
+              -0.04,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.5,
+              0.9957333333333334,
+              0.995968,
+              0.9863731623867837,
+              1.0
+            ]
+          },
+          "unavailable_reason": null
+        }
+      }
+    ]
+  },
+  "sabrina": {
+    "private_record_sha256": "82ad5c25fd9a72999607a88722b8025ce38406452ca360c88738bdd687569f1b",
+    "record_items": 23
+  },
+  "transfer": {
+    "private_record_sha256": "1b2849194fc11e3cae361d45878f4cde2607604b6561e6b1cf380974fae18a6c",
+    "record_items": 27
+  },
+  "verification": {
+    "ROM-FREE-CHECKS.json": "e8736d542b67c7ba2b0a45ec8ddbfda689de70f50c227c881106b83d68735a66",
+    "TRAPPED-ROM-FREE.json": "f775fb0aaac5be1dd6a67b686c76716aa495738f925b1cb3f148c990463f73e8",
+    "record-paid-rematch/ADMISSION-FIXTURES.json": "91e7a9b5d8596a236cffef94bdfe2adb94c358cdb6041b6345b8837812064d9c",
+    "FIELD-CARRIER-TESTS.json": "d1131d78d3b15691e3634213d643ee2a80012cef50158e9ab1eda2214735475f",
+    "SAFARI-TESTS.json": "0bb6565310ae2837ad565992b63c3c55239488fd0b94bdb1c699748732f0d2fb",
+    "SAFARI-CHECKOUT.json": "974dac65c5d92d7f4e0b5436c8588f55273a7a8cd503bf83d656b1880cf5aea6"
+  },
+  "untouched_solo_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "worker_costs": {
+    "private_record_sha256": "e312cd513491d76e7b6888b6513814b46faa80fc5822840168f7cef6a58623ef",
+    "record_items": 12
+  },
+  "charged_worker_wall_seconds": 11128.945927619934,
+  "ledger": "f94bc6b9bf5ee36f5512823cd977218b8eae1786e93a7f511099ff0a5f04f960",
+  "projection": {
+    "private_file_sha256": "209c70c69f38dce0abccc41e6d0ce2d24dafbda5a23eac73232fa21e7bcf6757",
+    "summarized_fields": [
+      "sabrina",
+      "transfer",
+      "worker_costs"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

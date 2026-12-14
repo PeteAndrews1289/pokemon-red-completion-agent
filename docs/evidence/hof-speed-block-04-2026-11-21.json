@@ -1,0 +1,20 @@
+{
+  "study": "hof-speed-comparisons-20261120-04",
+  "scope": "Timed Hall of Fame copies",
+  "conclusions": "Finished the predeclared timed comparisons and verified the next Hall of Fame test recipe. All observations retain their original starting saves, cartridge splits and real worker costs.",
+  "measurements": [
+    {
+      "case": "gym-2153-model-from-entry-verified",
+      "endpoint": "cross_victory_road",
+      "cartridge": "5:25:12",
+      "guarded_minutes": 63.9,
+      "losses": {
+        "cross_victory_road": 8
+      }
+    }
+  ],
+  "campaigns_started": 0,
+  "weights_fitted": false,
+  "roadmap_delta_percentage_points": 0,
+  "tested_recipe": "0c2726897e0e777d05f6a02b7f1aecedae008e666c791c6102f3422ad18b8949"
+}

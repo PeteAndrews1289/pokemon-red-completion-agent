@@ -1,0 +1,146 @@
+{
+  "session": "six-member-gym-20261125-01",
+  "receipts": {
+    "private_record_sha256": "038d22105b7a6776a532d0838d546696c2863b78e7884174296ef0f437a8c64c",
+    "record_items": 31
+  },
+  "parameter_fits": 1,
+  "sources": {
+    "private_record_sha256": "3c74e6b7e907c5930d0fc8c57bc3397605a698014dfb8a4d99e93a910435ce5c",
+    "record_items": 36
+  },
+  "blocks": {
+    "campaign-openings": {
+      "cost": {
+        "start_unix": 1795663223.6023147,
+        "end_unix": 1795663454.0172372,
+        "wall_seconds": 230.41492247581482,
+        "status": 0,
+        "worker": "388cc8b9324857e5b963cc02b1c4a157fb8f8a612a0c46f4ddf1ad091a6d4909",
+        "finished_pairs": 34
+      },
+      "receipt": "a8accde0c7995f87ec175e0c723aa5d2fd8a639af8c0e896341fb4e7c60eb76c",
+      "plan": "b4f5a30e18e00e672307ce8b585e28ffbf83023daff22ec3edda258ef0ccd668",
+      "source": "351d0da90b79f41a3ba0cbadc81e5dd423098dc8856c1f28d3b04d4352666be4",
+      "result": "a7b6f1418959324ccd1e48cfda788c01fab277722a6bc053c84593f558677a4f"
+    },
+    "gym-three-choices": {
+      "cost": {
+        "start_unix": 1795663454.0179474,
+        "end_unix": 1795663456.9848464,
+        "wall_seconds": 2.9668989181518555,
+        "status": 0,
+        "worker": "6a6d1dc7ac9abdea782a6bfb7a4e8baac1764319a3c03141f4573d7b107730bd",
+        "finished_pairs": 1
+      },
+      "receipt": "524b2a401987af86849955e23b6951a7913957bd6fafa1774c9745c4f87acf40",
+      "plan": "1b43ba0eba664a45dace55a9289df5e59d8f36dba32c3d5f7285ddfda7afc558",
+      "source": "2ec8742e6fd33f0572f879b49f222248b5826b579a67b9ad8361c1e488c52fec",
+      "result": "5ab5613c275485522c5ac13710f36f551f7a4956c596a692d173635604ff7c03"
+    },
+    "reserved": {
+      "cost": {
+        "start_unix": 1795663066.7039657,
+        "end_unix": 1795663223.2754557,
+        "wall_seconds": 156.57149004936218,
+        "status": 0,
+        "worker": "5e249127d9a452c7008ba01bb4121622aae5d778701cf61c09d87951e6e91b44",
+        "finished_pairs": 42
+      },
+      "receipt": "d5ec927df76fd8149cb40766053203cab6172d9a3726d52e14cc5d30a46ddd11",
+      "plan": "e132b0a7b57f2dcd5bf427a589e0c65d3e6c542feb312ce74863d003c89a9c58",
+      "source": "aabdee3f6fd7de3100d827803a2f2a8ab588dcf7728dcb26852f29209a130910",
+      "result": "4bdcd428115c2699fe70b68cb2a5449c6f1904821748960d2a79b584e3293301"
+    },
+    "scope-campaign-openings": {
+      "cost": {
+        "start_unix": 1795663493.4046073,
+        "end_unix": 1795663608.8527095,
+        "wall_seconds": 115.44810223579407,
+        "status": 0,
+        "worker": "c9372ce65497f32f990f8a7bbfc9e23906abeb5bd5df745e4b2b8e02362a45d4",
+        "finished_pairs": 34
+      },
+      "receipt": "c67a1736952cfc096b09d8a562ce4f63baa26311fb0ddf40c31d07f954e68bda",
+      "plan": "2dd869b6b9ca35ccf12b0d6024c398f5a2cc68e816c112b4556ba7b89c506128",
+      "source": "8893c481ec99676e85a6e49c99245228550078768536b2347ae0865193e3caaa",
+      "result": "da61ecd37d02f6d44daefb2516ea1b99e9ab49a0b601fe41e43df82035e33f00"
+    },
+    "scope-reserved": {
+      "cost": {
+        "start_unix": 1795663456.9854105,
+        "end_unix": 1795663493.074629,
+        "wall_seconds": 36.089218616485596,
+        "status": 0,
+        "worker": "b48be06ba856d0e5a49275f133d4581aedfe1e0039bc88d41dcfe7dc843cbf9f",
+        "finished_pairs": 42
+      },
+      "receipt": "38153d9f1402697f699a1935834914b3120fc20aae55bb1fa0e1be5cba9c8c6a",
+      "plan": "06722679b92df85237e3924358aeef663a0c13625a5003ec62eb6f29e74b5d7f",
+      "source": "302ab966802b00f66cf3ec53480f3dda6da62c6580b406094a375ba8d7d40a16",
+      "result": "2929bf424703434c78635faeb1692b28a6a61488fbf52590632d57859ef8973e"
+    },
+    "train": {
+      "cost": {
+        "start_unix": 1795662885.3240337,
+        "end_unix": 1795662889.2083802,
+        "wall_seconds": 3.8843464851379395,
+        "status": 1,
+        "worker": "484f0fd54cdb6520b1a75066df1c11f6bb03616ac54490e7de0408fc3fbb200e",
+        "finished_pairs": 0
+      },
+      "receipt": "f70812cdc013c305f9aac85ee35f6a32f1b6e06820e5a069266f7dd06d4a3e13",
+      "plan": "b37888396e0c5663441aa0aa144b53efd79719674906c096ecdbdc27b851eddf",
+      "source": "4a2b1be10575a0d490873f4a14733d6e73769fb765b8bc07a0a647adb8f63e54",
+      "result": null
+    },
+    "train-retry": {
+      "cost": {
+        "start_unix": 1795662917.7803893,
+        "end_unix": 1795663066.2042453,
+        "wall_seconds": 148.42385601997375,
+        "status": 0,
+        "worker": "3e1cd0d78629cf5f21844f60a7aea0d9367a436d96d1c70ad2e1fbb07587b8cc",
+        "finished_pairs": 52
+      },
+      "receipt": "4946b8849a215398bf5a9444bff504278da7d0409253522549ad0be65ce2e79e",
+      "plan": "177863742c8c1e34ff293f2eaec844de08eb2879908b386f4d92865809b4b5dd",
+      "source": "4a2b1be10575a0d490873f4a14733d6e73769fb765b8bc07a0a647adb8f63e54",
+      "result": "13915b134c8f125c0f3d0f48554cd02aa8587912f20deff0683480f91510053d"
+    }
+  },
+  "attempts": {
+    "private_record_sha256": "a4242bf50d61aadd9241f495eeed981f9606fad1b0645b4369f50d01557f3bff",
+    "record_items": 487
+  },
+  "campaign_costs": {
+    "private_record_sha256": "e250fb9b33d4ca340064117375e5aa8bdc32939299dd3e5bcf2f006ff79bc431",
+    "record_items": 4
+  },
+  "worker_seconds": 7145.518136978149,
+  "parked": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "record": {
+    "seed": 202611161702301,
+    "cartridge": "54:10:39",
+    "ticks": 11702347,
+    "wall_seconds": 6443.298593044281,
+    "proof": "32262f565d01d895fe5d335ae3852ac93ee39d234d4ff175542315710416b458",
+    "cost": "25ca5595ada909ef1d73a8adef0df5f9d4143743febb21a0d0e738da49c0b008",
+    "native": "85a43364f28ed903df7f68767d8ebfb1f2e8ac8b8c6609e3855f296c4f7b00b0",
+    "origin": "82aa15051e695e29c4cbe575e34d6dd911feb94106ce02ba85d5c0ad1c8095bb",
+    "previous": "eb2f7d21b227a382f111282701bc12a0de247b6253da54f499d1c464f0d3aff6",
+    "interventions": {
+      "champion_surf_bank": 2
+    }
+  },
+  "projection": {
+    "private_file_sha256": "eb1631bea99dd2b734dba2bcc84f332f4d05f6bf7e70074f3672ea1b2b3fab18",
+    "summarized_fields": [
+      "receipts",
+      "sources",
+      "attempts",
+      "campaign_costs"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

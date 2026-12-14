@@ -1,0 +1,25 @@
+{
+  "schema": "pokemon.red.league-reset-management.v1",
+  "receipts": {
+    "private_record_sha256": "c98675bd3529938ffaa4a1f81e6256318020277d17263baa64565529609709a1",
+    "record_items": 35
+  },
+  "training_blocks": {
+    "private_record_sha256": "126dcca99432445ea45d6323870c5b41ad3222dee757e3be1854f4cbbe672f9a",
+    "record_items": 3
+  },
+  "worker_seconds": 11361.48198723793,
+  "return_window_wall_seconds": {
+    "benchmark": 1250.5385262966156,
+    "candidate": 1028.6644968986511
+  },
+  "parked": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "projection": {
+    "private_file_sha256": "0b4d63376afca38ecd2d35da5780e3181c65654c450d89e8068265c2c5903e39",
+    "summarized_fields": [
+      "receipts",
+      "training_blocks"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

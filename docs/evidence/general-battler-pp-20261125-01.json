@@ -1,0 +1,261 @@
+{
+  "session": "general-battler-pp-20261125-01",
+  "receipts": {
+    "private_record_sha256": "36442c8e469d3efe21e7529f85c1130f505fec98c9eafe01920155e6bddf3293",
+    "record_items": 17
+  },
+  "sources": {
+    "private_record_sha256": "749618967f232e9cd67e31cdedde0fa2c27b090f3969dbc4f499c19fdf47d724",
+    "record_items": 9
+  },
+  "practice_costs": {
+    "development": {
+      "start_unix": 1795650120.942558,
+      "end_unix": 1795650124.3425355,
+      "wall_seconds": 3.399977445602417,
+      "status": 1,
+      "worker": "c88243214314cd84ea31e2e0bf1ce25a042326e10a945d00a8728686b6e194c6",
+      "finished_pairs": 0
+    },
+    "development-native": {
+      "start_unix": 1795650138.7692437,
+      "end_unix": 1795650148.2808335,
+      "wall_seconds": 9.511589765548706,
+      "status": 0,
+      "worker": "76f7f85c86df740078957101a102b07924db61796863264687ee221c6df5f51c",
+      "finished_pairs": 6
+    },
+    "first-switch-only": {
+      "start_unix": 1795652294.572372,
+      "end_unix": 1795652346.5306358,
+      "wall_seconds": 51.958263874053955,
+      "status": 0,
+      "worker": "89b888d875beb3ac13e54f32046e78d80ee2f217d99a677e31b5cac18f8db69b",
+      "finished_pairs": 4
+    },
+    "held-out-native": {
+      "start_unix": 1795650148.2813091,
+      "end_unix": 1795650167.9894094,
+      "wall_seconds": 19.70810031890869,
+      "status": 0,
+      "worker": "4fdc1db1d1b8c2826ca04bcd445b52533da88cdd133fd816709f7c0bec056179",
+      "finished_pairs": 22
+    },
+    "natural-long": {
+      "start_unix": 1795651749.749676,
+      "end_unix": 1795651750.4384,
+      "wall_seconds": 0.6887240409851074,
+      "status": 1,
+      "worker": "d80f065e751d3ababe6845054d4341965211e47e1a0d428fe86ed99d08f04e2c",
+      "finished_pairs": 0
+    },
+    "natural-long-owned": {
+      "start_unix": 1795651851.2633333,
+      "end_unix": 1795651905.5928307,
+      "wall_seconds": 54.32949733734131,
+      "status": 0,
+      "worker": "3728251ebd53b7555b2e0e44f2cb6f677baa9c5ecfc77f0a3e9e1f529aa93f80",
+      "finished_pairs": 4
+    },
+    "natural-switch": {
+      "start_unix": 1795651749.1078153,
+      "end_unix": 1795651749.7492208,
+      "wall_seconds": 0.6414055824279785,
+      "status": 1,
+      "worker": "e003cc5e4973082407c5d99d3b0819cc3a6dcdbe239b17060bda51940c230d39",
+      "finished_pairs": 0
+    },
+    "natural-switch-owned": {
+      "start_unix": 1795651782.2245224,
+      "end_unix": 1795651851.2627158,
+      "wall_seconds": 69.03819346427917,
+      "status": 0,
+      "worker": "e72f32e6ca5ca13da6eaab461efedd94b1d4606414cb350882ab0acbdb52d08b",
+      "finished_pairs": 11
+    },
+    "new-teams": {
+      "start_unix": 1795650227.923576,
+      "end_unix": 1795650238.7055345,
+      "wall_seconds": 10.78195834159851,
+      "status": 0,
+      "worker": "f575c1f5c4e0a685e90a9e084d181aec4ad0243d6288b7f144a8065bd0a45d86",
+      "finished_pairs": 9
+    },
+    "ready-panel": {
+      "start_unix": 1795652001.3900435,
+      "end_unix": 1795652090.0786972,
+      "wall_seconds": 88.68865370750427,
+      "status": 0,
+      "worker": "bd73f733382a576236d24b83b4b8d88a188aac3faa4ee960ac46725d2c0405df",
+      "finished_pairs": 11
+    },
+    "ready-panel-frames": {
+      "start_unix": 1795652171.1662467,
+      "end_unix": 1795652204.6668684,
+      "wall_seconds": 33.5006217956543,
+      "status": 0,
+      "worker": "6a8fb038987fa7bc57c3b978a567d62474c88330794bbd56d5a03e152e97f1af",
+      "finished_pairs": 2
+    },
+    "ready-unseen": {
+      "start_unix": 1795652090.0791993,
+      "end_unix": 1795652137.2373822,
+      "wall_seconds": 47.158182859420776,
+      "status": 0,
+      "worker": "225d6d16cb5672d0dad5a8a3fa3295b579b301359a7ca1e2f1821da588d7e7b7",
+      "finished_pairs": 6
+    },
+    "ready-unseen-240": {
+      "start_unix": 1795652224.8327086,
+      "end_unix": 1795652237.9408658,
+      "wall_seconds": 13.10815715789795,
+      "status": 0,
+      "worker": "feeddc4ff061689d9e6fbf01a061f2a51cd0c63e1b2315abbb2c25a90acb338c",
+      "finished_pairs": 1
+    },
+    "ready-unseen-frames": {
+      "start_unix": 1795652204.9936903,
+      "end_unix": 1795652223.771959,
+      "wall_seconds": 18.778268814086914,
+      "status": 0,
+      "worker": "c41c30101bcd667da04dcd99888a580eede402c26cbe83135d7ff33da4181005",
+      "finished_pairs": 1
+    },
+    "repeat-complete": {
+      "start_unix": 1795651913.7667587,
+      "end_unix": 1795652001.3894117,
+      "wall_seconds": 87.62265300750732,
+      "status": 0,
+      "worker": "8da5977a462af49daa94d5ee0d364b4758c0a0a9985fe930f346f4910725da79",
+      "finished_pairs": 11
+    },
+    "repeat-complete-frames": {
+      "start_unix": 1795652137.237885,
+      "end_unix": 1795652170.8406668,
+      "wall_seconds": 33.602781772613525,
+      "status": 0,
+      "worker": "bd5298365b04c26d2c1c02fd16a75604f95ae45d5ae67bab09c930732cfc924e",
+      "finished_pairs": 2
+    },
+    "shared-development": {
+      "start_unix": 1795650198.6846437,
+      "end_unix": 1795650207.302852,
+      "wall_seconds": 8.618208169937134,
+      "status": 0,
+      "worker": "3b56d5f5880ce279bb279e60fd66b956ca27ef79f6c7677ccc74d428a5c427dd",
+      "finished_pairs": 6
+    },
+    "shared-validation": {
+      "start_unix": 1795650207.303606,
+      "end_unix": 1795650227.9230697,
+      "wall_seconds": 20.619463682174683,
+      "status": 0,
+      "worker": "29805b3870fc3ae29ebb5f095a85653153a0b2ceefd30549f59188cb50cfde07",
+      "finished_pairs": 22
+    }
+  },
+  "practice_proofs": {
+    "development": {
+      "worker": "d2fd4930f5d7fc980d8610c4664aa4e9f51f213b311222f2601cd5acc350cb62",
+      "summary": null
+    },
+    "development-native": {
+      "worker": "ff6e5515aef9d5981f9e0e8ec6003e7760f7dd6388ede6a2b9e8e0cfb2903491",
+      "summary": "b594afe5e40909182a8241f1e636c10634782cc1fa18e7ec215e8c55609f7ac5"
+    },
+    "first-switch-only": {
+      "worker": "ea3fd95af5177e7ad244be3f6c33bf647daf6140869583bb83a0afdc9277ec37",
+      "summary": "04849fe562d0b617cc90c7df7c60b92703b0fc39201e63fb4134010d384980d4"
+    },
+    "held-out-native": {
+      "worker": "ebbe758a458f68bc8e65adf8b72a097d82aed1053290dfd7db3ba61dce9559bc",
+      "summary": "99783488f732388c74ccafef493b24f24479f28362444d706054c300d65f7d8f"
+    },
+    "natural-long": {
+      "worker": "872d3960ac599a886860451ad2abea5cf27da190fc0e2c6659cd899e4112356b",
+      "summary": null
+    },
+    "natural-long-owned": {
+      "worker": "de0b73dadb9b2c10100cd71ea9e8b8c7172486928ba1f9fa4256c89789df25d9",
+      "summary": "04849fe562d0b617cc90c7df7c60b92703b0fc39201e63fb4134010d384980d4"
+    },
+    "natural-switch": {
+      "worker": "85fe0c5ee7502d83da268e801a233699eb73e4eaf79b3223922299e8667906cd",
+      "summary": null
+    },
+    "natural-switch-owned": {
+      "worker": "b70f797e1722fe6366dd540d628987ac3c9c92b5d6e48edb21a78b18493b11cf",
+      "summary": "d4e78c463ee77fbf80a9d80646a3cec3df95f978295ad29a199ca7c3e6e2cd6f"
+    },
+    "new-teams": {
+      "worker": "2d91b5895171aef5ea071aacd18591a37d44d2c8e0fc33d46d28c3ec6e59936d",
+      "summary": "9e3d7f11986aa98a6f308e8a1f674b14dc325c11f706548ceccd6de442392320"
+    },
+    "ready-panel": {
+      "worker": "5e10e3c4b7d559738aa630dbb46ad94b95423b078f1be60f6e721c122c9ce041",
+      "summary": "d4e78c463ee77fbf80a9d80646a3cec3df95f978295ad29a199ca7c3e6e2cd6f"
+    },
+    "ready-panel-frames": {
+      "worker": "44d065d563c640ae34960a5167c2827a2eb86d2ea7cc4fdd49e80f03deda03b9",
+      "summary": "1e1aba5c9e41ef69ca5c79b1ee84be18c776200f9142f9b66314a1e9c28f9ec9"
+    },
+    "ready-unseen": {
+      "worker": "5534383a5b59c48a421ed0a83dd0116dc235253b1f9b5ecf677e3f03572e40fb",
+      "summary": "b594afe5e40909182a8241f1e636c10634782cc1fa18e7ec215e8c55609f7ac5"
+    },
+    "ready-unseen-240": {
+      "worker": "e7544a23dff3d8afcfb067b873eb438fc10537aadd90a943e9d44518bae97e67",
+      "summary": "933ebc1dc8f230a0377f878a09685cb834fe488382337ccaf5bab6e7d449e5f4"
+    },
+    "ready-unseen-frames": {
+      "worker": "6577c4e22796a768ca7f67ec1d7fcc63b658a0db89fc07d027bee740b5b07f82",
+      "summary": "933ebc1dc8f230a0377f878a09685cb834fe488382337ccaf5bab6e7d449e5f4"
+    },
+    "repeat-complete": {
+      "worker": "f879b6587db9182d50714e68bc11c4deb87b671e922aadbaa8ad5f5c0132f8dd",
+      "summary": "d4e78c463ee77fbf80a9d80646a3cec3df95f978295ad29a199ca7c3e6e2cd6f"
+    },
+    "repeat-complete-frames": {
+      "worker": "20a8b9b591019adb95fe2cf7521f69871db34263b5447a149067a53e01260c0e",
+      "summary": "1e1aba5c9e41ef69ca5c79b1ee84be18c776200f9142f9b66314a1e9c28f9ec9"
+    },
+    "shared-development": {
+      "worker": "7c87f2ec04b37e4a35642ed1a3a74df8be9c3a817af72ac05e921c0f57006325",
+      "summary": "b594afe5e40909182a8241f1e636c10634782cc1fa18e7ec215e8c55609f7ac5"
+    },
+    "shared-validation": {
+      "worker": "66770580f4cf63e8c7f11dac62ce2be2c0ef2062023ac974018ba42505559567",
+      "summary": "99783488f732388c74ccafef493b24f24479f28362444d706054c300d65f7d8f"
+    }
+  },
+  "campaign_costs": {
+    "private_record_sha256": "32e22eec74baa49795811a3bdd148cf325975bdac5e7661db3b49fd27e80e80f",
+    "record_items": 4
+  },
+  "total_worker_seconds": 2054.879001379013,
+  "record": {
+    "seed": 202611161702301,
+    "cartridge": "54:10:39",
+    "ticks": 11702347,
+    "wall_seconds": 6443.298593044281,
+    "proof": "32262f565d01d895fe5d335ae3852ac93ee39d234d4ff175542315710416b458",
+    "cost": "25ca5595ada909ef1d73a8adef0df5f9d4143743febb21a0d0e738da49c0b008",
+    "native": "85a43364f28ed903df7f68767d8ebfb1f2e8ac8b8c6609e3855f296c4f7b00b0",
+    "origin": "82aa15051e695e29c4cbe575e34d6dd911feb94106ce02ba85d5c0ad1c8095bb",
+    "previous": "eb2f7d21b227a382f111282701bc12a0de247b6253da54f499d1c464f0d3aff6",
+    "interventions": {
+      "champion_surf_bank": 2
+    }
+  },
+  "parked": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "weight_updates": 0,
+  "projection": {
+    "private_file_sha256": "b03eb4b89d9c5c1c56c10056a1d020cd6e5ae9cd1b58b2c27f4c15e57c168727",
+    "summarized_fields": [
+      "receipts",
+      "sources",
+      "campaign_costs"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

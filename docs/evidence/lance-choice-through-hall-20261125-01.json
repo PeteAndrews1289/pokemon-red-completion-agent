@@ -1,0 +1,100 @@
+{
+  "session": "lance-choice-through-hall-20261125-01",
+  "receipts": {
+    "private_record_sha256": "3e3ccf682ff0bc7e539808785b36800445684347b99686025d5b402df3198ca3",
+    "record_items": 22
+  },
+  "training_native": {
+    "private_record_sha256": "60f50f8b8d592c0c969b855e8dcba52ed2a9086069d25a716229f702a49699d6",
+    "record_items": 2
+  },
+  "known_retention": {
+    "candidate": {
+      "actions": {
+        "attack": 14,
+        "forced_struggle": 3,
+        "forced_switch": 1,
+        "switch_prompt": 1,
+        "voluntary_switch": 1
+      },
+      "declared_first_action": null,
+      "end_clock": 38570,
+      "episode": "897d0508add2bd5444652e1caa2911b2e935cff18f39d714d59da8daf078ecc3",
+      "frames": 24636,
+      "game_ticks": 24627,
+      "label": "4409-healthy-full",
+      "lineage": "fresh-red-lab-rival-train-boot4409",
+      "model": "ee8debe42f9d71914d79671958bc1286100c8e2c0e41ee12f2297e42bf636cc0",
+      "party_faints": 1,
+      "reason": "battle_won",
+      "split": "fit",
+      "start_clock": 13943,
+      "state": "b6bd08e47e1c2bb93c517ca31231dc2ecc12df8005386657a985fb73f20c0d03",
+      "technical_error": null,
+      "terminal": "8e88d617da3787a953fa87e9297d5667d6d114063f278da9de670fabbb43e7fc",
+      "variant": "retention-candidate",
+      "wall_seconds": 0.8927289400016889,
+      "win": true
+    },
+    "normal": {
+      "actions": {
+        "attack": 14,
+        "forced_struggle": 3,
+        "forced_switch": 1,
+        "switch_prompt": 1,
+        "voluntary_switch": 1
+      },
+      "declared_first_action": null,
+      "end_clock": 38570,
+      "episode": "d45791e63f90a497d32e5ddf763b370b4225509a118840d0ed3588c7c53c2639",
+      "frames": 24636,
+      "game_ticks": 24627,
+      "label": "4409-healthy-full",
+      "lineage": "fresh-red-lab-rival-train-boot4409",
+      "model": "fdde39c2ce1c897b29746764e405dbe046d718c824646aa7379ae76714179a3a",
+      "party_faints": 1,
+      "reason": "battle_won",
+      "split": "fit",
+      "start_clock": 13943,
+      "state": "b6bd08e47e1c2bb93c517ca31231dc2ecc12df8005386657a985fb73f20c0d03",
+      "technical_error": null,
+      "terminal": "8e88d617da3787a953fa87e9297d5667d6d114063f278da9de670fabbb43e7fc",
+      "variant": "retention-normal",
+      "wall_seconds": 0.8917010129662231,
+      "win": true
+    }
+  },
+  "learning_worker_costs": [
+    {
+      "start_unix": 1795620770.2594128,
+      "end_unix": 1795620779.2772753,
+      "wall_seconds": 9.017862558364868,
+      "status": 0,
+      "worker": "8dfd457a467da052b037ebb2e0d7a688735b6720cc1555905c3e8991b9bf3795",
+      "finished_pairs": 6
+    },
+    {
+      "start_unix": 1795620780.3624814,
+      "end_unix": 1795620793.9726636,
+      "wall_seconds": 13.610182285308838,
+      "status": 0,
+      "worker": "deaedb2aceb034a41092649b1104f53461b644f0e12600d4f9a2228adbbafad1",
+      "finished_pairs": 6
+    }
+  ],
+  "worker_seconds": 12822.168720960617,
+  "campaigns": {
+    "private_record_sha256": "671161b97dca1481c6393c6cbe28a0b9ee8f5762937dc8895707159cb02355b8",
+    "record_items": 4
+  },
+  "parked": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "projection": {
+    "private_file_sha256": "9bb2d92af4efa7ed19dbd1a3a6df7c73654ca55566442e7ecd62106c10a4a89b",
+    "summarized_fields": [
+      "receipts",
+      "training_native",
+      "campaigns"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

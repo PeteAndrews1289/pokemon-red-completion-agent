@@ -1,0 +1,222 @@
+{
+  "fastest_uninterrupted": {
+    "game": "55:36:58",
+    "wall": "1:57:23",
+    "recipe": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/league-speed-transfer-20261123-01/capture-settlement-probe/recipe.json",
+      "sha256": "701d8a1194b4a15f18f542f313cf46178982c86b62439948ef0bb79548e492d4"
+    }
+  },
+  "last_registered_campaign": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-hof-reservereplay-3e6bd1ec6a7c/SPEED-RESULT.json",
+    "sha256": "af2b06a283c6f3697ce11b81f7824d8f79a7295b9c7e1e45cf7c1503c09c05a4"
+  },
+  "original_seed": 202611161702301,
+  "prior": "58:31:21",
+  "fresh": [
+    {
+      "game": "57:40:08",
+      "wall": "1:58:28",
+      "registrations": 18,
+      "continuations": 1,
+      "fits": 0
+    },
+    {
+      "game": "55:36:58",
+      "wall": "1:57:23",
+      "registrations": 18,
+      "continuations": 0,
+      "fits": 0
+    },
+    {
+      "game": "58:31:21",
+      "wall": "1:58:04",
+      "registrations": 18,
+      "continuations": 0,
+      "fits": 0
+    }
+  ],
+  "first_promoted": "aero",
+  "cases": {
+    "aero": {
+      "game": "55:36:58",
+      "hall": true,
+      "halt": "timed_hall_of_fame",
+      "wall_seconds": 774.5268623828888,
+      "decisions": 54,
+      "observed_costs": {
+        "actions": 18532,
+        "cash_spent": -43511,
+        "completed_actions": 18532,
+        "frames": 1692000
+      },
+      "ordinary_setbacks": 6,
+      "registrations": 18
+    },
+    "aeromed": {
+      "game": "57:12:32",
+      "hall": false,
+      "halt": "native_execution_error",
+      "wall_seconds": 2059.2183821201324,
+      "decisions": 143,
+      "observed_costs": {
+        "actions": 49071,
+        "cash_spent": -24468,
+        "completed_actions": 49071,
+        "frames": 4525938
+      },
+      "ordinary_setbacks": 15,
+      "registrations": 18
+    },
+    "both": {
+      "game": "55:36:58",
+      "hall": true,
+      "halt": "timed_hall_of_fame",
+      "wall_seconds": 774.1768877506256,
+      "decisions": 54,
+      "observed_costs": {
+        "actions": 18532,
+        "cash_spent": -43511,
+        "completed_actions": 18532,
+        "frames": 1692000
+      },
+      "ordinary_setbacks": 6,
+      "registrations": 18
+    },
+    "champ": {
+      "game": "58:44:57",
+      "hall": false,
+      "halt": "cartridge_comparison_bound",
+      "wall_seconds": 691.6387979984283,
+      "decisions": 55,
+      "observed_costs": {
+        "actions": 24604,
+        "cash_spent": -2267,
+        "completed_actions": 24604,
+        "frames": 2272098
+      },
+      "ordinary_setbacks": 7,
+      "registrations": 18
+    },
+    "dragon": {
+      "game": "59:06:02",
+      "hall": false,
+      "halt": "cartridge_comparison_bound",
+      "wall_seconds": 317.51011991500854,
+      "decisions": 24,
+      "observed_costs": {
+        "actions": 9972,
+        "cash_spent": -22755,
+        "completed_actions": 9972,
+        "frames": 920682
+      },
+      "ordinary_setbacks": 3,
+      "registrations": 18
+    },
+    "medicine": {
+      "game": "58:52:06",
+      "hall": false,
+      "halt": "cartridge_comparison_bound",
+      "wall_seconds": 2149.750178337097,
+      "decisions": 149,
+      "observed_costs": {
+        "actions": 52870,
+        "cash_spent": -3306,
+        "completed_actions": 52870,
+        "frames": 4884666
+      },
+      "ordinary_setbacks": 17,
+      "registrations": 18
+    },
+    "mixed": {
+      "game": "58:33:49",
+      "hall": false,
+      "halt": "cartridge_comparison_bound",
+      "wall_seconds": 5234.324733734131,
+      "decisions": 338,
+      "observed_costs": {
+        "actions": 82180,
+        "cash_spent": -9184,
+        "completed_actions": 82180,
+        "frames": 7067661
+      },
+      "ordinary_setbacks": 26,
+      "registrations": 17
+    },
+    "prep-tight": {
+      "game": "57:29:26",
+      "hall": true,
+      "halt": "timed_hall_of_fame",
+      "wall_seconds": 5385.930548191071,
+      "decisions": 348,
+      "observed_costs": {
+        "actions": 79376,
+        "cash_spent": -41188,
+        "completed_actions": 79376,
+        "frames": 6835731
+      },
+      "ordinary_setbacks": 29,
+      "registrations": 17
+    },
+    "prep16": {
+      "game": "29:26:23",
+      "hall": false,
+      "halt": "native_execution_error",
+      "wall_seconds": 958.7539455890656,
+      "decisions": 83,
+      "observed_costs": {
+        "actions": 18136,
+        "cash_spent": -7780,
+        "completed_actions": 18136,
+        "frames": 1482168
+      },
+      "ordinary_setbacks": 3,
+      "registrations": 15
+    }
+  },
+  "random": {
+    "seed": 3502310244511307628,
+    "boot_frames": 49,
+    "starter_identity_differs": true,
+    "hall": false,
+    "badges": 4,
+    "game": "19:57:25",
+    "wall": "0:43:43",
+    "halt": "native_execution_error",
+    "registrations": 13,
+    "fits": 0,
+    "last_error": "learned Silph Card Key handoff failed preservation",
+    "native_segment_error": null
+  },
+  "worker_seconds": {
+    "aero-case": 774.5268623828888,
+    "aeromed-case": 2059.2183821201324,
+    "both-case": 774.1768877506256,
+    "capture-settlement-probe": 81.83473324775696,
+    "champ-case": 691.6387979984283,
+    "dose16-probe": 145.2737855911255,
+    "dose64-probe": 180.2941381931305,
+    "dragon-case": 317.51011991500854,
+    "fresh-capture": 7045.6233768463135,
+    "medicine-case": 2149.750178337097,
+    "mixed-case": 5234.324733734131,
+    "prep-control": 324.3189754486084,
+    "prep-tight-case": 5385.930548191071,
+    "prep16-case": 958.7539455890656,
+    "prep16-retry": 2884.2852232456207,
+    "qualification-finish-winner": 95.2591724395752,
+    "qualification-opening": 72.06258630752563,
+    "qualification-resume": 61.62260580062866,
+    "random-seed": 2623.2810554504395,
+    "rival-control-probe": 152.49899864196777,
+    "rival-electric-probe": 156.29708003997803,
+    "rival-electric-tracked-probe": 153.94197034835815,
+    "transfer-evolution-probe": 69.33918190002441,
+    "transfer-handoff-probe": 68.08187222480774,
+    "reserve-qualification-finish-winner": 63.44287037849426,
+    "reserve-qualification-opening": 64.59604811668396,
+    "reserve-qualification-resume": 58.40814161300659,
+    "reserve-qualification-static": 82.16540431976318
+  },
+  "parked_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+}

@@ -1,0 +1,100 @@
+{
+  "assessment": "Diagnostic runner comparison on two authenticated natural TRAIN roots",
+  "cartridge_ticks_per_second": 60,
+  "comparisons": [
+    {
+      "advance_minus_baseline": {
+        "defeat_brock": 16734,
+        "defeat_misty": 162705
+      },
+      "advance_minus_prepare": {
+        "defeat_brock": 16734,
+        "defeat_misty": 162705
+      },
+      "first_boundary_checks": [
+        {
+          "differing_feature_allowed": "budget.seconds",
+          "max_score_delta": 0.0006046962557793023,
+          "raw_menu_hash_equal": false,
+          "same_cartridge_state": true,
+          "same_native_bindings": true,
+          "same_rank": true
+        },
+        {
+          "differing_feature_allowed": "budget.seconds",
+          "max_score_delta": 0.0006363557877619996,
+          "raw_menu_hash_equal": false,
+          "same_cartridge_state": true,
+          "same_native_bindings": true,
+          "same_rank": true
+        }
+      ],
+      "origin": "fresh-red-lab-rival-train-boot2047",
+      "prepare_minus_baseline": {
+        "defeat_brock": 0,
+        "defeat_misty": 0
+      },
+      "prepare_reproduced_native_badge_states": true,
+      "second_boundary_check": {
+        "differing_feature_allowed": "budget.seconds",
+        "max_score_delta": 0.00010799964858776434,
+        "raw_menu_hash_equal": false,
+        "same_cartridge_state": true,
+        "same_native_bindings": true,
+        "same_rank": true
+      },
+      "second_only_minus_baseline": 477303
+    },
+    {
+      "advance_minus_baseline": {
+        "defeat_brock": 40271,
+        "defeat_misty": 41366
+      },
+      "advance_minus_prepare": {
+        "defeat_brock": 40271,
+        "defeat_misty": 41366
+      },
+      "first_boundary_checks": [
+        {
+          "differing_feature_allowed": "budget.seconds",
+          "max_score_delta": 0.00013320049894005592,
+          "raw_menu_hash_equal": false,
+          "same_cartridge_state": true,
+          "same_native_bindings": true,
+          "same_rank": true
+        },
+        {
+          "differing_feature_allowed": "budget.seconds",
+          "max_score_delta": 0.0005234206431472543,
+          "raw_menu_hash_equal": false,
+          "same_cartridge_state": true,
+          "same_native_bindings": true,
+          "same_rank": true
+        }
+      ],
+      "origin": "fresh-red-lab-rival-train-boot2153",
+      "prepare_minus_baseline": {
+        "defeat_brock": 0,
+        "defeat_misty": 0
+      },
+      "prepare_reproduced_native_badge_states": true,
+      "second_boundary_check": {
+        "differing_feature_allowed": "budget.seconds",
+        "max_score_delta": 3.81874452033415e-05,
+        "raw_menu_hash_equal": false,
+        "same_cartridge_state": true,
+        "same_native_bindings": true,
+        "same_rank": true
+      },
+      "second_only_minus_baseline": -14501
+    }
+  ],
+  "models_adopted": 0,
+  "new_fits": 0,
+  "partition": "development",
+  "seed_count": 2,
+  "session": "early-badge-speed-20261119-01",
+  "solo_parked": true,
+  "status": "closed_native_comparison",
+  "verified_trials": 8
+}

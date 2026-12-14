@@ -1,0 +1,58 @@
+{
+  "study": "giovanni-deferred-practice-20261124-01",
+  "hall_saving_ticks": 792539,
+  "milestone_savings": {
+    "defeat_giovanni": 2369720,
+    "cross_victory_road": 2289335,
+    "defeat_lance": 741212,
+    "defeat_champion": 792539,
+    "enter_hall_of_fame": 792539
+  },
+  "receipt_sha256": "019c4f6deb5ccd5d1f6e470625074f9a4361a233cd5f1820b93029351cb024b6",
+  "ledger_sha256": "5dd9ea49eb57774c871a6db10c2a4070aa444f99098a6f744121102aa767d931",
+  "paid_workers": 6,
+  "parked_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "cases": {
+    "usual": {
+      "hall": true,
+      "fresh": false,
+      "state_loads": 1,
+      "fits": 0,
+      "registrations": 20,
+      "terminal_sha256": "06ecdb4ef3cf4380f998a3b59b391b6cf4a38242daed6a8c18a4c8a2592d19e6",
+      "reason": "timed_hall_of_fame",
+      "league_defeats": 15
+    },
+    "first-fight-blackout-repaired": {
+      "hall": true,
+      "fresh": false,
+      "state_loads": 1,
+      "fits": 0,
+      "registrations": 18,
+      "terminal_sha256": "c3931b8dd7a844ac0468bb25d86860f8e1304c877532c7cb19826ecab280bd59",
+      "reason": "timed_hall_of_fame",
+      "league_defeats": 24
+    },
+    "same-seed": {
+      "hall": true,
+      "fresh": true,
+      "state_loads": 0,
+      "fits": 0,
+      "registrations": 18,
+      "terminal_sha256": "c3931b8dd7a844ac0468bb25d86860f8e1304c877532c7cb19826ecab280bd59",
+      "reason": "timed_hall_of_fame",
+      "league_defeats": 24
+    },
+    "new-seed": {
+      "hall": false,
+      "fresh": true,
+      "state_loads": 0,
+      "fits": 0,
+      "registrations": 13,
+      "terminal_sha256": "5cf0e39ec47fb16dd2a30129deddfd30f64ede63a73049feae502c6683cf41bd",
+      "reason": "native_admission_error",
+      "league_defeats": 0
+    }
+  },
+  "fresh_assignment_verified": true
+}
