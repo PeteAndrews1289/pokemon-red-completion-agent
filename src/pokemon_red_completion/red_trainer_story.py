@@ -803,12 +803,14 @@ class RedCartridgeLoreleiSkill:
             controller.heals_claimed if self.maximum_full_restores else 0
         )
         after = self.runtime.adapter.observe()
-        from .declared_lorelei_medicine import qualified_bag
+        from .declared_lorelei_medicine import qualified_bag, qualified_freeze_bag, debit_owned_heal
 
         declared_spend = qualified_bag(before.raw.bag_items, after.raw.bag_items)
+        cure_spent=qualified_freeze_bag(before.raw.bag_items,after.raw.bag_items)
         if declared_spend:
             spent = 1
         expected_bag = (
+            debit_owned_heal(before.raw.bag_items) if cure_spent else
             bag_after_full_restores(before.raw.bag_items or (), spent)
             if self.maximum_full_restores or declared_spend else before.raw.bag_items
         )
@@ -845,7 +847,8 @@ class RedCartridgeLoreleiSkill:
              "moves_selected": controller.moves_selected, "victory_money": receipt.payout,
              "bag_items_spent": spent,
              "learned_battle_authority": self._prepared_learned_controller is not None,
-             "maximum_full_restores": max(self.maximum_full_restores, int(declared_spend)),
+             "maximum_full_restores": max(self.maximum_full_restores, int(declared_spend and not cure_spent)),
+             **({"maximum_full_heals":1} if cure_spent else {}),
              "maximum_critical_exposures": self.maximum_critical_exposures,
              **({"maximum_level_deficit": self.maximum_level_deficit}
                 if self.maximum_level_deficit != 5 else {}),

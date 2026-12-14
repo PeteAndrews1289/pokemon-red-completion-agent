@@ -4148,6 +4148,19 @@ def assembly(
         )
         rows.extend(safari_admission_income_peers(rt,actions,route.route_world,battler=holder['actor'],route=route,cartridge=cartridge))
         rows.extend(pre_champion_medicine_income_peers(rt, actions, route.route_world))
+        # A single local PP resource on the first Tower visit. Require the same
+        # complete delivery and execution proof used by the late supply route.
+        now = rt.reader.read()
+        if (starter_only_enabled() and now.map_id == MapId.POKEMON_TOWER_4F
+                and now.badge_bits != 255 and now.battle_state == 0
+                and len(now.bag_items or ()) < 19
+                and not {int(ItemId.POKE_FLUTE), int(ItemId.ELIXIR)}.intersection(dict(now.bag_items or ()))):
+            bottle = field_item_resupply_binding(
+                rt, actions, route=route, item_id=int(ItemId.ELIXIR),
+                require_complete_quote=True,
+                unsupported_target_maps=frozenset({int(MapId.POKEMON_MANSION_B1F)}))
+            if bottle is not None and bottle.estimated_effort <= 0.005 and bottle.maximum_cash_debit in (None, 0):
+                rows.append(bottle)
         if not registration_supplies_deferred:
             rows.extend(
                 row

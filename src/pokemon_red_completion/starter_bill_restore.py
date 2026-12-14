@@ -94,3 +94,30 @@ def prefer_progress(active, options, before):
        original_available=[b.binding_ref for _,b in pairs],supplied=True,learned=False))
     return support
 
+
+
+_silph_or_old=prefer_progress
+def prefer_progress(active,options,before):
+    if active.workshop.target is not None or isinstance(options,RedPlayerSupport):
+        return options
+    raw=active.runtime.reader.read()
+    if raw.map_id!=157:
+        return _silph_or_old(active,options,before)
+    token=("evening-status",157)
+    facts=before.facts
+    if (token in active.bill_progress_quotes or not facts.get('input_ready') or not facts.get('buttons_released')
+            or raw.badge_bits!=15 or raw.battle_state or not raw.first_party_hp or raw.party_status[0]!=64
+            or facts['combat_specimen_refs'][0]!=active.workshop.starter_ref):
+        return options
+    pairs=[(options.menu.candidates[i],options.binding(i))for i in options.menu.available_indices]
+    costs=[(r,b) for r,b in pairs if b.kind==GoalKind.RESTORE_TEAM and b.binding_ref.startswith('pokemon.red:routed-restoration:') and 0<b.estimated_effort<=0.05]
+    if len(costs)!=1 or not any(b.binding_ref.startswith('pokemon.red:story-battle:') and b.kind==GoalKind.ADVANCE_STORY for r,b in pairs):
+        return options
+    row,selected=costs[0]
+    if row.readiness is None:return options
+    support=StarterWorkshop._singleton(options,selected,row.readiness)
+    active.bill_progress_quotes.add(token)
+    active.record('evening-paralysis-restore',dict(map=int(raw.map_id),hp=raw.first_party_hp,status=raw.party_status[0],
+       level=raw.party_levels[0],choice=selected.kind.value,binding=selected.binding_ref,original_available=[b.binding_ref for _,b in pairs],supplied=True,learned=False))
+    return support
+
