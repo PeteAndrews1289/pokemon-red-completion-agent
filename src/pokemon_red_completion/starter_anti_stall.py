@@ -216,8 +216,8 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
     party=features["party"];lead=party["lead"]
     if not (starter_only_runtime.starter_only_enabled() and observation.get("mode")=="battle"
             and features.get("menu",{}).get("kind")=="battle_main"
-            and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:route_22"
-            and party.get("active_index")==0 and party.get("count")==2
+            and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:lances_room"
+            and party.get("active_index")==0 and party.get("count")==1
             and lead.get("species_ref")=="pokemon.red.gb.us.rev0:species:028"
             and lead.get("status",False) is None and b.get("active") is True and b.get("kind")=="trainer"
             and b.get("opponent_using_trapping_move") is False
@@ -231,10 +231,10 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
     pp={n:m["pp"]for n,m in moves.items()}
     foe=int(b["opponent_species_ref"].split(":")[-1]);hp=b["opponent_hp"]
     mine=lead["hp"];slot=chosen.move_slot;full=hp==b["opponent_max_hp"]
-    if mine>0 and hp>0 and (foe==149 and full and pp[3]<=4 and mine<130 and slot==1):
+    if mine>0 and hp>0 and (foe==22 and full and pp[3]<=5 and pp[2]<=5 and pp[1]>=12 and slot==3):
         native={idx+1 for idx,legal,supported,value in zip(prepared.features.slot_indices,
            prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
            if legal and supported and value>0 and idx+1 in available and pp.get(idx+1)==value}
-        if slot in native and 2 in native:
-            return BattleAction.move(2),{"schema":"pokemon.red.rivalground.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":2,"opponent_hp":hp}
+        if slot in native and 4 in native:
+            return BattleAction.move(4),{"schema":"pokemon.red.seapower.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":4,"opponent_hp":hp}
     return chosen,info
