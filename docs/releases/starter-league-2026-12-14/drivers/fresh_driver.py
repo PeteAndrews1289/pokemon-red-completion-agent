@@ -482,7 +482,10 @@ def run(plan_path):
                 teacher_profiles=teacher_profiles,
             )
             from pokemon_red_completion.starter_only_campaign import enter_campaign
-            starter_lifetime.enter_context(enter_campaign(runtime.reader, refs[0], root, controller))
+            from pokemon_red_completion.fresh_indigo_singleton import declared_indigo_singleton
+            singleton_rom = c.ROM.read_bytes() if declared_indigo_singleton(plan) else None
+            starter_lifetime.enter_context(enter_campaign(runtime.reader, refs[0], root, controller,
+                                                           indigo_singleton_rom=singleton_rom))
             _record(root / "REALIZED-CONFIGURATION.json", configuration.to_dict())
             spent = dict(
                 actions=actions.delegate.attempted_actions,

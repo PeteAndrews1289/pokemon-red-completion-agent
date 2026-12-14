@@ -337,6 +337,24 @@ class NativeStoryBranchInventory:
             self._observed = (runtime, state, ordinary, (), {}, {})
             return ordinary
         base = self.enumerate_base(runtime, actions, observation)
+        from .starter_only_campaign import _ACTIVE
+        from .indigo_singleton_blackout_workshop import lobby_approach, pending_singleton_workshop
+
+        active = _ACTIVE.get()
+        pending_indigo_workshop = pending_singleton_workshop(active, runtime)
+        if pending_indigo_workshop and not any(b.kind is GoalKind.RECOVER_CONTROL for b in base.bindings):
+            approach = lobby_approach(active, runtime, actions)
+            if approach is not None:
+                blocked = tuple(
+                    GoalOpportunity("singleton-lobby-approach:" + kind.value, kind, GoalAvailability.UNAVAILABLE,
+                                    unavailable_reason=GoalUnavailableReason.TEMPORARILY_BLOCKED)
+                    for kind in GoalKind if kind is not approach.kind
+                )
+                ordinary = GoalBindingSet((approach.opportunity,) + blocked, (approach,))
+                if runtime.emulator.save_state_bytes() != state:
+                    raise ValueError("Native Indigo Lobby approach observation changed the cartridge")
+                self._observed = (runtime, state, ordinary, (), {}, {})
+                return ordinary
         if self.enumerate_league_healing is not None and not any(
             b.kind is GoalKind.RECOVER_CONTROL for b in base.bindings
         ):
@@ -364,7 +382,7 @@ class NativeStoryBranchInventory:
                     raise ValueError("League healing observer changed native state")
                 self._observed = (runtime, state, ordinary, (), {}, {})
                 return ordinary
-        if self.enumerate_league_capacity is not None and not any(
+        if self.enumerate_league_capacity is not None and not pending_indigo_workshop and not any(
             b.kind is GoalKind.RECOVER_CONTROL for b in base.bindings
         ):
             binding = self.enumerate_league_capacity(runtime, actions, observation)
@@ -391,7 +409,7 @@ class NativeStoryBranchInventory:
                     raise ValueError("League capacity observer changed native state")
                 self._observed = (runtime, state, ordinary, (), {}, {})
                 return ordinary
-        if self.enumerate_medicine_reserve is not None and not any(
+        if self.enumerate_medicine_reserve is not None and not pending_indigo_workshop and not any(
             b.kind is GoalKind.RECOVER_CONTROL for b in base.bindings
         ):
             binding = self.enumerate_medicine_reserve(runtime, actions, observation)

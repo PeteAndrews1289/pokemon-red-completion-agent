@@ -27,6 +27,9 @@ class Campaign:
     last_workshop_save_xp: int | None = None
     pending_lobby_reset: object = None
     viridian_workout: object = None
+    indigo_singleton_enabled: bool = False
+    indigo_singleton_rom: bytes | None = None
+    indigo_boxed_helper: tuple | None = None
     route22_mansion_workshop: object = None
 
     def battle_event(self, row):
@@ -38,11 +41,13 @@ class Campaign:
 
 
 @contextmanager
-def enter_campaign(reader,ref,root,controller):
+def enter_campaign(reader,ref,root,controller,*,indigo_singleton_rom=None):
     if _ACTIVE.get() is not None:
         raise ValueError("The starter-only campaign is already enrolled")
     with (root/"STARTER-ONLY-EVENTS.jsonl").open("x",encoding="utf-8") as log:
-        session=Campaign(StarterWorkshop(ref),log,None,controller)
+        session=Campaign(StarterWorkshop(ref),log,None,controller,
+                         indigo_singleton_enabled=indigo_singleton_rom is not None,
+                         indigo_singleton_rom=indigo_singleton_rom)
         token=_ACTIVE.set(session)
         try:
             with starter_only_scope(audit=session.battle_event):
@@ -375,6 +380,12 @@ def _first_lobby_save_options(active, options, before):
 
     if not is_first_lobby_league_menu(options, before, active):
         return None
+    if active.indigo_singleton_enabled:
+        from .fresh_indigo_singleton import candidate
+
+        handoff = candidate(active, before)
+        if handoff is not None:
+            return _support_options(options, handoff)
     if lobby_anchor_matches_current_field(active):
         return options
     checkpoint = _native_save_binding(active, before, require_lobby_anchor=True)
@@ -399,7 +410,13 @@ def _native_save_binding(active,before,*,pending_workshop=False,require_lobby_an
         if current_map!=active.deferred_native_save_map:
             active.deferred_native_save_map=None
     health=diagnostics.get("party_hp") or []
-    if len(health)<2 or not any(health[1:]) or not health[0] or active.actions is None or active.runtime is None:
+    singleton = False
+    if active.indigo_singleton_enabled and require_lobby_anchor:
+        from .fresh_indigo_singleton import singleton_lobby_save_eligible
+
+        singleton = singleton_lobby_save_eligible(active, before)
+    if ((not singleton and (len(health)<2 or not any(health[1:]))) or not health
+            or not health[0] or active.actions is None or active.runtime is None):
         return None
     if (before.facts.get("battle_state")!=0 or not before.facts.get("buttons_released")
             or not before.facts.get("input_ready") or (active.workshop.target is not None and not pending_workshop)):

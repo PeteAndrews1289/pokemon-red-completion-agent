@@ -18,7 +18,7 @@ from .lance_native_single_commit import bag_after_full_restores, use_active_full
 from .scenario_lab import ScenarioPartition
 from .starter_only_runtime import require_native_actor, starter_ref
 
-CASE='fresh-dec11-primary-starter-under12-r1'
+CASE='fresh-dec12-primary-starter-under12-oddish-r2'
 USED="LANCE-D9-HEAL-OFFER-EVALUATED.json"
 ATTEMPT="LANCE-D9-NATIVE-FULL-RESTORE-ATTEMPT.json"
 NATIVE="LANCE-D9-NATIVE-FULL-RESTORE-RESULT.json"
