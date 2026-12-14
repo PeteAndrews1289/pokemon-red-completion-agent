@@ -1,0 +1,88 @@
+{
+  "schema": "pokemon.red.dec12.paid.rematch-and-fourth-primary.v1",
+  "comparison": {
+    "schema": "pokemon.red.matched-r1-boxed-level70-immediate-league.v1",
+    "old_ordinary_hall": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec12-box-r1-indigo-match/boxing-SIGNED-NATIVE-CLOSURE.json",
+      "sha256": "b35d6fbc958e7f246cb3763f034b7bbe8b3b4c9e1327e474cbeea282f61ba06a"
+    },
+    "new_immediate_result": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec12-box-r1-indigo-immediate-r2/immediate-SIGNED-NATIVE-CLOSURE.json",
+      "sha256": "6fa7076aa90e15a0ae4a6cae21a333e1168681585496f3cca9f1ecf715d25de3"
+    },
+    "origin": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec12-box-r1-indigo-immediate-r2/LEVEL70-BOXED-EXACT-NATIVE-ORIGIN.json",
+      "sha256": "d9bc26dce834f746a53b77e962ae1e35e2cdf1747dff09b71358a1e385d90a2b"
+    },
+    "original_boxing_control_study": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec12-box-r1-indigo-control-recovery/SIGNED-PAID-R1-INDIGO-BOXING-MATCH.json",
+      "sha256": "8cdafca46a5fb923c5c334f88f6d700715d17d9efe49422d0d6135de608d24a0"
+    },
+    "same_route_paid_prefix_ticks": 3898109,
+    "old_ordinary_suffix_ticks": 383093,
+    "old_optional_courses_ticks": 292961,
+    "new_local_elapsed_with_title": 845672,
+    "new_local_elapsed_time": "03:54:54.53",
+    "first_pre_input_title_attempt": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec12-box-r1-indigo-immediate-r2/FIRST-R1-IMMEDIATE-TITLE-STOP-CHARGE.json",
+      "sha256": "d0cc7595969c9d7f2a5396ce888235d5b43a71b8e404bf4189f2782bae36332d"
+    },
+    "first_pre_input_title_attempt_ticks": 904,
+    "old_ordinary_route_paid": "19:49:13.37",
+    "new_comparable_route_ticks": 4744685,
+    "new_comparable_route_paid": "21:57:58.08",
+    "new_comparable_route_delta_ticks": -463483,
+    "absolute_route_delta": "02:08:44.72",
+    "new_raw_cartridge_time": "21:30:00.37",
+    "new_inherited_research_charge_ticks": 5127778,
+    "new_inherited_research_charge": "23:44:22.97",
+    "boxed_and_unchanged_control_and_immediate_study_ticks": 6153756,
+    "boxed_and_unchanged_control_and_immediate_study_time": "28:29:22.60",
+    "new_actual_hall": true,
+    "state_loads": 0,
+    "rankable_as_fresh": false,
+    "observed_intervention_receipt": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-dec12-box-r1-indigo-level70-direct-rematch-r2/runs/segment-001/native/episode/step-000/paid-r1-boxed-level70-direct-league.json",
+      "sha256": "66737ec2a18218736f40f027d85d1c30137ee4852773e92a0e4eb446b288ccd7"
+    },
+    "initial_native_binding": "The signed exact initial League binding. The actual receipt identifies supplied selection versus sole lawful support.",
+    "all_natively_executed_attempts_and_training_charged": true
+  },
+  "proofs": [
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec12-box-r1-indigo-immediate-r2/SIGNED-PAID-R1-BOXED-LEVEL70-IMMEDIATE-MATCH.json",
+      "sha256": "1ea45d431c08cba801c5d508634805fb6931511e65ec5b524d6f0ebbd2824066"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-primary-stall/DISPATCH.json",
+      "sha256": "702de03eaf1350838475223c97236a768e699805dd9c34c5568eba161c16578a"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-primary-stall/SIGNED-HELD-R4-KOGA-ANTISTALL.json",
+      "sha256": "a7beb64275ef9c1f7d8cb4d86a7f8d98c1d93a34b42bf4e292045daa007ea1a3"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec12-lane4-erika-native-text-recovery-r1/recovery-DISPATCH.json",
+      "sha256": "dd337ee8bc56c43f3f55ffc8b93781690c31bf5c7a64b63f713f8cc421ad3643"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec12-lane4-erika-native-text-recovery-r1/PAID-ERIKA-PLUS3-OBLIGATION.json",
+      "sha256": "8ef6be87192cd776249407eaee8ca0ad828c6727541d978aa5d83d3be5e386fc"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-BOXED-TRAINING-REVIEW.json",
+      "sha256": "4c250abebdda92b45c1279b8af4f8ff972bbfa21f672910f83157b2a1e05ea8c"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-REMATCH-TRAINING-READBACK.json",
+      "sha256": "ac1679a770adcfa52e6b9284dac56a3f341c834516cf3877872659e36179713f"
+    }
+  ],
+  "starter_development_only": true,
+  "paired_seed": 8072341931219682424,
+  "fourth_primary_boot": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec12-primary-starter-under12-stall-oddish-r5/bootstrap/power-on.state",
+    "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+  },
+  "private_record_sha256": "3ebdfd5e37f4bdafaf34db3df8cfdaf3669963157fc7979aee3c54ed15242c3b"
+}

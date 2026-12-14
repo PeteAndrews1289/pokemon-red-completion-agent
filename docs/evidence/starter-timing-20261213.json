@@ -1,0 +1,1263 @@
+{
+  "schema": "pokemon.red.starter.charts.v1",
+  "seed": 202611161702301,
+  "ticks_per_second": 60,
+  "primary": [
+    {
+      "case": "fresh-dec11-primary-starter-status-final-dragonite-r2",
+      "label": "Dec 11 · R2",
+      "charged": 4327796,
+      "raw": 4225375,
+      "reset": 102421,
+      "time": 1796994583.6948998,
+      "when": "Dec 11 · 08:09",
+      "sha256": "eac25b5c4094e0b976eecfdbe8430055a58c9dab21bef72dbbec01d6c71d3375"
+    },
+    {
+      "case": "fresh-dec11-primary-starter-status-dragonite-koga-pp-mansion-r4",
+      "label": "Dec 11 · R4",
+      "charged": 3377717,
+      "raw": 3319196,
+      "reset": 58521,
+      "time": 1797001663.2563403,
+      "when": "Dec 11 · 10:07",
+      "sha256": "a77438eaee31ff015aff5cec215fc850df0d613d9b04c93c4d17c7bdf059f45f"
+    },
+    {
+      "case": "fresh-dec11-primary-starter-under12-r1",
+      "label": "Dec 11 · R1",
+      "charged": 4550962,
+      "raw": 4288645,
+      "reset": 262317,
+      "time": 1797012355.9037282,
+      "when": "Dec 11 · 13:05",
+      "sha256": "214e6f20e0c8e633c41422651d19933db9299f1011413f32cd9b550eb638eeeb"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-pc-commit-r6",
+      "label": "R6",
+      "charged": 4025897,
+      "raw": 3965952,
+      "reset": 59945,
+      "time": 1797111243.6562173,
+      "when": "Dec 12 · 16:34",
+      "sha256": "0e9e4fc9b1b22f35cf7595e08567d34dca2067b705eff0f78d65ad45e17ba472"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-rival-pc-r7",
+      "label": "R7",
+      "charged": 4604569,
+      "raw": 4565997,
+      "reset": 38572,
+      "time": 1797111551.5507698,
+      "when": "Dec 12 · 16:39",
+      "sha256": "8a5b26ad87a4d10a7683351f6efa38333de6c688fdcf4f058de91fa431c418f5"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-direct-misty-nurse-r10",
+      "label": "R10",
+      "charged": 3370076,
+      "raw": 3318875,
+      "reset": 51201,
+      "time": 1797111758.3212268,
+      "when": "Dec 12 · 16:42",
+      "sha256": "a3a5ddd1c5fc391bf774c34ba6ef34fec4d17ba4187a831ec7bc1cb0b206205d"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-tower-pc-r8",
+      "label": "R8",
+      "charged": 4795488,
+      "raw": 4738692,
+      "reset": 56796,
+      "time": 1797111970.7415464,
+      "when": "Dec 12 · 16:46",
+      "sha256": "d770d2f7dfd4fc178fe9366e6b3e0963a4692b019e2a10cf88956aae3bf90f1a"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-direct-misty-r9",
+      "label": "R9",
+      "charged": 4385148,
+      "raw": 4256095,
+      "reset": 129053,
+      "time": 1797112306.6314206,
+      "when": "Dec 12 · 16:51",
+      "sha256": "6f60c2dd0f65765c2af88d543c41b0352092805a0956f58f214f69b86ca2c917"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-tower-ready-r11",
+      "label": "R11",
+      "charged": 3711485,
+      "raw": 3603982,
+      "reset": 107503,
+      "time": 1797118922.0451953,
+      "when": "Dec 12 · 18:42",
+      "sha256": "b645ea221c6ad75f4b52e52771b7a624b192d76de60006e5687545804a11f725"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-rival-refill-r13",
+      "label": "R13",
+      "charged": 3311008,
+      "raw": 3279793,
+      "reset": 31215,
+      "time": 1797119470.2289333,
+      "when": "Dec 12 · 18:51",
+      "sha256": "7fe7252eb714f8a7ae58a664947752547c69662a0e6f3139349531384a6b3640"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-gym-funded-r12",
+      "label": "R12",
+      "charged": 4036801,
+      "raw": 3960153,
+      "reset": 76648,
+      "time": 1797120450.05111,
+      "when": "Dec 12 · 19:07",
+      "sha256": "f6566c1c396dd8ad374770031b3a882362884c6c6b46f78e51ed15d28a928b0e"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-silph-direct-r15",
+      "label": "R15",
+      "charged": 3496981,
+      "raw": 3405284,
+      "reset": 91697,
+      "time": 1797121090.7508142,
+      "when": "Dec 12 · 19:18",
+      "sha256": "ff118bb7ccc1a8ebfa3a349a016f42fd0eda77335cdf9a0a7a27f4fdab1e8760"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-tower-health-r16",
+      "label": "R16",
+      "charged": 3791537,
+      "raw": 3740631,
+      "reset": 50906,
+      "time": 1797121204.625898,
+      "when": "Dec 12 · 19:20",
+      "sha256": "af3480b545b9decfe802f7a712f14bca9ac660d7b11d8213d3d5adf56f6aaef4"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-recovery-control-r18",
+      "label": "R18",
+      "charged": 3311008,
+      "raw": 3279793,
+      "reset": 31215,
+      "time": 1797132550.2360687,
+      "when": "Dec 12 · 22:29",
+      "sha256": "e122222446481d9d4520ebbb6cfeab41c445b7892ead21c29b0c23e21dbd7107"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-champion-finisher-r21",
+      "label": "R21",
+      "charged": 3311008,
+      "raw": 3279793,
+      "reset": 31215,
+      "time": 1797132668.6928866,
+      "when": "Dec 12 · 22:31",
+      "sha256": "5bceed387d071883d55c998fa6fece9bafda9f8a4e2987ce557918086e743806"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-mansion-proof-r20",
+      "label": "R20",
+      "charged": 4035490,
+      "raw": 4008795,
+      "reset": 26695,
+      "time": 1797133155.8547983,
+      "when": "Dec 12 · 22:39",
+      "sha256": "e62d1cf13032b9e3044e92b332de835fcffb4c6d4a7c0aeecbc70cdfc2ae1b04"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-grass-caution-r26",
+      "label": "R26",
+      "charged": 3554764,
+      "raw": 3510344,
+      "reset": 44420,
+      "time": 1797137075.164854,
+      "when": "Dec 12 · 23:44",
+      "sha256": "0cfe700cac1a9d1945feb0975e73509dd00d5806c78537f1a7353bdcc75b21ef"
+    },
+    {
+      "case": "fresh-dec12-primary-starter-under12-local-travel-r25",
+      "label": "R25",
+      "charged": 3311008,
+      "raw": 3279793,
+      "reset": 31215,
+      "time": 1797137243.998283,
+      "when": "Dec 12 · 23:47",
+      "sha256": "ea04280e933ef15099e87aba236fb777cffdd3c24fad060c6a2d22403eb2d692"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-tower-route11-r34",
+      "label": "R34",
+      "charged": 3663238,
+      "raw": 3578218,
+      "reset": 85020,
+      "time": 1797144537.3758755,
+      "when": "Dec 13 · 01:48",
+      "sha256": "aa74744beb4e1fe5e360ead0a157949fa76fd9f6f7b26bf22bc5af0a43a94eec"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-sabrina-route11-r31",
+      "label": "R31",
+      "charged": 3751693,
+      "raw": 3697548,
+      "reset": 54145,
+      "time": 1797144545.5373049,
+      "when": "Dec 13 · 01:49",
+      "sha256": "99469d735f5432ac6f02e8ef62f1e7a512d4ee23fbcc13d0f98f6846ba005672"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-lance-recovery-r32",
+      "label": "R32",
+      "charged": 3404582,
+      "raw": 3377887,
+      "reset": 26695,
+      "time": 1797144586.0041056,
+      "when": "Dec 13 · 01:49",
+      "sha256": "d6c09f6984af60041b989cc5ae9868af82233c6bd9be02ddf5d73a42e538b42e"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-champion-pp-r33",
+      "label": "R33",
+      "charged": 3568408,
+      "raw": 3523988,
+      "reset": 44420,
+      "time": 1797144869.0167675,
+      "when": "Dec 13 · 01:54",
+      "sha256": "f2c7cab8c9269727a6d6ff9545b23a475168b770eeaacd232b578c413c487dd7"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-mansion-league-r35",
+      "label": "R35",
+      "charged": 4035490,
+      "raw": 4008795,
+      "reset": 26695,
+      "time": 1797145085.1502538,
+      "when": "Dec 13 · 01:58",
+      "sha256": "a22e427614446835993851b7795e8e0e01909d3f20be72cfea79d776b46c9255"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-sabrina-mansion-r37",
+      "label": "R37",
+      "charged": 3751693,
+      "raw": 3697548,
+      "reset": 54145,
+      "time": 1797149035.2337213,
+      "when": "Dec 13 · 03:03",
+      "sha256": "5c0fb9187256e0e828b97bfdbec1a40d514ba2b11cb7e857fb855f6f1dea5eeb"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-direct-final-r36",
+      "label": "R36",
+      "charged": 4234630,
+      "raw": 4161478,
+      "reset": 73152,
+      "time": 1797149283.8028696,
+      "when": "Dec 13 · 03:08",
+      "sha256": "61a8130400dc6f9e0352fbdd1bd3b465d2fc53ee494c55ab95b81cc634d32ccf"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-tower-final-r39",
+      "label": "R39",
+      "charged": 3729177,
+      "raw": 3666045,
+      "reset": 63132,
+      "time": 1797149291.6318338,
+      "when": "Dec 13 · 03:08",
+      "sha256": "883c5d87ecbcb35e2195e93c782885a932b8c3a4327be0d58deb6606c196c20e"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-direct-mansion-r38",
+      "label": "R38",
+      "charged": 4234630,
+      "raw": 4161478,
+      "reset": 73152,
+      "time": 1797149312.046983,
+      "when": "Dec 13 · 03:08",
+      "sha256": "df04984073f934c7855f035dcd99d3e2a01178016d388431bbb9ec759cfc6f6f"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-recovery-final-r40",
+      "label": "R40",
+      "charged": 3941909,
+      "raw": 3870224,
+      "reset": 71685,
+      "time": 1797149753.1202364,
+      "when": "Dec 13 · 03:15",
+      "sha256": "861ea4c9267550216ac07d366a1a1477e4319a6ea79b564f523eafdc2e0027cc"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-agatha-delay-r42",
+      "label": "R42",
+      "charged": 3311763,
+      "raw": 3280548,
+      "reset": 31215,
+      "time": 1797177560.5491214,
+      "when": "Dec 13 · 10:59",
+      "sha256": "f2317afb2ae950121ec70d16b784a955852e484eb96cbe65f194842e10913c88"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-champion-delay-r43",
+      "label": "R43",
+      "charged": 3832281,
+      "raw": 3769149,
+      "reset": 63132,
+      "time": 1797177565.7155488,
+      "when": "Dec 13 · 10:59",
+      "sha256": "ec04a3428e6630c72a17c1eff02160e80d19333256df016cc9d8f355031cf1b0"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-bruno-delay-r41",
+      "label": "R41",
+      "charged": 3949682,
+      "raw": 3886550,
+      "reset": 63132,
+      "time": 1797177565.8656845,
+      "when": "Dec 13 · 10:59",
+      "sha256": "f261b249c7af91c27c09c0868b2f2bb1d6b6337f06600d114a09e63799bf6925"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-dragonair-reserve-r44",
+      "label": "R44",
+      "charged": 3607760,
+      "raw": 3544628,
+      "reset": 63132,
+      "time": 1797177593.8147833,
+      "when": "Dec 13 · 10:59",
+      "sha256": "d7136b4f4764b26a30d9aa75396ce3874bfc488c298003d9c1d4a82e1f3b7bc8"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-champion-strength-r45",
+      "label": "R45",
+      "charged": 3310888,
+      "raw": 3279673,
+      "reset": 31215,
+      "time": 1797177794.850371,
+      "when": "Dec 13 · 11:03",
+      "sha256": "6fd7ee95948aa8075677b98ccba64d28371bbf5eeb1429958fee02bdbd1bcd5f"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-dewgong-slam-r46",
+      "label": "R46",
+      "charged": 3823850,
+      "raw": 3792635,
+      "reset": 31215,
+      "time": 1797179476.4066,
+      "when": "Dec 13 · 11:31",
+      "sha256": "2e59181fd31a715548277a51696d14035ae8f106d856b4eade3bcd17413bb2d2"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-dragonair-speed-r50",
+      "label": "R50",
+      "charged": 3575341,
+      "raw": 3512209,
+      "reset": 63132,
+      "time": 1797182108.1833315,
+      "when": "Dec 13 · 12:15",
+      "sha256": "ffd3bf78f993dcc41b3857d1b2a9b4a3655b4729f1814f65772e10d2fe5ea7bd"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-champion-slam-r47",
+      "label": "R47",
+      "charged": 3728199,
+      "raw": 3665067,
+      "reset": 63132,
+      "time": 1797182144.111822,
+      "when": "Dec 13 · 12:15",
+      "sha256": "1a2dc06f88e42414a7c4575acd1b7ec304fafd1cec031b59c86d7c692d894b7f"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-erika-reserve-r49",
+      "label": "R49",
+      "charged": 3839426,
+      "raw": 3708085,
+      "reset": 131341,
+      "time": 1797182283.1100051,
+      "when": "Dec 13 · 12:18",
+      "sha256": "f837e0568674f1e9b63a4bc2b9db88021daaf9aa628f2a1109f5e3aa2ee5677f"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-erika-refill-r48",
+      "label": "R48",
+      "charged": 3538142,
+      "raw": 3460926,
+      "reset": 77216,
+      "time": 1797182444.0731134,
+      "when": "Dec 13 · 12:20",
+      "sha256": "0134d0e317935c162a5f66142e0a708e51bc718157fa7e1223663f156fb5e94e"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-silph-slam-r51",
+      "label": "R51",
+      "charged": 4272435,
+      "raw": 4189229,
+      "reset": 83206,
+      "time": 1797182842.32846,
+      "when": "Dec 13 · 12:27",
+      "sha256": "279f0ba0dc03e3b07c3dea80dccb63e86d1df6164e802e284aeecd73aba0fc53"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-lapras-care-r58",
+      "label": "R58",
+      "charged": 3575891,
+      "raw": 3544676,
+      "reset": 31215,
+      "time": 1797190092.9540193,
+      "when": "Dec 13 · 14:28",
+      "sha256": "bf5f70b22804b1170e99604f55228595eb9c78a3085f2e4207d6d8679f957e6e"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-rival-hp-r62",
+      "label": "R62",
+      "charged": 4006944,
+      "raw": 3953648,
+      "reset": 53296,
+      "time": 1797190296.7019634,
+      "when": "Dec 13 · 14:31",
+      "sha256": "94b99bb0af1ff09c035fa67d3f4624349026a48a46b94f378d00506ef5f92058"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-save-surf-r63",
+      "label": "R63",
+      "charged": 3930411,
+      "raw": 3847205,
+      "reset": 83206,
+      "time": 1797190339.7397993,
+      "when": "Dec 13 · 14:32",
+      "sha256": "6fcc4309b6d28bb4ceb718cbe777fba3d4d7248c3be71f94d0bc16ce50b18e9b"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-direct-forest-r65",
+      "label": "R65",
+      "charged": 4174639,
+      "raw": 4106193,
+      "reset": 68446,
+      "time": 1797191407.5060863,
+      "when": "Dec 13 · 14:50",
+      "sha256": "8d01b9fc18f556e93ddb420da539a6b067968fa0e03227f7a7624dbc9d3b750a"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-drain-text-r67",
+      "label": "R67",
+      "charged": 4346298,
+      "raw": 4229372,
+      "reset": 116926,
+      "time": 1797193291.834294,
+      "when": "Dec 13 · 15:21",
+      "sha256": "63016e782d8695ecc0e2dd8c31c349249d2b9fd0d7229b6d254c4fb306ea46ca"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-direct-viridian-r69",
+      "label": "R69",
+      "charged": 3866343,
+      "raw": 3796861,
+      "reset": 69482,
+      "time": 1797194645.6957357,
+      "when": "Dec 13 · 15:44",
+      "sha256": "01beeddfd556c86af29e3845823fef10b7bb46d8238013c387508e63baa428cd"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-lapras-dragonair-r68",
+      "label": "R68",
+      "charged": 3725879,
+      "raw": 3694664,
+      "reset": 31215,
+      "time": 1797194986.3705823,
+      "when": "Dec 13 · 15:49",
+      "sha256": "2dc314791806200fe6f28d5a267ffffdb13a12c71e09806f585c268504d53227"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-route3-care-r70",
+      "label": "R70",
+      "charged": 3815186,
+      "raw": 3777125,
+      "reset": 38061,
+      "time": 1797195209.6279283,
+      "when": "Dec 13 · 15:53",
+      "sha256": "8ec146c2140bf2d6dc088071a4903029d75f8c03962d2bba54667d156ac6609e"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-cabin-punch-r75",
+      "label": "R75",
+      "charged": 3601757,
+      "raw": 3509370,
+      "reset": 92387,
+      "time": 1797201205.4893548,
+      "when": "Dec 13 · 17:33",
+      "sha256": "cb91a3bd5845ee2f597ba593014593c13cfc6118579ed37b097b4b8940d70bd3"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-rival-opening-r74",
+      "label": "R74",
+      "charged": 3601079,
+      "raw": 3574427,
+      "reset": 26652,
+      "time": 1797201213.2701614,
+      "when": "Dec 13 · 17:33",
+      "sha256": "25e8c76fee1f382c763d91db4b5fcf1654342451b8a8a301f1c950ec8ee07487"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-champ-strength-r71",
+      "label": "R71",
+      "charged": 3169187,
+      "raw": 3137972,
+      "reset": 31215,
+      "time": 1797201307.2563868,
+      "when": "Dec 13 · 17:35",
+      "sha256": "7d06786f095aa62efedb576e59867ca42bc3031f1d273c4a761716e456be2610"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-champ-surf-r72",
+      "label": "R72",
+      "charged": 3825423,
+      "raw": 3755941,
+      "reset": 69482,
+      "time": 1797201448.0999172,
+      "when": "Dec 13 · 17:37",
+      "sha256": "c531b4df7efb3d7ca6c5a0f05291ede91eea0b996679a6ac5a9acc90efc919da"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-rival-finish-r73",
+      "label": "R73",
+      "charged": 4174407,
+      "raw": 4119515,
+      "reset": 54892,
+      "time": 1797201991.3035045,
+      "when": "Dec 13 · 17:46",
+      "sha256": "b4dda43e5029231f2995e4b6a3d578b6fe1397383defd26d06b14454e1eef4e0"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-rival-lapras-r77",
+      "label": "R77",
+      "charged": 3364233,
+      "raw": 3337581,
+      "reset": 26652,
+      "time": 1797205608.7657864,
+      "when": "Dec 13 · 18:46",
+      "sha256": "37e734184d2e85ee6e31a48511408635f305d82a9af8a7171c8ba7224d614c55"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-rival-champion-r80",
+      "label": "R80",
+      "charged": 3366716,
+      "raw": 3340064,
+      "reset": 26652,
+      "time": 1797205862.6610806,
+      "when": "Dec 13 · 18:51",
+      "sha256": "62a463af72b1754b36eb3d78114e12d89ed32c2a07b3a6056cfaf09d4747b99b"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-erika-cure-r76",
+      "label": "R76",
+      "charged": 3985849,
+      "raw": 3903811,
+      "reset": 82038,
+      "time": 1797205937.090944,
+      "when": "Dec 13 · 18:52",
+      "sha256": "c3f1093412345b0fdef00ff84522aa771fbe69a80bb0ee9e12d93e0dc50feaa1"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-ready-indigo-r78",
+      "label": "R78",
+      "charged": 3735136,
+      "raw": 3666690,
+      "reset": 68446,
+      "time": 1797206070.4409983,
+      "when": "Dec 13 · 18:54",
+      "sha256": "354ca0c0552a26a9e75ee503694eea2a95eedaeda1a1731681b9d143308b17d1"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-route6-beam-r79",
+      "label": "R79",
+      "charged": 3815186,
+      "raw": 3777125,
+      "reset": 38061,
+      "time": 1797206478.0906093,
+      "when": "Dec 13 · 19:01",
+      "sha256": "7fcc8cf7b21464003ede3488ebfa34b6b0990f128453c15644bcabb742c47737"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-lance-open-r83",
+      "label": "R83",
+      "charged": 3320339,
+      "raw": 3289124,
+      "reset": 31215,
+      "time": 1797213711.6178358,
+      "when": "Dec 13 · 21:01",
+      "sha256": "51fdd43cb48bce51a8476deea38d163e2d2061d1af450350226a9b3eb19a6fb2"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-rival-dig-r85",
+      "label": "R85",
+      "charged": 3411161,
+      "raw": 3338184,
+      "reset": 72977,
+      "time": 1797213808.9605355,
+      "when": "Dec 13 · 21:03",
+      "sha256": "ffe27017f629e37f83f058e5c1c08dea05ecc3f9068e842c5abdf4f77a545860"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-early-lance-r84",
+      "label": "R84",
+      "charged": 3758390,
+      "raw": 3731738,
+      "reset": 26652,
+      "time": 1797213840.236045,
+      "when": "Dec 13 · 21:04",
+      "sha256": "4428c7de6087c7fb55b44df11e84ddf1a2e11c996662a125498aec3e32f1bd57"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-rival-surf-r86",
+      "label": "R86",
+      "charged": 3826600,
+      "raw": 3752701,
+      "reset": 73899,
+      "time": 1797214094.2920825,
+      "when": "Dec 13 · 21:08",
+      "sha256": "9c0a700d899f2c67c2b59c55becd682d6de2bb5ccc4342cc78558e29569cea6e"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-silph-local-r87",
+      "label": "R87",
+      "charged": 4066952,
+      "raw": 3975255,
+      "reset": 91697,
+      "time": 1797214143.896372,
+      "when": "Dec 13 · 21:09",
+      "sha256": "0f73a02f690f3d65f6d4d8ff7c9538911b5f397d59432eeafd069238590091f9"
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-lorelei-once-r82",
+      "label": "R82",
+      "charged": 4114274,
+      "raw": 4036943,
+      "reset": 77331,
+      "time": 1797214153.836009,
+      "when": "Dec 13 · 21:09",
+      "sha256": "b2dbed6078f53a395adb0d6a5abeae697fe56fd5821e2d23d6f40a45ee50b99d"
+    }
+  ],
+  "paid_record": {
+    "case": "trial-dec13-finish-arcanine",
+    "paid": 3149463,
+    "added": 331146,
+    "inherited": 2818317
+  },
+  "paid_sha256": "e9735186f9c2dc986d251be769c912df8f58561a59ae29adac9769be69c8d48b",
+  "receipts": [
+    "657cce0d67126ef6c678c1c634a452ccd40c341d21d81f467de812b2218158aa",
+    "c73f929545f2c40796aded90ec328f99483bf2e74217bfb0d6c351eef4382034",
+    "9d4ec7bd9d11f6df151db9c0956fd5979313c4c04fdedd135efcdec31658aa1f",
+    "07f19c10fb62604c7f728aaf0fbf636b1eb844f7179294efd4b867a44890926b",
+    "ee43c16079a9a945683e2ec423263998dac9a03e2eacf8883fd854032be2adef",
+    "7a53f7db4e55b07b1ae8a7c8d5600544d01908a33be5c996aec0b3f53831a0ad",
+    "3cf52ae870cba8eca71b39ee096e7f8b1212bdd78d41e912f637132b1930d32a",
+    "beb2a30dd8f891bb0e77fb1a21f5a6846cc469e235a616cd693139ac5e0b9331"
+  ],
+  "returns": {
+    "Erika": {
+      "lost": 6471,
+      "training": 79365,
+      "before_retry": 161794,
+      "story": 61166
+    },
+    "Route 22": {
+      "lost": 23435,
+      "training": 190022,
+      "before_retry": 215577,
+      "story": 0
+    },
+    "Lance": {
+      "lost": 13119,
+      "training": 136797,
+      "before_retry": 203892,
+      "story": 0
+    }
+  },
+  "silph": {
+    "start": 1863709,
+    "parts": [
+      {
+        "run": 71,
+        "clear": 2000667,
+        "finish": 2024634,
+        "duration": 160925,
+        "silph": 136958,
+        "other": 4925,
+        "training": 0,
+        "win": 19042,
+        "battles": 0,
+        "xp": 0,
+        "courses": []
+      },
+      {
+        "run": 87,
+        "clear": 1893713,
+        "finish": 2233563,
+        "duration": 369854,
+        "silph": 30004,
+        "other": 51788,
+        "training": 268816,
+        "win": 19246,
+        "battles": 83,
+        "xp": 22338,
+        "courses": [
+          {
+            "battles": 2,
+            "stop": "party_status"
+          },
+          {
+            "battles": 7,
+            "stop": "party_hp_below_half"
+          },
+          {
+            "battles": 33,
+            "stop": "party_hp_below_half"
+          },
+          {
+            "battles": 12,
+            "stop": "trainee_target_reached"
+          },
+          {
+            "battles": 29,
+            "stop": "trainee_target_reached"
+          }
+        ]
+      }
+    ],
+    "sha256": "bec86d37464f351f03f80b9285f8829bb89fadca97126504c5f32ad807566706"
+  },
+  "sabrina": {
+    "shared": 577,
+    "turn": 9,
+    "observation": "d9715df9dadc7657f9a224a980a649abacd4869694a66775ed93cc3fe3a9a17c",
+    "first_win": 1918760,
+    "retry": 2233563,
+    "gain": 314803,
+    "baseline": 2024634,
+    "sha256": "e2c7a5d2bc62fe61f4b6ff625931c2e677c005a9974ee2f3d10605af72b46855"
+  },
+  "route22": [
+    {
+      "i": 71,
+      "details": [
+        [
+          76,
+          0,
+          23435,
+          51,
+          [
+            4
+          ],
+          0
+        ],
+        [
+          184,
+          192142,
+          23044,
+          55,
+          [
+            4,
+            4,
+            1
+          ],
+          15
+        ]
+      ],
+      "window": 238621,
+      "start": 2455981,
+      "end": 2694602,
+      "sha256": "44464a2dd65be36a894d85f4a3faf4ea219f5f6c095f28ff04e335e29bf4770e"
+    },
+    {
+      "i": 85,
+      "details": [
+        [
+          12,
+          0,
+          23147,
+          51,
+          [
+            4
+          ],
+          0
+        ],
+        [
+          71,
+          187910,
+          20651,
+          55,
+          [
+            4
+          ],
+          0
+        ],
+        [
+          115,
+          204984,
+          18947,
+          58,
+          [
+            4
+          ],
+          0
+        ],
+        [
+          206,
+          205636,
+          19826,
+          61,
+          [
+            4,
+            2,
+            3
+          ],
+          85
+        ]
+      ],
+      "window": 681101,
+      "start": 2455981,
+      "end": 3137082,
+      "sha256": "ce22be9f2095e0f8a03d9ff186d1c584d4a98f7224eaafea035c6c5f233aebba"
+    },
+    {
+      "i": 86,
+      "details": [
+        [
+          15,
+          0,
+          24923,
+          51,
+          [
+            4
+          ],
+          0
+        ],
+        [
+          154,
+          186709,
+          19905,
+          55,
+          [
+            4,
+            2
+          ],
+          0
+        ],
+        [
+          105,
+          194736,
+          18839,
+          58,
+          [
+            4
+          ],
+          0
+        ],
+        [
+          148,
+          204914,
+          18602,
+          61,
+          [
+            4,
+            2,
+            3
+          ],
+          70
+        ]
+      ],
+      "window": 668628,
+      "start": 2455981,
+      "end": 3124609,
+      "sha256": "66e96ad4bab1f760707cc7deca3b3e32c42606af9ba6d044e2943cbb9e8708da"
+    }
+  ],
+  "splits": [
+    {
+      "i": 71,
+      "steps": [
+        2455981,
+        238621,
+        121163,
+        333280,
+        20142
+      ],
+      "indigo": 2815765,
+      "champion": [
+        {
+          "level": 65,
+          "entry": [
+            0,
+            6,
+            3,
+            8
+          ],
+          "foe": 154,
+          "pp": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "hp": 223,
+          "end": 223,
+          "moves": [
+            2,
+            2
+          ],
+          "struggle": 0
+        }
+      ],
+      "hall": 3169187,
+      "route_retries": 1,
+      "champ_recovery": 0
+    },
+    {
+      "i": 83,
+      "steps": [
+        2455981,
+        238621,
+        121163,
+        483562,
+        21012
+      ],
+      "indigo": 2815765,
+      "champion": [
+        {
+          "level": 67,
+          "entry": [
+            0,
+            3,
+            3,
+            11
+          ],
+          "foe": 154,
+          "pp": [
+            0,
+            1,
+            0,
+            7
+          ],
+          "hp": 191,
+          "end": 40,
+          "moves": [
+            2,
+            4,
+            4
+          ],
+          "struggle": 0
+        }
+      ],
+      "hall": 3320339,
+      "route_retries": 1,
+      "champ_recovery": 0
+    },
+    {
+      "i": 85,
+      "steps": [
+        2455981,
+        681101,
+        113348,
+        139371,
+        21360
+      ],
+      "indigo": 3250430,
+      "champion": [
+        {
+          "level": 65,
+          "entry": [
+            4,
+            7,
+            2,
+            15
+          ],
+          "foe": 154,
+          "pp": [
+            0,
+            3,
+            0,
+            15
+          ],
+          "hp": 169,
+          "end": 169,
+          "moves": [
+            2,
+            2
+          ],
+          "struggle": 0
+        }
+      ],
+      "hall": 3411161,
+      "route_retries": 3,
+      "champ_recovery": 0
+    },
+    {
+      "i": 84,
+      "steps": [
+        2245841,
+        270582,
+        124512,
+        507797,
+        609658
+      ],
+      "indigo": 2640935,
+      "champion": [
+        {
+          "level": 67,
+          "entry": [
+            0,
+            3,
+            3,
+            4
+          ],
+          "foe": 154,
+          "pp": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "hp": 174,
+          "end": 0,
+          "moves": [
+            4,
+            "forced_struggle"
+          ],
+          "struggle": 1
+        },
+        {
+          "level": 73,
+          "entry": [
+            2,
+            3,
+            3,
+            10
+          ],
+          "foe": 154,
+          "pp": [
+            0,
+            0,
+            0,
+            8
+          ],
+          "hp": 80,
+          "end": 0,
+          "moves": [
+            4
+          ],
+          "struggle": 0
+        },
+        {
+          "level": 79,
+          "entry": [
+            7,
+            5,
+            3,
+            11
+          ],
+          "foe": 154,
+          "pp": [
+            5,
+            2,
+            0,
+            11
+          ],
+          "hp": 113,
+          "end": 69,
+          "moves": [
+            2,
+            2
+          ],
+          "struggle": 0
+        }
+      ],
+      "hall": 3758390,
+      "route_retries": 1,
+      "champ_recovery": 562888
+    },
+    {
+      "i": 86,
+      "steps": [
+        2455981,
+        668628,
+        128952,
+        551793,
+        21246
+      ],
+      "indigo": 3253561,
+      "champion": [
+        {
+          "level": 74,
+          "entry": [
+            0,
+            6,
+            2,
+            7
+          ],
+          "foe": 154,
+          "pp": [
+            0,
+            3,
+            0,
+            2
+          ],
+          "hp": 193,
+          "end": 43,
+          "moves": [
+            2,
+            2
+          ],
+          "struggle": 0
+        }
+      ],
+      "hall": 3826600,
+      "route_retries": 3,
+      "champ_recovery": 0
+    },
+    {
+      "i": 87,
+      "steps": [
+        2563406,
+        674573,
+        121048,
+        118314,
+        589611
+      ],
+      "indigo": 3359027,
+      "champion": [
+        {
+          "level": 65,
+          "entry": [
+            9,
+            6,
+            4,
+            15
+          ],
+          "foe": 154,
+          "pp": [
+            6,
+            3,
+            0,
+            15
+          ],
+          "hp": 72,
+          "end": 0,
+          "moves": [
+            2
+          ],
+          "struggle": 0
+        },
+        {
+          "level": 76,
+          "entry": [
+            0,
+            5,
+            2,
+            7
+          ],
+          "foe": 154,
+          "pp": [
+            0,
+            4,
+            0,
+            3
+          ],
+          "hp": 223,
+          "end": 180,
+          "moves": [
+            2,
+            2
+          ],
+          "struggle": 0
+        }
+      ],
+      "hall": 4066952,
+      "route_retries": 3,
+      "champ_recovery": 557580
+    },
+    {
+      "i": 82,
+      "steps": [
+        2455981,
+        698383,
+        105033,
+        151927,
+        702950
+      ],
+      "indigo": 3259397,
+      "champion": [
+        {
+          "level": 65,
+          "entry": [
+            7,
+            7,
+            3,
+            15
+          ],
+          "foe": 154,
+          "pp": [
+            3,
+            3,
+            0,
+            15
+          ],
+          "hp": 132,
+          "end": 0,
+          "moves": [
+            2,
+            2
+          ],
+          "struggle": 0
+        },
+        {
+          "level": 71,
+          "entry": [
+            0,
+            0,
+            0,
+            12
+          ],
+          "foe": 22,
+          "pp": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hp": 34,
+          "end": 0,
+          "moves": [
+            "forced_struggle",
+            "forced_struggle"
+          ],
+          "struggle": 11
+        },
+        {
+          "level": 77,
+          "entry": [
+            5,
+            3,
+            2,
+            15
+          ],
+          "foe": 154,
+          "pp": [
+            3,
+            1,
+            0,
+            14
+          ],
+          "hp": 252,
+          "end": 136,
+          "moves": [
+            2,
+            1
+          ],
+          "struggle": 0
+        }
+      ],
+      "hall": 4114274,
+      "route_retries": 3,
+      "champ_recovery": 648278
+    }
+  ],
+  "record_sha256": "858b32bd60465f3b994a61d5765035131443e6ad8f68cf53f4e63d0b030fe9a4"
+}
