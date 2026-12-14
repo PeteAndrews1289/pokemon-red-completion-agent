@@ -7,7 +7,7 @@ from .observation import BattleMenuPhase, ItemId, MapId, PokemonRedStateReader
 from .provenance import canonical_sha256
 from .lance_native_single_commit import bag_after_full_restores
 
-CASE = 'fresh-dec12-primary-starter-under12-restore-lance-oddish-r4'
+CASE = 'fresh-dec12-primary-starter-under12-stall-oddish-r5'
 SCOPE = "fresh_final_dragonite_item"
 _AUTHORITY = "frozen_train_healing_model"
 _LANCE = "pokemon.red.gb.us.rev0:area:lances_room"
@@ -50,7 +50,7 @@ def _exact_scope(directory):
     digest=scope.pop("record_sha256")
     if (digest!=canonical_sha256(scope) or scope["case"]!=CASE or plan["build_label"]!=CASE
             or scope["maximum_new_medicine_offers"]!=1 or plan["maximum_state_loads"]!=0
-            or scope["only_aperture"]!="critical_aerodactyl_or_final_dragonite" or scope["initial_battery"] is not False
+            or scope["only_aperture"]!="critical_last_dragonite" or scope["initial_battery"] is not False
             or plan["new_campaign"] is not True or plan.get("native_battery_recovery")
             or plan["seed"]!=202611161702301 or plan["fit_allowed"] is not False
             or plan["training_admission"] is not False):
@@ -83,11 +83,6 @@ def validate_fitted_lance_medicine(episode, row, *, directory, slot, roster_fain
     ):
         raise ValueError(_EVIDENCE_ERROR)
     directory,root,scope_ref=_exact_scope(directory)
-    from .lance_last_dragonite_threat import dragonite_heal_window, aerodactyl_heal_window
-    key=medicine["aperture"]
-    check={"critical_aerodactyl":aerodactyl_heal_window,"critical_last_dragonite":dragonite_heal_window}.get(key)
-    if check is None or not medicine.get("single_reply_qualification") or check(row["observation"])!=medicine["single_reply_qualification"]:
-        raise ValueError(_EVIDENCE_ERROR)
     offer=json.loads((root/"LANCE-D9-HEAL-OFFER-EVALUATED.json").read_bytes())
     attempt=json.loads((root/"LANCE-D9-NATIVE-FULL-RESTORE-ATTEMPT.json").read_bytes())
     result=json.loads((root/"LANCE-D9-NATIVE-FULL-RESTORE-RESULT.json").read_bytes())
@@ -131,7 +126,7 @@ def validate_fitted_lance_medicine(episode, row, *, directory, slot, roster_fain
         or old.party_species_ids!=new.party_species_ids or old.party_moves!=new.party_moves
         or old.player_money!=new.player_money or old.event_flags!=new.event_flags or old.badge_bits!=new.badge_bits
         or old.enemy_party_position!=new.enemy_party_position
-        or not (old.enemy_hp==new.enemy_hp or medicine["aperture"] in {"critical_aerodactyl","critical_last_dragonite"}
+        or not (old.enemy_hp==new.enemy_hp or medicine["aperture"]=="critical_last_dragonite"
                 and old.enemy_hp<new.enemy_hp<=new.enemy_max_hp)
         or not 0<old.battler_hp<=old.battler_max_hp or not 0<new.battler_hp<=new.battler_max_hp
         or medicine["hp_before"]!=old.battler_hp or medicine["hp_after_enemy_turn"]!=new.battler_hp

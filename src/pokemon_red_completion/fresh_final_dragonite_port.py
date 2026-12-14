@@ -6,7 +6,7 @@ import os
 
 from .battle_recovery import ProtectedRecoveryError
 from .executor import BorrowedLiveController
-from .lance_last_dragonite_threat import dragonite_heal_window, aerodactyl_heal_window
+from .lance_last_dragonite_threat import dragonite_heal_window
 from .observation import BattleMenuPhase, ItemId, MapId
 from .player_challenge_readiness import project_challenge_readiness
 from .player_health_adjusted_restore_policy import HealthAdjustedRestorePolicy, health_adjusted_restore_fraction
@@ -18,7 +18,7 @@ from .lance_native_single_commit import bag_after_full_restores, use_active_full
 from .scenario_lab import ScenarioPartition
 from .starter_only_runtime import require_native_actor, starter_ref
 
-CASE='fresh-dec12-primary-starter-under12-restore-lance-oddish-r4'
+CASE='fresh-dec12-primary-starter-under12-stall-oddish-r5'
 USED="LANCE-D9-HEAL-OFFER-EVALUATED.json"
 ATTEMPT="LANCE-D9-NATIVE-FULL-RESTORE-ATTEMPT.json"
 NATIVE="LANCE-D9-NATIVE-FULL-RESTORE-RESULT.json"
@@ -56,7 +56,7 @@ def begin(objective,runtime,before):
         or choice_scope["case"]!=CASE or choice_scope["maximum_new_medicine_offers"]!=1
         or not plan["new_campaign"] or plan.get("native_battery_recovery")
         or plan["maximum_state_loads"]!=0 or plan["seed"]!=202611161702301
-        or choice_scope["only_aperture"]!="critical_aerodactyl_or_final_dragonite" or _scope is not None
+        or choice_scope["only_aperture"]!="critical_last_dragonite" or _scope is not None
     ):
         raise ValueError("The genuine final Dragonite scope differs")
     original_starter=starter_ref()
@@ -78,7 +78,7 @@ def end():
     if current is None:
         return None
     if not (current["root"]/USED).exists():
-        _record(current["root"]/USED,dict(reason="native_Lance_ended_without_qualified_heal",ordinary_continues=True,
+        _record(current["root"]/USED,dict(reason="native_Lance_ended_without_qualified_final_Dragonite",ordinary_continues=True,
                                          offered=False,initial_scope=current["scope"]))
     return current["used"]
 
@@ -97,8 +97,7 @@ def offer(capture, decision_index, decisions, observation_sha, action, prepared,
     spec=s["qualification"]
     attack=action.public_dict()
     legal=[i+1 for i,ok in zip(prepared.features.slot_indices,prepared.supported_candidate_mask,strict=True) if ok]
-    early=aerodactyl_heal_window(observation)
-    quote=early or dragonite_heal_window(observation)
+    quote=dragonite_heal_window(observation)
     match=(quote is not None and capture.manifest.partition is ScenarioPartition.DEVELOPMENT
            and capture.manifest.expected_map==int(MapId.LANCES_ROOM)
            and capture.manifest.source_state_sha256==s["chunk_origin_sha256"]
@@ -114,7 +113,7 @@ def offer(capture, decision_index, decisions, observation_sha, action, prepared,
                   own_battle_entry=capture.manifest.state_sha256,own_lance_field=s["source_sha256"],
                   own_chunk_origin=s["chunk_origin_sha256"],
                   observed_prompt=observation_sha,public_reply=quote,ordinary_attack=attack,
-                  admission="critical_aerodactyl" if early else "critical_last_dragonite",
+                  admission="critical_last_dragonite",
                   offered=match,ordinary_continues_if_declined=True)
     if not match:
         return None
@@ -127,7 +126,7 @@ def offer(capture, decision_index, decisions, observation_sha, action, prepared,
                            current_hp=raw.battler_hp,maximum_hp=raw.battler_max_hp,ready=True),
                     threshold=model.threshold,observed_fit_support=[model.minimum_observed,model.maximum_observed],
                     fitted_fraction=fraction,prediction=choice.value if choice is not None else None,
-                    scope_authority="declared_one_late_lance_opportunity",selection_authority="frozen_train_healing_model")
+                    scope_authority="declared_one_final_dragonite_opportunity",selection_authority="frozen_train_healing_model")
     _record(s["root"]/USED,evidence)
     if event_sink is not None:
         event_sink(dict(event="owned_recovery_candidates",decision_index=decision_index,
@@ -162,7 +161,7 @@ def apply(actions,reader,owner,raw,evidence):
             require_native_actor(reader,observed,purpose="Lance owned medicine reply")
         raise
     preserve_enemy_hp = (after.enemy_hp == raw.enemy_hp or
-                         evidence["admission"] in {"critical_aerodactyl","critical_last_dragonite"}
+                         evidence["admission"] == "critical_last_dragonite"
                          and raw.enemy_hp < after.enemy_hp <= raw.enemy_max_hp)
     if (after.bag_items!=expected_bag or after.party_pp!=raw.party_pp or after.party_moves!=raw.party_moves
             or after.party_species_ids!=raw.party_species_ids or after.event_flags!=raw.event_flags

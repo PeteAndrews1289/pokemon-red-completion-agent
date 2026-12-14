@@ -63,6 +63,7 @@ class RedTrainerPracticeOutcomePolicy:
     _used_gyarados_free_blastoise: bool = field(default=False, init=False)
     _unanswered_voluntary_switch_opponent: int | None = field(default=None, init=False)
     _closing_hits: tuple = field(default=(), init=False, repr=False)
+    _anti_stall_history: dict = field(default_factory=dict, init=False, repr=False)
     _immune_switch_escape_opponent: int | None = field(default=None, init=False)
     _mechanics_escape_opponent: int | None = field(default=None, init=False)
     _mechanics_escaped_members: set[int] = field(default_factory=set, init=False)
@@ -526,6 +527,15 @@ class RedTrainerPracticeOutcomePolicy:
             self.last_decision_diagnostics["starter_matchup_pp_admission"] = {
                 **matchup_release, "final_action": action.public_dict(),
             }
+        if (_starter_only.starter_only_enabled() and not matchup_release and not boosted_special and silph_gyarados_admission is None
+                and "observed_closing_hit" not in self.last_decision_diagnostics
+                and "tactical_comparison" not in self.last_decision_diagnostics):
+            from .starter_anti_stall import choose as choose_anti_stall
+
+            action, anti_stall = choose_anti_stall(observation, prepared, self.catalog, action,
+                                                  mechanically_available, history, self._anti_stall_history)
+            if anti_stall is not None:
+                self.last_decision_diagnostics["supplied_two_turn_anti_stall"] = anti_stall
         self.history.advance(action, observation)
         if silph_gyarados_admission is not None:
             self.last_decision_diagnostics["starter_silph_gyarados_admission"] = silph_gyarados_admission
