@@ -458,6 +458,11 @@ def execute_wild_preparation(
     battles = 0
     encounters = 0
     nonwinning_exits = 0
+    from .starter_only_runtime import starter_only_enabled
+    from .starter_only_wild_seek_wait import WildFieldWait
+
+    field_wait = (WildFieldWait(actions, reader, emulator, trainee.specimen_ref)
+                  if starter_only_enabled() else None)
     stop_reason = "encounter_limit"
     nonwinning_exit = False
     search_exhausted = False
@@ -549,8 +554,11 @@ def execute_wild_preparation(
                 }:
                     raise RuntimeError("wild preparation left its verified encounter pair")
                 direction = "up" if at == corridor.origin_at else "down"
-                actions.execute(MacroAction(MacroActionKind.MOVE, direction))
-                actions.execute(MacroAction(MacroActionKind.WAIT, repeat=120))
+                if field_wait is None:
+                    actions.execute(MacroAction(MacroActionKind.MOVE, direction))
+                    actions.execute(MacroAction(MacroActionKind.WAIT, repeat=120))
+                else:
+                    field_wait.seek(raw, corridor, direction)
             sought = reader.read()
             if sought.battle_state != 1:
                 if (
@@ -783,6 +791,8 @@ def execute_wild_preparation(
                 "frames": end_frames - start_frames,
                 "seconds": monotonic() - started,
                 "completed_excursion": completed,
+                **({"nonencounter_seek_wait_poll": field_wait.summary()}
+                   if field_wait is not None else {}),
                 "battles_completed": battles,
                 "encounters": encounters,
                 "nonwinning_exits": nonwinning_exits,

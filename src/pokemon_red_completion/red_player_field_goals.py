@@ -187,65 +187,6 @@ def restoration_progress_preserved(runtime, before, after, raw):
     return True
 
 
-def _starter_round_trip_effort(runtime, world, raw, origin, outbound, effort, divisor):
-    """Add a supported nurse-to-exact-origin leg to an optional PP-only offer."""
-    from dataclasses import replace
-    from math import isfinite
-
-    from .global_router import GlobalRouterError
-    from .local_router import without_coordinates
-    from .red_battle_catalog import RED_BATTLE_CATALOG, pokemon_red_move_ref
-    from .red_player_fly import _noncombat_fly_world
-    from .red_resource_goal_router import _supported_plan
-    from .red_party_pp import decode_red_party_pp
-    from .route_plan import RoutePlanningError
-    from .starter_only_runtime import starter_only_enabled
-
-    if not starter_only_enabled() or not raw.party_hp or raw.party_hp != raw.party_max_hp:
-        return effort
-    if not raw.party_status or any(raw.party_status) or not raw.party_moves or not raw.party_pp:
-        return effort
-    try:
-        moves = decode_red_party_pp(raw.party_moves[0], raw.party_pp[0]).moves
-        attacks = [
-            move for move in moves
-            if move.move_id
-            and RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(move.move_id)).power > 0
-        ]
-    except (KeyError, ValueError):
-        return effort
-    if not attacks or any(move.current_pp < max(2, (move.maximum_pp + 1) // 2) for move in attacks):
-        return effort
-    if not outbound.steps or outbound.terminal_mode not in (None, "land") or origin.mode != "land":
-        return effort
-    outside = next((map_id for map_id in reversed(outbound.macro_path.maps)
-                    if map_id in world.macro_graph.outside_nodes), origin.last_outside_map)
-    if outside not in world.macro_graph.outside_nodes:
-        return effort
-
-    nurse = replace(origin, map_id=outbound.terminal_map, at=outbound.terminal_at,
-                    last_outside_map=outside, mode=outbound.terminal_mode or "land",
-                    occupied=frozenset(), hazards=())
-    try:
-        current = world.with_current_observation(runtime.reader)
-        current = _noncombat_fly_world(current, raw)
-        blocked = frozenset(hazard.at for hazard in origin.hazards)
-        if blocked:
-            graph = without_coordinates(current.local_graphs[origin.map_id], blocked)
-            current = replace(current,
-                              local_graphs={**current.local_graphs, origin.map_id: graph},
-                              object_blockers={**current.object_blockers, origin.map_id:
-                                  current.object_blockers[origin.map_id] | blocked})
-        back = current.plan_feasible_to_map(nurse, origin.map_id, goal_at=origin.at)
-    except (RoutePlanningError, GlobalRouterError, ValueError):
-        return effort
-    if (back is None or not back.steps or back.terminal_map != origin.map_id
-            or back.terminal_at != origin.at or back.terminal_mode not in (None, origin.mode)
-            or not _supported_plan(back, allow_cut=True) or not isfinite(back.cost)):
-        return effort
-    return min(1.0, effort + back.cost / divisor)
-
-
 def routed_restoration_binding(
     runtime,
     actions,
@@ -591,13 +532,7 @@ def routed_restoration_binding(
             )
         ),
         GoalKind.RESTORE_TEAM,
-        (
-            min(1.0, (travel.cost + 40) / 3000)
-            if require_indigo_checkpoint else _starter_round_trip_effort(
-                runtime, route.route_world, raw, origin, travel,
-                min(1.0, (travel.cost + 40) / 3000), 3000,
-            )
-        ),
+        min(1.0, (travel.cost + 40) / 3000),
         0.25,
         execute,
         verify,

@@ -13,6 +13,7 @@ from pokemon_red_completion.observation import BattleMenuPhase, RamAddress
 from pokemon_red_completion.provenance import canonical_sha256
 from pokemon_red_completion.red_party import PokemonRedPartyReader
 from pokemon_red_completion.red_postgame import continue_action, continue_menu_visible
+from .starter_only_start_menu import live_start_rows, start_menu_contents
 
 CHORD = ("a", "b", "select", "start")
 CHORD_HOLD_FRAMES = 16
@@ -45,26 +46,9 @@ def _normal(value):
     return " ".join(value.replace(">", " ").split()).casefold()
 
 
-def _only_words(value):
-    return "".join(ch for ch in _normal(value) if ch.isalnum())
-
-
 def _start_save_index(rows, cursor):
-    # pret DrawStartMenu, including the six-row form before Pokédex receipt.
-    if cursor is None:
-        return None
-    size = cursor.maximum_visible_index
-    if (cursor.top_x, cursor.top_y) != (11, 2) or size not in (6, 7):
-        return None
-    if not 0 <= cursor.selected_visible_index < size:
-        return None
-    labels = [_only_words(rows[2 + 2 * index][12:]) for index in range(size)]
-    expected = (["pokdex"] if size == 7 else []) + ["pokmon", "item", None, "save", "option", "exit"]
-    if any(target is not None and seen != target for seen, target in zip(labels, expected, strict=True)):
-        return None
-    if rows[2 + 2 * cursor.selected_visible_index][11] != ">":
-        return None
-    return labels.index("save")
+    live = live_start_rows(rows, cursor)
+    return live[2] if live is not None else None
 
 
 def _known_save_screen(rows):
@@ -139,7 +123,7 @@ class NativeSaveRecovery:
                 and not _menu_cursor_active(self.emulator)):
             return False
         rows = self._rows()
-        return (_start_save_index(rows, self._cursor()) is None
+        return (start_menu_contents(rows) is None
                 and not any("new game" in _normal(row) for row in rows))
 
     def _pulse(self, kind, value=None):
@@ -274,6 +258,8 @@ class NativeSaveRecovery:
 
     def _settle_save_result(self):
         proof = False
+        dismissed_label_column = False
+        refreshed_label_column = False
         for _ in range(SAVE_BOUND):
             rows = self._rows()
             if any("older file" in _normal(row) for row in rows[13:]):
@@ -284,8 +270,16 @@ class NativeSaveRecovery:
                 continue
             if proof and self._field_ready():
                 return
-            if proof and _start_save_index(rows, self._cursor()) is not None:
+            if not proof or start_menu_contents(rows) is None:
+                self._wait()
+            elif _start_save_index(rows, self._cursor()) is not None:
                 self._pulse(MacroActionKind.CANCEL)
+            elif not dismissed_label_column:
+                self._pulse(MacroActionKind.CANCEL)
+                dismissed_label_column = True
+            elif not refreshed_label_column and not _menu_cursor_active(self.emulator):
+                self._pulse(MacroActionKind.OPEN_MENU)
+                refreshed_label_column = True
             else:
                 self._wait()
         raise SaveRecoveryError("successful native SAVE and return to field were not both observed")

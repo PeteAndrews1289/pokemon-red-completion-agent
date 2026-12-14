@@ -3014,6 +3014,7 @@ def assembly(
     def base(rt, actions, observation):
         nonlocal route
         holder["progression_capture_option"] = None
+        holder["strict_route12_passage"] = None
         from pokemon_red_completion.starter_only_campaign import scoped_workshop_dig_binding, scoped_workshop_walk_out_binding
         from pokemon_red_completion.starter_only_campaign import scoped_post_rival_departure_binding
         post_rival_exit=scoped_post_rival_departure_binding(rt,actions,route)
@@ -3246,7 +3247,11 @@ def assembly(
         choice = carried_static_capture_choice(bag)
         capture = None
         ball, allocation = choice if choice is not None else (None, None)
-        if allocation is not None and not event_flag_is_set(
+        from pokemon_red_completion.starter_route12_passage import quote_starter_route12_passage
+
+        strict_route12, passage = quote_starter_route12_passage(rt, actions, observation, rom=rom)
+        holder["strict_route12_passage"] = passage
+        if not strict_route12 and allocation is not None and not event_flag_is_set(
             observation.raw.event_flags, target.event_flag
         ):
             provider = RedStaticCaptureGoalProvider(
@@ -3661,6 +3666,10 @@ def assembly(
         holder["legal_native_objectives"] = sorted(legal)
         holder["missing_native_capabilities"] = sorted(legal - full_capabilities)
         result = registered_story_branches(rt, actions, observers=observers)
+        passage = holder.get("strict_route12_passage")
+        if passage is not None:
+
+            result += ((passage, OptionChallenge(False, False, 0.0, 0.0, 0.0)),)
         holder["available_native_branches"] = [b.story_objective_ref for b, _ in result]
         return result
 
@@ -4213,7 +4222,8 @@ def assembly(
 
     def collection(rt, actions, observed):
         rt = observed_income_runtime(rt)
-        if late_collection_deferred(rt, league_first=league_first):
+        from pokemon_red_completion.starter_only_runtime import starter_only_enabled
+        if late_collection_deferred(rt, league_first=league_first or starter_only_enabled()):
             return ()
         bird_runtime = rt  # Nursing/snapshots must see the same selected loan guard.
         earned_eight_badges = rt.reader.read().badge_bits == 255

@@ -453,8 +453,15 @@ class Gen1FieldMovePort:
                 True,
             )
 
-        self._pulse(MacroAction(MacroActionKind.OPEN_MENU), self.timing.menu_frames)
-        self._select_cursor(1, "START-menu POKEMON")
+        from .starter_only_runtime import starter_only_enabled
+
+        if starter_only_enabled():
+            from .starter_only_start_menu import select_strength_pokemon
+
+            select_strength_pokemon(self, source_map, source_at, Gen1FieldMoveError)
+        else:
+            self._pulse(MacroAction(MacroActionKind.OPEN_MENU), self.timing.menu_frames)
+            self._select_cursor(1, "START-menu POKEMON")
         self._pulse(MacroAction(MacroActionKind.CONFIRM), self.timing.menu_frames)
         self._select_cursor(party_index, "party Strength holder")
         self._pulse(MacroAction(MacroActionKind.CONFIRM), self.timing.menu_frames)

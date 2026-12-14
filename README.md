@@ -1,4 +1,4 @@
-# Earlier 12 · dec11 primary starter priced restoration
+# Earlier 13 · dec11 primary starter ready field and safe league
 
 Launch plan on file. This retrospective source snapshot shows the experimental overrides for one development candidate. Its position in the archive gives the order of review. The previous commit may describe a different control.
 

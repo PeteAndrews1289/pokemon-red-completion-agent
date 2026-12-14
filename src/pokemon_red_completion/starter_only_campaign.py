@@ -25,6 +25,7 @@ class Campaign:
     deferred_native_save_map: int | None = None
     recovered_battle_boundaries: dict = field(default_factory=dict)
     last_workshop_save_xp: int | None = None
+    pending_lobby_reset: object = None
 
     def battle_event(self, row):
         self.log.write(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
@@ -89,6 +90,9 @@ def constrain_menu(options,before,step):
     if isinstance(options,(PlayerBudgetStop,PlayerCurriculumCompletion)):
         return options
     if active.workshop.target is None:
+        lobby_options = _first_lobby_save_options(active, options, before)
+        if lobby_options is not None:
+            return lobby_options
         checkpoint=_native_save_binding(active,before)
         return _support_options(options,checkpoint) if checkpoint is not None else options
     if isinstance(options,PlayerBudgetStop):
@@ -111,8 +115,13 @@ def constrain_menu(options,before,step):
     from .red_party_pp import decode_red_party_pp
     starter_pp=decode_red_party_pp(raw.party_moves[0],raw.party_pp[0]).moves
     needs_pp=any(slot.current_pp<slot.maximum_pp for slot in starter_pp)
-    return active.workshop.protect_menu(options,before.facts,readiness=readiness,
-                                        record=active.record,needs_pp=needs_pp)
+    protected = active.workshop.protect_menu(options,before.facts,readiness=readiness,
+                                             record=active.record,needs_pp=needs_pp)
+    if active.workshop.target is None:
+        lobby_options = _first_lobby_save_options(active, protected, before)
+        if lobby_options is not None:
+            return lobby_options
+    return protected
 
 def allowed_field_capture_holdings(observation, capture_species):
     active = _ACTIVE.get()
@@ -183,9 +192,94 @@ def retained_control_trainer_setback(selected, before, terminal, report, verific
     )
 
 
+def nested_field_blackout(outcome, starter_ref):
+    evidence = outcome.get("evidence") or {}
+    course = evidence.get("preparation") or {}
+    blackout = course.get("blackout") or {}
+    terminal = outcome.get("after") or {}
+    raw = terminal.get("diagnostics") or {}
+    before = course.get("before") or {}
+    after = course.get("after") or {}
+    field = terminal.get("player_lesson") or {}
+    boundary = outcome.get("terminal_state_sha256")
+    cash = blackout.get("cash_before")
+    if not (
+        outcome.get("selected_kind") == "develop_team"
+        and outcome.get("verification") == "failed"
+        and outcome.get("failure_reason") == "resource_lost"
+        and outcome.get("error") is None
+        and outcome.get("ordinary_setback") is True
+        and outcome.get("safe_terminal") is True
+        and isinstance(boundary, str) and len(boundary) == 64
+        and evidence.get("mechanic") == "routed_preparation"
+        and evidence.get("support") == "cartridge_route_then_fresh_binding"
+        and course.get("status") == "settled_loss"
+        and course.get("stop_reason") == "party_defeated"
+        and course.get("successful_preparation") is False
+        and course.get("learned_recovery") is False
+        and course.get("terminal_sha256") == boundary
+        and blackout.get("blackout_verified") is True
+        and blackout.get("loss_origin") == "field"
+        and blackout.get("scripted_support") == "native blackout dialogue"
+        and type(cash) is int and cash >= 0
+        and blackout.get("cash_after") == raw.get("player_money") == cash // 2
+        and blackout.get("cash_lost") == cash - cash // 2
+        and blackout.get("destination_map") == raw.get("map_id")
+        and terminal.get("input_ready") is True
+        and terminal.get("buttons_released") is True
+        and terminal.get("battle_state") == 0
+        and raw.get("party_hp") and raw["party_hp"] == raw.get("party_max_hp")
+        and all(hp > 0 for hp in raw["party_hp"])
+        and len(raw.get("party_status") or ()) == len(raw["party_hp"])
+        and not any(raw["party_status"])
+        and raw.get("party_pp_current") == raw.get("party_pp_maximum")
+    ):
+        return None
+    if any(
+        entry.get("schema") != "pokemon.red.player-lesson-snapshot.v1"
+        or entry.get("in_battle") is not False
+        or entry.get("objective_catalog") != field.get("objective_catalog")
+        or entry.get("completed_objectives") != terminal.get("completed_objectives")
+        for entry in (before, after, field)
+    ):
+        return None
+    old, recovered = before.get("party") or [], after.get("party") or []
+    if not old or len(old) != len(recovered) or len(old) != len(raw["party_hp"]):
+        return None
+    if recovered != field.get("party") or any(mon.get("hp") != 0 for mon in old):
+        return None
+
+    def progress(member):
+        return (member["specimen_ref"], member["species_id"], member["level"], member["experience"],
+                tuple(move[0] for move in member["moves"]))
+
+    if any(progress(a) != progress(b) for a, b in zip(old, recovered, strict=True)):
+        return None
+    match = [member for member in recovered if member.get("specimen_ref") == starter_ref]
+    if len(match) != 1 or (course.get("original_target") or {}).get("specimen_ref") != starter_ref:
+        return None
+    return match[0], blackout
+
+
 def observe_outcome(step,outcome):
     active=_ACTIVE.get()
     if active is None:
+        return
+    settled=nested_field_blackout(outcome,active.workshop.starter_ref)
+    if settled is not None:
+        restored,evidence=settled
+        anchor=outcome["terminal_state_sha256"]
+        current=active.workshop.target
+        if current is not None and current.source_sha256==anchor:
+            return
+        active.record("starter-wild-blackout-verified",dict(source=anchor,level=restored["level"],evidence=evidence))
+        active.loss_enemy_level=None
+        if restored["level"]<100:
+            from .starter_only_workshop import WorkshopTarget
+            target=max(current.level if current else 0,min(100,restored["level"]+3))
+            active.workshop.target=WorkshopTarget(active.workshop.starter_ref,target,anchor,
+                "native_wild_blackout",restored["experience"],None)
+            active.record("starter-workshop-assigned",active.workshop.public_dict())
         return
     if observe_wild_blackout(active, outcome):
         return
@@ -238,7 +332,23 @@ def _support_options(options,binding):
     return RedPlayerSupport(GoalBindingSet((binding.opportunity,blocked),(binding,)),readiness)
 
 
-def _native_save_binding(active,before,*,pending_workshop=False):
+def _first_lobby_save_options(active, options, before):
+    from .starter_only_indigo_lobby_save import (
+        is_first_lobby_league_menu, lobby_anchor_matches_current_field,
+    )
+    from .starter_only_native_save import SaveRecoveryError
+
+    if not is_first_lobby_league_menu(options, before, active):
+        return None
+    if lobby_anchor_matches_current_field(active):
+        return options
+    checkpoint = _native_save_binding(active, before, require_lobby_anchor=True)
+    if checkpoint is None:
+        raise SaveRecoveryError("League entry requires a verified native Indigo Lobby SAVE")
+    return _support_options(options, checkpoint)
+
+
+def _native_save_binding(active,before,*,pending_workshop=False,require_lobby_anchor=False):
     from .goal_manager import GoalKind
     from .goal_manager_runtime import ExecutableGoalBinding, GoalExecutionReport, GoalVerification
     from .starter_only_native_save import NativeSaveRecovery, SaveRecoveryError
@@ -249,9 +359,10 @@ def _native_save_binding(active,before,*,pending_workshop=False):
                        MapId.LANCES_ROOM,MapId.CHAMPIONS_ROOM):
         return None
     if active.deferred_native_save_map is not None:
-        if current_map==active.deferred_native_save_map:
+        if current_map==active.deferred_native_save_map and not require_lobby_anchor:
             return None
-        active.deferred_native_save_map=None
+        if current_map!=active.deferred_native_save_map:
+            active.deferred_native_save_map=None
     health=diagnostics.get("party_hp") or []
     if len(health)<2 or not any(health[1:]) or not health[0] or active.actions is None or active.runtime is None:
         return None
@@ -261,10 +372,23 @@ def _native_save_binding(active,before,*,pending_workshop=False):
     if active.recovery is None:
         active.recovery=NativeSaveRecovery(active.runtime,active.actions,active.controller,
                                           lambda:read_clock(active.controller),active.record)
+    if require_lobby_anchor and (current_map != MapId.INDIGO_PLATEAU_LOBBY
+            or not active.recovery._field_ready()
+            or sha256(active.runtime.emulator.save_state_bytes()).hexdigest() != before.sha256):
+        raise SaveRecoveryError("League entry requires an unchanged ready lobby SAVE opening")
     state=active.recovery._snapshot()
     current=active.recovery.last_save
     if current is not None and state==current.snapshot:
         return None
+    if current is not None and not pending_workshop:
+        center_maps={value for name,value in MapId.__members__.items()
+                     if name.endswith("POKECENTER")} | {MapId.INDIGO_PLATEAU_LOBBY}
+        unchanged=all(value==current.snapshot[key] for key,value in state.items() if key!="field")
+        since_save=read_clock(active.controller)-current.clock_after_save
+        if unchanged and current_map not in center_maps and 0<=since_save<2700:
+            active.record("native-save-deferred-unchanged-travel",dict(
+                map_id=current_map,anchor_sha256=current.digest,paid_ticks_since_save=since_save))
+            return None
     frame=active.controller.frame_count
     used=False
 
@@ -272,12 +396,17 @@ def _native_save_binding(active,before,*,pending_workshop=False):
         nonlocal used
         if used or frame!=active.controller.frame_count:
             raise ValueError("Starter-only native SAVE opportunity is stale")
+        if require_lobby_anchor and (not active.recovery._field_ready()
+                or sha256(active.runtime.emulator.save_state_bytes()).hexdigest() != before.sha256):
+            raise SaveRecoveryError("League lobby SAVE opening changed before input")
         used=True
         start=active.actions.actions_executed
         bank=active.recovery._save_bank()
         try:
             anchor=active.recovery.save(starter_ref=active.workshop.starter_ref)
         except SaveRecoveryError:
+            if require_lobby_anchor:
+                raise
             if (not active.recovery._field_ready() or active.runtime.reader.read_overworld_start_menu_visible()
                     or active.recovery._snapshot()!=state or active.recovery._save_bank()!=bank):
                 raise
@@ -291,6 +420,12 @@ def _native_save_binding(active,before,*,pending_workshop=False):
                 from .red_party import PokemonRedPartyReader
                 active.last_workshop_save_xp=PokemonRedPartyReader(active.runtime.emulator).read().members[0].experience
             evidence=dict(checkpoint=anchor.digest,native_save=True,starter_only=True)
+            if require_lobby_anchor:
+                from .starter_only_indigo_lobby_save import lobby_anchor_matches_current_field
+                if not lobby_anchor_matches_current_field(active):
+                    raise SaveRecoveryError("League lobby SAVE did not verify its own cartridge bank")
+                active.deferred_native_save_map = None
+                evidence["required_league_lobby_save"] = True
         return GoalExecutionReport(active.actions.actions_executed-start,
                                    active.controller.frame_count-frame,evidence)
 
@@ -303,6 +438,11 @@ def _native_save_binding(active,before,*,pending_workshop=False):
         if (not used or anchor is None or report.evidence["checkpoint"]!=anchor.digest or anchor.snapshot!=state
                 or active.recovery._snapshot()!=state):
             raise ValueError("Starter-only native SAVE did not preserve field custody")
+        if require_lobby_anchor:
+            from .starter_only_indigo_lobby_save import lobby_anchor_matches_current_field
+            if (report.evidence.get("required_league_lobby_save") is not True
+                    or not lobby_anchor_matches_current_field(active)):
+                raise SaveRecoveryError("League lobby SAVE could not release the original menu")
         return GoalVerification.succeeded()
 
     return ExecutableGoalBinding("starter-only-native-save:"+before.sha256,
@@ -343,11 +483,20 @@ def recover_forced_helper(error):
             trainer_objective="starter_fainted_with_field_helper",
             starting_experience=saved_experience,aftermath=None)
         active.record("starter-workshop-assigned",active.workshop.public_dict())
+    from .starter_only_pending_lobby_reset import stage_lobby_reset
+    pending_reset = stage_lobby_reset(active, faint, result, after_reset)
+    if pending_reset is not None:
+        active.pending_lobby_reset = pending_reset
     evidence=dict(native_starter_faint_recovered=True,strict_native_reset=result,
                   original_guard=type(nested).__name__,trainer_win=False)
     return (GoalExecutionReport(active.actions.actions_executed-actions,
             active.controller.frame_count-origin,evidence),
             GoalVerification.failed(GoalFailureReason.RECOVERY_REQUIRED))
+
+def claim_scoped_lobby_reset(runtime, state, decision_guard):
+    from .starter_only_pending_lobby_reset import claim_lobby_reset
+    return claim_lobby_reset(_ACTIVE.get(), runtime, state, decision_guard)
+
 
 def scoped_native_faint_workshop():
     active = _ACTIVE.get()

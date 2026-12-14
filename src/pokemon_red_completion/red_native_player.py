@@ -909,7 +909,10 @@ class NativePlayerSession:
                         interruption=route.interruption,
                         mode=route.mode,
                     )
-            if getattr(self, "_decision_party_guard_pending", True):
+            from .starter_only_campaign import claim_scoped_lobby_reset
+
+            reset_rebase = claim_scoped_lobby_reset(self.runtime, state, self._decision_party_guard)
+            if reset_rebase or getattr(self, "_decision_party_guard_pending", True):
                 self._decision_party_guard = replace(
                     guard,
                     before=guard.reader.read(),
