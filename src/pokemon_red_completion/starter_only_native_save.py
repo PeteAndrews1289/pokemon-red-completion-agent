@@ -54,7 +54,7 @@ def _start_save_index(rows, cursor):
     if cursor is None:
         return None
     size = cursor.maximum_visible_index
-    if (cursor.top_x, cursor.top_y, cursor.scroll_offset) != (11, 2, 0) or size not in (6, 7):
+    if (cursor.top_x, cursor.top_y) != (11, 2) or size not in (6, 7):
         return None
     if not 0 <= cursor.selected_visible_index < size:
         return None
@@ -79,7 +79,8 @@ def _is_save_prompt(rows):
 
 
 def _visible_yes_no(rows, cursor):
-    if cursor is None or (cursor.top_x, cursor.top_y, cursor.maximum_visible_index, cursor.scroll_offset) != (1, 8, 1, 0):
+    if (cursor is None or (cursor.top_x, cursor.top_y, cursor.maximum_visible_index) != (1, 8, 1)
+            or cursor.selected_visible_index not in (0, 1)):
         return False
     return any(
         _normal(rows[8][2:5]) == "yes" and _normal(rows[8+stride][2:5]) == "no"
