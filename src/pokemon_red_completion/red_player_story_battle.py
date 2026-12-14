@@ -287,8 +287,6 @@ def story_battle_binding(
         if before_challenge is not None:
             before_challenge(contract)
         a, f = actions.actions_executed, runtime.emulator.frame_count
-        from . import declared_erika_awakening_paid as purchase
-        stock=purchase.trip(contract,actions,runtime.reader,route.rom)
         replace(
             cash_route or route,
             destination_map=contract.map_id,
@@ -337,14 +335,13 @@ def story_battle_binding(
                 actions.execute(MacroAction(MacroActionKind.CONFIRM))
         else:
             raise RuntimeError("story battle introduction exceeded bound")
-        with purchase.own(stock):
-            result = controller.run(
-                runtime.reader,
-                actions,
-                objective_id=contract.objective_id,
-                battle_plan_id=contract.battle_plan_id,
-                expected_map=contract.map_id,
-            )
+        result = controller.run(
+            runtime.reader,
+            actions,
+            objective_id=contract.objective_id,
+            battle_plan_id=contract.battle_plan_id,
+            expected_map=contract.map_id,
+        )
         reward_evidence = None
         if reward is not None and result.outcome == "won" and result.field_ready:
             reward_evidence = reward.settle(
