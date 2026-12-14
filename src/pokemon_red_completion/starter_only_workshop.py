@@ -27,6 +27,8 @@ def _trainer_completion(evidence):
     """Only accept existing verified native trainer-completion shapes."""
     if evidence.get("native_loss_verified") is True:
         return evidence.get("native_prerequisite"), evidence.get("outcome")
+    if evidence.get("support") == "already_engaged_native_trainer":
+        return evidence.get("progress_objective"), evidence.get("battle")
     phase = evidence.get("phase")
     if isinstance(phase, dict) and phase.get("status") == "lost":
         return evidence.get("objective"), phase.get("battle")
@@ -64,7 +66,7 @@ class StarterWorkshop:
         """Accept a settled trainer blackout only. Never respond to a wild loss here."""
         if (outcome.get("safe_terminal") is not True or outcome.get("ordinary_setback") is not True
                 or outcome.get("verification") != "failed" or outcome.get("error") is not None
-                or outcome.get("selected_kind") not in ("advance_story", "unlock_access")):
+                or outcome.get("selected_kind") not in ("advance_story", "unlock_access", "recover_control")):
             return False
         objective, completion = _trainer_completion(outcome.get("evidence") or {})
         if not objective or not isinstance(completion, dict):
@@ -103,13 +105,11 @@ class StarterWorkshop:
         first, recovered = self._starter(before), self._starter(after)
         if first["specimen_ref"] != recovered["specimen_ref"]:
             raise StarterWorkshopUnavailable("The trainer recovery changed the starter specimen.")
-        if self.target is not None:
-            raise StarterWorkshopUnavailable("Another trainer fight ran while a starter workshop was pending.")
         self._recognized.add(terminal)
         if recovered["level"] == 100:
             record("starter-workshop-level-cap", dict(source=terminal, level=100, trainer=objective))
             return False
-        self.target = WorkshopTarget(self.starter_ref, recovered["level"] + 1, terminal, objective,
+        self.target = WorkshopTarget(self.starter_ref, min(100, recovered["level"] + 3), terminal, objective,
                                      recovered["experience"], aftermath)
         self._current_offer = None
         record("starter-workshop-assigned", self.public_dict())
@@ -138,7 +138,8 @@ class StarterWorkshop:
     def preparation_options(self, provider, runtime, actions, *, record, **kwargs):
         """Call the normal learned venue provider and bind only its real starter +1 result."""
         self._current_offer = None
-        if self.target is None:
+        remaining = 0 if self.target is None else self.target.level - runtime.reader.read().party_levels[0]
+        if remaining <= 0:
             return provider(runtime, actions, record=record, **kwargs)
         selected = {}
 
@@ -156,7 +157,7 @@ class StarterWorkshop:
             selected[refs[choice]] = evidence
 
         options = provider(runtime, actions, record=capture, **(kwargs | dict(
-            maximum_level_gains=(1,), observed_defeat=self.target.aftermath,
+            maximum_level_gains=(remaining,), observed_defeat=self.target.aftermath,
             allow_above_reference=True, minimum_ready_members=1,
             maximum_recoveries=max(kwargs.get("maximum_recoveries",0),1),
             prepare_transport_escort=False, restore_completed_target=True,

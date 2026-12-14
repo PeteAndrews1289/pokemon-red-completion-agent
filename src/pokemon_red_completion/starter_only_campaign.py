@@ -41,7 +41,7 @@ def enter_campaign(reader,ref,root,controller):
             with starter_only_scope(audit=session.battle_event):
                 assert bind_observed_starter(reader)==ref
                 session.record("campaign_enrolled",dict(initial_specimen=ref,starter_only=True,
-                    official_acceptance=False,simulated_recovery=False,one_level_after_verified_faint=True))
+                    official_acceptance=False,simulated_recovery=False,earned_levels_after_verified_faint=3))
                 yield session
         finally:
             _ACTIVE.reset(token)
@@ -135,12 +135,31 @@ def observe_wild_blackout(active, outcome):
         raise ValueError("Wild blackout changed the original starter")
     anchor = outcome["terminal_state_sha256"]
     active.record("starter-wild-blackout-verified", dict(source=anchor, level=restored["level"], evidence=evidence))
-    if active.workshop.target is None and restored["level"] < 100:
+    if restored["level"] < 100:
         from .starter_only_workshop import WorkshopTarget
-        active.workshop.target = WorkshopTarget(active.workshop.starter_ref, restored["level"] + 1, anchor,
+        active.workshop.target = WorkshopTarget(active.workshop.starter_ref, min(100, restored["level"] + 3), anchor,
                                                 "native_wild_blackout", restored["experience"], None)
         active.record("starter-workshop-assigned", active.workshop.public_dict())
     return True
+
+
+def retained_control_trainer_setback(selected, before, terminal, report, verification, execution_error):
+    from .goal_manager import GoalKind, GoalDecisionOutcome, GoalFailureReason
+    if (_ACTIVE.get() is None or execution_error is not None or report is None or verification is None
+            or selected.kind is not GoalKind.RECOVER_CONTROL or not terminal.safe
+            or verification.status is not GoalDecisionOutcome.FAILED
+            or verification.failure_reason is not GoalFailureReason.RESOURCE_LOST):
+        return False
+    evidence = report.evidence
+    completion = evidence.get("battle") or {}
+    return (
+        evidence.get("support") == "already_engaged_native_trainer"
+        and bool(evidence.get("progress_objective")) and not evidence.get("objective_completed")
+        and evidence.get("source_sha256") == before.sha256 and evidence.get("terminal_sha256") == terminal.sha256
+        and completion.get("schema") == "pokemon.red.learned-trainer-completion.v1"
+        and completion.get("outcome") == "lost" and completion.get("field_ready") is True
+        and (completion.get("episode") or {}).get("stop_reason") == "party_defeated"
+    )
 
 
 def observe_outcome(step,outcome):
@@ -262,7 +281,7 @@ def recover_forced_helper(error):
         from .red_party import PokemonRedPartyReader
         saved_experience=PokemonRedPartyReader(active.runtime.emulator).read().members[0].experience
         active.workshop.target=WorkshopTarget(specimen_ref=active.workshop.starter_ref,
-            level=raw.party_levels[0]+1,source_sha256=result["anchor_sha256"],
+            level=min(100, raw.party_levels[0] + 3),source_sha256=result["anchor_sha256"],
             trainer_objective="starter_fainted_with_field_helper",
             starting_experience=saved_experience,aftermath=None)
         active.record("starter-workshop-assigned",active.workshop.public_dict())

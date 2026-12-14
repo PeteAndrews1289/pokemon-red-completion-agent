@@ -1463,6 +1463,9 @@ def run_autonomous_options(
                     verification,
                     execution_error,
                 )
+            from .starter_only_campaign import retained_control_trainer_setback
+            if retained_control_trainer_setback(selected, before, terminal, report, verification, execution_error):
+                ordinary_setback = True
             if report is not None and report.evidence.get("native_starter_faint_recovered") is True:
                 ordinary_setback = bool(terminal.safe)
             route_setback = (
