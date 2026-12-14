@@ -1702,10 +1702,6 @@ def run_autonomous_options(
                 and outcome.get("verification") == "succeeded" and timed_hall_of_fame_reached(terminal.facts)):
             stop = "declared_consequence_complete"
             break
-        from .paid_field_elixir_challenge import stop_after_direct_level12_faint
-        if stop_after_direct_level12_faint(step, outcome, terminal, _record):
-            stop = "declared_consequence_complete"
-            break
         if (outcome.get("evidence") or {}).get("native_starter_faint_recovered") is True:
             if stop_after_outcome is not None:
                 stop_after_outcome()
@@ -1714,13 +1710,6 @@ def run_autonomous_options(
         if stop_after_outcome is not None and stop_after_outcome():
             stop = "declared_consequence_complete"
             break
-
-        if (continuous_player and source_context.get("partition") == "development"
-                and (outcome.get("evidence") or {}).get("objective") == "defeat_brock"):
-            from .paid_field_elixir_challenge import forest_stop
-            if forest_stop(step, outcome, terminal, _record):
-                stop = "declared_consequence_complete"
-                break
     from .red_player_lesson_runtime import player_stop_diagnostics
 
     result: dict[str, object] = {

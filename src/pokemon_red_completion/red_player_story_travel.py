@@ -92,6 +92,48 @@ class StoryIntermediateBoundaryUnavailable(ValueError):
     reason_code = "story_intermediate_boundary_off_corridor"
 
 
+def _post_rival_cabin_route(runtime, route, raw, start):
+    """Qualify the new native route from the exact settled S.S. Anne 2F field."""
+    if (
+        raw.map_id != int(MapId.SS_ANNE_2F)
+        or (raw.player_y, raw.player_x) != (8, 36)
+        or raw.party_count != 1
+        or raw.first_party_status != 0
+        or not start.ready or start.interruption is not None
+        or start.mode != "land"
+        or raw.ss_anne_departure_pending
+        or any(event_flag_is_set(raw.event_flags, int(flag)) for flag in
+               (EventFlag.GOT_HM01, EventFlag.RUBBED_CAPTAINS_BACK, EventFlag.SS_ANNE_LEFT))
+    ):
+        return None
+    from .gen1_trainer_sight import trainer_headers
+    from .gen1_traversal import map_object_events
+    from .red_trainer_sight_engagement import _context
+
+    # The remote trainer is bound by actual ROM identity and live event flags.
+    # Its precise sight trigger is independently rebound by the existing leaf on arrival.
+    headers = [h for h in trainer_headers(route.rom, {102}, full_event_offsets=True)
+               if h.sprite_index == 3]
+    trainers = [o for o in map_object_events(route.rom, {102}) if o.object_index == 3
+                and o.is_trainer and o.trainer_class == 201 and o.trainer_set == 8]
+    if (len(headers) != 1 or len(trainers) != 1
+            or event_flag_is_set(raw.event_flags, headers[0].event_flag)):
+        return None
+    cabin_route, observer, world, _, _, _ = _context(route.rom, runtime.reader)
+    live = observer.observe()
+    if live != start:
+        return None
+    try:
+        approach = replace(cabin_route, destination_map=102, destination_at=(12, 10))
+        outward = approach._initial_plan(world, live)
+    except RoutePlanningError:
+        return None
+    if (outward.macro_path.maps != (96, 95, 102) or outward.terminal_map != 102
+            or outward.terminal_at != (12, 10)):
+        return None
+    return headers[0].event_flag
+
+
 def story_travel_binding(
     runtime,
     actions,
@@ -105,6 +147,7 @@ def story_travel_binding(
     route_destination_at=None,
     certify_cash_approach=True,
     allow_surf=False,
+    _offer_cabin_detour=True,
 ):
     """Plan a legal destination, never auto-train, fight a leader or buy supplies."""
     if objective_id not in DESTINATIONS:
@@ -414,7 +457,8 @@ def story_travel_binding(
         story_route_quote=route_quote,
     )
 
-    if (objective_id != 'obtain_cut' or raw.map_id != 95 or not raw.party_hp or not raw.party_hp[0]
+    if (not _offer_cabin_detour or objective_id != 'obtain_cut' or raw.map_id not in (95, 96)
+            or not raw.party_hp or not raw.party_hp[0]
             or runtime.reader.read_ss_anne_rival_script() != 4 or not raw.party_moves
             or raw.party_moves[0][0] != 33 or 34 in raw.party_moves[0] or 0 in raw.party_moves[0]
             or not raw.bag_items or len(raw.bag_items) >= 20 or dict(raw.bag_items).get(208)):
@@ -426,6 +470,10 @@ def story_travel_binding(
     pickups = red_field_items(route.rom,208)
     if len(pickups)!=1 or not field_item_is_available(route.rom,runtime.reader,pickups[0]):
         return original_binding
+    post_rival = raw.map_id == int(MapId.SS_ANNE_2F)
+    trainer_event = _post_rival_cabin_route(runtime, route, raw, start) if post_rival else None
+    if post_rival and trainer_event is None:
+        return original_binding
     inner = inner_report = final_report = None
 
     def try_cabin():
@@ -434,16 +482,31 @@ def story_travel_binding(
             raise ValueError('Cabin trial source changed')
         start_actions, start_frames = actions.actions_executed, runtime.emulator.frame_count
         _cabin_detour(runtime,actions,route)
+        if post_rival:
+            returned = runtime.reader.read()
+            if (not _field_ready(runtime) or returned.map_id != raw.map_id
+                    or (returned.player_y, returned.player_x) != (raw.player_y, raw.player_x)
+                    or not event_flag_is_set(returned.event_flags, trainer_event)
+                    or field_item_is_available(route.rom, runtime.reader, pickups[0])
+                    or dict(returned.bag_items).get(208, 0)
+                    or tuple(returned.party_moves[0]) != (34, *raw.party_moves[0][1:])):
+                raise ValueError('Post-Rival cabin did not settle at the original ready field')
         inner = story_travel_binding(runtime,actions,objective_id=objective_id,route=route,
             intermediate_map=intermediate_map,stop_at_map_boundary=stop_at_map_boundary,
             frontier=frontier,destination_at=destination_at,route_destination_at=route_destination_at,
-            certify_cash_approach=certify_cash_approach,allow_surf=allow_surf)
+            certify_cash_approach=certify_cash_approach,allow_surf=allow_surf,_offer_cabin_detour=False)
         if inner is None:
             raise ValueError('Cannot rebind the corridor after the verified return')
         inner_report = inner.execute()
         evidence = dict(inner_report.evidence, source_sha256=sha256(state).hexdigest(),
                         trainer_battles=1, machine_item=208, learned_move=34,
                         support='paid_cabin_trainer_pickup_lesson_and_travel')
+        if post_rival:
+            evidence['declared_post_rival_cabin_detour'] = dict(
+                original_map=96, original_y=8, original_x=36, trainer_class=201,
+                trainer_set=8, trainer_event=trainer_event, native_tm_item=208,
+                starter_replace_slot=1, preserved_move_ids=list(raw.party_moves[0][1:]),
+                model_kept_combat=True)
         final_report = GoalExecutionReport(actions.actions_executed-start_actions,
                                           runtime.emulator.frame_count-start_frames,evidence)
         return final_report
@@ -454,7 +517,8 @@ def story_travel_binding(
             return GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED)
         return inner.verify(inner_report)
 
-    return replace(original_binding, binding_ref=original_binding.binding_ref+'-paid-tm08-pilot',
+    suffix = '-controlled-post-rival-tm08' if post_rival else '-paid-tm08-pilot'
+    return replace(original_binding, binding_ref=original_binding.binding_ref+suffix,
                    execute=try_cabin,verify=verify_cabin,maximum_cash_debit=raw.player_money)
 
 def _cabin_detour(runtime, actions, route):
