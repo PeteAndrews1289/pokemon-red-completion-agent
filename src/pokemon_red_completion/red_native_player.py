@@ -1551,7 +1551,8 @@ def run_native_continuous_player(
                                if sequence_task_kind == "next_registration" else None)
 
     def finish_with_declared_task():
-        if registration_task_owned is None:
+        from .starter_only_campaign import native_registration_tasks_stop_campaign
+        if registration_task_owned is None or not native_registration_tasks_stop_campaign():
             return session.finish_decision()
         return finish_native_registration_task(session, collector,
             initial_owned=registration_task_owned, task_sha256=sequence_task_sha256)

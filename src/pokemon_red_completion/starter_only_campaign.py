@@ -93,9 +93,48 @@ def constrain_menu(options,before,step):
     return active.workshop.protect_menu(options,before.facts,readiness=readiness,record=active.record)
 
 
+def native_registration_tasks_stop_campaign():
+    return _ACTIVE.get() is None
+
+
+def observe_wild_blackout(active, outcome):
+    evidence = (outcome.get("evidence") or {}).get("blackout") or {}
+    before, after = outcome.get("before") or {}, outcome.get("after") or {}
+    old, new = before.get("diagnostics") or {}, after.get("diagnostics") or {}
+    if not (
+        outcome.get("selected_kind") == "recover_control"
+        and outcome.get("verification") == "succeeded" and outcome.get("safe_terminal") is True
+        and evidence.get("blackout_verified") is True and before.get("battle_state") == 1
+        and old.get("party_hp") and not any(old["party_hp"])
+        and after.get("battle_state") == 0 and after.get("buttons_released") is True
+        and after.get("input_ready") is True and new.get("party_hp") == new.get("party_max_hp")
+        and new["party_hp"] and all(hp > 0 for hp in new["party_hp"]) and not any(new.get("party_status") or ())
+        and type(old.get("player_money")) is int and new.get("player_money") == old["player_money"] // 2
+        and evidence.get("cash_before") == old["player_money"] and evidence.get("cash_after") == new["player_money"]
+        and evidence.get("destination_map") == new.get("map_id")
+        and before.get("completed_objectives") == after.get("completed_objectives")
+    ):
+        return False
+    first, restored = active.workshop._starter(before), active.workshop._starter(after)
+    if (first["experience"], first["level"], first["species_id"], tuple(move[0] for move in first["moves"])) != (
+        restored["experience"], restored["level"], restored["species_id"], tuple(move[0] for move in restored["moves"])
+    ):
+        raise ValueError("Wild blackout changed the original starter")
+    anchor = outcome["terminal_state_sha256"]
+    active.record("starter-wild-blackout-verified", dict(source=anchor, level=restored["level"], evidence=evidence))
+    if active.workshop.target is None and restored["level"] < 100:
+        from .starter_only_workshop import WorkshopTarget
+        active.workshop.target = WorkshopTarget(active.workshop.starter_ref, restored["level"] + 1, anchor,
+                                                "native_wild_blackout", restored["experience"], None)
+        active.record("starter-workshop-assigned", active.workshop.public_dict())
+    return True
+
+
 def observe_outcome(step,outcome):
     active=_ACTIVE.get()
     if active is None:
+        return
+    if observe_wild_blackout(active, outcome):
         return
     if not outcome.get("ordinary_setback") or not outcome.get("safe_terminal"):
         return
