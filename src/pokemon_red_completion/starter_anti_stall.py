@@ -121,6 +121,40 @@ def choose(observation, prepared, catalog, ordinary, available, history, memory)
                     "physically_supported_move_slots":sorted(native),
                     "speed_and_reply_unresolved":True}
 
+    # Supplied comparator for the healthy last opposing member of a full team.
+    # Preserve the singleton League and charge screens and all established PP exclusions.
+    if (starter_only_runtime.starter_only_enabled() and observation.get("mode")=="battle"
+            and features.get("menu",{}).get("kind")=="battle_main"
+            and party.get("active_index")==0 and party.get("count")==2
+            and (lead.get("hp") or 0)>0 and lead.get("status",False) is None
+            and battle.get("active") is True and battle.get("kind")=="trainer"
+            and battle.get("opponent_remaining_count")==1 and battle.get("opponent_party_count")==6
+            and hp==battle.get("opponent_max_hp") and battle.get("opponent_status",False) is None
+            and status.get("player_confused") is False and status.get("opponent_confused") is False
+            and battle.get("opponent_using_trapping_move") is False and accuracy==0
+            and battle.get("player_disable_turns")==0 and battle.get("player_disabled_move_slot",0) is None
+            and list(stages)==[0]*6 and slot in available and (active.get("pp") or 0)>0):
+        incumbent=catalog.resolve_move(active["move_ref"])
+        if (incumbent.category=="physical" and incumbent.accuracy==1.0 and incumbent.power>=40
+                and not incumbent.effect_flags and incumbent.priority==0):
+            native={idx+1 for idx,legal,supported,pp in zip(prepared.features.slot_indices,
+                prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
+                if legal and supported and pp>0 and idx+1 in available and moves.get(idx+1,{}).get("pp")==pp}
+            options=[]
+            for idx in sorted(native):
+                other=catalog.resolve_move(moves[idx]["move_ref"])
+                if (other.category==incumbent.category and other.type_name==incumbent.type_name
+                        and other.power>incumbent.power and other.accuracy==incumbent.accuracy
+                        and other.priority==incumbent.priority and other.effect_flags<=_DIRECT_EFFECTS
+                        and moves[idx]["pp"]>=max(2,active["pp"])):
+                    options.append((other.power,moves[idx]["pp"],-idx,idx))
+            if options and slot in native:
+                power,pp,_,selected=max(options)
+                return BattleAction.move(selected),{
+                    "schema":"pokemon.red.final-foe-direct-power.v1","authority":"supplied_rule",
+                    "original_slot":slot,"selected_slot":selected,"selected_pp":pp,
+                    "old_power":incumbent.power,"new_power":power,"opponent_hp":hp,
+                    "physically_supported_move_slots":sorted(native)}
     relevant = (
         starter_only_runtime.starter_only_enabled()
         and features.get("menu", {}).get("kind") == "battle_main"
