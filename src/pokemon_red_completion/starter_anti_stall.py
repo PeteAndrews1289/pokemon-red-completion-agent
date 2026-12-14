@@ -209,9 +209,9 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
             return BattleAction.move(4),{"schema":"pokemon.red.followhit.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":4,"opponent_hp":hp}
     return chosen,info
 
-_existing_dragonpower=choose
+_existing_dragonsafe=choose
 def choose(observation,prepared,catalog,ordinary,available,history,memory):
-    chosen,info=_existing_dragonpower(observation,prepared,catalog,ordinary,available,history,memory)
+    chosen,info=_existing_dragonsafe(observation,prepared,catalog,ordinary,available,history,memory)
     features=observation["features"]
     b=features["battle"]
     party=features["party"];lead=party["lead"]
@@ -232,10 +232,10 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
     pp={n:m["pp"]for n,m in moves.items()}
     foe=int(b["opponent_species_ref"].split(":")[-1]);hp=b["opponent_hp"]
     mine=lead["hp"];slot=chosen.move_slot;full=hp==b["opponent_max_hp"]
-    if mine>0 and hp>0 and (foe==66 and full and pp[3]<=3 and pp[4]>=12 and mine<=110 and slot==1):
+    if mine>0 and hp>0 and (foe==66 and not full and hp>120 and pp[3]<=3 and pp[4]>=12 and mine<80 and slot==1):
         native={idx+1 for idx,legal,supported,value in zip(prepared.features.slot_indices,
            prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
            if legal and supported and value>0 and idx+1 in available and pp.get(idx+1)==value}
         if slot in native and 4 in native:
-            return BattleAction.move(4),{"schema":"pokemon.red.dragonpower.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":4,"opponent_hp":hp}
+            return BattleAction.move(4),{"schema":"pokemon.red.dragonsafe.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":4,"opponent_hp":hp}
     return chosen,info
