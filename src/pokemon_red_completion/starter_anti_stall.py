@@ -239,9 +239,9 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
             return BattleAction.move(2),{"schema":"pokemon.red.rivalground.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":2,"opponent_hp":hp}
     return chosen,info
 
-_existing_underdog=choose
+_existing_underbody=choose
 def choose(observation,prepared,catalog,ordinary,available,history,memory):
-    chosen,info=_existing_underdog(observation,prepared,catalog,ordinary,available,history,memory)
+    chosen,info=_existing_underbody(observation,prepared,catalog,ordinary,available,history,memory)
     features=observation["features"]
     b=features["battle"]
     party=features["party"];lead=party["lead"]
@@ -267,6 +267,6 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
         native={idx+1 for idx,legal,supported,value in zip(prepared.features.slot_indices,
            prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
            if legal and supported and value>0 and idx+1 in available and pp.get(idx+1)==value}
-        if slot in native and 4 in native:
-            return BattleAction.move(4),{"schema":"pokemon.red.underdog.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":4,"opponent_hp":hp}
+        if slot in native and 1 in native:
+            return BattleAction.move(1),{"schema":"pokemon.red.underbody.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":1,"opponent_hp":hp}
     return chosen,info
