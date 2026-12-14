@@ -665,7 +665,7 @@ class NativeStoryBranchInventory:
                 extra += stock
         from . import starter_only_runtime as _solo
         if _solo.starter_only_enabled() and observation.input_ready and not runtime.emulator.pressed_buttons:
-            ordinary, extra = _timed_league_menu(ordinary,extra,observation.raw,1)
+            ordinary, extra = _celadon_low_dig(ordinary,extra,observation.raw)
         self._observed = (
             runtime,
             state,
@@ -893,36 +893,24 @@ def _plural_bindings(base, branches, situation, kind, label):
         supplements.append(supplemental_live_option(binding, candidate))
     return ordinary, tuple(supplements)
 
-def _save_league_elixir(raw, allowed, bindings):
-    """Only defer a single owned Elixir with a healthy lead and a real fight available."""
-    from .observation import MapId, ItemId
-    phases=(MapId.LORELEIS_ROOM,MapId.BRUNOS_ROOM,MapId.AGATHAS_ROOM)
-    if (raw.map_id not in phases[:allowed] or raw.battle_state or raw.party_species_ids!=(28,)
-            or raw.party_hp!=raw.party_max_hp or raw.party_hp[0]<=0 or raw.party_status[0]
-            or dict(raw.bag_items).get(ItemId.ELIXIR)!=1 or len(bindings)!=2
-            or not any(b.kind is GoalKind.ADVANCE_STORY and b.binding_ref.startswith('league-model-choice:') for b in bindings)
-            or not any(b.kind is GoalKind.RESTORE_TEAM and b.binding_ref=='pokemon.red:recovery:one-owned-elixir'for b in bindings)):
-        return False
-    pp={k:v&63 for k,v in zip(raw.party_moves[0],raw.party_pp[0],strict=True)}
-    if set(pp)!={34,57,70,91}:return False
-    normal=pp[34]+pp[70]
-    if raw.map_id==MapId.LORELEIS_ROOM:
-        return pp[57]>=4 and pp[91]>=3 and normal>=10
-    if raw.map_id==MapId.BRUNOS_ROOM:
-        return pp[91]>=3 and pp[57]>=1 and normal>=8
-    return pp[57]>=1 and pp[91]>=1 and normal>=12
-
-def _timed_league_menu(ordinary,extra,raw,allowed):
-    key='pokemon.red:recovery:one-owned-elixir'
-    if not _save_league_elixir(raw,allowed,ordinary.bindings+tuple(z.binding for z in extra)):
+def _celadon_low_dig(ordinary,extra,raw):
+    from .observation import MapId
+    if (raw.map_id!=MapId.CELADON_GYM or raw.battle_state or not raw.party_hp
+            or raw.party_species_ids[0]!=179 or raw.party_status[0] or not 0<raw.party_hp[0]*10<=raw.party_max_hp[0]*7):
         return ordinary,extra
-    if any(b.binding_ref==key for b in ordinary.bindings):
-        if not any(b.kind is GoalKind.ADVANCE_STORY for b in ordinary.bindings):
-            return ordinary,extra
-        held=GoalOpportunity('reserved-elixir:'+GoalKind.RESTORE_TEAM.value,GoalKind.RESTORE_TEAM,
-              GoalAvailability.UNAVAILABLE,unavailable_reason=GoalUnavailableReason.TEMPORARILY_BLOCKED)
-        ordinary=GoalBindingSet(tuple(held if o.binding_ref==key else o for o in ordinary.opportunities),
-            tuple(b for b in ordinary.bindings if b.binding_ref!=key),allow_resource_variants=ordinary.allow_resource_variants)
-    else:
-        extra=tuple(z for z in extra if z.binding.binding_ref!=key)
-    return ordinary,extra
+    pp={k:v&63 for k,v in zip(raw.party_moves[0],raw.party_pp[0],strict=True)}
+    if set(pp)!={34,91,145,61} or pp[91]>4:
+        return ordinary,extra
+    bindings=ordinary.bindings+tuple(row.binding for row in extra)
+    if (len(bindings)!=3 or any(b.kind not in (GoalKind.ADVANCE_STORY,GoalKind.RESTORE_TEAM) for b in bindings)
+            or sum(b.binding_ref.startswith('pokemon.red:story-battle:') for b in bindings)!=1
+            or sum(b.binding_ref.startswith('pokemon.red:story-travel:') for b in bindings)!=1):
+        return ordinary,extra
+    heals=[b for b in ordinary.bindings if b.kind==GoalKind.RESTORE_TEAM and b.binding_ref.startswith('pokemon.red:routed-restoration:')]
+    if len(heals)!=1:
+        return ordinary,extra
+    heal=heals[0]
+    kinds=set(row.kind for row in ordinary.opportunities)-{heal.kind}
+    other=tuple(GoalOpportunity('starter-celadon-refill:'+kind.value,kind,GoalAvailability.UNAVAILABLE,
+        unavailable_reason=GoalUnavailableReason.TEMPORARILY_BLOCKED)for kind in sorted(kinds,key=lambda k:k.value))
+    return GoalBindingSet((heal.opportunity,)+other,(heal,)),()
