@@ -1,0 +1,28 @@
+{
+  "paths": [
+    "src",
+    "scripts",
+    "runtime_helpers",
+    "tests",
+    "configs/red-battle-collection-v100.json",
+    "configs/red-battle-collection-v100.digest.json",
+    "configs/windows-player-resource-limits.json",
+    "docs/releases/starter-league-2026-12-14/drivers"
+  ],
+  "patches": {
+    "01-maintained-player.patch": {
+      "base": "1c6372d55bf318b678a093324a3a8cc65434c526",
+      "source": "3ee313996504cda1dcca290767b3c0b658d61fa3",
+      "sha256": "c58b4b833af9814253be0ce6692519ea51a72630bb52343bf5445c90a0aea9f0",
+      "changed_files": 611,
+      "bytes": 4296095
+    },
+    "02-r115.patch": {
+      "base": "3ee313996504cda1dcca290767b3c0b658d61fa3",
+      "source": "69064a7157a6ff79fad280dd38b226f60b9e2771",
+      "sha256": "6dd977a590191963b1d9fdc1b396be62a9967822400491d900bdd3011357a204",
+      "changed_files": 134,
+      "bytes": 1356801
+    }
+  }
+}
