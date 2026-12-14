@@ -1,0 +1,38 @@
+{
+  "record": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/PRIMARY-SCORE.json",
+    "sha256": "89cdf53054b11d58ab09b8dc9070af7269a646be2c8b8c871a7b21aace9afbf4"
+  },
+  "repeat": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap-repeat/QUEUED.json",
+    "sha256": "616faed24507f081f7a6095329b4feddd9f4a213c46feda314fd453d95fecafc"
+  },
+  "split_plan": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-cartridge-budget/WRAP-UNDER24-SPLIT-PLAN.json",
+    "sha256": "963876c684b96624572a4e499133f60cdce2683dc48c3f6c4abc4f0ad2d3154c"
+  },
+  "bruno": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-bruno-field-restore/SEVEN-BRUNO-PAIRS.json",
+    "sha256": "74039808d4e13bd757a832b09b971c41ec59545b0940f691c631f752647618a1"
+  },
+  "broad_fork": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-owned-restore-before-bruno-through-hall/PLAN.json",
+    "sha256": "2e3ce773d401893da5da38d0081890e554ba69e6e994ba84175a0cd217795070"
+  },
+  "ordinary_fork": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-ordinary-lead-restore-through-hall/PLAN.json",
+    "sha256": "866d930d843ee52c4454206453bbcae6f90ac8f59072e3915bcfe34adcb39042"
+  },
+  "silph": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-cartridge-budget/SINGLE-PAIR-SILPH-RIVAL-COMPARED.json",
+    "sha256": "acdf2f6f2c1ebdd30f9f4218063d4e6d7856f3bfc65c59702d751ce594719221"
+  },
+  "slower_body_slam": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/body-slam-fuji-silph-fly-through-hall/HOST-LIMIT-COST.json",
+    "sha256": "1facf7a3f8d05427635a986b0baa4e5b4c33020472fe2de38344c19ad1395868"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  }
+}

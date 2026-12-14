@@ -1,0 +1,23 @@
+{
+  "cave": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-cave-strength/SUB24-SCORE.json",
+    "sha256": "357c22de78fe2a72575bd736fa9d10699a75c27ba6cc4e26996913c0980569fe"
+  },
+  "diagnosis": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/cave-strength-agatha-wrap/MISSION.json",
+    "sha256": "49744fbdf80c83199b2dbcb398eedf6137fbefb40d972991c8651c47a04562a7"
+  },
+  "enrollment": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/cave-strength-agatha-wrap/ENROLLMENT.json",
+    "sha256": "87fdb58db1efafa061d13ff040b8e4ce6ab3e70ef6a099d13141deeb71fda8d5"
+  },
+  "conditional_checks": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/cave-strength-agatha-wrap/CONDITIONAL-TESTS.json",
+    "sha256": "29f0440e1980a12fe701f837b9a3e778e6f5c9f817057f5bfea425bcd819b01f"
+  },
+  "other_hall": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-voluntary-target/PAID-VOLUNTARY-HALL.json",
+    "sha256": "0c525a51f1416194934a98bb31b8a240dea1cf964921e77ab125443d5f166e3b"
+  },
+  "scope": "Targeted recovery after a paid game-runtime stop plus a complete negative comparison on the separate voluntary-switch team."
+}

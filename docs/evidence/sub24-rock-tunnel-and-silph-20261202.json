@@ -1,0 +1,68 @@
+{
+  "record": "37:38:57 twice",
+  "qualifier": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fuji-learned-training-pace/FRESH-SURGE.json",
+    "sha256": "d1acce7ebfee17cb3fd0f0d42c96ec4e67c49a6adacca226eee6d34bf07e0b6e"
+  },
+  "fast_paid": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fuji-learned-training-pace/PAID-HALL.json",
+    "sha256": "9ad6dd408b3f268c0339c85dd8b4963d3aec2c0c99b5df954eadeac3aebee3c4"
+  },
+  "rock_tunnel": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/rock-tunnel-control/LAVENDER.json",
+    "sha256": "b2a6622e63a0f782a55b5ff98e47b5b2b6ed751b508daf24e60ed52224f09006"
+  },
+  "silph": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/dungeon-forced-switch-level/PAID-SILPH.json",
+    "sha256": "b49251ba1176c115bdcb2a8ea0d109a407d7604b566e33a295b4746c6ebce4d0"
+  },
+  "silph_stop": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/quick-fuji-silph-forced-switch/SUB24-SCORE.json",
+    "sha256": "e42a6ed7274accf1bdd2a98cf9b06ef33ca3ca597dc90010e577b82da0de40ee"
+  },
+  "route_recovery": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route15-pidgeotto-exit/MISSION.json",
+    "sha256": "9a4064040b25ee428c9fb50f6922fc43d0cadf122e62cbf08e7fbaf681d6492a"
+  },
+  "witness_checks": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route15-pidgeotto-exit/READER-CHECK.json",
+    "sha256": "b380250d75348d5c06ff800c2b9d642ab3a29a6fd9375f4cc08b848634111247"
+  },
+  "gym_control": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/gym-forced-switch-level/LATE-COSTS.json",
+    "sha256": "436a7f436bd6dcb9ed7eb892603dd27458dc3a93cefbddd95ede4835f6e638c2"
+  },
+  "early_strength": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-early-strength/NATIVE-LESSON.json",
+    "sha256": "8e78c154d3f1ef8029a0af8b44d1a59d29e6f40349c30ea04e271bd4b5f571aa"
+  },
+  "switch_first": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-voluntary-target/FIRST-RESULT.json",
+    "sha256": "8914e0baa3dc64ca7ee6f3cd22d410c0fd691732191abac3b60a47d9768b06d5"
+  },
+  "switch_across_teams": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-voluntary-target/THREE-TEAMS.json",
+    "sha256": "6ce3c5b85472817570bc42b489c6e9b0c53fa83cd85732af371b67b3ba104686"
+  },
+  "opening_lead": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/FOUR-OPENINGS.json",
+    "sha256": "dcb0cdf1cf03736917cc661b943b0cb3bc1fdf8446a1bfe4e534fd60e5568930"
+  },
+  "opening_plan": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fast-fuji-silph-matchup-lead/PLAN.json",
+    "sha256": "589f0e70ef73fe3e5f64cc3ad2ea3570bf2f8a289db900605455eb1f9669cd82"
+  },
+  "champion": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fast-fuji-champion/HEAL-AND-OPENING-LEAD.json",
+    "sha256": "3e964499d053fbf43509b79b8338d387033534b7420f0367247d2b5403e80ec1"
+  },
+  "capture_window": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/short-capture-search/SURVEY-COSTS.json",
+    "sha256": "203a8203cd5913ffa9997f27e97f068fe2b21376d8f35f7ccccfd845076d985e"
+  },
+  "capture_test": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/short-capture-search/PROFILE-CHECK.json",
+    "sha256": "08c5386ab68f0a31f61d4c2a437b3b2848f6a3b0f18d630d742982b58ef5f90a"
+  },
+  "qualification": "All comparisons use cartridge ticks. Earlier Rock Tunnel and Silph wins are from separate earned branches. A clean power-on and independent reproduction are needed to change the standing parent."
+}

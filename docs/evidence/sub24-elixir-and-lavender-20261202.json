@@ -1,0 +1,112 @@
+{
+  "benchmark": "37:38:57",
+  "seed": 202611161702301,
+  "league": {
+    "challenger_spend": {
+      "map": "Bruno room",
+      "stock": 1,
+      "pp": [
+        0,
+        30,
+        3,
+        4
+      ],
+      "gain": 27,
+      "clock": "35:26:03"
+    },
+    "challenger_champion": {
+      "level": 69,
+      "opening_pp": [
+        2,
+        30,
+        1,
+        3
+      ],
+      "stock": 0,
+      "result": {
+        "decisions": 66,
+        "won": false,
+        "voluntary_switches": 9
+      }
+    },
+    "record_spend": {
+      "map": "Lance room",
+      "stock": 1,
+      "pp": [
+        0,
+        28,
+        0,
+        0
+      ],
+      "gain": 32,
+      "clock": "37:30:45"
+    },
+    "record_champion": {
+      "level": 72,
+      "opening_pp": [
+        10,
+        30,
+        10,
+        10
+      ],
+      "decisions": 18
+    },
+    "first_closed_paid_clock": "37:45:11",
+    "test": "Defer the last owned Elixir in the first three League rooms when it restores fewer than 30 PP. Field goal and battle decisions retain their learned models. This threshold is supplied and measured on an exposed seed.",
+    "physical": "261a6a6048fc84b5e3e2df64e2065e5f38cb2ea7a0b176974adf67e67a6f46d2",
+    "threshold": "4b6d19d476a9be29869c2a0e6aaadee8821bae940a79897c5da45dcd46e909e5"
+  },
+  "fresh_surge_lavender": {
+    "fresh-sub24-quest-eight": {
+      "surge": "8:24:00",
+      "lavender": "15:09:40",
+      "split": "6:45:40",
+      "categories": {
+        "restore_team": "0:06:01",
+        "advance_story": "3:48:26",
+        "develop_team": "2:43:20",
+        "recover_control": "0:07:51"
+      },
+      "between": 0,
+      "actions": 100
+    },
+    "fresh-lorelei-earned": {
+      "surge": "7:42:40",
+      "lavender": "10:43:43",
+      "split": "3:01:02",
+      "categories": {
+        "restore_team": "0:16:24",
+        "advance_story": "2:43:40",
+        "develop_team": "0:00:57"
+      },
+      "between": 0,
+      "actions": 52
+    }
+  },
+  "fresh_training": [
+    {
+      "native_time": "2:06:34",
+      "fights": 16,
+      "target_level": 12,
+      "party_xp": 1992,
+      "story_available": true,
+      "selection": "model_greedy"
+    },
+    {
+      "native_time": "0:35:55",
+      "fights": 6,
+      "target_level": 13,
+      "party_xp": 751,
+      "story_available": true,
+      "selection": "model_greedy"
+    }
+  ],
+  "fresh_source": "38b14fc7d074696083737d644984983bfccd722fe6329354eb21b85a3bfbac88",
+  "corridor": {
+    "moves": 24,
+    "maximum_wait_requested_per_visit": "0:04:22",
+    "maximum_for_eleven_visits": "0:48:06",
+    "qualification": "Native replay queued. The wait request is a ceiling before encounter or RNG effects.",
+    "source": "154e644e936ca4ffd902af16033682fc704e67b94fc60fb87135d88bf1cd7b14"
+  }
+}

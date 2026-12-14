@@ -1,0 +1,71 @@
+{
+  "seed": 202611161702301,
+  "record": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/ADJUDICATED.json",
+    "sha256": "c870468728bdb860fb1c932b62260ad1405ce6b04eed68a88a40098922a24335"
+  },
+  "strength": {
+    "parent": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-earned-rival-walk/SUB24-SCORE.json",
+      "sha256": "5ae82be3a596f17b48a149ffaa2e01d9b34b9b88b9c4091e1199fbca4e4b9154"
+    },
+    "candidate": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/walk-strength-upgrade/SUB24-SCORE.json",
+      "sha256": "8e711f3d276d2a79fee1862d49f5698c0a40d3af9926421351629fc7083f1bda"
+    },
+    "parent_hall": "45:45:40",
+    "candidate_hall": "41:06:52",
+    "saved_ticks": 1003675
+  },
+  "silph": {
+    "split": "59:26:38",
+    "receipt": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-quest-eight-transfer/runs/segment-101/native/episode/step-007/outcome.json",
+      "sha256": "13d3db4c73fe276ef393bd0ad725c8927d91f6d2a2de17a27b0c510d2ddd7570"
+    },
+    "choices": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/quest-weight-screen/SIX-NATIVE-EVOLUTIONS.json",
+      "sha256": "e373d16cc489bc64a5959c786830bbbb8e1b6d9293e894b3fa806928d6384bde"
+    },
+    "reward_screen": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/collection-value-screen/SUCCESS-OFFSPRING.json",
+      "sha256": "067ec49acfd605feee025bc34949319dbe634aa8637497f10e62878d1abf3e55"
+    },
+    "first_launch": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-option-success-three/COST.json",
+      "sha256": "22ab178b258eb82e268bb46e86f5b4efb09a422c81866512cd50d2bd89be96f2"
+    },
+    "retry": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-option-success-three-worker/PLAN.json",
+      "sha256": "174da3ccbdb31809819b8aa74100d7c3f92ac3eee41660eb1bef6a7de3f8a0ba"
+    }
+  },
+  "champion": {
+    "first_loss": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/champion-healthy-forward/runs/segment-104/native/episode/step-000/outcome.json",
+      "sha256": "72ade6dc58afc1521aa0c1d8d560f87dd271f0c8bfa9b51e7c6cc5e8a8b6e9ba"
+    },
+    "decision_count": 23,
+    "ancestral_ticks": 24001
+  },
+  "collector": {
+    "original": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-quest-eight/runs/segment-103/native/episode/step-004/outcome.json",
+      "sha256": "c1a7f72f631298ff00b2b8b265f5f761b1c0e138258af25877842ada3089929d"
+    },
+    "replay": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/quest-training-boundary-replay/runs/segment-103/native/episode/step-004/outcome.json",
+      "sha256": "07ba1c8561b2e374e839e2c1d3eb12ea1d75a4146f0462ec0624f3b7d5bdc196"
+    },
+    "order": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/quest-training-boundary-replay/ORDERED-COMPARISON.json",
+      "sha256": "d218854c24d48fca59c5d2f3d75b3a6efba59e7f073f3c34907c183c631e90c7"
+    },
+    "retained_failed_training_cost": {
+      "actions": 8722,
+      "cash_spent": 0,
+      "frames": 667860
+    },
+    "same_before_and_after": true
+  }
+}

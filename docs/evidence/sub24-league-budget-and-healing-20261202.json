@@ -1,0 +1,21 @@
+{
+  "fresh_cohort": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/FRESH-LEAGUE-BUDGET-0920.json",
+    "sha256": "df16ad793f924469a3153c228844a8163c341f0414c87784d44d6d70351f5930"
+  },
+  "fast_crossing": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/PAID-VICTORY-ROAD.json",
+    "sha256": "fbd5e3721c9069ab0bb24eb04fd37988b68642d808461fc0237d9cfb4a2326db"
+  },
+  "field_screen": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-recovery-pressure/LEAGUE-MENU-REPLAY-090-101.json",
+    "sha256": "58d19e268bc4682646712585abe429bf7d20c36c6fac045e9b4e6b43e37841ae"
+  },
+  "global_earliest": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-recovery-pressure/FIRST-EARLY-DIVERGENCE.json",
+    "sha256": "11d5a15baf848a133cb5d48032d2c027eaa756269038ce3904433284ec5e7532"
+  },
+  "sum_if_transferred": "26:52:31",
+  "excess_ticks": 621063,
+  "scope": "Hypothetical split arithmetic plus exact recorded field-choice checks. No new Hall is inferred."
+}

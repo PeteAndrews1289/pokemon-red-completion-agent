@@ -1,0 +1,134 @@
+{
+  "seed": 202611161702301,
+  "record": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/ADJUDICATED.json",
+    "sha256": "c870468728bdb860fb1c932b62260ad1405ce6b04eed68a88a40098922a24335"
+  },
+  "fresh_campaign": {
+    "splits": {
+      "help_bill": {
+        "ticks": 1229650,
+        "clock": "5:41:34",
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-027/native/episode/step-000/outcome.json",
+          "sha256": "3139c90800dec4f2329ac90e846d0fbb8ba5369b234bf64f039b322176c02eae"
+        }
+      },
+      "defeat_surge": {
+        "ticks": 1489174,
+        "clock": "6:53:39",
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-041/native/episode/step-002/outcome.json",
+          "sha256": "e790b5f89da0bc0de89c8181866ebc9f1bba94502623a027d8e4345a17f6c7b3"
+        }
+      },
+      "reach_lavender": {
+        "ticks": 1992958,
+        "clock": "9:13:35",
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-049/native/episode/step-003/outcome.json",
+          "sha256": "c261f8a5ffaac0d30b27a8fcea54832c652dcb9b17dc30ab441bbdd8335e5ea2"
+        }
+      },
+      "defeat_erika": {
+        "ticks": 3032756,
+        "clock": "14:02:25",
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-056/native/episode/step-002/outcome.json",
+          "sha256": "703f24896db0a08ad1b8824bf5e44bffe1155cbe68ce079f8b89b027e51e5549"
+        }
+      },
+      "rescue_fuji": {
+        "ticks": 3495807,
+        "clock": "16:11:03",
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-068/native/episode/step-001/outcome.json",
+          "sha256": "757930ae06412b68cae130e170c276ce1f126a87712691aca75badb7a600478a"
+        }
+      },
+      "liberate_silph": {
+        "ticks": 4362269,
+        "clock": "20:11:44",
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-077/native/episode/step-005/outcome.json",
+          "sha256": "fedb9df08cc313fd613b9100af1c4c521a7d58a4a82ca2a4f80ea9d1fb596673"
+        }
+      }
+    },
+    "base": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/ADJUDICATED.json",
+      "sha256": "c870468728bdb860fb1c932b62260ad1405ce6b04eed68a88a40098922a24335"
+    },
+    "opening_parent": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-quick-growth/ADJUDICATED.json",
+      "sha256": "c3b08c2f546eed8290c94fafeeaf174f81a962ea6abc72dd185ba5437717b776"
+    },
+    "fresh": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/PLAN.json",
+      "sha256": "4ed553aa90f0f66a1cb00fda6b7331c8b6b136ab168c79bb8815537aedd2c208"
+    },
+    "note": "Full frozen fresh recipe includes earned post-Fuji Silph movement and wild-trainee control. Absolute splits compare the combined agent. The effect of the route trainer head alone is isolated only before Fuji, conditional on identical history."
+  },
+  "rival": {
+    "record": {
+      "actions": 11,
+      "ticks": 1004453,
+      "losses": 10,
+      "clock": "4:39:00"
+    },
+    "child": {
+      "actions": 6,
+      "ticks": 446966,
+      "losses": 5,
+      "clock": "2:04:09"
+    },
+    "opening_parent": {
+      "actions": 22,
+      "ticks": 1898996,
+      "losses": 21,
+      "clock": "8:47:29"
+    }
+  },
+  "split_costs": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-control/FUJI-SILPH-LEDGER.json",
+    "sha256": "4c4648c7f8ef275e06f45994a2c48274bd4724acacc2dd6b8e2e86bc1ed990e0"
+  },
+  "novel_interval_ticks": 866462,
+  "previous_survey": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/COMPARABLE-PHASES-0427.json",
+    "sha256": "a543402703dfedfee5d418393f9812a6ff483ba7837131cc383f816a489df01a"
+  },
+  "cross_campaign_sum": "27:35:45",
+  "sum_ticks": 5960735,
+  "remaining_to_last_qualifying_second": "3:35:46",
+  "hypothetical_fast_opening_plus_new_interval": "17:41:40",
+  "qualification": "Each observed interval is real and paid. Intervals from different parties must be reproduced together before any campaign claim.",
+  "field_transfer": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/collection-value-screen/NATIVE-GIOVANNI.json",
+    "sha256": "d3e28c86ef66540ec9a518ed4fa9471fae769aa4cf7f62bbeb6928c090650444"
+  },
+  "paid_lorelei_loss": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/final-turn-party-loss/NATIVE-SETTLEMENT.json",
+    "sha256": "c50754e35d5c85e35538b27ffdbd21ac700c788154b57e544a549c5315428a61"
+  },
+  "mandatory_lesson": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/strength-holder-and-capacity/ROM-CHECK.json",
+    "sha256": "f1ab8dcecbc5166dacd5720298915c9a28ae307752800b28ba9b763a988225ea"
+  },
+  "record_lesson_hall": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-strength-four-attacks/SUB24-SCORE.json",
+    "sha256": "a82050a676ee8ab0eaf4a32a74f8b7d91db9cd23699fb93030433b65b1aefe36"
+  },
+  "champion_menu": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/champion-owned-machine/ENTRY-FORECAST.json",
+    "sha256": "96e461d3aad7a6b28cd212d18673ed7d78ba75ed3e7d61a2d752cea91c6ed2a7"
+  },
+  "earlier_route15": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route15-earned-forward/SUB24-SCORE.json",
+    "sha256": "85a82b02351cce732a23edac90ee4031e0c2b96a5c20a58039eb9f403e3c3a02"
+  },
+  "rejoined": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route15-whirlwind/REJOINED-HISTORY.json",
+    "sha256": "f9365688ae9ba5749c4d1e96c098520b20368c198442d995e3652b69b4fbf753"
+  }
+}

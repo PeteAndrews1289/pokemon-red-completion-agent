@@ -1,0 +1,46 @@
+{
+  "paid_road_training": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/silph-one-level-candy/PAID-TRAINING.json",
+    "sha256": "5bb3181155548c52c7767748830a5f26d93ee41f485ec50aae74215ebe52e6f7"
+  },
+  "six_rival_losses": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/replacement-level-control/continued/FIRST-SIX-SECOND-OPPONENT.json",
+    "sha256": "ab75b4b495bd5a59af66ab066a21fa7da8db0b01a2e4ac001a4b320ebadae4c6"
+  },
+  "candy_enrolled": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/silph-one-level-candy/ENROLLMENT.json",
+    "sha256": "115d2365b1ebcace97c69e31efae3e308b70c0bdc4010a2e793258556a92348b"
+  },
+  "damage_ranking": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/silph-damage-ranking/SCREEN.json",
+    "sha256": "301065f3a1e54f75f757f11d3a26ab18ce9bca1f359c2af6a15136b047d9c1f0"
+  },
+  "damage_ranking_enrolled": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/silph-damage-ranking/ENROLLMENT.json",
+    "sha256": "78c2721e605e3448da5114dc7aa6326ec1ebb27d23057bb6413c26b1348efa2b"
+  },
+  "candidate_fixture_suite": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/silph-damage-ranking/CANDIDATE-AUDIT.json",
+    "sha256": "41c2a86996b8f345f949b38034bafd13c140260e6e278d1269a32a3e35e2484f"
+  },
+  "parent_fixture_suite": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/silph-damage-ranking/BASELINE-AUDIT.json",
+    "sha256": "41c2a86996b8f345f949b38034bafd13c140260e6e278d1269a32a3e35e2484f"
+  },
+  "champion_surf": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/early-strength-champion-surf/SCREEN.json",
+    "sha256": "f51a5596529f51ff8315f49ce259bc387bd62c14ea94b3c14f1621b35798d756"
+  },
+  "champion_trial": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/early-strength-champion-surf/ENROLLMENT.json",
+    "sha256": "e3b1def5c0ce0f84dbc897759896e08ae9a24e9f9f2be9727a4d3072dd5cbd09"
+  },
+  "cave_strength_closed": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/cave-strength-agatha-wrap/PAID-HALL.json",
+    "sha256": "14845731cd7ca74ac968296d19f662f50abd7db9eab7f45336a154ee6bfc5b4c"
+  },
+  "gym_compare": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/celadon-replacement-control/PAID-ERIKA.json",
+    "sha256": "df136da73b576e3e9b3329a81cf747fb696f12e2bfb80ce747766c2a8ced50a2"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "qualification": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fuji-learned-training-pace/PAID-HALL.json",
+    "sha256": "9ad6dd408b3f268c0339c85dd8b4963d3aec2c0c99b5df954eadeac3aebee3c4"
+  },
+  "record": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/ADJUDICATED.json",
+    "sha256": "c870468728bdb860fb1c932b62260ad1405ce6b04eed68a88a40098922a24335"
+  },
+  "checkpoint_ledger": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/quick-fuji-learned-training/SUB24-SCORE.json",
+    "sha256": "1c3a14ed0a08dbf0ee0d7dceef855b209d150014304bac90028e2d6bb01b40ce"
+  },
+  "paid_clock": "37:00:30",
+  "lead": "0:38:26",
+  "fresh_plan": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training/PLAN.json",
+    "sha256": "bd9368e5e24fe50e6474474a4ade74e74b1ed680b66f9b9d26da2287292f726d"
+  },
+  "fresh_worker": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training/WORKER.json",
+    "sha256": "2e8d951031a253e21ea661fef90d20072534b614b1dd388a0346fa9444b6cd58"
+  },
+  "first_native_input": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training/runs/segment-001/native/episode/step-000/outcome.json",
+    "sha256": "b09b6ccc74b00ea20f977a75e7fc7280b64bfb5f784fda9ddf182253664bb799"
+  },
+  "seed": 202611161702301,
+  "fresh_zero_load_limit": 0,
+  "previous_fresh": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/PRIMARY-SCORE.json",
+    "sha256": "77699504da38da61fbd724de733a7378f55b0f2cfcdd0a6f9bcb082b0276eb97"
+  },
+  "previous_exit": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/COST.json",
+    "sha256": "1b7aa2122ed59e160532b287e5efb66cf8b8fdb63460d2d435fa4b7173751472"
+  },
+  "two_silph_teams": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/gym-forced-switch-level/TWO-SILPH-TEAMS.json",
+    "sha256": "7779d44a2690790654d5ce71578b459f3a5646998481e53adfce8e13d4cb2dbf"
+  },
+  "switch_screen": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-voluntary-target/GRID.json",
+    "sha256": "b08181a360076ec1cb06a9eb76a835d2853ea0c18c49f39180c68b280873b041"
+  },
+  "voluntary_comparison": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/earned-silph-voluntary-target/PLAN.json",
+    "sha256": "329a24c9ce7dda783ac713789a6e2015fb229df938c29f834c70e30f3ddec505"
+  },
+  "two_blocked_rooms": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/locked-champion-candy/SECOND-LOCKED-ROOM.json",
+    "sha256": "3dc1ff4f3d5511152153b81ed19890f77852befc12113448be6e8895d5c71702"
+  },
+  "exact_revival": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/exact-locked-champion-candy/PLAN.json",
+    "sha256": "3426d64bc9e319fee016b9db1b7d08d3525a0fd76906c59666df5579a15c2e5b"
+  },
+  "scope": "Checkpoint Hall and fresh qualification in progress. Protect the 37:38:57 confirmed record pending two fresh Halls."
+}

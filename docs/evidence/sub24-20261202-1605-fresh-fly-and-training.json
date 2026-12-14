@@ -1,0 +1,138 @@
+{
+  "previous": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/SUB24-1539-PICKUP.json",
+    "sha256": "56c92ba09b1f1e609a4eb2c5702cfe4ba43fe45c00641b8848c145dc0324e0cd"
+  },
+  "best_fresh": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-cartridge-budget/FRESH-FLY-HALL-AND-BUDGET.json",
+    "sha256": "49e9a47f372d811c7177f5d3f842642d9df3ca01da1360565b499c6f52294a61"
+  },
+  "independent_repeat": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-silph-earned-fly-repeat/QUEUED.json",
+    "sha256": "0adead88a82bed940db8d59db80e22b3b5b98ad8d9a807d00b45a884a2aa2276"
+  },
+  "previous_independent_worker": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-early-strength-champion-surf-repeat/WORKER.json",
+    "sha256": "bce55cbfd72be46319b2d6b51080b83f1a80b1a4a423b8e745e0b08ddaaf3b1f"
+  },
+  "one_fresh_each": "34:13:41 and 35:55:34",
+  "twice_confirmed": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training-CONFIRMED-RECORD.json",
+    "sha256": "7031be3c6e4f082667caaec059b6586efbc27d6047b5b226a768fa7d0c7c5605"
+  },
+  "strongest_checkpoint": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/champion-revived-lead-hp-only/PAID-HALL.json",
+    "sha256": "47d4f81f6f5007459fea2f2ec5771e6ea4e0a9423e434c57d5efd4d6a73653cb"
+  },
+  "league_at_bruno": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-cartridge-budget/TWO-INDIGO-ARMS-BRUNO.json",
+    "sha256": "6175c34e4a7897f90936c0329f02aea75e733243c8ea85cdf671c354e09d74bd"
+  },
+  "presentation_stop": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-arrival-presentation/agatha-wrap/MISSION.json",
+    "sha256": "c021e27276d6ed52d974cfb6389382a4d61f6b4b10f8df24851d6838c2cd63e5"
+  },
+  "presentation_replay": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/indigo-presentation-paid-wrap-through-hall/QUEUED.json",
+    "sha256": "d204739b1eb92637099fe9e0f23588aa212ec15b87aca1ee999353cc0bc11cf5"
+  },
+  "repel_expiry": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/vermillion-repel/paid-expiry/MATCHED-EXPIRY.json",
+    "sha256": "aaad91a5f46258bce64afa3f95e113c1521b212989b95a45a9453cf6760c76a9"
+  },
+  "rebuys": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/vermillion-repel/paid-expiry/REBUY-THROUGH-SAFFRON.json",
+    "sha256": "d198f026f641bea1b68e71d9aae44479bab3c09391c8680b6e0011aa6e7703da"
+  },
+  "two_only": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/vermilion-single-pair-repels-to-fuji/QUEUED.json",
+    "sha256": "5c4fb4dbf7d8bf062704fb1019b22c7678985603e394a9e63371a9b26fc17c03"
+  },
+  "compatible_prefix": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/vermillion-repel/MATCHED-FRESH-PREFIX.json",
+    "sha256": "5b1a431872b1d4b5c1cfbb9f68f867ae9fb608d84eb746b01112a8c8be138df0"
+  },
+  "koga": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/body-slam-silph-fly-strength/PAID-KOGA.json",
+    "sha256": "d3034d4647e8fc0318843ae88b2181c1a2f67b0b25ecf2684c02d3b14cf6859e"
+  },
+  "rival": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-rival-paralysis-finish/GLOOM-AT-VENUSAUR.json",
+    "sha256": "cc4c13ffc5bede4750d273a9925444358b14391bc80f0a81f78af138e24c695a"
+  },
+  "paid_train": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/paid-evolution-during-route-recurrence/PAID-EKANS-TRAINING.json",
+    "sha256": "53ef4573108a69f2eca4cd0e99d0afe2828c1e258599b2a08de9617a4bd04f11"
+  },
+  "training_counterfactual": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/paid-evolution-during-route-recurrence/SHADOW-REPLAY.json",
+    "sha256": "87fb7606081e9843e7e7fcc4de10269b777c213ce02e7755a09ca0e89838f8fe"
+  },
+  "training_trial": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-paid-training-alternative-through-koga/QUEUED.json",
+    "sha256": "e27bf844431ede7e68a9e7483dd00484e42be557268dc2d5ce31a953c1c35b07"
+  },
+  "rematch_trial": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/earned-fuji-trainer-rematches-through-hall/QUEUED.json",
+    "sha256": "fae7d215389bc55f2e529bdab72451c9e68157187c1876575e9bab826307216e"
+  },
+  "rematch_opportunities": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/trainer-rematch-pacing/NATIVE-REMATCH-SCREEN.json",
+    "sha256": "509546f188f8020120f498311318161f69dc5334c34abcbfb39f1853b0f5904e"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "current_workers": [
+    {
+      "case": "fresh-sub24-early-strength-champion-surf-repeat",
+      "worker": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-early-strength-champion-surf-repeat/WORKER.json",
+        "sha256": "bce55cbfd72be46319b2d6b51080b83f1a80b1a4a423b8e745e0b08ddaaf3b1f"
+      },
+      "pid": 3507672
+    },
+    {
+      "case": "trial-sub24-fuji-1201/vermilion-two-repels-paid-expiry-through-fuji",
+      "worker": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/vermilion-two-repels-paid-expiry-through-fuji/WORKER.json",
+        "sha256": "32d08cbb23e3f2c418d46e959c1652f782079282dd21584c5ce2fbbffe7708cc"
+      },
+      "pid": 3630328
+    },
+    {
+      "case": "trial-sub24-fuji-1201/body-slam-fuji-silph-fly-through-hall",
+      "worker": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/body-slam-fuji-silph-fly-through-hall/WORKER.json",
+        "sha256": "398c61122935fcaa255d14a7587c2ceb01a4513ba18dd78340e325f8b55167d1"
+      },
+      "pid": 3465469
+    },
+    {
+      "case": "trial-sub24-fuji-1201/earned-indigo-pacing-through-hall",
+      "worker": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/earned-indigo-pacing-through-hall/WORKER.json",
+        "sha256": "362158c3ffa3d4f78f5eceffab361bf6fb8aba26ad2cca6eae765f16175c8bce"
+      },
+      "pid": 3510649
+    },
+    {
+      "case": "fresh-sub24-fly-strength-wrap",
+      "worker": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/WORKER.json",
+        "sha256": "823db288343ef740fe33556a2277eee984b6064a375a654956e7e0b87e6e7618"
+      },
+      "pid": 3354973
+    },
+    {
+      "case": "fresh-sub24-earned-champion-elixir",
+      "worker": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-earned-champion-elixir/WORKER.json",
+        "sha256": "e0768eb5bc6cc8defaeb1982d8cb797be1b2bc3bd5ba0263b559b7e66f17ba68"
+      },
+      "pid": 3589787
+    }
+  ],
+  "next_update_eastern": "2026-12-02 16:25"
+}

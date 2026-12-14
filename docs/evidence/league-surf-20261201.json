@@ -1,0 +1,148 @@
+{
+  "seed": 202611161702301,
+  "incumbent": "37:38:57",
+  "mission_sha256": "6e9fd3c5dec4f1bce71fea11bffaa17b3e54ab4381ad9e8d084b1ccf27b3eec3",
+  "checkpoint_repair_sha256": "ed38bb87080acc20c2a89129dd957fe8237eb00e5d395345b3c112ddf0dc4738",
+  "earned_entry_sha256": "21260ab70aa06bfca04ef75f74633fd3ca344712f085912a7b08d6b25dff40de",
+  "parent_weights_recipe_sha256": "9f753d993b3075e461f3f94fd8d0650ac2e09e6a786cf2a3bce9360286200f2c",
+  "candidate_recipe_sha256": "9ed6f0ff1ee4479b837a1d568196886c4395b7c71a447f142ede2c5db1dbaea2",
+  "parent_source_sha256": "74e64845ba0f51b8b6f2391cd3623aae59dcd50eeab63ecf17f03fea3cc911d1",
+  "candidate_source_sha256": "e83b371a561e95339bb2d1bacafbf4e7cb6ae33bfe2af2d51c38f94a32c7a4dc",
+  "parked_solo_verified": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "rom_free_checks": {
+    "extra": [
+      [
+        1,
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "agatha": [
+      [
+        1,
+        4
+      ],
+      [
+        1
+      ]
+    ],
+    "no_alternative": [
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "lance": [
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "lorelei": [
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "above_floor": [
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ]
+  },
+  "first_battle_choice": [
+    {
+      "index": 8,
+      "actor": "pokemon.red.gb.us.rev0:species:028",
+      "move": 4,
+      "kind": "attack",
+      "hp": 90,
+      "moves": [
+        [
+          "pokemon.red.gb.us.rev0:move:070",
+          15
+        ],
+        [
+          "pokemon.red.gb.us.rev0:move:039",
+          30
+        ],
+        [
+          "pokemon.red.gb.us.rev0:move:091",
+          3
+        ],
+        [
+          "pokemon.red.gb.us.rev0:move:057",
+          5
+        ]
+      ],
+      "offered": [
+        2,
+        4
+      ],
+      "obs": "220566751b1fa8be5d447df0a6f1a38363ae409aacd5a9a693eea5a924a334bd",
+      "opponent": "pokemon.red.gb.us.rev0:species:034"
+    },
+    {
+      "index": 8,
+      "actor": "pokemon.red.gb.us.rev0:species:028",
+      "move": 1,
+      "kind": "attack",
+      "hp": 90,
+      "moves": [
+        [
+          "pokemon.red.gb.us.rev0:move:070",
+          15
+        ],
+        [
+          "pokemon.red.gb.us.rev0:move:039",
+          30
+        ],
+        [
+          "pokemon.red.gb.us.rev0:move:091",
+          3
+        ],
+        [
+          "pokemon.red.gb.us.rev0:move:057",
+          5
+        ]
+      ],
+      "offered": [
+        1,
+        2
+      ],
+      "obs": "220566751b1fa8be5d447df0a6f1a38363ae409aacd5a9a693eea5a924a334bd",
+      "opponent": "pokemon.red.gb.us.rev0:species:034"
+    }
+  ],
+  "controls": "Only the earned-phase pair reproduced the 33:56:52 target. The two cold-phase runs are paid diagnostics.",
+  "cases": {
+    "private_record_sha256": "a0348a9d8baab1bfa5bc9c61e7beef8a93928f40ecd919b633f53747290f9aa4",
+    "record_items": 4
+  },
+  "projection": {
+    "private_file_sha256": "dc47650f2d8725dc10641baebc2605ae7958063411e11ff6e115155615132278",
+    "summarized_fields": [
+      "cases"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

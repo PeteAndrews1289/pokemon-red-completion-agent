@@ -1,0 +1,59 @@
+{
+  "seed": 202611161702301,
+  "record": "37:38:57",
+  "proofs": [
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/PAID-VICTORY-ROAD.json",
+      "sha256": "fbd5e3721c9069ab0bb24eb04fd37988b68642d808461fc0237d9cfb4a2326db"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/PAID-ROUTE22.json",
+      "sha256": "45351d25bf5b9a6e893eb6fa4e4c5769619115a21f9fa8e45d30e3cc17a0ef61"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/ROUTE22-RESERVE.json",
+      "sha256": "37a1a5ee2cfe7da9ee66a4c3645b33c1f503c6d2e71a59b57701cedebd92ad91"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/FIRST-LORELEI.json",
+      "sha256": "b22eabd3828894fb8933968fa313a9690899f04b9dab80147925f0d4156053a4"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/FRESH-FIRST-LORELEI.json",
+      "sha256": "24b8dd798d5dce21d58a7f98a5b029587c3a52380f066f29e174e05aeed05579"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/LORELEI-HP-BY-OPPONENT.json",
+      "sha256": "204e9574384a3798c71edb3286d48712a510047cda0a66f265692494bbf7b405"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fast-fuji-champion/NATIVE-FIRST-DOSE.json",
+      "sha256": "23b10fff726fd854d0bd6159187a1f2f9821f4b115a981fcbd75457d43d02526"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-paralysis-weight/BINDING-CHECK.json",
+      "sha256": "ea8d279437ac4d7a8199d79f79f90c7ca9f1992be91cae02cd22f0d6d38dbd28"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-paralysis-weight/FOUR-ARCHIVED-HALLS.json",
+      "sha256": "8015a7fa24f5c22e00630fadbf60103d7adeaf3869a1f5e90d2f8bdc62fad722"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-paralysis-weight/ENROLLMENT.json",
+      "sha256": "da58d8fdf5d465e2cc65a63ed5eb529bbcbfa8abd8a048f8bcc559c25cd455f1"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-cave-strength/ENROLLMENT.json",
+      "sha256": "b2d443c89c819c95f38fa9f97a9ffc58f6ae89ff7c0f7c42d296c0d18d0d512e"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fuji-learned-training-pace/FRESH-MATCH-defeat_giovanni.json",
+      "sha256": "61b1590688b776eefd0a934362d221bc1dfbb6ad796f4d3ad5b64c9dcb95a89d"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-voluntary-target/MATCHED-PARENT-HALL.json",
+      "sha256": "f7a5dd80b61db63f736dfdf9a99ea5d164a2ef6e6594cff9eee9421de393501e"
+    }
+  ],
+  "scope": "Paid checkpoint splits on the one-loss Silph team, independent power-on status on the 37:00:30 candidate, and prospective battle and lesson tests."
+}

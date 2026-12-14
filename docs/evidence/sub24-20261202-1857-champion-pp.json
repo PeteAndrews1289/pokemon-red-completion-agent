@@ -1,0 +1,57 @@
+{
+  "matched_champion": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/champion-scarce-pp-finisher/THIRTEEN-CHAMPION-OPENINGS.json",
+    "sha256": "621607c56d2bb02e71b07aa24f5f5704ff95cb5db9970c65e47cf3757285799e"
+  },
+  "menus": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-one-point-elixir/RULE-CHECK.json",
+    "sha256": "1030901b690cee4b96d41e2157dd721e20539ca3a63e0a7bbd20d56b28c9dc92"
+  },
+  "elixir_agatha": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-one-point-elixir/PAID-FIELD-AND-AGATHA.json",
+    "sha256": "c44c0575781c430f185f7c9e5bb79a2f2e1051db6425ba576a975354b83b24cb"
+  },
+  "parent_spend": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/runs/segment-093/native/episode/step-002/outcome.json",
+    "sha256": "730c37bf7b6eb2d97d77cd0f8a51343ddfa1dbc6f6c8169127a53404a10eea39"
+  },
+  "fastest_fresh": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/PRIMARY-SCORE.json",
+    "sha256": "89cdf53054b11d58ab09b8dc9070af7269a646be2c8b8c871a7b21aace9afbf4"
+  },
+  "paid_checkpoint": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-fuji-champion-hp-through-hall/PAID-HALL.json",
+    "sha256": "239afb29fd102409cc2fa1b0b354f6ff7a03f58c852ef5385abc1ef3fb675f6d"
+  },
+  "enrollments": [
+    {
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/elixir-cheap-finisher-through-hall/PLAN.json",
+        "sha256": "668073147f8dd33937e98668cef9f06dd9cd61566f9b24c744938f467fe64cba"
+      },
+      "queue": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/elixir-cheap-finisher-through-hall/QUEUED.json",
+        "sha256": "000abcedae1f5560196a7711df7c2a4e8bd586e4214269dafc0caaeec4253d84"
+      },
+      "lane": 4,
+      "dashboard": "Queued"
+    },
+    {
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-retain-one-point-elixir-through-hall/PLAN.json",
+        "sha256": "e8301f5ad4ae663698aad856be9825c675bcbc59ca6dcfe39575987c40517a84"
+      },
+      "queue": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-retain-one-point-elixir-through-hall/QUEUED.json",
+        "sha256": "39fdd56736243368d12dddf2c72e104c581c25cfddf634a7f4e1e114efdef106"
+      },
+      "lane": 2,
+      "dashboard": "Queued"
+    }
+  ],
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "open_question": "Will the saved Elixir reach Blastoise or avoid a later League retry? Will the conditional cheap finishing move shorten the continuous Champion retries when the first physical loss also changes?"
+}
