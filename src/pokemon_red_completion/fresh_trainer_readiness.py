@@ -14,7 +14,7 @@ from .red_live_option_menu import RedLiveOptionChoice, RedLiveOptionSelectionMod
 from .trainer_coverage_readiness import LeadMove, RecoveryQuote, project_type_coverage
 
 
-CASE = "fresh-dec11-primary-starter-moon-readiness-cinnabar-strength-slowbro"
+CASE = "fresh-dec11-primary-starter-moon-readiness-celadon-koga-status"
 POLICY_ID = "fresh-native-trainer-readiness-v1"
 RECEIPT = "trainer-readiness-private.json"
 RESULT = "trainer-readiness-restoration.json"
@@ -225,3 +225,166 @@ def observe_outcome(step, outcome, record):
         receipt_sha256=_digest(step/RECEIPT), outcome_sha256=_digest(step/"outcome.json"),
         charged=charged, ordinary_future_choices=True, further_override_for_objective=False))
 
+
+# Additional same-boundary risk pricing over the ordinary frozen choice.
+from pathlib import Path
+
+_PRIOR_CHOOSE = choose
+_PRIOR_VERIFY = verify_executed
+_STATUS_SCHEMA = "pokemon.red.native-status-rank-use.v1"
+_STATUS_SCOPE = "fresh_verified_celadon_koga_status"
+_STATUS_OBJECTIVES = {"defeat_erika", "defeat_koga"}
+
+
+def _status_scope(case):
+    plan = _read(case / "PLAN.json")
+    ref = plan.get(_STATUS_SCOPE)
+    if ref is None:
+        return None
+    native = Path(ref["path"]).read_bytes()
+    if sha256(native).hexdigest() != ref["sha256"]:
+        raise ValueError("Native readiness scope binding differs")
+    scope = json.loads(native)
+    checksum = scope.pop("record_sha256")
+    if (canonical_sha256(scope) != checksum or scope["case"] != case.name
+            or scope["risk_debit"] != 4.0 or set(scope["physically_measured_arms"]) != _STATUS_OBJECTIVES):
+        raise ValueError("Native readiness scope changed")
+    return scope
+
+
+def _status_marker(case, objective):
+    return case / "native-status-rank-uses" / (canonical_sha256(objective) + ".json")
+
+
+def _status_assessment(step, intent, before, proof, parent):
+    """Consider a lawful existing Center only against the currently selected native fight."""
+    battle_index = parent["selected_candidate_index"]
+    if parent["mode"] != "model_greedy" or parent["menu_sha256"] != intent["menu"]["menu_sha256"]:
+        return None
+    contexts = intent.get("private_story_contexts")
+    if contexts is None:
+        return None
+    objective = contexts[battle_index]["objective_ref"]
+    if objective not in _STATUS_OBJECTIVES:
+        return None
+    branch_path = step / "story-branch-private.json"
+    branch = _read(branch_path) if branch_path.exists() else None
+    if branch is not None and (
+        branch["parent_choice"] != parent or branch["selected_candidate_index"] != battle_index
+        or (branch.get("segment") or {}).get("objective_ref") != objective
+    ):
+        return None
+    result = _native_eligibility(intent, before, proof, battle_index)
+    if result is None or not result["readiness"]["legal_competitive_restore"]:
+        return None
+    lead = result["lead"]
+    roster = proof["quote"]
+    before_values = intent["menu"]["menu"]["candidates"][battle_index]["readiness"]
+    recent = dict(zip(before_values["names"], before_values["values"], strict=True))
+    if objective == "defeat_erika":
+        qualifies = (
+            (roster["opponent_id"], roster["trainer_set"]) == (218, 2)
+            and [(m["internal_species"], m["level"]) for m in roster["party"]] == [(188, 24), (188, 24)]
+            and lead["status"] & 0x40 != 0 and 0 < lead["hp"] * 2 <= lead["max_hp"]
+            and recent["recent.suppressed_attack_fraction"] >= .5
+        )
+    else:
+        pp = dict(zip(lead["moves"], lead["pp"], strict=True))
+        qualifies = (
+            (roster["opponent_id"], roster["trainer_set"]) == (238, 1)
+            and [(m["internal_species"], m["level"]) for m in roster["party"]]
+            == [(55, 37), (136, 39), (55, 37), (143, 43)]
+            and lead["status"] & 8 != 0 and 0 < lead["hp"] * 3 <= lead["max_hp"] * 2
+            and pp.get(91) == 0 and pp.get(34) in (0, 1, 2, 3)
+        )
+    if not qualifies:
+        return None
+    scope = _status_scope(step.parents[4])
+    if scope is None:
+        return None
+    debit = scope["risk_debit"]
+    normal = list(parent["scores"])
+    restore_index = result["restore_index"]
+    if normal[restore_index] is None or normal[battle_index] is None:
+        return None
+    trial = normal.copy()
+    trial[battle_index] -= debit
+    if trial[battle_index] >= trial[restore_index]:
+        return None
+    return result | dict(ordinary_parent_scores=normal, status_risk_adjusted_scores=trial,
+                         sole_combat_debit=debit, ranking_candidates=[restore_index, battle_index],
+                         existing_story_commitment=None if branch is None else branch["segment"],
+                         exact_roster=roster, original_parent_selected_candidate=battle_index)
+
+
+def choose(step, choice, before, record, *, deterministic):
+    observed = OBSERVED.get()
+    if (len(step.parents) <= 4 or step.parents[4].name != CASE or deterministic
+            or observed is None or observed[0] != before.sha256
+            or not isinstance(choice, RedLiveOptionChoice)
+            or choice.mode is not RedLiveOptionSelectionMode.MODEL_GREEDY
+            or choice.selected_binding.kind is not GoalKind.ADVANCE_STORY):
+        return _PRIOR_CHOOSE(step, choice, before, record, deterministic=deterministic)
+    case = step.parents[4]
+    proof = observed[1].get(choice.selected_binding.binding_ref)
+    objective = choice.selected_binding.story_objective_ref
+    if objective not in _STATUS_OBJECTIVES or proof is None or _status_marker(case, objective).exists():
+        return _PRIOR_CHOOSE(step, choice, before, record, deterministic=deterministic)
+    path = step / "intent.json"
+    intent = _read(path)
+    parent = choice.public_dict()
+    if choice.options.public_dict() != intent["menu"]:
+        return _PRIOR_CHOOSE(step, choice, before, record, deterministic=deterministic)
+    result = _status_assessment(step, intent, before, proof, parent)
+    if result is None:
+        return _PRIOR_CHOOSE(step, choice, before, record, deterministic=deterministic)
+    clear_native_measurements()
+    index = result["restore_index"]
+    width = len(choice.options.menu.candidates)
+    if index not in choice.options.menu.available_indices or choice.options.binding(index).binding_ref != result["restore_binding"]:
+        raise ValueError("Status rank did not select the existing native Center")
+    replacement = ReadinessChoice(choice.options, index, RedLiveOptionSelectionMode.DECLARED_PAID_OPTION,
+        (None,) * width, tuple(float(i == index) for i in range(width)), choice.seed, intent["model_sha256"])
+    branch = step / "story-branch-private.json"
+    receipt = dict(schema=_STATUS_SCHEMA, parent=parent, exact_native_matchup=proof,
+                   original_state=before.sha256, intent_sha256=_digest(path),
+                   original_branch_sha256=_digest(branch) if branch.exists() else None,
+                   assessment=result, declared_choice=replacement.public_dict())
+    record(step / RECEIPT, receipt)
+    marker = _status_marker(case, objective)
+    marker.parent.mkdir(exist_ok=True)
+    record(marker, dict(step=step.relative_to(case).as_posix(), receipt_sha256=_digest(step / RECEIPT)))
+    return replacement
+
+
+def verify_executed(step, intent, decision, execution):
+    doc = _read(step / RECEIPT)
+    if doc.get("schema") != _STATUS_SCHEMA:
+        return _PRIOR_VERIFY(step, intent, decision, execution)
+    before_doc = _read(step / "before.json")
+    native = _digest(step / "before.state")
+    before = SimpleNamespace(sha256=native, safe=before_doc["safe"], facts=before_doc["facts"])
+    parent = doc["parent"]
+    branch = step / "story-branch-private.json"
+    branch_sha = _digest(branch) if branch.exists() else None
+    result = _status_assessment(step, intent, before, doc["exact_native_matchup"], parent)
+    if result is None or result != doc["assessment"]:
+        raise ValueError("Recorded native status risk does not replay")
+    root = step.parents[4]
+    index = result["restore_index"]
+    width = len(parent["scores"])
+    expected = {k: v for k, v in parent.items() if k != "sequence"} | dict(
+        mode="declared_paid_option", selected_candidate_index=index, selected_option_kind="restore",
+        scores=[None] * width, probabilities=[float(i == index) for i in range(width)],
+        policy_id=POLICY_ID, selection_authority="declared_paid_option", training_admission=False)
+    if (root.name != CASE or before_doc["state_sha256"] != native or doc["original_state"] != native
+            or intent["state_sha256"] != native or _read(step / "intent.json") != intent
+            or doc["intent_sha256"] != _digest(step / "intent.json") or doc["original_branch_sha256"] != branch_sha
+            or _read(_status_marker(root, result["objective"])) != dict(
+                step=step.relative_to(root).as_posix(), receipt_sha256=_digest(step / RECEIPT))
+            or doc["declared_choice"] != decision or decision != expected
+            or execution != dict(
+                state_sha256=native, menu_sha256=intent["menu"]["menu_sha256"],
+                selected_binding_ref=result["restore_binding"], selected_kind="restore_team")):
+        raise ValueError("The genuine Center execution differs from the existing scored native offer")
+    return parent

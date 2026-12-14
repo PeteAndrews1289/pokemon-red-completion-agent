@@ -1,6 +1,6 @@
 {
   "attack": null,
-  "case": "fresh-dec11-primary-starter-moon-readiness-cinnabar-strength-slowbro",
+  "case": "fresh-dec11-primary-starter-moon-readiness-celadon-koga-status",
   "control": null,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
@@ -88,8 +88,8 @@
       "public_sha256": "4532ef6d2e13726e68655542c01a15910db685097eb8ec302c6256812aff7af8"
     },
     "src/pokemon_red_completion/fresh_trainer_readiness.py": {
-      "original_sha256": "0ca926dc6d460e136680c54e3221cd2ae8f608452eb117386d2bc5242350ddd5",
-      "public_sha256": "0ca926dc6d460e136680c54e3221cd2ae8f608452eb117386d2bc5242350ddd5"
+      "original_sha256": "9d2752e216957df7338aabbc62bf9cb85562237490b3a55429dbff216b026a33",
+      "public_sha256": "9d2752e216957df7338aabbc62bf9cb85562237490b3a55429dbff216b026a33"
     },
     "src/pokemon_red_completion/fuchsia.py": {
       "original_sha256": "91cdd1b797ba4d092600470818aabe90560930e9c4bafd6f1e62d14e7c3391c1",
@@ -614,6 +614,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "09ff2fb0ce82910d6dd61c2837320e1123894e0339ffc8a9e78ed0b2af0e775b",
-  "snapshot": "Earlier 35"
+  "recipe": "07244fbe526e78263f7d1dc4020eb0d5ac3d50791aadb51cf3551229d1822cb0",
+  "snapshot": "Earlier 36"
 }
