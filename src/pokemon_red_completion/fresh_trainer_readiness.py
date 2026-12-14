@@ -14,7 +14,7 @@ from .red_live_option_menu import RedLiveOptionChoice, RedLiveOptionSelectionMod
 from .trainer_coverage_readiness import LeadMove, RecoveryQuote, project_type_coverage
 
 
-CASE = "fresh-dec11-primary-starter-status-dragonite-koga-pp-mansion-r4"
+CASE = "fresh-dec11-primary-starter-under12-r1"
 POLICY_ID = "fresh-native-trainer-readiness-v1"
 RECEIPT = "trainer-readiness-private.json"
 RESULT = "trainer-readiness-restoration.json"
@@ -46,7 +46,48 @@ def _marker(root, objective):
     return root / "trainer-readiness-uses" / (canonical_sha256(objective) + ".json")
 
 
-def _native_eligibility(intent, before, proof, battle_index):
+
+def _erika_leader_shortfall(case, intent, battle, native, lead, measured):
+    """Authenticate a one-time, nearby Center price for the intact Erika commitment."""
+    if case is None or measured["eligible"] or not measured["legal_competitive_restore"]:
+        return False
+    diag = lead["diagnostics"]
+    hp, maximum, level = (diag[key][0] for key in ("party_hp", "party_max_hp", "party_levels"))
+    if (diag["map_id"] != 134 or not 34 <= level <= 37 or diag["party_status"][0] != 0
+            or not 0 < hp * 5 <= maximum * 4 or not measured["shared_pool_shortfall"]):
+        return False
+    if (native["opponent_id"], native["trainer_set"]) != (237, 1) or [
+            (m["internal_species"], m["level"]) for m in native["party"]] != [(190, 29), (30, 24), (187, 29)]:
+        return False
+    quotes = {group["roster_members"]: group for group in measured["groups"]
+              if set(group["defense_types"]) == {"grass", "poison"}}
+    pressured = quotes.get(2)
+    if pressured is None or pressured["incoming_type_margin"] < 2 or not pressured["preferred_slots"]:
+        return False
+    slots = pressured["preferred_slots"]
+    if ([diag["party_moves"][0][slot-1] for slot in slots] != [91]
+            or not 1 <= pressured["pp"] <= 4 or pressured["max_pp"] < 10):
+        return False
+    if battle.estimated_effort > 0.05 or battle.estimated_risk > 0.25:
+        return False
+    plan = _read(case / "PLAN.json")
+    ref = plan.get("fresh_erika_readiness")
+    if not isinstance(ref, dict):
+        return False
+    payload = Path(ref["path"]).read_bytes()
+    if sha256(payload).hexdigest() != ref["sha256"]:
+        raise ValueError("The paid Erika restoration scope digest differs")
+    scope = json.loads(payload)
+    claim = scope.pop("record_sha256")
+    if (scope["schema"] != "pokemon.red.fresh-preloss-erika-leader-readiness-scope.v1"
+            or scope["fresh_case"] != case.name or scope["training_admission"] is not False
+            or scope["paid_closure"]["sha256"] != "b57423b443e27e89d42447a668cc64672b745fcbbadbdfe85d7fac010f8eba21"
+            or canonical_sha256(scope) != claim):
+        raise ValueError("The authenticated preloss Erika restoration scope differs")
+    return True
+
+
+def _native_eligibility(intent, before, proof, battle_index, *, case=None):
     facts = before.facts
     if not (before.safe and facts["input_ready"] and facts["buttons_released"] and facts["battle_state"] == 0):
         return None
@@ -115,6 +156,9 @@ def _native_eligibility(intent, before, proof, battle_index):
     coverage = project_type_coverage(slots, roster, RED_BATTLE_CATALOG)
     result = readiness(RED_BATTLE_CATALOG, coverage, species, hp, max_hp, status, restore, battle["policy"],
                        field_ready=True, lead_verified=True, roster_known=True)
+    if objective == "defeat_erika" and _erika_leader_shortfall(case, intent, restore, quoted, facts, result):
+        result = result | dict(eligible=True, signal="settled_erika_leader_type_and_refillable_dig_shortfall",
+                               reason="qualified_preleader_existing_native_center")
     return dict(objective=objective, restore_index=index, restore_binding=restore.binding_ref,
                 readiness=result, lead=dict(hp=hp, max_hp=max_hp, status=status, moves=moves, pp=pp, max_pp=max_pp))
 
@@ -144,7 +188,7 @@ def choose(step, choice, before, record, *, deterministic):
     if choice.options.public_dict() != intent["menu"]:
         return choice
     try:
-        result = _native_eligibility(intent, before, proof, choice.selected_candidate_index)
+        result = _native_eligibility(intent, before, proof, choice.selected_candidate_index, case=step.parents[4])
         if not result or not result["readiness"]["eligible"] or not _branch_verified(step, intent, committed):
             return choice
     except (TypeError, ValueError, KeyError, IndexError, OSError):
@@ -177,7 +221,7 @@ def verify_executed(step, intent, decision, execution):
     state = _digest(step/"before.state")
     before = SimpleNamespace(sha256=state, safe=before_doc["safe"], facts=before_doc["facts"])
     committed = doc["committed"]
-    result = _native_eligibility(intent, before, doc["matchup"], committed["selected_candidate_index"])
+    result = _native_eligibility(intent, before, doc["matchup"], committed["selected_candidate_index"], case=step.parents[4])
     branch = _read(step/"story-branch-private.json")
     available = [i for i, c in enumerate(intent["menu"]["menu"]["candidates"]) if c["availability"] == "available"]
     width = len(intent["menu"]["menu"]["candidates"])

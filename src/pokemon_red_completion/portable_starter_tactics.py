@@ -102,6 +102,18 @@ def choose_better_attack(observation, prepared, catalog, ordinary, mechanically_
             repeat = _funded_repeat(quote)
             if repeat is not None and baseline_repeat is not None and repeat < baseline_repeat:
                 improvements.append((quote, "fewer_funded_repeat_hits"))
+            elif repeat is not None and baseline_repeat is None:
+                challenger = mechanics[quote.action.move_slot]
+                target_types = catalog.resolve_species(battle["opponent_species_ref"]).types
+                lead_types = catalog.resolve_species(lead["species_ref"]).types
+                if (
+                    features["world"].get("area_ref") == "pokemon.red.gb.us.rev0:area:route_22"
+                    and battle.get("kind") == "trainer"
+                    and incumbent.type_name in lead_types
+                    and challenger.type_name != incumbent.type_name
+                    and catalog.type_effectiveness(incumbent.type_name, target_types) <= 1.0
+                ):
+                    improvements.append((quote, "funded_equal_turns_preserve_stab_pp"))
     if not improvements:
         return ordinary, None
     chosen, reason = min(improvements, key=lambda item: (
