@@ -3171,13 +3171,18 @@ def assembly(
         # This remains a model-owned storage peer, not the reserve safeguard.
         # Conserve unused reward TMs rather than sell/discard them when the
         # eight-badge bag needs room for both medicine and a finite PP resource.
-        earned_capacity = rt.reader.read().badge_bits == 255
+        from pokemon_red_completion.cinnabar_story_bag_reserve import story_bag_reserve
+        from pokemon_red_completion.starter_only_runtime import starter_only_enabled
+
+        storage_snapshot = rt.reader.read()
+        earned_capacity = storage_snapshot.badge_bits == 255
+        stock_reserve = story_bag_reserve(storage_snapshot, starter_only=starter_only_enabled())
         capacity = (
             completed_key_storage_binding(
                 rt,
                 actions,
                 route=route,
-                reserved_slots=3 if earned_capacity else 2,
+                reserved_slots=stock_reserve,
                 include_indigo_lobby=earned_capacity,
                 allow_spare_tm_storage=earned_capacity,
                 allow_dig_departure=True,

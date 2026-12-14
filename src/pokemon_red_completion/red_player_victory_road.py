@@ -810,6 +810,16 @@ def _strength_upgrade_power(move):
         return previous.power
     return None
 
+def _starter_strength_replacement(runtime, raw, slot):
+    from .starter_only_runtime import starter_only_enabled
+    from .starter_machine_move_preservation import starter_replacement_projection
+
+    if not starter_only_enabled():
+        return None
+    proposal = starter_replacement_projection(runtime, raw, party_slot=slot, incoming_move=70)
+    return proposal.selected if proposal is not None else None
+
+
 def _strength_lesson(runtime, rom):
     from .red_battle_catalog import RED_BATTLE_CATALOG, pokemon_red_move_ref
     from .red_player_owned_machines import direct_attack_capacity
@@ -855,6 +865,9 @@ def _strength_lesson(runtime, rom):
         return None
     holder_rank, _, move_slot = min(candidates)
     slot = holder_rank[-1]
+    protected = _starter_strength_replacement(runtime, raw, slot)
+    if protected is not None:
+        move_slot = protected.slot
     return plan_machine_lesson(
         rom,
         runtime.reader,
@@ -866,11 +879,18 @@ def _strength_lesson(runtime, rom):
 
 def _teach_strength_option(runtime, actions, route, lesson, record, objective_ref):
     def teach():
+        protected = _starter_strength_replacement(runtime, runtime.reader.read(), lesson.party_slot)
+        if protected is not None and protected.slot != lesson.replace_slot:
+            raise ValueError("The native Strength lesson no longer preserves the starter move quote")
         execute_machine_lesson(runtime.emulator, actions, runtime.reader, lesson, rom=route.rom)
         return dict(
             lesson=asdict(lesson),
             learned_recipient_selection=False,
-            supplied_selection="compatible living holder ranked by level for an empty slot or same-type attack upgrade; select the replacement with greatest remaining direct attack capacity",
+            supplied_selection=(
+                "preserve field moves and the original starter's unique attack types"
+                if protected is not None else
+                "compatible living holder ranked by level for an empty slot or same-type attack upgrade; select the replacement with greatest remaining direct attack capacity"
+            ),
         )
 
     return _mechanics_option(

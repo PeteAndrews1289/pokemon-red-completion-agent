@@ -196,14 +196,16 @@ class RedTrainerPracticeOutcomePolicy:
             if self.diagnostic_stay_when_productive
             else False
         )
-        if self.mechanics_aware_choices:
-            legal_moves, productive_reserves, mechanically_removed = immunity_choices(
-                observation, prepared, self.catalog, legal_moves
-            )
-        elif _starter_only.starter_only_enabled():
+        solo = _starter_only.starter_only_enabled()
+        ineligible_reserves = ()
+        if self.mechanics_aware_choices or solo:
             admitted, reserves, removed = immunity_choices(observation, prepared, self.catalog, legal_moves)
-            if not reserves:
-                legal_moves, mechanically_removed = admitted, removed
+            if solo and reserves:
+                # The helper cannot take a battle turn. Keep the starter's
+                # stock legal choices and let real controller outcomes settle.
+                ineligible_reserves = reserves
+            else:
+                legal_moves, productive_reserves, mechanically_removed = admitted, reserves, removed
         capped_removed = ()
         if self.screen_capped_status_moves:
             legal_moves, capped_removed = capped_stat_choices(
@@ -223,6 +225,9 @@ class RedTrainerPracticeOutcomePolicy:
                 slot = matchup_release["released_slot"]
                 legal_moves = tuple(s for s in prior_pp_choices if s in legal_moves or s == slot)
                 reserve_removed = tuple(s for s in reserve_removed if s != slot)
+        from .starter_boosted_special_pp import admit_boosted_special_physical
+
+        legal_moves, boosted_special = admit_boosted_special_physical(observation, self.catalog, legal_moves)
         mechanically_available = legal_moves
         finishing_quotes = ()
         damage_reference = getattr(self.model, "damage_reference", None)
@@ -506,6 +511,12 @@ class RedTrainerPracticeOutcomePolicy:
             )
             if public_comparison is not None:
                 self.last_decision_diagnostics["portable_public_tactical_move"] = public_comparison
+        if ineligible_reserves:
+            self.last_decision_diagnostics["starter_only_ineligible_reserve"] = {
+                "helper_slots": list(ineligible_reserves),
+                "starter_move_slots": list(mechanically_available),
+                "native_damage_available": False,
+            }
         if matchup_release is not None:
             self.last_decision_diagnostics["starter_matchup_pp_admission"] = {
                 **matchup_release, "final_action": action.public_dict(),
@@ -513,6 +524,10 @@ class RedTrainerPracticeOutcomePolicy:
         self.history.advance(action, observation)
         if finishing_quotes:
             self.last_decision_diagnostics["starter_finishing_admission"] = list(finishing_quotes)
+        if boosted_special is not None:
+            self.last_decision_diagnostics["starter_boosted_special_pp"] = {
+                **boosted_special, "frozen_final_action": action.public_dict(),
+            }
         if reserve_removed:
             self.last_decision_diagnostics["champion_pp_reserve"] = {"original": list(prior_pp_choices), "reserved": list(reserve_removed), "offered": list(legal_moves)}
         return action
