@@ -239,15 +239,15 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
             return BattleAction.move(2),{"schema":"pokemon.red.rivalground.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":2,"opponent_hp":hp}
     return chosen,info
 
-_existing_midsurf=choose
+_existing_underdog=choose
 def choose(observation,prepared,catalog,ordinary,available,history,memory):
-    chosen,info=_existing_midsurf(observation,prepared,catalog,ordinary,available,history,memory)
+    chosen,info=_existing_underdog(observation,prepared,catalog,ordinary,available,history,memory)
     features=observation["features"]
     b=features["battle"]
     party=features["party"];lead=party["lead"]
     if not (starter_only_runtime.starter_only_enabled() and observation.get("mode")=="battle"
             and features.get("menu",{}).get("kind")=="battle_main"
-            and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:lances_room"
+            and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:loreleis_room"
             and party.get("active_index")==0 and party.get("count")==1
             and lead.get("species_ref")=="pokemon.red.gb.us.rev0:species:028"
             and lead.get("status",False) is None and b.get("active") is True and b.get("kind")=="trainer"
@@ -262,10 +262,11 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
     pp={n:m["pp"]for n,m in moves.items()}
     foe=int(b["opponent_species_ref"].split(":")[-1]);hp=b["opponent_hp"]
     mine=lead["hp"];slot=chosen.move_slot;full=hp==b["opponent_max_hp"]
-    if mine>0 and hp>0 and (foe==22 and 60<hp<=95 and pp[3]>=5 and pp[2]>=6 and mine<140 and slot==1):
+    stages=b['status_context'].get('opponent_stages') or ()
+    if mine>0 and hp>0 and (foe==8 and slot==3 and pp[4]>6 and pp[1]>5 and len(stages)==6 and stages[3]>=2 and stages[3]>stages[1] and lead["level"]<b["opponent_level"] and 3*hp>b["opponent_max_hp"]):
         native={idx+1 for idx,legal,supported,value in zip(prepared.features.slot_indices,
            prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
            if legal and supported and value>0 and idx+1 in available and pp.get(idx+1)==value}
-        if slot in native and 3 in native:
-            return BattleAction.move(3),{"schema":"pokemon.red.midsurf.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":3,"opponent_hp":hp}
+        if slot in native and 4 in native:
+            return BattleAction.move(4),{"schema":"pokemon.red.underdog.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":4,"opponent_hp":hp}
     return chosen,info
