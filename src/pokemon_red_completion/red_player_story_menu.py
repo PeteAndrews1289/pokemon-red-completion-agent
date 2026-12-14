@@ -665,7 +665,7 @@ class NativeStoryBranchInventory:
                 extra += stock
         from . import starter_only_runtime as _solo
         if _solo.starter_only_enabled() and observation.input_ready and not runtime.emulator.pressed_buttons:
-            ordinary, extra = _timed_league_menu(ordinary,extra,observation.raw,1)
+            ordinary, extra = _timed_league_menu(ordinary,extra,observation.raw,2)
         self._observed = (
             runtime,
             state,
