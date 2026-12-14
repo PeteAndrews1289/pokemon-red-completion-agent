@@ -1253,7 +1253,7 @@ def run_autonomous_options(
             ),
         )
         from .misty_readiness_recheck import check_choice as misty_check_choice
-        choice, closed_misty_readiness = misty_check_choice(step, choice, before, _record)
+        choice, closed_misty_readiness = misty_check_choice(step, choice, before, _record, sequence_collector)
         if closed_misty_readiness is not None:
             _write(step / "terminal.state", before.state)
             stop = closed_misty_readiness

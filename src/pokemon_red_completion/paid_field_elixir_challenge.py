@@ -112,8 +112,8 @@ from pathlib import Path
 from .starter_only_runtime import starter_ref
 from .provenance import canonical_sha256
 
-FOREST_SCOPE = Path('private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-fresh-starter-misty-readiness-b/DECLARATION.json')
-FOREST_SCOPE_SHA = '8b5d620c3df4b5b3aeb4d0491b76da3d60dd24c25977ff8bb31f7ff3779cd195'
+FOREST_SCOPE = Path('private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-fresh-starter-misty-readiness-b-v2/DECLARATION.json')
+FOREST_SCOPE_SHA = 'b341955aeaa30a09bfcab373d6abd3ecf5bd3834eace6c768b15a529594e3ec5'
 FOREST_RECEIPT = "declared-fresh-forest-direct.json"
 FOREST_COUNTERFACTUAL = "unexecuted-ordinary-forest-course-choice.json"
 FOREST_MARKER = "DECLARED-FRESH-FOREST-DIRECT-USED.json"
@@ -540,3 +540,12 @@ def stop_after_direct_level12_faint(step, outcome, terminal, record):
     if not level12_route_retired():
         return _L12_BOUNDED_FAINT(step, outcome, terminal, record)
     return False
+
+
+_MISTY_RECHECK_OR_INHERITED_VERIFY = verify_executed
+
+def verify_executed(step, intent, decision, execution):
+    from .misty_readiness_recheck import POLICY_ID, verify_executed as verify_misty_readiness
+    if decision.get("policy_id") == POLICY_ID:
+        return verify_misty_readiness(step, intent, decision, execution)
+    return _MISTY_RECHECK_OR_INHERITED_VERIFY(step, intent, decision, execution)

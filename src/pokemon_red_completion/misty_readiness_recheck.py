@@ -3,15 +3,16 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from .misty_readiness_prefix import authenticate
 from .red_live_option_menu import RedLiveOptionChoice, RedLiveOptionSelectionMode
 
-CASE = "fresh-dec11-primary-starter-misty-readiness-b-r1"
-REGISTRATION = Path("private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-fresh-starter-misty-readiness-b/DECLARATION.json")
-REGISTRATION_SHA256 = "8b5d620c3df4b5b3aeb4d0491b76da3d60dd24c25977ff8bb31f7ff3779cd195"
+CASE = "fresh-dec11-primary-starter-misty-readiness-b-r2"
+REGISTRATION = Path("private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-fresh-starter-misty-readiness-b-v2/DECLARATION.json")
+REGISTRATION_SHA256 = "b341955aeaa30a09bfcab373d6abd3ecf5bd3834eace6c768b15a529594e3ec5"
 USED = "MISTY-READINESS-DECLARED.json"
 RETIRED = "MISTY-READINESS-RETIRED.json"
 CLOSED = "MISTY-READINESS-CLOSED.json"
-POLICY_ID = "fresh-controlled-misty-readiness-recheck-v1"
+POLICY_ID = "fresh-controlled-misty-readiness-recheck-v2"
 
 
 class MistyReadinessChoice(RedLiveOptionChoice):
@@ -139,7 +140,7 @@ def before_boundary(step, before, record):
     return None
 
 
-def check_choice(step, choice, before, record):
+def check_choice(step, choice, before, record, sequence_collector):
     root = step.parents[4]
     target = "runs/segment-011/native/episode/step-003"
     if root.name != CASE or step.relative_to(root).as_posix() != target or (root / RETIRED).is_file():
@@ -151,12 +152,24 @@ def check_choice(step, choice, before, record):
     archived_choice = spec["exact_choice"]
     document = _load(intent)
     public = choice.public_dict()
+    try:
+        if sequence_collector is None:
+            raise ValueError("The live sequence collector was not supplied")
+        prefix, _, _ = authenticate(step, own_collector=sequence_collector)
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        return choice, _status(step, before, record, "declared_misty_readiness_prefix_unverified",
+                               prefix_issue=str(error), observed_intent_sha256=_digest(intent),
+                               observed_story_sha256=_digest(story) if story.is_file() else None)
+    expected_prefix = spec["semantic_prefix"]
+    semantic_keys = ("normalized_intent_sha256", "normalized_branch_sha256", "normalized_prefix_sha256")
+
     width = len(archived_choice["scores"])
     index = spec["restore_index"]
     if not (
         before.sha256 == spec["state"]["sha256"] and _boundary_matches(before, spec["condition"])
-        and _digest(intent) == spec["intent"]["sha256"]
-        and story.is_file() and _digest(story) == spec["story_branch"]["sha256"]
+        and all(prefix[key] == expected_prefix[key] for key in semantic_keys)
+        and prefix["own_live_collector_authenticated"]
+        and story.is_file()
         and isinstance(choice, RedLiveOptionChoice) and public == archived_choice
         and width == len(choice.options.bindings)
         and tuple(choice.options.menu.available_indices) == tuple(spec["available_indices"])
@@ -173,8 +186,44 @@ def check_choice(step, choice, before, record):
         archived_committed_index=public["selected_candidate_index"],
         archived_parent_greedy=spec["parent_greedy"], full_candidate_indices=spec["available_indices"],
         restore_index=index, binding_ref=spec["restore_binding"], training_admission=False,
+        independently_authenticated_live_prefix=prefix, raw_intent_sha256=_digest(intent), raw_story_sha256=_digest(story),
     ))
     prospective = MistyReadinessChoice(choice.options, index, RedLiveOptionSelectionMode.DECLARED_PAID_OPTION,
-        (None,) * width, tuple(float(i == index) for i in range(width)), choice.seed, choice.model_sha256)
+        (None,) * width, tuple(float(i == index) for i in range(width)), choice.seed, spec["parent_greedy"]["model_sha256"])
     return prospective, None
 
+
+
+
+def verify_executed(step, intent, decision, execution):
+    """Authenticate this one declared support action to the stock sequence reader."""
+    root = step.parents[4]
+    spec = _registration()
+    receipt = _load(root / USED)
+    witness = receipt["independently_authenticated_live_prefix"]
+    archived = spec["semantic_prefix"]
+    restored, _, _ = authenticate(step)
+    comparable = {key: value for key, value in witness.items() if key != "own_live_collector_authenticated"}
+    comparable = comparable | dict(own_live_collector_authenticated=False)
+    index = spec["restore_index"]
+    expected = spec["exact_choice"] | dict(
+        mode="declared_paid_option", selected_candidate_index=index, selected_option_kind="restore",
+        scores=[None] * len(spec["available_indices"]), policy_id=POLICY_ID,
+        probabilities=[float(i == index) for i in spec["available_indices"]],
+        model_sha256=spec["parent_greedy"]["model_sha256"], selection_authority="declared_paid_option",
+        training_admission=False,
+    )
+    if not (
+        root.name == CASE and step.relative_to(root).as_posix() == spec["relative_step"]
+        and receipt["registration_sha256"] == REGISTRATION_SHA256 and witness["own_live_collector_authenticated"] is True
+        and comparable == restored
+        and all(witness[key] == archived[key] for key in ("normalized_intent_sha256", "normalized_branch_sha256", "normalized_prefix_sha256"))
+        and receipt["raw_intent_sha256"] == _digest(step/"intent.json")
+        and receipt["raw_story_sha256"] == _digest(step/"story-branch-private.json")
+        and _load(step/"intent.json") == intent
+        and decision == expected
+        and execution == dict(state_sha256=spec["state"]["sha256"], menu_sha256=spec["menu_sha256"],
+                              selected_binding_ref=spec["restore_binding"], selected_kind="restore_team")
+    ):
+        raise ValueError("Declared Misty readiness did not execute its uniquely verified native binding")
+    return spec["exact_choice"]
