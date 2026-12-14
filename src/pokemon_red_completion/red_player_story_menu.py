@@ -667,7 +667,7 @@ class NativeStoryBranchInventory:
         if _solo.starter_only_enabled() and observation.input_ready and not runtime.emulator.pressed_buttons:
             from .starter_only_campaign import _ACTIVE
             ordinary,extra=_defer_optional_course(ordinary,extra,observation.raw,_ACTIVE.get())
-            ordinary,extra=_offer_ready_challenge(ordinary,extra,observation.raw,_ACTIVE.get())
+            ordinary,extra=_route_three_care(ordinary,extra,observation.raw,_ACTIVE.get())
         self._observed = (
             runtime,
             state,
@@ -918,18 +918,15 @@ def _defer_optional_course(ordinary,extra,raw,active):
         test.hold(GoalKind.RESUPPLY,1)
     return test.apply(ordinary,extra)
 
-def _offer_ready_challenge(ordinary,extra,raw,active):
-    if (active is None or active.workshop.target is not None or raw.battle_state
-        or not active.indigo_singleton_enabled or not active.indigo_boxed_helper
-        or raw.map_id!=174 or raw.badge_bits!=255 or raw.party_species_ids!=(28,)
-        or raw.party_levels[0]<70 or raw.party_status!=(0,)
-        or raw.party_hp!=raw.party_max_hp or raw.party_moves!=((34,70,57,91),)
-        or raw.party_pp!=((15,15,15,10),)):
+def _route_three_care(ordinary,extra,o,active):
+    if (active is None or active.workshop.target is not None or o.battle_state or o.map_id!=14
+        or o.party_species_ids!=(177,) or o.party_levels!=(14,) or o.party_status!=(0,)
+        or not 0 < o.party_hp[0]*5 < o.party_max_hp[0]*3 or o.party_moves[0]!=(33,39,145,0)
+        or extra or len(ordinary.bindings)!=2):
         return ordinary,extra
-    group=ordinary.bindings+tuple(x.binding for x in extra)
-    if (len(group)!=3 or sum(b.kind==GoalKind.DEVELOP_TEAM and b.binding_ref.startswith('pokemon.red:member-preparation:')for b in group)!=2
-        or not any(b.kind==GoalKind.ADVANCE_STORY and b.binding_ref.startswith('league-model-choice:')for b in ordinary.bindings)):
+    if (not any(b.kind==GoalKind.RESTORE_TEAM and b.binding_ref.startswith("pokemon.red:routed-restoration:") for b in ordinary.bindings)
+        or not any(b.kind==GoalKind.ADVANCE_STORY and b.binding_ref.startswith("pokemon.red:story-battle:") for b in ordinary.bindings)):
         return ordinary,extra
-    suppress=SafeStopSuppression()
-    suppress.hold(GoalKind.DEVELOP_TEAM,1)
-    return suppress.apply(ordinary,extra)
+    scope=SafeStopSuppression()
+    scope.hold(GoalKind.ADVANCE_STORY,1)
+    return scope.apply(ordinary,extra)

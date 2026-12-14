@@ -7,7 +7,7 @@ from .observation import BattleMenuPhase, ItemId, MapId, PokemonRedStateReader
 from .provenance import canonical_sha256
 from .lance_native_single_commit import bag_after_full_restores
 
-CASE = 'fresh-dec13-primary-starter-under12-ready-indigo-r78'
+CASE = 'fresh-dec13-primary-starter-under12-route6-beam-r79'
 SCOPE = "fresh_final_dragonite_item"
 _AUTHORITY = "frozen_train_healing_model"
 _LANCE = "pokemon.red.gb.us.rev0:area:lances_room"
