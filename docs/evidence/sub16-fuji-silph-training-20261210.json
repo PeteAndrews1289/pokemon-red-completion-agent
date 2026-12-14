@@ -1,0 +1,22 @@
+{
+  "closed_ledger": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-fuji-and-training-costs-5f726a57bc1613.json",
+    "sha256": "6ca0615dcd4c98b2282dd0bfc9c66b02ce0df9d0759e12b9c2d3c570f046bf6c"
+  },
+  "dashboard": "http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec10-starter-followthrough-sub16",
+  "focused_checks_passed": 778,
+  "fresh_promotions": 0,
+  "genuine_power_on": "21:00:18.80",
+  "midgame_receipt": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec11-primary-tunnel-r1-fuji-silph-safari.json",
+    "sha256": "0686b14208e33cb9df7dfc37034a836ac67f8146dd62fff1487010766afc273a"
+  },
+  "paid_checkpoint": "23:39:50.90",
+  "seed": 202611161702301,
+  "session": "sub16-fuji-silph-training-20261210",
+  "training_feasibility": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-route4-one-dose-versus-direct-bill-read-only-feasibility.json",
+    "sha256": "8e2a98c77823e937f20a0c44ffaa5215622d24473a4aa81524c42b9584f3827a"
+  },
+  "training_fits": 0
+}

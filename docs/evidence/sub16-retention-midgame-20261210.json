@@ -1,0 +1,125 @@
+{
+  "charge_ledger": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-retention-and-midgame-costs-8295b96033ebe3.json",
+    "sha256": "088fea3d2a49cbadf00e151c817ed5d7aff6fd8b4ec34ed0418f5aebd59f6166"
+  },
+  "dashboard": "http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec10-starter-followthrough-sub16",
+  "fresh_benchmark_promotions": 0,
+  "genuine_power_on": "21:00:18.80",
+  "goal_cutoff": "16:00:00.00",
+  "live_model_promotions": 0,
+  "local_proof": {
+    "agatha_lance_physical": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-s073-fitted-lapras-first-lorelei-ordinary-agatha-fitted-restore-r1/agatha-d10-one-surf-offer/ordinary-lance-followthrough/SIGNED-ORDINARY-FIRST-LANCE-ENDPOINT.json",
+      "sha256": "8c2416b6335f2516ac4d36f35996ce9454f0ba22222052662f008e144776065d"
+    },
+    "candidate_model_review": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-switch-pressure-grouped-fit-3f9e0f40b11fd4.json",
+      "sha256": "da2ea6d5ba2fc4eb8f8037cac04d96b8d4038e3119c944465192fd67ade54534"
+    },
+    "clean_route9_recovery": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-route9-recovery-execution-r1-signed-closeout.json",
+      "sha256": "3028b6444653b00e00af6c23b6322894907a280a7c5dc1bc7b22e51c05363945"
+    },
+    "first_ready_erika": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-tunnel-r1-celadon-through-erika/SIGNED-ORDINARY-CELADON-TO-ERIKA.json",
+      "sha256": "a9b2350200ffec0da784a031108b9318601c5fd1ee0d8cd6b2c1a8b317350ffd"
+    },
+    "new_train_pairs": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-train-switch-pressure-r1/PAIR-PANEL.json",
+      "sha256": "c82ed1a9440ed318891de596a47ae77a9b2ab76c938673c8359cebd1f18a6caa"
+    },
+    "revised_waits": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-fuji-fast-battle-waits-verdict-2f4c2ffbbe99db.json",
+      "sha256": "0da53c47ee3cf1edcda1ea1114dd90023ba3c8ea2c6de60a61e0785a7065f4ed"
+    },
+    "rock_tunnel_immunity": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-rock-tunnel-pidgey-dig-immunity/treatment/RESULT.json",
+      "sha256": "ec3fb23cef88119f938af26519bc89f111564f97bcee8ceaf965547b51026dea"
+    },
+    "rock_tunnel_pp": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-paid-rock-tunnel-dig-spend-6b0a36e9ed8485.json",
+      "sha256": "4015335b4a3b1957771b64f8ae09521b1be32b967e19490613dc9c2f70327c2c"
+    },
+    "route9_export_regression": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-route9-ordinary-field-evolution-export-research-regression.json",
+      "sha256": "e4625ba2a5ebc0727af8b1fb9c4a92130d95f2ede66dcbd6f391f3bf5cc60c43"
+    },
+    "route9_single_decision": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-route9-first-d3-fitted-starter/treatment/RESULT.json",
+      "sha256": "d76a28254f76e004d3c8b33a6d303c2b4ea4e353620bc27a6de5873e5df1256d"
+    },
+    "silph_attrition": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-silph-level-and-attrition-8b4da066d31e2e.json",
+      "sha256": "71537788e9322eac70df9432488f7799468c63d2e6f067efae280d28773a5d14"
+    },
+    "silph_shortlist": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-silph-gyarados-resisted-d5-r1/RESULT.json",
+      "sha256": "d61d5ba762cdacc5211971700add567e612ccfe00d6bba48724cb755163319e0"
+    },
+    "starter_pressure": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-starter-stay-tradeoffs-ae8b234cf4dd82.json",
+      "sha256": "f9e90b2f2d0469a05ba8053aae865071328b3285bc51fc63a667da01a607427e"
+    },
+    "starter_xp": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-starter-xp-origin-56b6390163537c.json",
+      "sha256": "54070c999831ca13e12f0f257bcde725c00b90dd29c332fa5c11c354f5d4fc99"
+    },
+    "surge_two_prompts": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-ready-cut-surge-d2-existing-fit/r2/RESULT.json",
+      "sha256": "00270fb7dec4d2392dfc4fe5e5bd1742e1b83bdd64b5d0ff323d1f2a1169300d"
+    }
+  },
+  "new_native_ticks": 3575249,
+  "paid_checkpoint": "23:39:50.90",
+  "seed": 202611161702301,
+  "session": "sub16-retention-midgame-20261210",
+  "signed_paid": {
+    "agatha_lance": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec10-primary-fitted-bruno-surf-agatha-ordinary-lance.json",
+      "sha256": "5df614ae4f66f27c7cec5181e743792760ddb62fef3bd0d286865ca658df24af"
+    },
+    "independent": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec11-random-0033-retained-lavender-through-fuji.json",
+      "sha256": "86149f54631c688fea19bee3b7a8ae61591a050e944b687fd4d630f81183c39c"
+    },
+    "route9_original": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec11-fastest-primary-route6-east-ready-lavender.json",
+      "sha256": "9659a953ded427ca88368ab55a6b5d650daeba43fb2a9760654dd41c753c22d2"
+    },
+    "route9_reprise": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec11-primary-stocked-route9-d3-fit-through-lavender.json",
+      "sha256": "a05d2b18e2a2c037ee38cd11ad67197c37642b8cecf1b4edcb18f3185f4293e6"
+    },
+    "shorter_waits": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec10-primary-fuji-fast-battle-waits-shared-rewards.json",
+      "sha256": "4b878e114077c8550a5c085253f07abaae76a146a2291a46d2ed533a6416b6e7"
+    },
+    "trial-dec10-primary-fitted-bruno-zapdos-first-lance": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec10-primary-fitted-bruno-zapdos-first-lance.json",
+      "sha256": "c7708e794c3874c1d6c832e2f6b0cbd78e5dfd3ad8cb124a2cf891435efdf3d3"
+    },
+    "trial-dec10-primary-paired-agatha-zapdos-first-lance": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec10-primary-paired-agatha-zapdos-first-lance.json",
+      "sha256": "51aa612a43628d7092d8dcfeca65c789208991f306602c63e87edf4c21af7f6b"
+    },
+    "trial-dec11-primary-route9-recovery-execution-r1": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec11-primary-route9-recovery-execution-r1.json",
+      "sha256": "1c704bf72a2e02eaa50f4e3a97db8b8e5e55ed4452b3a1d6ca8b145a88c39fbd"
+    },
+    "trial-dec11-primary-route9-recovery-export-replay": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec11-primary-route9-recovery-export-replay.json",
+      "sha256": "c6094696d6c5be5998e8e4f0e581eb023e058a218e9379451f9b2b75e9235ad8"
+    },
+    "trial-dec11-primary-tunnel-immunity-healed-lavender-r1": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec11-primary-tunnel-immunity-healed-lavender-r1.json",
+      "sha256": "b1193aaea0a57e04ce138a109e559405ca65144bf37552907684e938f3ac77e5"
+    },
+    "trial-dec11-primary-tunnel-r1-celadon-through-erika": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec11-primary-tunnel-r1-celadon-through-erika.json",
+      "sha256": "b8c51aba69dd8fa250a70d318d9606204919950883abafdc715550a79b19eafd"
+    }
+  },
+  "training_new_detached_fits": 1,
+  "training_new_origins": 4
+}
