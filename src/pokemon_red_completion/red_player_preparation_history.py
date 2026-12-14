@@ -140,7 +140,7 @@ class RetainedStoryDefeat:
             or canonical_sha256(dict(manifest=capture.manifest_sha256,endpoint=endpoint,
                    episode_sha256=self.outcome_sha256,log=log))!=self.battle_receipt_sha256):
             raise ValueError("retained story preparation native evidence differs")
-        battle=red_battle_aftermath(payload,expected_sha256=self.outcome_sha256)
+        battle=red_battle_aftermath(payload,expected_sha256=self.outcome_sha256,fitted_receipt_directory=d)
         if battle.result is not BattleResult.LOST:
             raise ValueError("retained story preparation is not a defeat")
         return battle

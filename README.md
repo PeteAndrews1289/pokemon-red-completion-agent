@@ -1,6 +1,6 @@
-# R29 · paralysis tempo
+# R30 · retained loss
 
-Launch plan on file. This retrospective source snapshot shows the experimental overrides for one development candidate. Its position in the archive gives the order of review. The previous commit may describe a different control.
+Candidate only. No launch plan was located. This retrospective source snapshot shows the experimental overrides for one development candidate. Its position in the archive gives the order of review. The previous commit may describe a different control.
 
 [Source fingerprints and control](STUDY-SOURCE.json) · [Study methodology and results](docs/starter-speed-study.md)
 

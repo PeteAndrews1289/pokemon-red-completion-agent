@@ -26,50 +26,6 @@ def choose(observation, prepared, catalog, ordinary, available, history, memory)
     status = battle.get("status_context") or {}
     stages = status.get("opponent_stages") or ()
     accuracy = battle.get("player_accuracy_stage")
-    # Supplied development rule. Compare two ordinary turns with one charge.
-    if (starter_only_runtime.starter_only_enabled() and observation.get("mode") == "battle"
-            and features.get("menu", {}).get("kind") == "battle_main"
-            and party.get("active_index") == 0 and (lead.get("hp") or 0) > 0
-            and lead.get("status") == "paralysis" and status.get("player_confused") is False
-            and battle.get("opponent_using_trapping_move") is False
-            and battle.get("player_disable_turns") == 0 and battle.get("player_disabled_move_slot", 1) is None
-            and accuracy == 0 and list(stages) == [0]*6 and list(status.get("player_stages") or ()) == [0]*6
-            and slot in available and (active.get("pp") or 0) > 0
-            and "charge" in catalog.resolve_move(active["move_ref"]).effect_flags):
-        native = {i+1 for i, ok, supported in zip(prepared.features.slot_indices,
-            prepared.features.legal_mask, prepared.supported_candidate_mask, strict=True)
-            if ok and supported and i+1 in available}
-        incumbent = catalog.resolve_move(active["move_ref"])
-        if slot in native and incumbent.category in ("physical","special") and incumbent.power > 1:
-            own = catalog.resolve_species(lead["species_ref"]).types
-            enemy = catalog.resolve_species(battle["opponent_species_ref"]).types
-            def estimate(move):
-                stat, defense = ("attack","defense") if move.category=="physical" else ("special","special")
-                high = _stat_upper(battle["opponent_public_base_stats"][defense],battle["opponent_level"])
-                return _minimum_on_hit(catalog,move,lead["level"],lead["stats"][stat],high,own,enemy)
-            base = estimate(incumbent)
-            options = []
-            for candidate in sorted(native):
-                move = moves.get(candidate,{})
-                if (move.get("pp") or 0) < 2:
-                    continue
-                direct = catalog.resolve_move(move["move_ref"])
-                if (direct.category not in ("physical","special") or direct.power < 40
-                        or direct.accuracy < incumbent.accuracy or direct.priority != incumbent.priority
-                        or not direct.effect_flags <= _DIRECT_EFFECTS):
-                    continue
-                value = estimate(direct)
-                if value > 0 and 2*value > base:
-                    options.append((value,move["pp"],-candidate,candidate))
-            if options:
-                value, pp, _, chosen = max(options)
-                return BattleAction.move(chosen), {
-                    "schema": "pokemon.red.paralysis-charged-comparison.v1",
-                    "authority": "supplied_rule", "original_slot":slot, "selected_slot":chosen,
-                    "physically_supported_move_slots":sorted(native), "selected_pp":pp,
-                    "charge_estimate":base, "single_turn_estimate":value, "opponent_hp":hp,
-                }
-
     relevant = (
         starter_only_runtime.starter_only_enabled()
         and features.get("menu", {}).get("kind") == "battle_main"
