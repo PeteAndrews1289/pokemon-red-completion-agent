@@ -38,12 +38,13 @@ def choose(observation, prepared, catalog, ordinary, available, history, memory)
             and len(stages)==6 and stages[5]==0 and battle.get("opponent_defense_stage")==0):
         ids={k:int(m["move_ref"].split(":")[-1]) for k,m in moves.items()}
         foe=int(battle["opponent_species_ref"].split(":")[-1])
-        if ids=={1:34,2:91,3:57,4:70} and foe==154 and hp==battle.get("opponent_max_hp") and slot==4 and moves[2]["pp"]>=2:
+        if ids=={1:34,2:91,3:57,4:70} and foe==149 and hp==battle.get("opponent_max_hp") and slot==1 and moves[2]["pp"]>=3 and moves[3]["pp"]>=6 and (lead.get("hp") or 0)<=130:
             native={idx+1 for idx,legal,supported,pp in zip(prepared.features.slot_indices,
                 prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
                 if legal and supported and pp>0 and idx+1 in available and moves.get(idx+1,{}).get("pp")==pp}
-            if slot in native and 2 in native:
-                return BattleAction.move(2),{"schema":"pokemon.red.dig22.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":2,"opponent_hp":hp}
+            if slot in native and 3 in native:
+                return BattleAction.move(3),{"schema":"pokemon.red.surfmind71.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":3,"opponent_hp":hp}
+    # Supplied development rule. Compare two ordinary turns with one charge.
     # Test a physical hit instead of Dig against full-HP Alakazam.
     if (starter_only_runtime.starter_only_enabled() and observation.get("mode") == "battle"
             and features.get("menu", {}).get("kind") == "battle_main"
@@ -185,8 +186,8 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
     party=features["party"];lead=party["lead"]
     if not (starter_only_runtime.starter_only_enabled() and observation.get("mode")=="battle"
             and features.get("menu",{}).get("kind")=="battle_main"
-            and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:champions_room"
-            and party.get("active_index")==0 and party.get("count")==1
+            and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:route_22"
+            and party.get("active_index")==0 and party.get("count")==2
             and lead.get("species_ref")=="pokemon.red.gb.us.rev0:species:028"
             and lead.get("status",False) is None and b.get("active") is True and b.get("kind")=="trainer"
             and b.get("opponent_using_trapping_move") is False
@@ -200,10 +201,10 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
     pp={n:m["pp"]for n,m in moves.items()}
     foe=int(b["opponent_species_ref"].split(":")[-1]);hp=b["opponent_hp"]
     mine=lead["hp"];slot=chosen.move_slot;full=hp==b["opponent_max_hp"]
-    if mine>0 and hp>0 and (foe==22 and full and pp[4]>=10 and pp[1]>=4 and slot==1):
+    if mine>0 and hp>0 and (foe==154 and 90<=hp<=115 and slot==2 and pp[4]>=8 and mine>=100):
         native={idx+1 for idx,legal,supported,value in zip(prepared.features.slot_indices,
            prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
            if legal and supported and value>0 and idx+1 in available and pp.get(idx+1)==value}
         if slot in native and 4 in native:
-            return BattleAction.move(4),{"schema":"pokemon.red.gyarados.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":4,"opponent_hp":hp}
+            return BattleAction.move(4),{"schema":"pokemon.red.followhit.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":4,"opponent_hp":hp}
     return chosen,info

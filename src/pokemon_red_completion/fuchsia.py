@@ -1723,22 +1723,14 @@ def _restore_capture_catcher(
             and (settled.battler_hp or 0) > 0
             and reader.read_battle_menu_state(settled).phase is BattleMenuPhase.MAIN
         ):
-            remaining = _bag(emulator).get(item_id, 0)
-            if remaining != before_items - 1:
-                if expected_battle_state == 2 and item_id == ItemId.FULL_RESTORE:
-                    raise FuchsiaChapterError(
-                        f"Lorelei Full Restore count changed from {before_items} to {remaining}, expected one dose."
-                    )
+            if _bag(emulator).get(item_id, 0) != before_items - 1:
                 raise FuchsiaChapterError(
                     "Snorlax recovery did not consume exactly one planned medicine."
                 )
             return
         _pulse(
             actions,
-            # The trainer Full Restore target has already been confirmed.
-            # B can dismiss text without selecting ITEM a second time.
-            MacroActionKind.CANCEL if expected_battle_state == 2 and item_id == ItemId.FULL_RESTORE
-            else MacroActionKind.CANCEL if pulse_index % 5 == 4 else MacroActionKind.CONFIRM,
+            MacroActionKind.CANCEL if pulse_index % 5 == 4 else MacroActionKind.CONFIRM,
             frames=timing.wait_frames,
         )
     raise FuchsiaChapterError("Snorlax recovery did not settle safely.")
