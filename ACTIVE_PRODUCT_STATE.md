@@ -34,17 +34,17 @@ Not the product:
 
 - Kind: **learning**
 - Rigor: **development**
-- Next decision: Monitor the one resumed solo campaign, compare its 40 splits with the completed cohort and adjudicate its terminal save.
+- Next decision: Can Blastoise return to the League as soon as mandatory recovery ends, then beat the Champion without running out of usable moves?
 
 ### Mandatory mission check
 
 | Question | Current answer |
 | --- | --- |
-| Reusable capability | Reliable and efficient local autonomous Red play using the existing model/execution stack,with measured Windows scaling and later cross-title reuse. |
-| Authority now | The solo player uses the frozen local goal and battle policies. The live blackout repair connects one compulsory recovery to normal model play. The cohort and repair added zero fits. |
-| Authority target | The local student chooses collection and preparation actions without runtime LLM calls or teacher substitution. Existing executors translate selected goals into normal inputs. |
-| Transfer test | Relevant whole-objective copies and held-out TRAIN comparisons first; one exact recipe at the release boundary. Historical gates and sibling copies retain their scopes. |
-| Cheapest falsifier | A local repair cannot produce a meaningful integrated outcome, or a better fit cannot retain prior competence and improve native tasks. |
+| Reusable capability | Compare resource use, attack risk and the cost of fainting using observed HP, move PP, status, legal choices and recovery options. |
+| Authority now | Frozen model. The new comparisons measure supplied tactics, preparation choices and recovery after a faint. |
+| Authority target | The local player ranks legal combat, healing and party options from observed resources and learned outcomes. The executor handles native inputs. |
+| Transfer test | Use independent TRAIN origins for learning and a frozen new development seed for evaluation. Retain the primary and standing development outcomes for evaluation and protect the sealed series. |
+| Cheapest falsifier | Replay the level-66 Indigo menu in R110, verify that a pending level target still forces training, and compare the first fresh rematch and the full charged Hall with R110. |
 | Time box | 1 session / 3 hours |
 
 ### Historical cross-family counter snapshot
@@ -62,19 +62,19 @@ outputs.
 
 ### Latest session reorientation
 
-**open-ended-red-union-f4488e2d661e** · status **active** · evidence [development episode](docs/evidence/red-campaign-comparison-2026-11-19.json)
+**starter-sub12-six-20261214** · status **active** · evidence [development episode](docs/evidence/starter-sub12-six-20261214.json)
 
 | Check | Session conclusion |
 | --- | --- |
-| Product alignment | Complete an autonomous same-seed power-on to 124 and measure where time is spent. |
-| Learning output | Zero new TRAIN rows, fits and numerical weight updates. |
-| Authority delta | One authorized open-ended development campaign on the existing seed. |
-| Transfer result | Both native blackout copies returned control to the model after the real cash deduction. |
-| Blocker | An unchanged fresh completion and held-out repeatability remain open. |
-| Decision | Four independent starts on one seed each earned eight badges, entered the Hall of Fame and retained all 124 required registrations on their own saves. All four needed external continuations. The follow-up repaired solo run preserved one external restart. |
-| Next session | Track the same solo save to its terminal and compare its 40 splits with the cohort. |
-| Next falsifier | A stoppage or manual restore falsifies the uninterrupted claim. Verify 124, eight badges and the Hall of Fame on the same save. |
-| Stop condition | Keep a stopped save and its evidence. A manual recovery counts against uninterrupted completion. |
+| Product alignment | Preserve earned XP without using a helper in battle. The delivery gate still requires a fresh model-directed Hall and 124 registrations. |
+| Learning output | Blastoise reached Indigo at 11:05:44.40. The rival was beaten on the first try, but that lead disappeared inside the League. R110 chose 448 more wild battles even though Blastoise had full HP, full PP and four Full Restores available at the first decision. R108 instead got through the final battle on its first try. Blastoise survived the last attack at 17 HP. |
+| Authority delta | No fit or registration credit. The model retains its frozen parameters. |
+| Transfer result | R108 holds the verified power-on record at 14:27:28.37. A sub-12 finish needs another 2:27:28.38. The gain over R71 is 0:12:51.42. |
+| Blocker | A League retry was available at level 66. The frozen model preferred seven optional courses before it tried again at level 79. Skipping training at level 51 also backfired. Readiness needs to account for the actual matchup. |
+| Decision | Can Blastoise return to the League as soon as mandatory recovery ends, then beat the Champion without running out of usable moves? |
+| Next session | Can Blastoise return to the League as soon as mandatory recovery ends, then beat the Champion without running out of usable moves? |
+| Next falsifier | Replay the level-66 Indigo menu in R110, verify that a pending level target still forces training, and compare the first fresh rematch and the full charged Hall with R110. |
+| Stop condition | Recheck the first controlled comparison after 15 minutes or two matching failures. Close on a fully verified Hall or a charged stop. |
 
 ### Stop conditions
 

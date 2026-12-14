@@ -1,5 +1,118 @@
 # Roadmap baseline and deviations
 
+## December 14 · Check the effect through the Hall
+
+R108 holds the verified power-on record at 14:27:28.37. A sub-12 finish needs another 2:27:28.38. The gain over R71 is 0:12:51.42. A League retry was available at level 66. The frozen model preferred seven optional courses before it tried again at level 79. Skipping training at level 51 also backfired. Readiness needs to account for the actual matchup. Can Blastoise return to the League as soon as mandatory recovery ends, then beat the Champion without running out of usable moves?
+
+[six-lane study](work-sessions/starter-sub12-six-2026-12-14.md)
+
+## December 13 · Check the effect through the Hall
+
+R71 holds the verified power-on record at 14:40:19.78. A sub-12 finish needs another 2:40:19.80. Keep R71 as the power-on benchmark. Keep R82’s one-dose input correction for further tests. Reject both Route 22 opening changes and both Lance opening changes as speed improvements. R84’s first Champion attempt ended with Struggle. R82 and R87 both lost to Venusaur with Dig available. Test HP and remaining attacks together. Can the early Silph route keep its Sabrina win and arrive at Venusaur with enough HP and Dig PP to finish the Champion on the first attempt?
+
+[six-lane study](work-sessions/starter-sub12-lance-2026-12-13.md)
+
+## December 13 · Charge the next fight too
+
+R71 holds the verified power-on record at 14:40:19.78. A sub-12 finish needs another 2:40:19.80. That saves 0:39:21.68 over R45 on unrounded clocks. The first Champion fight is winnable. The main cost moves earlier when the starter reaches Indigo at a lower level. R81 also stopped when a single Lorelei medicine decision cost two Full Restores. Can Blastoise spend exactly one Full Restore at Lorelei, reach Venusaur with more HP and beat Lance on the first try?
+
+[six-lane study](work-sessions/starter-sub12-finish-2026-12-13.md)
+
+## December 13 · Measure time through the Hall
+
+R45 holds the verified power-on record at 15:19:41.47. A sub-12 finish needs another 3:19:41.48. The fastest verified finish in this block was R58 at 16:33:18.18. The same early arrival can lead to different late losses. The last usable attack against the next opponent matters, and neither conserving every Surf nor entering an earlier gym as soon as possible was consistently faster. Can the player keep the first Lance win on the Lapras and Dragonair route, then beat the Champion without a training reset? Can it reach that fight earlier by protecting HP before the Route 22 Venusaur?
+
+[six-lane study](work-sessions/starter-sub12-push-2026-12-13.md)
+
+## December 13 · Test the common opening alongside the League
+
+R45 remains the verified starter-only record at 15:19:41.47. Of 45 primary starts, 36 reached the Hall. All 36 shared the same first 54 actions and lost the first Erika fight. No new gameplay. Removing four loss and recovery sequences from R45 on paper still leaves 12:15:58.00. Faster arrivals have often moved losses to later opponents. Start with separate preparation, injury and route comparisons. Retain the three-level rule and reject split gains erased by later retries.
+
+[Five-study review](work-sessions/starter-sub12-reflection-2026-12-13.md)
+
+## December 13 · Count the whole League
+
+R45 reached the Hall in 15:19:41.47, improving R13 by 0:00:02.00. 11 of 11 primary starts finished. The independent run earned level 16 after the poison faint. It stopped at Rock Tunnel at 4:46:23.40 with a later level 34 target still due. Use Strength to finish Venusaur at 44 HP. Use R44 as the control for the delayed Elixir trials. Its Dragonair rule never fired. Only four of the eleven primary runs beat the Champion on the first try. The 12 losses in 23 fights required 10:17:59.28 of training across the runs. Eleven losses began at full HP. Eight of those ended with PP remaining. Can Blastoise keep its last Surf for Rhydon and prevent the costly Venusaur losses? Can it reach Indigo earlier and avoid the two Lorelei training courses on R45?
+
+[PP study](work-sessions/starter-sub12-pp-2026-12-13.md)
+
+## December 13 · Measure through the final rematch
+
+The primary record remains 15:19:43.47. R32 was fastest this block at 15:45:43.03, 0:25:59.57 behind R13. 10 of 10 primary runs finished. Both transfer attempts missed level 16 after a field faint and are excluded. All six lanes are idle. Keep the verified Route 11 access and the corrected Lance loss reader. Treat saving the final Dig as experimental. The matched run lost 3:47.40 through the Hall.
+
+[Combined study](work-sessions/starter-sub12-combined-2026-12-13.md)
+
+## December 12–13 · Price each recovery through the Hall
+
+The primary record remains 15:19:43.47. R18, R21 and R25 matched all 823 action endpoints and costs of R13. 5 of 12 primary starts and 1 of 2 same-draw transfer attempts reached the Hall. All six lanes are idle. Keep the faster local training route as a test. Compare it through later rematches and the Hall before replacing the primary record policy.
+
+[Night study](work-sessions/starter-sub12-night-2026-12-12.md)
+
+## December 12 · Keep separate clocks for the route and the Hall
+
+R13 set the fresh starter-only Hall record at 15:19:43.47, 0:16:24.47 ahead of R10 with every retry included. R14 and R17 stopped at Lance with level 65 owed. All six lanes are idle. Compare scopes separately. Cold checks on archived battles can reject bad guards, but a live result must carry the actual tools, injuries, retries and cost through the finish.
+
+[Evening study](work-sessions/starter-sub12-evening-2026-12-12.md)
+
+## December 12 · Validate the opponent after the knockout
+
+The permanent Oddish transfer reached the Hall. R10 was fastest in this block at 15:36:07.93. The fresh record is 15:36:07.93. Every attempt is charged. All six lanes are idle. Keep the original Surf reserve while testing a budget for the remaining opponents. Require a native zero-HP audit as part of the Hall verdict.
+
+[League study](work-sessions/starter-sub12-league-2026-12-12.md)
+
+## December 12 · Verify stored and active party members separately
+
+All four primary runs stopped after a verified Oddish deposit. The anti-stall rule kept a 1:20:02.33 advantage through Strength and reached the PC at 14:36:04.52. The paired paid Halls took 19:02:51.15 and 19:59:57.83. Preserve the starter and explicitly retain custody of the stored helper. Rehearse both checkpoint checks before the next fresh launch.
+
+[Monitor study](work-sessions/starter-sub12-monitor-2026-12-12.md)
+
+## December 12 · Compare the rematch before changing training
+
+The [native comparison](work-sessions/starter-sub12-launch-2026-12-12.md) favors the Indigo deposit in one paid pair. Measure the full cost of rematching at the required level, then validate on fresh primary runs. Keep the earlier attack and readiness tests separate. No change to roadmap credit.
+
+## December 12 • Preserve earned XP and test the earlier damage choice
+
+Use R4 as the speed control. Compare the existing Indigo PC option through the Hall on the recent failure case and the winning control. The three R1 League losses forced 15 levels of training. Test different choices at the first point where the learned damage model narrows legal attacks. A final selector with one candidate cannot compare alternatives. Preserve the starter-only rule and the full cost of retries. Keep learning data separate from the development saves. [Evidence and next block](work-sessions/starter-project-review-2026-12-12.md)
+
+## December 9 · Silph boss without a Center round trip
+
+Use the ordinary model to compare the close boss approach with available recovery and travel. Confirm the battle and subsequent shared objectives on the same lineage before combining the change into a new clean-power-on candidate. [Live Silph replay](http://127.0.0.1:8840/generations/trial-dec09-primary-silph-local-giovanni-through-hall.html)
+
+## December 7 — League resources and storage
+
+Carry the faster fresh route into a matched test of the League suffix. The new course spent 8:40:10.23 after Bruno. With its opening held fixed, a sub-24 finish has 4:46:09.07 available. Prioritize the model's choice to challenge, spend limited PP, restore HP or PP, or use another viable party member. Learn from independently sourced TRAIN cases and freeze the evaluation. Candidate acceptance requires charged time saved through the Hall before a genuine power-on reprise. Keep disclosed route support visible in result labels. Stage one comparison at a time and verify the exact destination volumes before new native writing. [Evidence](evidence/sub24-league-resource-plan-20261207.json) · [Work order](../HANDOFF.md#next-development-block)
+
+## Breeding from the effective Hall weights
+
+Carry the selected field policy and actual move and switch tensors into each new generation. Preserve their native model lookup identities. Give every declared offspring a fresh power-on and independently repeat faster Hall finishers. The **45:26:08** player retains the primary-seed breeding slot. The field-only offspring tied it. The broad battle offspring earned the other Hall in **59:42:32**. Neither finish triggered a record repeat. [Generation evidence](evidence/repeated-switch-20261126-01.json)
+
+## Full-campaign evolutionary selection
+
+Give every enrolled offspring a clean start on the primary seed, measure earned cartridge time, and independently repeat every contender that beats the existing Hall record. Keep stopped games and their costs. The first such generation produced two Hall finishes among six offspring. The new primary-seed breeding parent reached the Hall in **45:26:08** from power-on and **45:26:08** on an independent power-on. The first finish saved **4:50:17** against the previous **50:16:25** record. [Power-on evidence](evidence/repeated-switch-20261126-01.json)
+
+## November 29 battle-weight selection
+
+Keep the repeatable primary Hall at 50:16:25 as the speed parent. All four numerical offspring passed the early Cerulean regression, but the two contenders that could finish a late League checkpoint both stopped before the Hall on fresh cartridges. The repeated first-Champion losses support testing earlier HP, damage-move PP and usable supplies alongside numerical battle choices. Keep both authentic fresh failures as regressions for future candidates. [Generation receipts](evidence/repeated-switch-20261126-01.json)
+
+## November 29 primary Hall-time weight selection
+
+Use the reproducible **50:16:25** finisher as an evolutionary parent. Measure fresh Hall time with all defeats and costs retained. Generation one tested four general field-weight mutations, and a second-generation child received an unscreened fresh start. The late checkpoints tied, while fresh starts exposed two distinct empty-menu outcomes. Include the early field choices and the depleted Lance exit in later comparisons. A faster split earns follow-up work. Parent promotion requires a faster complete fresh run and an independent repeat. [Native results and costs](evidence/repeated-switch-20261126-01.json)
+
+The switch-head timing fit qualifies for useful held-out improvement and retention. Learning moves to 7/8. Generalization across varied origins remains open. [Battler evidence](work-sessions/lance-choice-through-hall-20261125-01.md)
+
+## November 25 — Speed work, independent seeds and full Red delivery
+
+Use paid same-seed studies to identify speed changes and independent starts to find failure modes. Collect both sides of attack and switch decisions from TRAIN, with separate origins for evaluation. Reserve official held-out starts for the full 124 build. A replay at zero PP established that switching to Gloom can win one specific fight that attacking loses. Test this choice on an unused TRAIN opening and the long Lance switch cycle on the speed route. The six fixed checklist denominators stay in place. [Session evidence](work-sessions/indigo-shop-roadmap-20261125-01.md) · [Six-track plan](model-first-roadmap.md#six-track-plan-from-november-25)
+
+## November 24 — Measure Giovanni preparation through the League
+
+The original-seed checkpoint saved 10:58:15 at Giovanni and 3:40:08 at the Hall, retaining 33.44% of the initial saving. The independent original-seed campaign reached the Hall at 63:00:37 with 18 registrations. Its supplied gym choice was confirmed in the paid battle receipt. The unrestricted original-seed record entering the test was 55:36:58. [Giovanni timing results](work-sessions/giovanni-deferred-practice-20261124-01.md).
+
+
+## November 23–24 — Measure the cartridge clock and keep a frozen seed denominator
+
+The unrestricted original-seed record stands at 55:36:58 in game. The two-throughput comparison finished at 66:40:46 and 66:40:46. The fresh earlier-training trial finished at 69:03:18. The known Card Key seed reached the Hall at 63:27:29. The frozen pilot finished 2 of 3 unseen seeds. Preserve any exposed draw as a regression case. Count each future transfer draw on the build it started with. A supplied early training choice gets its own result category. [Session evidence](work-sessions/four-session-speed-transfer-20261123-01.md)
+
 ## November 19 — One uninterrupted same-seed attempt
 
 Four repaired same-seed saves reached the Hall of Fame and 124 registrations. The combined recipe passed 22 bounded native cases, including the normal power-on and same-emulator recovery tests. Compare the first combined completion split in active time, calendar time and normal-speed frame equivalents. Keep all original saves, repair histories and costs. The approved attempt uses one emulator and a new save.
@@ -3854,3 +3967,29 @@ Authenticate a resource-scarce assigned-TRAIN setup;reuse F131 production111ef,p
 F132 discloses scarce assigned-TRAIN derivatives;3 complete teacher task returns authenticate. One provisional whole-task-return fit,3 correlated TRAIN rows,0 new origins. F133 earns cash but stops on history order;F134 repairs per-battle refresh and passes508 focused checks. F134 cash-to-capture NOT_MET;matched4choice candidate 13638inputs versus baseline 32395,neither task complete;separate paired continuations disclosed. Default unchanged.
 
 Collect eligible post-funding TRAIN preparation-versus-purchase/capture returns under normal derived cash-demand and feature context;verify recipe parity before a justified fit. Reuse F134 income,shop,capture and retained-policy machinery. Require a clean matched full cash8 chain;never fit exposed97 or widen support from DEV. Triage10min,reassess15min or2equivalent failures. No campaign,actual resume,copyback or publication.
+
+## December 9 reliability before the next speed qualification
+
+Use the fitted switch comparison on verified between-opponent prompts. Qualify mid-turn decisions separately with the saved Slowbro and Defense-drop controls. Check the native handoff and count each observed loss before assessing a common route milestone. The next genuine Hall comparison depends on a frozen combined build that passes these bounded checks. [Session evidence](work-sessions/battle-execution-reliability-2026-12-09.md)
+
+## December 9 starter readiness and measured preparation cost
+
+Use exact native proposals to test starter retention, and keep useful
+stat resets, advantageous replacements and forced switches available.
+A smaller native win needs the next common route and resource milestone.
+Use the existing fitted threshold for the published heal tests and
+the existing workload price for the independent Surge comparison.
+Reassess when fresh releases disagree with checkpoint gains. The next
+composition must retain legal options, preserve physical custody and
+charge every retry before entering a genuine power-on.
+[Development comparisons](work-sessions/sub16-starter-2026-12-09.md)
+
+## December 10 · Qualifying the Bill lead and the battle heal
+
+Follow the signed early Bill release through a legal Cut-carrier choice. The observed party and box do not yet have a Cut-capable member, and the older route's healthy milestone needs its own earned route and party. Preserve the ordinary Route 5 options and compare the first ready Cut and Surge with all native costs.
+
+The exact local Lorelei win verifies the one-item native branch. The prior TRAIN field-readiness head preferred recovery at the 43-HP, 36-damage-PP active-slot prompt. A paid reproduction needs the actual s073 custody, the same opening decisions, a model-owned funded selection and its native field settlement. Then measure how much gain remains through the next trainer. The separate ordinary Earth follow-through closed at **25:35:16.73 cartridge / 37:57:10.73 charged**. [Current evidence](work-sessions/sub16-starter-followthrough-2026-12-10.md#december-10-tower-viridian-and-league-closeout)
+
+## December 10 · Preparation cost and the next trainer
+
+Use the actual offered and reachable preparation venue, a useful near-term threshold and the complete course price. Compare direct challenge using ordinary healing from the same held-out ready state. Require the next same trainer or ready chapter with the total cartridge cost and real survivor resources. Earlier Route 4 rates and the historical matched Route 11 result help prioritize candidates at their observed levels. A lower-level utility carrier only warrants development when actual battle coverage or a field move creates measured downstream value. [Evidence and receipt index](work-sessions/sub16-starter-followthrough-2026-12-10.md#starter-training-venues-and-observed-party-roles)

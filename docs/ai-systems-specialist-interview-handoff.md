@@ -1,5 +1,15 @@
 # AI systems interview handoff
 
+<!--starter-study-->
+## December 14 · Measuring player decisions
+
+**R108 holds the fresh starter-only record at 14:27:28.37.** The fastest paid continuation is 14:34:51.05. It carries 13:02:51.95 from a native SAVE and is ineligible for the power-on ranking. [Starter study and charts](starter-speed-study.md) The player runs locally. Compare decisions at matching game states, then measure the whole campaign. The wins use supplied tactical rules and do not establish generalization to a new seed.
+<!--/starter-study-->
+
+## Historical timing and training checkpoint
+
+The solo entered the Hall of Fame at 83:23:08 on Red’s clock, after 2:22:09 of active wall time. The fitted battle weights preserved all four wins on held-out practice fights and reduced their combined in-game time by 14.0%. Erika and Blaine each took the same time under both models. Seven preparation choices before Misty consumed 4:18:37 on the cartridge. The engineering target is a six-hour Hall of Fame clear. [Measured comparison](work-sessions/hall-of-fame-speed-2026-11-19.md) · [Cartridge splits](work-sessions/cartridge-splits-2026-11-19.md)
+
 Updated November 19, 2026.
 
 ## A 30-second introduction
@@ -39,7 +49,3 @@ Python and PyBoy run the game locally. The observation layer reads cartridge sta
 ## What I would do next
 
 First, demonstrate a clean completion on one unchanged build. Then compare complete candidates on matched seeds using all milestones, frames and active time. An apparent speed gain can come from running one emulator instead of four. The first two solo badge splits used exactly the same frame counts as the four-player runs. The solo process reached them sooner in real time. Held-out seeds and independent origins matter once reliability is repeatable. [Roadmap](model-first-roadmap.md) · [Completion criteria](completion-contract.md)
-
-[Frozen blackout repair and build fingerprint](releases/red-solo-2026-11-19/README.md)
-
-[Full development tree](https://github.com/PeteAndrews1289/pokemon-red-completion-agent/tree/codex/red-development-20261119) · [Exact frozen player source](https://github.com/PeteAndrews1289/pokemon-red-completion-agent/tree/bc5b05a0463ebbcb3c2139211b99ea2baa147b22/docs/releases/red-solo-2026-11-19)

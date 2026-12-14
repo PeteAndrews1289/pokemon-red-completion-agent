@@ -28,8 +28,8 @@
       "status": "retired"
     },
     {
-      "capability": "Reliable and efficient local autonomous Red play using the existing model/execution stack,with measured Windows scaling and later cross-title reuse.",
-      "cheapest_falsifier": "A local repair cannot produce a meaningful integrated outcome, or a better fit cannot retain prior competence and improve native tasks.",
+      "capability": "Compare resource use, attack risk and the cost of fainting using observed HP, move PP, status, legal choices and recovery options.",
+      "cheapest_falsifier": "Replay the level-66 Indigo menu in R110, verify that a pending level target still forces training, and compare the first fresh rematch and the full charged Hall with R110.",
       "development_permissions": {
         "adaptive_preparation": true,
         "batch_lessons_and_fits": true,
@@ -41,26 +41,26 @@
       "id": "cross-title-authenticated-scenario-curriculum-v1",
       "kind": "learning",
       "latest_reorientation": {
-        "authority_delta": "One authorized open-ended development campaign on the existing seed.",
-        "blocker": "An unchanged fresh completion and held-out repeatability remain open.",
-        "decision": "Four independent starts on one seed each earned eight badges, entered the Hall of Fame and retained all 124 required registrations on their own saves. All four needed external continuations. The follow-up repaired solo run preserved one external restart.",
+        "authority_delta": "No fit or registration credit. The model retains its frozen parameters.",
+        "blocker": "A League retry was available at level 66. The frozen model preferred seven optional courses before it tried again at level 79. Skipping training at level 51 also backfired. Readiness needs to account for the actual matchup.",
+        "decision": "Can Blastoise return to the League as soon as mandatory recovery ends, then beat the Champion without running out of usable moves?",
         "evidence": {
           "kind": "development_episode",
-          "path": "docs/evidence/red-campaign-comparison-2026-11-19.json",
-          "sha256": "c8760a87da753c83dd9a2de97335780716db51f03f92c0c36661a633bba5312c"
+          "path": "docs/evidence/starter-sub12-six-20261214.json",
+          "sha256": "767b8517f0a9990ce08fffc5f49890cef41f7bbddd5a850c25124d359d139f4d"
         },
-        "learning_output": "Zero new TRAIN rows, fits and numerical weight updates.",
-        "next_falsifier": "A stoppage or manual restore falsifies the uninterrupted claim. Verify 124, eight badges and the Hall of Fame on the same save.",
-        "next_session_goal": "Track the same solo save to its terminal and compare its 40 splits with the cohort.",
-        "product_alignment": "Complete an autonomous same-seed power-on to 124 and measure where time is spent.",
-        "session_id": "open-ended-red-union-f4488e2d661e",
+        "learning_output": "Blastoise reached Indigo at 11:05:44.40. The rival was beaten on the first try, but that lead disappeared inside the League. R110 chose 448 more wild battles even though Blastoise had full HP, full PP and four Full Restores available at the first decision. R108 instead got through the final battle on its first try. Blastoise survived the last attack at 17 HP.",
+        "next_falsifier": "Replay the level-66 Indigo menu in R110, verify that a pending level target still forces training, and compare the first fresh rematch and the full charged Hall with R110.",
+        "next_session_goal": "Can Blastoise return to the League as soon as mandatory recovery ends, then beat the Champion without running out of usable moves?",
+        "product_alignment": "Preserve earned XP without using a helper in battle. The delivery gate still requires a fresh model-directed Hall and 124 registrations.",
+        "session_id": "starter-sub12-six-20261214",
         "status": "active",
-        "stop_condition": "Keep a stopped save and its evidence. A manual recovery counts against uninterrupted completion.",
-        "transfer_result": "Both native blackout copies returned control to the model after the real cash deduction."
+        "stop_condition": "Recheck the first controlled comparison after 15 minutes or two matching failures. Close on a fully verified Hall or a charged stop.",
+        "transfer_result": "R108 holds the verified power-on record at 14:27:28.37. A sub-12 finish needs another 2:27:28.38. The gain over R71 is 0:12:51.42."
       },
       "learned_authority": {
-        "current": "The solo player uses the frozen local goal and battle policies. The live blackout repair connects one compulsory recovery to normal model play. The cohort and repair added zero fits.",
-        "target": "The local student chooses collection and preparation actions without runtime LLM calls or teacher substitution. Existing executors translate selected goals into normal inputs."
+        "current": "Frozen model. The new comparisons measure supplied tactics, preparation choices and recovery after a faint.",
+        "target": "The local player ranks legal combat, healing and party options from observed resources and learned outcomes. The executor handles native inputs."
       },
       "maintenance_unblocks": null,
       "measurable_outputs": [
@@ -81,7 +81,7 @@
         }
       ],
       "name": "Teacher-assisted local Red player",
-      "next_decision": "Monitor the one resumed solo campaign, compare its 40 splits with the completed cohort and adjudicate its terminal save.",
+      "next_decision": "Can Blastoise return to the League as soon as mandatory recovery ends, then beat the Champion without running out of usable moves?",
       "progress": {
         "atomic_goal_episodes": 0,
         "authority_promotions": 0,
@@ -322,7 +322,7 @@
         "maximum_hours": 3,
         "maximum_sessions": 1
       },
-      "transfer_test": "Relevant whole-objective copies and held-out TRAIN comparisons first; one exact recipe at the release boundary. Historical gates and sibling copies retain their scopes."
+      "transfer_test": "Use independent TRAIN origins for learning and a frozen new development seed for evaluation. Retain the primary and standing development outcomes for evaluation and protect the sealed series."
     },
     {
       "id": "red-living-dex-multifamily-option-value-curriculum-v4",

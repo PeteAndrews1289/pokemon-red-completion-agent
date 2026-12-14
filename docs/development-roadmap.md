@@ -3,7 +3,7 @@
 
 ![Development infographic](assets/development-roadmap.svg)
 
-Baseline: **red-first-v4-legitimate-native**. Reviewed through **open-ended-red-union-f4488e2d661e**.
+Baseline: **red-first-v4-legitimate-native**. Reviewed through **starter-sub12-six-20261214**.
 
 A learned player must complete a fresh-start, model-directed Red run and Red's declared 124-species legitimate native route before any ROM hack, then continue one shared registered Pokedex through later titles to at least Emerald.
 
@@ -44,9 +44,9 @@ Baseline starts with this tracking history; no earlier session gains are invente
 | --- | ---: | ---: | ---: |
 | Reliable execution and recovery | 8/8 | 100.0% | +0.0pp |
 | Purposeful goals, training and resources | 9/12 | 75.0% | +0.0pp |
-| Useful retained model learning | 5/8 | 62.5% | +0.0pp |
+| Useful retained model learning | 7/8 | 87.5% | +0.0pp |
 | Integrated recipe and useful throughput | 5/8 | 62.5% | +0.0pp |
-| Complete Red and demonstrate repeatability | 1/6 | 16.7% | +0.0pp |
+| Complete Red and demonstrate repeatability | 2/6 | 33.3% | +0.0pp |
 | Transfer beyond Red | 0/6 | 0.0% | +0.0pp |
 
 ### Evidence checklist
@@ -93,8 +93,8 @@ Resources: **3/4 (75.0%)**.
 - [x] Real complete TRAIN task comparisons available ([evidence](../docs/evidence/venue-multitiming-train-2026-11-13.json))
 - [x] Retention-aware candidate fit and native baseline comparison performed ([evidence](../docs/evidence/campaign-joint-rehearsal-2026-11-13.json))
 - [x] Prospective eligibility, origin and censored-cost accounting demonstrated ([evidence](../docs/evidence/two-lane-litmus-closeout-2026-11-14.json))
-- [ ] Next named consequential contrast yields useful held-out native improvement
-- [ ] That useful candidate retains prior justified competence
+- [x] Next named consequential contrast yields useful held-out native improvement ([evidence](../docs/evidence/lance-choice-through-hall-20261125-01.json))
+- [x] That useful candidate retains prior justified competence ([evidence](../docs/evidence/lance-choice-through-hall-20261125-01.json))
 - [x] Useful candidate integrated into the normal runner with matched task contract ([evidence](../docs/evidence/preparation-history-2026-11-16.json))
 - [ ] Adopted improvement verified across varied independent eligible origins
 
@@ -113,7 +113,7 @@ Resources: **3/4 (75.0%)**.
 
 - [x] Assisted same-save full-route completion establishes mechanical coverage ([evidence](../docs/evidence/red-same-save-run-completion-2026-10-10.json))
 - [ ] Fresh DEVELOPMENT Champion/HOF+124 rehearsal finishes with at most three technical stops
-- [ ] Current frozen fresh run reaches Champion/HOF without operator fixes or restores
+- [x] Current frozen fresh run reaches Champion/HOF without operator fixes or restores ([evidence](../docs/evidence/sub16-early-route-study-20261208.json))
 - [ ] That same unchanged fresh run retains all124 declared native registrations
 - [ ] Independent terminal/provenance verification accepts that exact full run
 - [ ] Prospectively declared held-out clean starts achieve at least8of10 full successes
@@ -133,18 +133,18 @@ The latest ten sessions are shown here. The [complete existing history](../confi
 
 | Session | execution | choices | learning | integration | delivery | transfer |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| completion-recovery-splits-20261117-1745 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 50.0%→50.0% (+0.0pp) | 16.7%→16.7% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
-| fresh124-late-campaign-prep-20261117-2005 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 50.0%→50.0% (+0.0pp) | 16.7%→16.7% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
-| same-seed-four-campaigns-20261117 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 50.0%→50.0% (+0.0pp) | 16.7%→16.7% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
-| same-seed-league-evolution-monitoring-20261117 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 50.0%→50.0% (+0.0pp) | 16.7%→16.7% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
-| completion-repairs-20261118-024218 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 50.0%→50.0% (+0.0pp) | 16.7%→16.7% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
-| open-ended-red-20261118-033528 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 50.0%→50.0% (+0.0pp) | 16.7%→16.7% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
-| late-collection-comparison-20261118-1417 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 50.0%→62.5% (+12.5pp) | 16.7%→16.7% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
-| late-collection-transfer-20261118-1741 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 16.7%→16.7% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
-| four-run-repair-union-20261119-1437 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 16.7%→16.7% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
-| open-ended-red-union-f4488e2d661e | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 16.7%→16.7% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
+| starter-sub12-league-20261212 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 87.5%→87.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 33.3%→33.3% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
+| starter-sub12-evening-20261212 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 87.5%→87.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 33.3%→33.3% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
+| starter-sub12-night-20261212 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 87.5%→87.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 33.3%→33.3% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
+| starter-sub12-combined-20261213 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 87.5%→87.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 33.3%→33.3% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
+| starter-sub12-pp-20261213 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 87.5%→87.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 33.3%→33.3% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
+| starter-sub12-reflection-20261213 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 87.5%→87.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 33.3%→33.3% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
+| starter-sub12-push-20261213 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 87.5%→87.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 33.3%→33.3% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
+| starter-sub12-finish-20261213 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 87.5%→87.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 33.3%→33.3% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
+| starter-sub12-lance-20261213 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 87.5%→87.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 33.3%→33.3% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
+| starter-sub12-six-20261214 | 100.0%→100.0% (+0.0pp) | 75.0%→75.0% (+0.0pp) | 87.5%→87.5% (+0.0pp) | 62.5%→62.5% (+0.0pp) | 33.3%→33.3% (+0.0pp) | 0.0%→0.0% (+0.0pp) |
 
-Dated, in-progress interview checkpoint. The full-run delivery gate remains open. All six workstream percentages changed by zero points.
+Starter-only power-ons with paired tactical comparisons, recovery, and Champion resource management. No change to delivery evidence.
 
 ## Stable goals and exit criteria
 
@@ -164,13 +164,13 @@ Dated, in-progress interview checkpoint. The full-run delivery gate remains open
 Earlier reviews remain in the [status history](../configs/development-roadmap-state.json)
 and dated work-session reports. Their next steps are not current instructions.
 
-### open-ended-red-union-f4488e2d661e
+### starter-sub12-six-20261214
 
-All four development saves reached eight badges, the Hall of Fame and 124 registrations. Their first stops shared one cartridge state. A fifth start reached it again. Two native copy tests verified the repaired poison-blackout handoff. Its live save paid ₽633 and returned the next goal choice to the model.
+R108 holds the verified power-on record at 14:27:28.37. A sub-12 finish needs another 2:27:28.38. The gain over R71 is 0:12:51.42.
 
-**Deviation:** Grouped public review for November 19.
+**Deviation:** Development only. No new fit or registration credit.
 
-**Next:** Read the dated evidence in docs/work-sessions/solo-field-blackout-2026-11-19.md.
+**Next:** Can Blastoise return to the League as soon as mandatory recovery ends, then beat the Champion without running out of usable moves?
 
 ## Update contract
 

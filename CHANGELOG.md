@@ -1,5 +1,11 @@
 # Changelog
 
+<!--starter-study-->
+## December 14 · Speed study
+
+**R108 holds the fresh starter-only record at 14:27:28.37.** The fastest paid continuation is 14:34:51.05. It carries 13:02:51.95 from a native SAVE and is ineligible for the power-on ranking. Added [charged finish and recovery charts](docs/starter-speed-study.md) and separate paid and fresh results.
+<!--/starter-study-->
+
 ## Unreleased
 
 - Recorded four same-seed Champion and 124-registration finishes, published their 40 milestone splits, and connected the live full-party field poison blackout to verified recovery. The solo attempt kept its first external restart. [Campaign evidence](docs/work-sessions/four-run-splits-2026-11-19.md)

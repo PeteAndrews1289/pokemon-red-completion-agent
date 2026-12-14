@@ -1,10 +1,69 @@
 # Roadmap to reliable autonomous Pokémon completion
 
-Reviewed November 19, 2026. This is the delivery plan; [HANDOFF](../HANDOFF.md) owns current executable work. [Mission](../MISSION.md), [North Star](../NORTH_STAR.md), [active state](../ACTIVE_PRODUCT_STATE.md) and [completion contract](completion-contract.md) retain their authority.
+Reviewed December 14, 2026. [HANDOFF](../HANDOFF.md) owns current executable work. [Mission](../MISSION.md), [North Star](../NORTH_STAR.md), [active state](../ACTIVE_PRODUCT_STATE.md) and [completion contract](completion-contract.md) retain their authority.
 
 ## The destination and our current position
 
-Four independent starts on one seed each earned eight badges, entered the Hall of Fame and retained all 124 required registrations on their own saves. All four needed external continuations. The new solo run also needed one intervention at the poison blackout. Use full completions to measure reliability, then compare matched candidates on frames and time. [Four-run results](work-sessions/four-run-splits-2026-11-19.md) · [Solo recovery](work-sessions/solo-field-blackout-2026-11-19.md)
+The [six-lane review](work-sessions/starter-sub12-six-2026-12-14.md) compares early Silph, Route 22 and the Champion with all losses charged. Can Blastoise return to the League as soon as mandatory recovery ends, then beat the Champion without running out of usable moves?
+
+The November 25 study asked how far the player could move toward six cartridge hours. It entered at 55:36:58 from power-on with 18 registrations. A separate eight-badge seed reached the Hall at 50:55:24 on assisted checkpoints. Four earlier same-seed development saves reached all 124 with external continuations. [November 25 results](work-sessions/indigo-shop-roadmap-20261125-01.md) · [Four-run results](work-sessions/four-run-splits-2026-11-19.md)
+
+## Six-track plan from November 25
+
+The stat-drop intake and matched Lavender replay leave execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The signed TRAIN intake found zero native stat-drop examples across four registered origins, and the selector now supports the next prospective measurement. [December 9 study](work-sessions/sub16-start-2026-12-08.md#december-9-selecting-stat-drop-practice)
+
+The December 9 workload comparison keeps execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The 141-XP calibration retains all frozen model weights. The measured Giovanni time gain supports a paid Hall continuation. [December 9 study](work-sessions/sub16-start-2026-12-08.md#december-9-pricing-the-recovery-choice-before-giovanni)
+
+The December 9 Rock Tunnel menu handoff keeps execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The measured 11-decision trainer win supports another paid comparison and an independent check. It reuses the existing TRAIN fit. [December 9 work session](work-sessions/sub16-start-2026-12-08.md#december-9-the-same-switch-choice-across-two-battle-menus)
+
+The December 9 Lavender and native Lance follow-through keeps execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The primary Surge gain failed to reach the clean Lavender split, and the single observed Lance attack was insufficient to win the fight. No new fitted weights or clean completion were earned. [Matched results](http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec09-reconsider-and-agatha)
+
+The December 9 Surge and Agatha follow-through keeps execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. Both learned actors continued from the corrected state. The new support qualifies at Surge and Agatha in the measured scopes. Primary preparation transfer and the new Hall endpoints remain open. [Study dashboard](http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec09-reconsider-and-agatha)
+
+The December 9 held-out Sabrina tests and early-milestone replays keep execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The signed recovery restored execution, one route retained its lead through Surf, and the held-out timing and switch changes stay experimental. No new fit or official evaluation was added. [Study dashboard](http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec09-full-trainer-transfer)
+
+The December 9 matched native follow-through keeps execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The split dose took longer to reach the same target and the detached whole-roster PP forecast lost accuracy on the independent evaluation. The Silph direct-rival adapter passed targeted tests and awaits its native comparison. [Practice and transfer evidence](http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec09-matched-practice-and-opener)
+
+The December 9 reserve-course follow-through keeps execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The two-hour course is now a matched model choice with a measured trajectory. [Native evidence](work-sessions/sub16-start-2026-12-08.md#december-9-reserve-training-cost-before-koga)
+
+The December 9 native Fuji qualification keeps execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The ordinary actor reproduced both native interactions. The full-run finish and fitted transfer require more play. [Native trial](work-sessions/sub16-start-2026-12-08.md#december-9-the-two-native-fuji-interactions)
+
+The December 9 preparation-menu review keeps execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The new option adapter can expose both course lengths. Native utility qualification, any new fitted learner and the complete speed target stay open. [Preparation evidence](work-sessions/sub16-start-2026-12-08.md#offer-the-model-short-practice-and-full-preparation-together)
+
+The December 9 restored trials and native comparisons keep execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The fitted stay reproduced another native win. The paid measurements continue from their recorded fields, and the trainer-aware Rock Tunnel path is ready for a timed comparison. [Research journal](work-sessions/sub16-start-2026-12-08.md#price-trainer-sight-in-the-existing-rock-tunnel-movement-graph)
+
+The December 8 preparation transfer keeps execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The earlier Earth Badge and the independent model-owned Lorelei win advance the speed comparisons. The combined fresh Hall and broader checklist exits remain open. [Native evidence](evidence/sub16-preparation-transfer-20261208.json)
+
+The December 7 follow-through retained the entering checklist after two independent paid Halls, a standing independent power-on Hall, and measured primary replay negatives. Execution and recovery 100% (0 pp), purposeful choices 75% (0 pp), retained learning 87.5% (0 pp), integration and throughput 62.5% (0 pp), Red delivery and reliability 16.7% (0 pp), and beyond Red 0% (0 pp). [December 7 outcomes](research-retrospective.md)
+
+The December 7 speed study retains the entering checklist after two primary Lance lead comparisons, one independent paid Hall improvement and a targeted zero-PP Wrap repair. Execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **1/6 → 1/6 (16.7%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The individual case outcomes and the bounded executor test do not satisfy a new checklist exit. [December 7 research evidence](research-retrospective.md)
+
+The December 5 review leaves the workstream checklist unchanged. Execution and recovery 100%, purposeful choices 75%, retained learning 87.5%, integration and throughput 62.5%, Red delivery and reliability 16.7%, and beyond Red 0%. Each stayed at its entering value. The next speed comparison follows the paid Agatha resource test through Hall and checks the separate Champion menu and seed 0009 accounting stops. [December 5 research evidence](research-retrospective.md)
+
+The December 1 primary-speed session produced two fresh Halls at 37:38:57. The timing change reproduced every cartridge transition on both independent power-ons. A second configuration independently repeated 39:28:39. The workstream checklist held at 100%, 75%, 87.5%, 62.5%, 16.7% and 0% respectively, with zero percentage-point change on each track. [Workstream snapshot and primary speed results](work-sessions/primary-under40-20261201.md)
+
+The final Victory Road switch now passes on both independent failed starts with the cost of the original stop retained. All 55 decisions in the healthy control matched. Workstream credit held steady across this session. Execution and recovery 100% (0 pp), purposeful choices 75% (0 pp), retained learning 87.5% (0 pp), integration and throughput 62.5% (0 pp), Red delivery and reliability 16.7% (0 pp), and beyond Red 0% (0 pp). [Strength transfer results](work-sessions/strength-transfer-20261201.md)
+
+The second random-seed panel qualified a route repair on an earned eight-badge cartridge and compared two preparation changes from the same Silph loss. Capping the first chosen trip saved 10:19:17 through the rival on that start. Six fresh campaigns measure transfer with the ordinary and capped preparation policies. The session records the individual costs, the unchanged workstream checklist and the fresh outcomes. [Paired development session](work-sessions/seed-transfer-panel-02-20261201.md)
+
+Learning is now 7/8 after the frozen battler improved one unused native fight and preserved its earlier winning Gloom switch. The other five checklist tracks keep their existing credit. [Current campaign and training results](work-sessions/lance-choice-through-hall-20261125-01.md)
+
+| Track | Entering credit | Next work | Evidence that earns the next check |
+|---|---:|---|---|
+| Execution and recovery | 8/8 | Replay each first genuine stop on its earned save. Reuse the existing outcome verifier, pay the same loss, and observe the next legal action. Carry each repair into a frozen independent start. | All eight current checks are earned. Preserve them and record regressions if a previously covered boundary fails. |
+| Purposeful choices | 9/12 | On the original seed, compare one affordable shop or preparation decision from the same cartridge. Record inventory, usable PP, casualties, cash, later purchases and time through victory. Then repeat the spending choice on a held-out scarcity origin. | A held-out native comparison must support the spending quantity or reserve. A midgame goal change must improve the whole objective and paid abandonment on varied origins. |
+| Retained learning | 5/8 | Use native attack and switch pairs from independent TRAIN openings. Keep examples where a weaker reserve helped. Sample healthy and near-fainted leads, a finishable opponent and different remaining moves. Fit the existing control head, then freeze it. | Require improvement on an unused native task, preservation of earlier justified choices, and benefit under normal play on varied origins. Reserve the eight-badge Lorelei save as a locked development check. |
+| Integration and throughput | 5/8 | Profile the one-worker fresh game across milestones. Count process memory, archive growth, controller costs and useful objectives per wall hour. Reuse the joint loss fixes, then qualify the same build across story, League and post-Hall collection. | A sustained, measured workload supports the memory criterion. Bounded cross-boundary replays and a useful measured campaign budget qualify the exact full-124 build. |
+| Red delivery and reliability | 1/6 | Use the qualified route for a fresh development rehearsal that continues past the Hall to all 124 registrations. Keep ordinary losses and each technical stop. Nominate one frozen build for clean evaluation after it passes that route. | Rehearsal permits at most three technical stops. Official evidence needs clean power-on, zero external fixes, Champion/Hall and 124 on that same save, independent terminal verification, then at least eight full successes in ten preregistered held-out starts. |
+| Beyond Red | 0/6 | Keep the 27 deferred Red dependencies in the collection ledger. After the Red delivery gate, compare Red-trained and no-Red-experience players on the same unfamiliar compatible hack with equal teaching and input budgets. Then qualify Crystal and continue through Emerald. | Measure native progress, examples, interventions and cost to the same milestone. New Red seeds measure within-game generalization. The hack and later games earn cross-title credit. |
+
+**This session.** Both original-seed experiments finished slower through the Hall. The fresh independent seed stopped at Surge. Its earned copy beat Surge on the repaired build, which also reproduced the earlier Route 12 and Lance setbacks. Three independent TRAIN examples improved the fitted choices, but the fourth opening still chose the slower action.
+
+**Next discovery block.** Start at 49:55:38 on the Strength branch. Replay the 40-switch Lance cycle, change one repeated switch to the legal attack and count HP, PP, retries and all time through the Hall. A finish below 55:36:58 earns a fresh confirmation on the original seed. In TRAIN, test the switch that turned a defeat into a win, the faster switch and the faster attack. Collect independent openings with normal zero-PP play and reserve an unused origin before fitting. Reassess after 15 minutes or two equivalent failures.
+
+**Following qualification block.** Test any faster choice on the frozen previous battle cases. Give about one in three development starts to an independent Red seed, beginning with the build that passed Surge, Route 12 and Lance. Measure time, archive growth and memory across the next longer game. When the original route repeats, use 1× emulation for its real-time measurement.
+
+**Delivery block.** Qualify the exact build through story, League and post-Hall collection. Use a fresh development save to reach the Hall and all 124 registrations, counting up to three technical stops in rehearsal. Reserve a clean frozen build for ten preregistered held-out starts after that rehearsal. After Red qualifies, compare Red-trained and control players on an unfamiliar hack, then move to Crystal and Emerald.
 
 ## How a short session earns progress
 
@@ -138,4 +197,73 @@ These packages do not change the stable eight stage IDs or final exits in [the g
 
 ## Current campaign
 
-Follow the same solo save through completion and record every intervention. Reuse the existing 40 splits to compare against the cohort. Full-game repeatability and the relative merits of collection candidates need prospective evidence.
+The primary power-on Hall record is **28:25:32.58**. The confirmed target remains below 24 hours on the original starting seed. A genuine Hydro/Silph-first run reached settled Giovanni at 16:56:22.60 and Victory Road at 18:18:33.90. Its later losses erased the early lead. A signed paid continuation reached Lance at 23:10:30.73 raw and then needed another 7:24:32.57 to reach the Hall. A genuine run with that Lance split would have less than 49:29.27 to reach the Hall. These figures come from separate whole runs.
+
+Keep the existing early route candidate. The measured League work targets rematches caused by underprepared entries, then verifies a combined through-Hall result before committing to a fresh rerun. On 0024, an owned Full Restore improved the first Champion attempt from three to five knockouts, and the understocked battler still lost. The independent 0032 comparison starts both arms at the same verified post-Lance field with healthier PP. The first Champion forced replacement test reached Blastoise earlier and still lost to Alakazam. Factual forced-choice learning had mixed held-founder calibration, so the policy has no new runtime authority. The funded primary case and each recovery remain charged. [Live benchmark and stages](http://127.0.0.1:8840/generations/dec03-training-and-battler.html)
+
+
+Follow the original-seed speed study and independent Red starts in the current handoff. Keep the solo parked. Use the existing milestone splits to compare cartridge time, wall time and same-save registrations. [Current handoff](../HANDOFF.md)
+
+**December 2 baseline.** Two independent primary-seed power-ons reproduced 37:00:30. The strongest checkpoint candidate stands at 34:13:41. A working budget for 23:59:59 gives the model 17:30:00 to cross Victory Road and 6:29:59 from there through the Hall. The corresponding cuts from this one earned run are 3:32:40 and 6:41:02. The early-game tests target route access and Silph losses. The League tests target Lorelei repeats and Champion move-point use. Qualify candidates from power-on before updating the confirmed speed. [December 2 split and battle receipts](evidence/sub24-confirmed-and-split-plan-20261202.json)
+
+### December 9 Silph passages
+
+The native Card Key passage saved **28:51.22** locally on the primary lineage. The independent route exposed the walking cost of poison. The corrected direct rival warp reached the same fight on both paired releases. Both model-directed paid continuations are now active. Use the end-to-end Silph and Hall clocks before combining the changes for a clean run. [Study dashboard](http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec09-card-key-passages)
+
+### December 9 shared milestones
+
+Test the two native early Bill decisions through Surge. Score the one alternate post-Silph choice through both Surf and Sabrina. Use retained common split gains to qualify a paid Hall before a clean primary run. The best historical phase total still needs **2:44:32.90** of new improvement. [Current comparisons](http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec09-sabrina-and-training)
+
+### December 9 first Lance win and workload retention
+
+The matched first Lance win now has a verified paid Hall. The single-menu Cascade pricing failed its badge test. The repeated-menu version retained a **2:14.65** game-clock gain at Cascade and advances through the paid Hall. The native Tower readback identifies the Marowak requirement for ordinary path quotes.
+
+| Workstream | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| Reliable execution and recovery | 8/8 · 100% | 8/8 · 100% | 0 pp |
+| Purposeful choices | 9/12 · 75% | 9/12 · 75% | 0 pp |
+| Retained learning | 7/8 · 87.5% | 7/8 · 87.5% | 0 pp |
+| Integrate one recipe | 5/8 · 62.5% | 5/8 · 62.5% | 0 pp |
+| Complete and repeat a run | 2/6 · 33.3% | 2/6 · 33.3% | 0 pp |
+| Transfer beyond Red | 0/6 · 0% | 0/6 · 0% | 0 pp |
+
+### December 9 Tower and two Erika retry comparisons
+
+The measured cost worked through Fuji in the Tower case and reached Bill later than the fresh record in the early case. Two Erika comparisons earned the badge after the original repeated losses. The clean recipe retains its benchmark while paid runs test which early gains carry through the Hall. [Measured runs](http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec09-story-retry-price)
+
+| Workstream | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| Reliable execution and recovery | 8/8 · 100% | 8/8 · 100% | 0 pp |
+| Purposeful choices | 9/12 · 75% | 9/12 · 75% | 0 pp |
+| Retained learning | 7/8 · 87.5% | 7/8 · 87.5% | 0 pp |
+| Integrate one recipe | 5/8 · 62.5% | 5/8 · 62.5% | 0 pp |
+| Complete and repeat a run | 2/6 · 33.3% | 2/6 · 33.3% | 0 pp |
+| Transfer beyond Red | 0/6 · 0% | 0/6 · 0% | 0 pp |
+
+### Compare the battle before allocating medicine
+
+The alternate Full Restore run entered the same signed Agatha room with the same frozen model. The approach took **1:12.67** versus **50.97** on the control and the battles diverged before medicine. The archived loader had omitted the earned Lorelei timing phase. The staged correction authenticates that win and restores the original waits of 90, 30 and 90 frames for dialogue, menus and attacks. The native comparison still needs to reproduce the approach and battle before it can measure the two medicine recipients. [Active Full Restore comparison](http://127.0.0.1:8840/generations/trial-dec09-primary-fast-lance-active-lead-restore-through-hall.html) · [Matched course results](http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec09-metered-course-results)
+
+### December 9 same-floor Silph qualification
+
+Execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The readback verifies the available route. The live evidence now needs to measure the model's choice and whole progress. [Live Silph replay](http://127.0.0.1:8840/generations/trial-dec09-primary-silph-local-giovanni-through-hall.html)
+
+### December 9 native finishing-move practice
+
+Execution and recovery **8/8 (100%)**, purposeful choices **9/12 (75%)**, retained learning **7/8 (87.5%)**, integration and throughput **5/8 (62.5%)**, Red delivery and reliability **2/6 (33.3%)**, and beyond Red **0/6 (0%)**. The detached model found a useful held-out time difference on one of two roots and missed the primary Koga failure. The paid native trial measures the one-turn public comparison with the actor's own proposals. An improvement needs verified cartridge gains through shared milestones. [Evidence](http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec09-main-finisher-fit)
+
+### December 9 first Forest repricing
+
+Execution and recovery **8/8 (100%)**, purposeful choices **9/12 (75%)**, retained learning **7/8 (87.5%)**, integration and throughput **5/8 (62.5%)**, Red delivery and reliability **2/6 (33.3%)**, and beyond Red **0/6 (0%)**. The first Forest price changes the model's preferred option in five native readbacks. The charged primary continuation will measure the same endpoint. The separate public check earned Giovanni **8:29.23** ahead of the ordinary paid route. [Study dashboard](http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec09-viridian-and-first-forest)
+
+### December 9 early-badge and Indigo follow-through
+
+Execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. The lower-level trainer and earlier Indigo bundle are declared native comparisons. Read the shared badge and Hall outcomes before promoting either. [Work session](work-sessions/sub16-start-2026-12-08.md#december-9-shared-badge-and-earlier-indigo-comparisons)
+
+### December 9 paused speed study
+
+The remaining five runs settled and the standing dispatcher is held. The primary power-on record is **21:38:31.67** and the best paid Hall is **23:39:50.90 charged**. The corrected post-heal choice saved **1:39:49.00** through the Rival, and the earlier funded Indigo arm reached the Hall at **34:35:27.22 charged**. All six workstreams retain their existing rubric credit. [Dated run closeout](work-sessions/sub16-start-2026-12-08.md#december-9-run-closeout)
+
+### December 12 starter-only review
+
+The recorded development results leave every checklist exit unchanged. Execution and recovery **8/8 → 8/8 (100%, 0 pp)**, purposeful choices **9/12 → 9/12 (75%, 0 pp)**, retained learning **7/8 → 7/8 (87.5%, 0 pp)**, integration and throughput **5/8 → 5/8 (62.5%, 0 pp)**, Red delivery and reliability **2/6 → 2/6 (33.3%, 0 pp)**, and beyond Red **0/6 → 0/6 (0%, 0 pp)**. [Measured splits and current plan](work-sessions/starter-project-review-2026-12-12.md)

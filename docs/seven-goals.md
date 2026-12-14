@@ -1,5 +1,11 @@
 # Seven work areas: current evidence and remaining gaps
 
+<!--starter-study-->
+## December 14 · Story speed
+
+**R108 holds the fresh starter-only record at 14:27:28.37.** The fastest paid continuation is 14:34:51.05. It carries 13:02:51.95 from a native SAVE and is ineligible for the power-on ranking. [Starter study and charts](starter-speed-study.md) The story clock measures one goal. The broader registration and transfer criteria remain unchanged.
+<!--/starter-study-->
+
 Reviewed November 19, 2026. Use the [delivery roadmap](model-first-roadmap.md)
 for sequencing and [HANDOFF](../HANDOFF.md) for the current work order.
 Old actors, closed qualification windows and earlier builds are historical evidence.
@@ -27,7 +33,7 @@ rejected. Its later joint rehearsal already ran; repeating it produced the same
 candidate. Do not reissue that uninformative fit or treat sibling copies as origins.
 
 <!-- four-run union -->
-The new solo save resumed after one externally repaired poison blackout. [Four-run results](work-sessions/four-run-splits-2026-11-19.md) · [Solo recovery](work-sessions/solo-field-blackout-2026-11-19.md)
+The solo reached the Hall of Fame in 83:23:08 on Red’s clock and is parked at 26/124. [Current speed study](work-sessions/hall-of-fame-speed-2026-11-19.md). [Four-run results](work-sessions/four-run-splits-2026-11-19.md) · [Solo recovery](work-sessions/solo-field-blackout-2026-11-19.md)
 
 Four repaired same-seed saves reached the Hall of Fame and 124 registrations. The combined recipe passed 22 bounded native cases, including the normal power-on and same-emulator recovery tests.
 [Four-run review](work-sessions/four-run-union-2026-11-19.md).
@@ -45,3 +51,8 @@ Evidence: [earlier 97-registration campaign](evidence/two-lane-litmus-closeout-2
 [income availability and scoring diagnosis](evidence/income-applicability-2026-11-15.json).
 
 Independent review closeout: Fable and Argon agree the old current-recipe scarcity/resource-chain/integration credit is too broad;3criteria revoked without changing rubric/stage exits or erasing historical F121/F125 gains. Execution62.5%(-12.5pp),choices66.7%(-8.3pp),integration37.5%(-12.5pp);learning50%,delivery16.7%,transfer0% unchanged. Fable supports retaining scoped stopping and F125 local training-choice evidence after full-receipt clarification. Argon initially proposes additionally removing training-benefit;Codex retains it only as the existing explicitly local retained-candidate milestone,not global venue/trainee generalization or current-build credit. Both recommend production111ef task-level funding/preparation/stopping comparisons over another calibration-only fit.
+
+
+## December 3 development evidence
+
+Six development seeds reached the Hall from clean power-on. One of five unfamiliar seeds completed with the original policy on its first attempt. Four needed engineering changes and same-seed reruns. The panel contributes evidence for execution under variance and identifies costly League and midgame decisions. It adds zero parameter fits or formal stage exits. [Six-seed evidence](http://127.0.0.1:8840/generations/dec02-six-seed-results.html)
