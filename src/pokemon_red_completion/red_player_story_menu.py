@@ -915,11 +915,9 @@ def _prefer_ready_league(ordinary,extra,raw,active):
     if (active is None or active.workshop.target is not None or raw.battle_state
         or not getattr(active,'indigo_boxed_helper',False)
         or raw.map_id!=174 or raw.badge_bits!=255 or raw.party_species_ids!=(28,)
-        or not raw.party_levels or raw.party_levels[0]<60
+        or not raw.party_levels or raw.party_levels[0]<65
         or raw.party_status!=(0,) or raw.party_hp!=raw.party_max_hp
-        or not raw.party_moves or not raw.party_pp or len(raw.party_moves)!=1 or len(raw.party_pp)!=1
-        or len(raw.party_moves[0])!=4 or len(raw.party_pp[0])!=4
-        or dict(zip(raw.party_moves[0],raw.party_pp[0]))!={34:15,91:10,57:15,70:15}
+        or raw.party_moves!=((34,91,57,70),) or raw.party_pp!=((15,10,15,15),)
         or dict(raw.bag_items or ()).get(16,0)<4):
         return ordinary,extra
     choices=ordinary.bindings+tuple(e.binding for e in extra)
