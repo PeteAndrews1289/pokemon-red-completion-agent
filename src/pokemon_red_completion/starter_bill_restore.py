@@ -55,7 +55,6 @@ def prefer_progress(active,options,before):
                   available=["advance_story","restore_team"],optional_nurse_deferred=True))
     return answer
 
-FOCUS_MAP=33
 
 # This development arm quotes an already available native option once.
 _base_progress=prefer_progress
@@ -63,7 +62,8 @@ def prefer_progress(active, options, before):
     if active.workshop.target is not None or isinstance(options,RedPlayerSupport):
         return options
     raw=active.runtime.reader.read()
-    if raw.map_id!=FOCUS_MAP:
+    FOCUS_MAP=int(raw.map_id)
+    if FOCUS_MAP not in (45,33):
         return _base_progress(active,options,before)
     facts=before.facts
     token=("evening",FOCUS_MAP)
@@ -88,8 +88,8 @@ def prefer_progress(active, options, before):
         row,selected=story,gate
     else:
         if (raw.badge_bits!=255 or "defeat_giovanni" not in facts["completed_objectives"]
-            or not gate.binding_ref.startswith("pokemon.red:rival-gate:") or water[0].current_pp>5
-            or not 0<raw.first_party_hp<raw.first_party_max_hp):
+            or not gate.binding_ref.startswith("pokemon.red:rival-gate:") or water[0].current_pp>6
+            or not 0<raw.first_party_hp<=raw.first_party_max_hp):
             return options
         nurses=[(r,b) for r,b in pairs if b.kind==GoalKind.RESTORE_TEAM
                 and b.binding_ref.startswith("pokemon.red:routed-restoration:") and 0<b.estimated_effort<=0.05]
@@ -103,52 +103,3 @@ def prefer_progress(active, options, before):
        original_available=[b.binding_ref for _,b in pairs],supplied=True,learned=False))
     return support
 
-
-# Disclosed development comparison. No case identity, model scores or recorded outcomes.
-_route_original = prefer_progress
-
-def prefer_progress(active, options, before):
-    if active.workshop.target is not None or isinstance(options, RedPlayerSupport):
-        return options
-    raw = active.runtime.reader.read()
-    if raw.map_id != int(MapId.ROUTE_2):
-        return _route_original(active, options, before)
-    key = ("route2-funded-progress", int(MapId.ROUTE_2))
-    facts = before.facts
-    seen = set(facts.get("completed_objectives", ()))
-    if (key in active.bill_progress_quotes or raw.badge_bits or raw.battle_state
-            or not facts.get("input_ready") or not facts.get("buttons_released")
-            or raw.party_count != 1 or raw.first_party_status or raw.first_party_hp <= 0
-            or raw.first_party_hp != raw.first_party_max_hp
-            or "receive_pokedex" not in seen or "reach_pewter" in seen
-            or list(facts.get("combat_specimen_refs", ())) != [active.workshop.starter_ref]):
-        return options
-    attacks = set()
-    for paid in decode_red_party_pp(raw.party_moves[0], raw.party_pp[0]).moves:
-        if not paid.move_id:
-            continue
-        move = RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(paid.move_id))
-        if move.power < 2 or "self_destruct" in move.effect_flags:
-            continue
-        if not paid.current_pp or paid.current_pp != paid.maximum_pp:
-            return options
-        attacks.add(move.category)
-    if not {"physical", "special"}.issubset(attacks):
-        return options
-    pairs = [(options.menu.candidates[i], options.binding(i)) for i in options.menu.available_indices]
-    travel = [(row,b) for row,b in pairs if b.kind == GoalKind.ADVANCE_STORY
-              and b.binding_ref.startswith("pokemon.red:story-travel:")]
-    train = [b for row,b in pairs if b.kind == GoalKind.DEVELOP_TEAM
-             and b.binding_ref.startswith("pokemon.red:member-preparation:")]
-    if not train or len(travel) != 1 or len(train) + 1 != len(pairs):
-        return options
-    row, go = travel[0]
-    if row.readiness is None or not all(0 < go.estimated_effort < b.estimated_effort
-            and 0 <= go.estimated_risk <= b.estimated_risk for b in train):
-        return options
-    answer = StarterWorkshop._singleton(options, go, row.readiness)
-    active.bill_progress_quotes.add(key)
-    active.record("route2-funded-travel", dict(level=raw.first_party_level,
-        choice=go.kind.value, offered=[b.binding_ref for _, b in pairs],
-        binding=go.binding_ref, supplied=True, learned=False))
-    return answer

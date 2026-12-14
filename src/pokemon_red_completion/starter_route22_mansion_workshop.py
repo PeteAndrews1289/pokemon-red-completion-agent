@@ -29,12 +29,36 @@ class NativeRoute22Workshop:
     home: int = VIRIDIAN
 
 
-def observe_verified_route22_recovery(session, faint, reset):
+def _route22_replacement(session, faint, reset, origin_hash):
+    """Qualify only the trainer replacement boundary witnessed by the reset owner."""
+    if (faint.battle_result!=0 or faint.map_id!=int(MapId.ROUTE_22)
+            or not isinstance(origin_hash,str) or len(origin_hash)!=64 or faint.battle_state!=2
+            or faint.active_party_index!=0 or tuple(faint.party_hp[:1])!=(0,)
+            or len(faint.party_hp)!=2 or faint.party_hp[1]<=0 or faint.enemy_hp<=0
+            or faint.badge_bits!=255 or reset.get("verified") is not True
+            or reset.get("needs_failed_attempt_accounting") is not False):
+        return False
+    stamp=session.recovered_battle_boundaries.get(origin_hash)
+    if (not stamp or stamp.get("reset") is not reset or stamp.get("logged") is not False
+            or stamp.get("anchor")!=reset.get("anchor_sha256")):
+        return False
+    if (not 0 < reset["reset_frames"] <= reset["paid_clock_debit"]
+            or reset["lost_clock_debit"]!=reset["native_pre_reset_clock"]-reset["resumed_native_clock"]
+            or reset["paid_clock_debit"]!=reset["lost_clock_debit"]+reset["reset_frames"]):
+        return False
+    saved=session.runtime.reader.read()
+    return (stamp["after"]==sha256(session.runtime.emulator.save_state_bytes()).hexdigest()
+            and saved.badge_bits==255 and saved.map_id==VIRIDIAN and (saved.player_y,saved.player_x)==AT
+            and saved.battle_state==0 and _raw_party_fully_restored(saved)
+            and len(saved.party_hp)==2 and saved.party_levels[1]==faint.party_levels[1])
+
+
+def observe_verified_route22_recovery(session, faint, reset, *, origin_hash=None):
     """Bind a +3 obligation to the verified reset and genuine home nurse."""
     target = session.workshop.target
     if (
         not reset.get("verified")
-        or faint.battle_state != 2 or faint.battle_result != 1
+        or faint.battle_state != 2 or (faint.battle_result != 1 and not _route22_replacement(session, faint, reset, origin_hash))
         or faint.active_party_index != 0 or faint.first_party_hp != 0
         or target is None or target.aftermath is not None
         or target.trainer_objective != "starter_fainted_with_field_helper"
