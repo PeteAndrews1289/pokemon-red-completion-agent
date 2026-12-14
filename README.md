@@ -3,9 +3,9 @@
 <!--speed-review-->
 ## Starter-only speed study
 
-**R108 reached the Hall in 14:27:28.37 from power-on.** The time includes every retry. Only the original starter battles. Each faint requires three more levels on that cartridge. The separate paid continuation record is 14:34:51.05.
+**R115 reached the Hall in 13:51:57.87 from power-on.** The time includes every retry. Only the original starter battles. Each faint requires three more levels on that cartridge. The separate paid continuation record is 14:34:51.05.
 
-[Video chapters](docs/releases/starter-league-2026-12-14/README.md) · [Source timeline](docs/releases/starter-league-2026-12-14/SOURCE-INDEX.md) · [Timing charts](docs/starter-speed-study.md)
+[Player source patches](docs/releases/starter-league-2026-12-14/BUILD.md) · [Current results](docs/releases/starter-league-2026-12-14/MATCHUPS.md) · [Video chapters](docs/releases/starter-league-2026-12-14/README.md) · [Source timeline](docs/releases/starter-league-2026-12-14/SOURCE-INDEX.md) · [Timing charts](docs/starter-speed-study.md)
 
 [Player development](https://github.com/PeteAndrews1289/pokemon-red-completion-agent/tree/codex/red-development-20261214) · [November solo build](docs/releases/red-solo-2026-11-19/README.md)
 
@@ -14,7 +14,7 @@ This study measures the first Hall. The full project also requires 124 Pokédex 
 
 A local player for Pokémon Red that chooses goals, fights battles and works toward 124 legitimate Pokédex registrations on one save. The player uses Pokémon game state, small learned models and a Game Boy emulator. It makes zero runtime calls to an LLM.
 
-## What works today
+## November baseline
 
 **Four development campaigns started from power-on on the same seed. All four earned eight badges, entered the Hall of Fame and finished the 124-species route on their own saves.** An independent read of each terminal save verified the result. All four needed external continuations. The fastest used 8h 12m 59s of active campaign time and 10h 52m 12s from launch to exit. [Four-run results and all 40 splits](docs/work-sessions/four-run-splits-2026-11-19.md)
 

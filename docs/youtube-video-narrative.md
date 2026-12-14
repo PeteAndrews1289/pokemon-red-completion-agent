@@ -1,5 +1,9 @@
 # Teaching a local model to play Pokémon
 
+## December 14 morning update
+
+The starter-only record is **13:51:57.87** from R115. [League decisions and recovery costs](releases/starter-league-2026-12-14/MATCHUPS.md). The earlier reports below retain their original clocks.
+
 ## Open with the finish screens
 
 Show the four final saves side by side. Each has eight badges, a Hall of Fame entry and 124 required registrations. Then put the external continuation counts under them, 14, 12, 10 and 15. The story is how much autonomy sits between a working finish and one the player can repeat without an operator. [Four-run results](work-sessions/four-run-splits-2026-11-19.md)

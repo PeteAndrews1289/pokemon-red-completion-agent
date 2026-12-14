@@ -1,5 +1,9 @@
 # Documentation map
 
+## December 14 morning update
+
+The starter-only record is **13:51:57.87** from R115. [League decisions and recovery costs](releases/starter-league-2026-12-14/MATCHUPS.md). The earlier reports below retain their original clocks.
+
 Updated November 19, 2026.
 
 | What you want to know | Where to go |

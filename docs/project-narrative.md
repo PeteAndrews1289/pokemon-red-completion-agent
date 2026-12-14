@@ -1,5 +1,9 @@
 # From a Pokémon teacher to a local learned player
 
+## December 14 morning update
+
+The starter-only record is **13:51:57.87** from R115. [League decisions and recovery costs](releases/starter-league-2026-12-14/MATCHUPS.md). The earlier reports below retain their original clocks.
+
 The project began with a question about ownership. A program can finish an RPG if a developer supplies the route. Could a local player choose useful work, see its consequences and carry that judgment forward? Pete made the first target concrete. Start Pokémon Red from power-on, become Champion and register the 124 species available under the project's Red route rules. Leave a record that another reader can verify. [Mission](../MISSION.md) · [Completion contract](completion-contract.md)
 
 ## When watching the game changed the question

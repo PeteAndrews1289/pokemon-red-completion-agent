@@ -1,6 +1,14 @@
 # Starter-only speed study
 
-December 14, 2026 · Pokémon Red · Seed 202611161702301
+**R115 holds the verified power-on record at 13:51:57.87.** Its native clock was 13:50:08.65. Rollbacks cost 0:01:49.22. The separate paid continuation record remains 14:34:51.05.
+
+[December 14 matched tests](releases/starter-league-2026-12-14/MATCHUPS.md) · [Video chapters and player versions](releases/starter-league-2026-12-14/README.md)
+
+![Verified power-on Hall times](assets/starter-history.svg)
+
+## Overnight baseline through R111
+
+The following report predates the morning experiments.
 
 **R108 holds the fresh starter-only record at 14:27:28.37.** The fastest paid continuation is 14:34:51.05. It carries 13:02:51.95 from a native SAVE and is ineligible for the power-on ranking. The target is a genuine Hall under 12 hours. The current gap is 2:27:28.38 at 60 ticks per second.
 
@@ -16,7 +24,7 @@ Rank the first Hall from a blank power-on by native time plus rollback charges. 
 
 ![Each interval on one cartridge](assets/starter-six.svg)
 
-![Verified primary times with every reset charged](assets/starter-history.svg)
+
 
 ![Lost fights and recovery in R71](assets/starter-retries.svg)
 
