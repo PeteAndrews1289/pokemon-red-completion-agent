@@ -1,5 +1,9 @@
 # Changelog
 
+## December 14 morning update
+
+The starter-only record is **13:51:57.87** from R115. [League decisions and recovery costs](docs/releases/starter-league-2026-12-14/MATCHUPS.md). The earlier reports below retain their original clocks.
+
 <!--starter-study-->
 ## December 14 · Speed study
 

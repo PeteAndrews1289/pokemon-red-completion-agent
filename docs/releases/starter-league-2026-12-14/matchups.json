@@ -1,0 +1,284 @@
+{
+  "seed": 202611161702301,
+  "ticks_per_second": 60,
+  "results": {
+    "112": {
+      "case": "fresh-dec14-primary-starter-under12-readykit-r112",
+      "hall": true,
+      "charged": 3375708,
+      "raw": 3369155,
+      "reset": 6553,
+      "earned": [
+        36,
+        60,
+        66,
+        72
+      ],
+      "control": 108,
+      "rival": 1,
+      "champion": 2,
+      "evidence_sha256": [
+        "98ddcf0362f1fe18261b329b3934784e9788a3370953b2c2bf443d89148044f9",
+        "70a33a2f4dfc6d0b4e738fd640bce3f14260c2edebd93dbcf6ef34eae8d2b808",
+        "636e562563a20431164e6762350e61295236dd6c9b5972670b78b82fe20b5aaf",
+        "3e591f50334512c54af8fdb1345768ea8ef63c7617f6dc0bcbccf7e95d9c693b",
+        "aff9bc3c4d0b501efd440c457d4dd63729ff5bffce52f7b5f52002860761ecae"
+      ],
+      "status": "matched change",
+      "comparison_sha256": "28087b32d273cd1eae71637f51cf22f7d90fb19ec7e6343751723c1a0ea26298"
+    },
+    "113": {
+      "case": "fresh-dec14-primary-starter-under12-ready65-r113",
+      "hall": true,
+      "charged": 3729204,
+      "raw": 3722651,
+      "reset": 6553,
+      "earned": [
+        36,
+        60,
+        66,
+        72,
+        78
+      ],
+      "control": 110,
+      "rival": 1,
+      "champion": 3,
+      "evidence_sha256": [
+        "5ae855c9346a0ac33b1cbfb4cf4b1268b22729027397495ac955433196dd2a64",
+        "d8eb26fbe0484d063a105fed49dae5e821677c2d8fa27eee521bed7f342b9fbe",
+        "732678c70be74cbc0d3af7a94e3fde91364fa211e2dcd318c2f27d2b7a3512d3",
+        "19d142259b99d965000b863215f3f7eac492759057b7213416421aa956928652",
+        "5d5b6f1ceafecea2a1a25862ea7743d67bd9cb0660058dc94caa50445b72ce8b"
+      ],
+      "status": "matched change",
+      "comparison_sha256": "a525b422777d87b79f3f46a4e1088b9eccdd51897f485258a9a1ed932ac7f2a4"
+    },
+    "114": {
+      "case": "fresh-dec14-primary-starter-under12-underdog-r114",
+      "hall": true,
+      "charged": 3901672,
+      "raw": 3895119,
+      "reset": 6553,
+      "earned": [
+        36,
+        55,
+        64
+      ],
+      "control": 106,
+      "rival": 1,
+      "champion": 2,
+      "evidence_sha256": [
+        "7f1c0b05247a93ca946867a5dad6b0415dccc3bb04188a8147e60194f828464b",
+        "37905352e5038c2764c610812eb7a2a558571112012c9dcc052c1aa385d5e6cc",
+        "095a833eae724e59cf269ddb5b7da47d996fd0f8d55d01434faec35ee38db127",
+        "87eb8af7ffc58f6f90cba94588f44c1b1265421d3f09fc1dd28e544d46d243a2",
+        "969983786eff1b4e453b0663030d793c44c9c1317e5335410afdec165df0d39f"
+      ],
+      "status": "matched change",
+      "comparison_sha256": "1e261c2ebe02e4e4f0f84e4a68b0a50c315ad01d69527d33e3b98f4255e06e1c"
+    },
+    "115": {
+      "case": "fresh-dec14-primary-starter-under12-underbody-r115",
+      "hall": true,
+      "charged": 2995072,
+      "raw": 2988519,
+      "reset": 6553,
+      "earned": [
+        36,
+        58,
+        64
+      ],
+      "control": 106,
+      "rival": 1,
+      "champion": 1,
+      "evidence_sha256": [
+        "af723ed2b8f926446c7b3313c0c1d3c02ff152f1bb41db0eca433529374871cb",
+        "1512573338409fbcec535c9cc9d033cc669caab1c8396f9f0a8b283b93927f3b",
+        "58fadcb01ee793d19deb68130ca9676b6b64b0a187ad85bc009ecf79deaca53e",
+        "e10e3a9700ac34bc90ecb27e76e5a189c9443a1d3218707a8e86b3512f4c1154",
+        "9c463ad80c09fc2abb1995b473bae08da10ce20731156b3a7a46206992cb59b7"
+      ],
+      "status": "matched change",
+      "comparison_sha256": "26996258bed806f48e8e5bdd8ff6593bd23dfa7ed41d2281567359279e99e54a"
+    },
+    "116": {
+      "case": "fresh-dec14-primary-starter-under12-seaslam-r116",
+      "hall": true,
+      "charged": 3323358,
+      "raw": 3316805,
+      "reset": 6553,
+      "earned": [
+        36,
+        60,
+        63
+      ],
+      "control": 97,
+      "rival": 1,
+      "champion": 1,
+      "evidence_sha256": [
+        "2ca8b1f34826f1692cb09d654487700cb0d25c1ed30f91008ae9994581f32581",
+        "cf3cd77f7ead4e3acac351c9ebf5d598740af61b221258a8b165a14f17c327c7",
+        "2a15a5bc87a5bc9ec2df89b1a2acedab3cbbc18fc3b238f79c6c8f5bb0b975ba",
+        "0ff9c5cef658f669882e9e6fff764eca6ca34ca60e0f52c8f2a83db29a9e5aa9",
+        "71e1584034b900dcbacd2d73cb6af3aea13dcb1be2dadd5ae9fdd6fa6c07ad6c"
+      ],
+      "status": "matched change",
+      "comparison_sha256": "0b4a145daf5d5272830e0d35915198cfa02071021d2d867db8900c6d019ef08b"
+    },
+    "117": {
+      "case": "fresh-dec14-primary-starter-under12-hurtreserve-r117",
+      "hall": true,
+      "charged": 3436032,
+      "raw": 3403329,
+      "reset": 32703,
+      "earned": [
+        36,
+        55,
+        62,
+        69
+      ],
+      "control": 102,
+      "rival": 2,
+      "champion": 2,
+      "evidence_sha256": [
+        "ff95b6df9d6d7dbeeed7c97fd2c73b60eb0d329ffcb8c2e463bbf6576c8772f5",
+        "50a72e70e4193df6b586bbcbf792fd4a19bcb35b1069d184232d503294790ab2",
+        "6cff4d7c1b1c9f972288cc5a03e8175f38d53e19b7c4ecbab79028801feea7ff",
+        "4096b7abf17d7c149bbe1c449df3e0f38d40cf4a88ff515469dabf5f155290da",
+        "b2008822151e2b51b2f3f365b4d2c1091c201772d0140cb11364c6c836438443"
+      ],
+      "status": "matched change",
+      "comparison_sha256": "e7ef1c7185a25e35752891c54802c038e64259238e13d42a5d9b96a3f6d58170"
+    }
+  },
+  "comparisons": [
+    {
+      "arm": 112,
+      "control": 108,
+      "shared": 763,
+      "label": "Indigo · Return at 60 with full PP",
+      "status": "matched change",
+      "match": true,
+      "clock": 3375708,
+      "target": 3122902,
+      "difference": 252806,
+      "reset": 6553,
+      "hall": true,
+      "champion": 2,
+      "targets": [
+        36,
+        60,
+        66,
+        72
+      ],
+      "proof": "f29c78010efef3c9f080f4fadc3eb5faab9188845366a5435a6a6bf4d6070bbf"
+    },
+    {
+      "arm": 113,
+      "control": 110,
+      "shared": 774,
+      "label": "Indigo · Return at 65 or above",
+      "status": "matched change",
+      "match": true,
+      "clock": 3729204,
+      "target": 4055189,
+      "difference": -325985,
+      "reset": 6553,
+      "hall": true,
+      "champion": 3,
+      "targets": [
+        36,
+        60,
+        66,
+        72,
+        78
+      ],
+      "proof": "7d4b94f459567f0aeadbb0364b867ecb39b67f0ba2641501d3415cfe1092a7ac"
+    },
+    {
+      "arm": 114,
+      "control": 106,
+      "shared": 746,
+      "label": "Slowbro · Strength after Special rises",
+      "status": "matched change",
+      "match": true,
+      "clock": 3901672,
+      "target": 3817098,
+      "difference": 84574,
+      "reset": 6553,
+      "hall": true,
+      "champion": 2,
+      "targets": [
+        36,
+        55,
+        64
+      ],
+      "proof": "f6148f82ccf3910699ee9b4d80b21456a32f3a70604a0e5bf79cbda49637d7bc"
+    },
+    {
+      "arm": 115,
+      "control": 106,
+      "shared": 746,
+      "label": "Slowbro · Body Slam after Special rises",
+      "status": "matched change",
+      "match": true,
+      "clock": 2995072,
+      "target": 3817098,
+      "difference": -822026,
+      "reset": 6553,
+      "hall": true,
+      "champion": 1,
+      "targets": [
+        36,
+        58,
+        64
+      ],
+      "proof": "64702396bcb741ca0d7a388a09f4bc3d8ab7419b6d20be92208cc17a38fa938a"
+    },
+    {
+      "arm": 116,
+      "control": 97,
+      "shared": 757,
+      "label": "Lance · Body Slam to save Surf",
+      "status": "matched change",
+      "match": true,
+      "clock": 3323358,
+      "target": 3402143,
+      "difference": -78785,
+      "reset": 6553,
+      "hall": true,
+      "champion": 1,
+      "targets": [
+        36,
+        60,
+        63
+      ],
+      "proof": "878f34aaf3361fb6554e7b9e02a3b2593bdca791a7e20cf57116756772e42597"
+    },
+    {
+      "arm": 117,
+      "control": 102,
+      "shared": 824,
+      "label": "Champion · Save Surf for Rhydon",
+      "status": "matched change",
+      "match": true,
+      "clock": 3436032,
+      "target": 3729871,
+      "difference": -293839,
+      "reset": 32703,
+      "hall": true,
+      "champion": 2,
+      "targets": [
+        36,
+        55,
+        62,
+        69
+      ],
+      "proof": "2e2d07b13b6d35569d9bfddf34b289ea3abc462981b903f2b363dd0737bf86c0"
+    }
+  ],
+  "sources": [
+    "cb79c1f57448e8ee13de494c14f8413ac2ba823ab9f19a88b21ad955aeae2ea0"
+  ],
+  "slowbro_sha256": "117be3c1512fe82bc03f30321ff2edf76a3c852775ac77d4e493c6de043c93be"
+}

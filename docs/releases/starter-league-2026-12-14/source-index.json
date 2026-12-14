@@ -2165,7 +2165,12 @@
     "plan_present": true,
     "recipe": "82e2f45da59e6fef324d4ec732215ab66232482a5c59c3dda26c5d71542d0044",
     "substitutions": 7,
-    "status": "Source only"
+    "status": "Verified starter Hall",
+    "charged": "15:37:41.80",
+    "ticks": 3375708,
+    "reset": "0:01:49.22",
+    "native": "15:35:52.58",
+    "result_sha256": "636e562563a20431164e6762350e61295236dd6c9b5972670b78b82fe20b5aaf"
   },
   "R113": {
     "attack": "ready65",
@@ -2176,7 +2181,12 @@
     "plan_present": true,
     "recipe": "fa7a15a33fcf9e7b0312c4ec9788bf490e40766c0891fc3bbfce494d092341a0",
     "substitutions": 7,
-    "status": "Source only"
+    "status": "Verified starter Hall",
+    "charged": "17:15:53.40",
+    "ticks": 3729204,
+    "reset": "0:01:49.22",
+    "native": "17:14:04.18",
+    "result_sha256": "732678c70be74cbc0d3af7a94e3fde91364fa211e2dcd318c2f27d2b7a3512d3"
   },
   "R114": {
     "attack": "underdog",
@@ -2187,7 +2197,12 @@
     "plan_present": true,
     "recipe": "a1c34e12ee29bf33f1db6ed75bd5ec3c6245b5721ab4d663dc8def4f36b51255",
     "substitutions": 7,
-    "status": "Source only"
+    "status": "Verified starter Hall",
+    "charged": "18:03:47.87",
+    "ticks": 3901672,
+    "reset": "0:01:49.22",
+    "native": "18:01:58.65",
+    "result_sha256": "095a833eae724e59cf269ddb5b7da47d996fd0f8d55d01434faec35ee38db127"
   },
   "R115": {
     "attack": "underbody",
@@ -2198,7 +2213,12 @@
     "plan_present": true,
     "recipe": "68a2a95bbaa7342dadb0b14ddaa408bd452dfdcfd27651c2a62995dce7a5c527",
     "substitutions": 7,
-    "status": "Source only"
+    "status": "Verified starter Hall",
+    "charged": "13:51:57.87",
+    "ticks": 2995072,
+    "reset": "0:01:49.22",
+    "native": "13:50:08.65",
+    "result_sha256": "58fadcb01ee793d19deb68130ca9676b6b64b0a187ad85bc009ecf79deaca53e"
   },
   "R116": {
     "attack": "seaslam",
@@ -2209,7 +2229,12 @@
     "plan_present": true,
     "recipe": "d3238752ce7ae803f4009e17363196bb4f61efda1a7ea9b3fe724ba5ca022b83",
     "substitutions": 7,
-    "status": "Source only"
+    "status": "Verified starter Hall",
+    "charged": "15:23:09.30",
+    "ticks": 3323358,
+    "reset": "0:01:49.22",
+    "native": "15:21:20.08",
+    "result_sha256": "2a15a5bc87a5bc9ec2df89b1a2acedab3cbbc18fc3b238f79c6c8f5bb0b975ba"
   },
   "R117": {
     "attack": "hurtreserve",
@@ -2219,6 +2244,77 @@
     "files": 166,
     "plan_present": true,
     "recipe": "92063aca393a762b0dd81f0e0cc31c1e5f39c4057c10c6a891f257404feb8809",
+    "substitutions": 7,
+    "status": "Verified starter Hall",
+    "charged": "15:54:27.20",
+    "ticks": 3436032,
+    "reset": "0:09:05.05",
+    "native": "15:45:22.15",
+    "result_sha256": "6cff4d7c1b1c9f972288cc5a03e8175f38d53e19b7c4ecbab79028801feea7ff"
+  },
+  "R118": {
+    "attack": "secondbody",
+    "case": "fresh-dec14-primary-starter-under12-secondbody-r118",
+    "commit": "487f3def67fc5bdb4430e28cd48fe73167c3ffc0",
+    "control": 115,
+    "files": 166,
+    "plan_present": true,
+    "recipe": "1811947b0d457a594e3e34cd4a2f7a4604fb7e3a8f300620f29efb0962ead4f4",
+    "substitutions": 7,
+    "status": "Source only"
+  },
+  "R119": {
+    "attack": "dragonfinishbody",
+    "case": "fresh-dec14-primary-starter-under12-dragonfinishbody-r119",
+    "commit": "aa77b469fd6c7b2cce0a6fde4d0e8f4ff40405cb",
+    "control": 115,
+    "files": 166,
+    "plan_present": true,
+    "recipe": "857d278267f88e7c34a31948885d44afa9fd1f863c28388e0eed1e63227a410c",
+    "substitutions": 7,
+    "status": "Source only"
+  },
+  "R120": {
+    "attack": "seastart",
+    "case": "fresh-dec14-primary-starter-under12-seastart-r120",
+    "commit": "942d9a5bb7f8b3f920e8fdfb7bba54b6811229f5",
+    "control": 115,
+    "files": 166,
+    "plan_present": true,
+    "recipe": "ad7a504cd857722a32f58a539ed074a1867760981001487bda799a6398604145",
+    "substitutions": 7,
+    "status": "Source only"
+  },
+  "R121": {
+    "attack": "dragonbody",
+    "case": "fresh-dec14-primary-starter-under12-dragonbody-r121",
+    "commit": "2636a7c444ad6079dc9920134062bf3df2aae443",
+    "control": 115,
+    "files": 166,
+    "plan_present": true,
+    "recipe": "42b1260996b8eb19c2e464751bbcc0b3c3d71da9bc487960510ef5b118f10d0a",
+    "substitutions": 7,
+    "status": "Source only"
+  },
+  "R122": {
+    "attack": "seastrong",
+    "case": "fresh-dec14-primary-starter-under12-seastrong-r122",
+    "commit": "c0981fd8659546ea3103a5439cb111e01ec6fb37",
+    "control": 115,
+    "files": 166,
+    "plan_present": true,
+    "recipe": "f59390e789d88c89b4d5c00b0e57a3a03fb3f1f731c766a67a5ac0af67b1cbe9",
+    "substitutions": 7,
+    "status": "Source only"
+  },
+  "R123": {
+    "attack": "midcourse",
+    "case": "fresh-dec14-primary-starter-under12-midcourse-r123",
+    "commit": "c5d5aa03115307f32337be36dd2e5367652c4d80",
+    "control": 108,
+    "files": 166,
+    "plan_present": true,
+    "recipe": "22aed742102cec2a3e5f0ca5e077402f58fd00e2f9686646fc8c7d349e1066ce",
     "substitutions": 7,
     "status": "Source only"
   }

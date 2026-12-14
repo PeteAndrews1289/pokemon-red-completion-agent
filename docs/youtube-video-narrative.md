@@ -1,5 +1,9 @@
 # Teaching a local model to play Pokémon
 
+## December 14 morning update
+
+The starter-only record is **13:51:57.87** from R115. [League decisions and recovery costs](releases/starter-league-2026-12-14/MATCHUPS.md). The earlier reports below retain their original clocks.
+
 ## December 14 · One choice at a time
 
 Blastoise reached Indigo at 11:05:44.40. The rival was beaten on the first try, but that lead disappeared inside the League. R110 chose 448 more wild battles even though Blastoise had full HP, full PP and four Full Restores available at the first decision. R108 instead got through the final battle on its first try. Blastoise survived the last attack at 17 HP. R108 holds the verified power-on record at 14:27:28.37. A sub-12 finish needs another 2:27:28.38. The gain over R71 is 0:12:51.42.
