@@ -197,7 +197,45 @@ class _IndexedHead:
     def probabilities(self, rows):
         values = [0.0] * len(rows)
         values[self.selected_index] = 1.0
-        return SimpleNamespace(tolist=lambda: values)
+        return SimpleNamespace(tolist=lambda: values, argmax=lambda: self.selected_index)
+
+
+@pytest.mark.parametrize(
+    ("enabled", "changes_hp", "expected"),
+    (
+        (False, False, BattleActionKind.SWITCH),
+        (True, False, BattleActionKind.SELECT_MOVE),
+        (True, True, BattleActionKind.SWITCH),
+    ),
+)
+def test_learned_prompt_decline_applies_only_to_the_next_unchanged_menu(
+    enabled, changes_hp, expected
+):
+    control = _IndexedHead(1)
+    control.schema_id = "unit-legacy-control"
+    control.probabilities = _IndexedHead(0).probabilities
+    model = SimpleNamespace(control=control, move=_IndexedHead(0), switch=_IndexedHead(0))
+    policy = RedTrainerPracticeOutcomePolicy(
+        "unit", "unit", model, retain_declined_switch_choice=enabled
+    )
+    prompt = deepcopy(_target()["observation"])
+    prompt["features"]["menu"]["kind"] = "switch_prompt"
+    assert policy.choose_switch(prompt, (2, 3), forced=False, may_decline=True) is None
+
+    main = deepcopy(prompt)
+    main["features"]["menu"]["kind"] = "battle_main"
+    if changes_hp:
+        lead = main["features"]["party"]["lead"]
+        lead["hp"] -= 1
+        lead["hp_ratio"] = lead["hp"] / lead["max_hp"]
+    batch = BattleFeatureProjector(policy.catalog).project(main)
+    prepared = SimpleNamespace(features=batch, supported_candidate_mask=batch.legal_mask)
+
+    assert policy.choose_main(main, prepared).kind is expected
+    if expected is BattleActionKind.SELECT_MOVE:
+        assert policy.last_decision_diagnostics["retained_learned_switch_decline"] is True
+        assert policy.choose_main(main, prepared).kind is BattleActionKind.SWITCH
+    assert "retained_learned_switch_decline" not in policy.last_decision_diagnostics
 
 
 def _immune_recovery_fixture(*, enabled, control_choice=1):

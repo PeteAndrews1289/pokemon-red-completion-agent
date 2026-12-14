@@ -127,11 +127,31 @@ def test_disabled_focus_is_not_admitted_as_a_move():
     (True, False, True, 20, False),
     (True, False, False, 0, False),
 ])
-def test_stranded_teleport_is_legal_only_at_narrow_trainer_boundary(trainer, reserve, disabled, pp, expected):
+@pytest.mark.parametrize(
+    ("status_moves", "stranded_accuracy"),
+    ((True, False), (False, True), (False, False)),
+)
+def test_stranded_teleport_is_legal_only_at_narrow_trainer_boundary(
+    trainer, reserve, disabled, pp, expected, status_moves, stranded_accuracy
+):
     raw = replace(_raw(), battle_state=2 if trainer else 1, party_count=2,
                   party_hp=(22, 20 if reserve else 0), active_party_moves=(100, 0, 0, 0),
                   active_party_pp=(pp, 0, 0, 0), player_disabled_move_slot=1 if disabled else None,
                   player_disable_turns=2 if disabled else 0)
     encoder = PokemonRedObservationEncoder.from_state_reader(Reader())
-    result = prepare_red_battle_scenario(encoder, raw, allow_no_attack=True, allow_status_moves=False, allow_stranded_accuracy_move=True)
-    assert result.supported_candidate_mask == (expected,)
+    result = prepare_red_battle_scenario(
+        encoder, raw, allow_no_attack=True,
+        allow_status_moves=status_moves,
+        allow_stranded_accuracy_move=stranded_accuracy,
+    )
+    assert result.supported_candidate_mask == (expected and (status_moves or stranded_accuracy),)
+
+
+def test_status_trainer_teleport_requires_a_single_usable_move():
+    raw = replace(
+        _raw(), battle_state=2, party_count=1, party_hp=(22,),
+        active_party_moves=(100, 68, 0, 0), active_party_pp=(20, 5, 0, 0),
+    )
+    encoder = PokemonRedObservationEncoder.from_state_reader(Reader())
+    result = prepare_red_battle_scenario(encoder, raw, allow_no_attack=True, allow_status_moves=True)
+    assert not result.supported_candidate_mask[0]

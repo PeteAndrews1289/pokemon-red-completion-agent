@@ -1,6 +1,7 @@
 """Portable workload/compatibility contracts, not native or learned-gain claims."""
 
 import copy
+import math
 from dataclasses import replace
 
 import numpy as np
@@ -22,7 +23,11 @@ from pokemon_red_completion.living_dex_policy_codec import (
     LivingDexPolicyCodecError,
     restore_living_dex_policy_menu,
 )
-from pokemon_red_completion.player_option_level_workload import OptionLevelWorkload
+from pokemon_red_completion.player_option_level_workload import (
+    OptionLevelWorkload,
+    scores_with_training_workload,
+    weight_training_probe,
+)
 from pokemon_red_completion.provenance import canonical_sha256
 
 
@@ -177,3 +182,33 @@ def test_unknown_is_distinct_from_measured_tiny_positive_work():
         -5:
     ]
     assert unknown == (0.0,) * 5 and known[0] == 1.0 and known[-1] > 0
+
+
+def test_training_probe_keeps_legal_options_and_weights_remaining_xp():
+    original = (0.25, 0.25, 0.25, 0.25, 0.0)
+    workloads = (None, 89, 282, 18028, 1)
+    weighted = weight_training_probe(original, workloads, 141)
+
+    assert sum(weighted) == pytest.approx(1.0)
+    assert weighted[0] == weighted[1]
+    assert weighted[2] / weighted[1] == pytest.approx(0.5)
+    assert weighted[3] / weighted[1] == pytest.approx(141 / 18028)
+    assert weighted[4] == 0.0
+    assert weight_training_probe(original, (None, 89, 100, 141, None), 141) == original
+
+
+def test_training_workload_changes_rank_without_masking_training_or_other_actions():
+    scores = (3.55, 4.18, 5.95, None, 1.1)
+    workload = (None, 205, 2836, 2000, 89)
+    adjusted = scores_with_training_workload(scores, workload, 141)
+
+    assert adjusted[0] == scores[0]
+    assert adjusted[3:] == scores[3:]
+    assert adjusted[1] > adjusted[0] > adjusted[2]
+    probabilities = (1 / 3,) * 3
+    weights = weight_training_probe(probabilities, workload[:3], 141)
+    score_multipliers = [
+        math.exp(value - score)
+        for value, score in zip(adjusted[:3], scores[:3], strict=True)
+    ]
+    assert score_multipliers == pytest.approx([weight / weights[0] for weight in weights])

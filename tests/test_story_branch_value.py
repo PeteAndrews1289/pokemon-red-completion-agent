@@ -139,6 +139,41 @@ def test_tracker_folds_recorded_outcomes():
     assert tracker_after_outcome(t, story, dict(observed_cost=None, before={}, after={})).history("obj-a").attempts == 2
 
 
+@pytest.mark.parametrize("evidence", [
+    {"phase": {"status": "lost"}},
+    {"battle": {"outcome": "lost"}},
+    {"status": "lost"},
+])
+def test_closed_story_loss_reopens_the_matching_commitment(evidence):
+    from pokemon_red_completion.red_story_branch_value import (
+        StoryBranchSegment,
+        segment_after_outcome,
+        tracker_after_outcome,
+    )
+
+    story = _story("s-a", "obj-a")
+    segment = StoryBranchSegment("obj-a", 200, 196, 1.0, False, 3)
+    outcome = dict(
+        ordinary_setback=True, safe_terminal=True, verification="failed", evidence=evidence,
+        observed_cost=dict(actions=1002, frames=83116, cash_spent=13396),
+        before=dict(completed_objectives=["help_bill"]),
+        after=dict(completed_objectives=["help_bill"]),
+    )
+    tracked = tracker_after_outcome(StoryBranchTracker(), story, outcome)
+    assert tracked.history("obj-a") == RecordedBranchHistory(1, 1002, 83116, 13396, 0, 1, 0, 0)
+    assert segment_after_outcome(segment, story, outcome) is None
+    assert segment_after_outcome(segment, _story("s-b", "obj-b"), outcome) == segment
+
+    interrupted = dict(outcome, safe_terminal=False)
+    uninterrupted = tracker_after_outcome(StoryBranchTracker(), story, interrupted)
+    assert uninterrupted.history("obj-a").reported_losses == 0
+    assert segment_after_outcome(segment, story, interrupted).remaining == 195
+
+    field_step = dict(outcome, ordinary_setback=True, verification="failed", evidence={"phase": "navigation"})
+    assert tracker_after_outcome(StoryBranchTracker(), story, field_step).history("obj-a").reported_losses == 0
+    assert segment_after_outcome(segment, story, field_step).remaining == 195
+
+
 def test_features_are_bounded_identity_free_and_use_the_route_quote():
     options = _branch_menu()
     tracker = StoryBranchTracker().after(kind=GoalKind.ADVANCE_STORY, objective_ref="obj-b", actions=30, frames=600)

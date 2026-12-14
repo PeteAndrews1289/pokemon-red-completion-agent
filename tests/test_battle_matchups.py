@@ -5,6 +5,7 @@ import pytest
 from pokemon_red_completion.battle_matchups import (
     MIN_SAFE_SWITCH_HP_RATIO,
     best_reserve_matchup,
+    preferred_opening_party_slot,
     project_party_matchups,
     project_reserve_control_features,
 )
@@ -161,3 +162,28 @@ def test_no_living_reserve_produces_a_zero_summary() -> None:
     assert project_reserve_control_features(observation, RED_BATTLE_CATALOG) == pytest.approx(
         (0.0,) * 15
     )
+
+
+def test_opening_quote_reuses_the_same_healthy_water_matchup() -> None:
+    members = _lorelei_observation()["features"]["party"]["members"]
+    opponents = ((pokemon_red_species_ref(0x78), 54), (pokemon_red_species_ref(0xB3), 54))
+
+    assert preferred_opening_party_slot(members, opponents, RED_BATTLE_CATALOG) == 2
+
+
+def test_opening_quote_abstains_on_conflicting_or_unseen_opposition() -> None:
+    members = _lorelei_observation()["features"]["party"]["members"]
+    opponents = ((pokemon_red_species_ref(0x78), 54), (pokemon_red_species_ref(0x76), 54))
+
+    assert preferred_opening_party_slot(members, opponents, RED_BATTLE_CATALOG) is None
+    assert preferred_opening_party_slot(members, (), RED_BATTLE_CATALOG) is None
+
+
+def test_opening_quote_excludes_status_low_health_and_no_direct_attack() -> None:
+    members = _lorelei_observation(jolteon_hp=49)["features"]["party"]["members"]
+    members[0]["status"] = "poison"
+    for move in members[2]["moves"]:
+        move["pp"] = 0
+    opponents = ((pokemon_red_species_ref(0x78), 54),)
+
+    assert preferred_opening_party_slot(members, opponents, RED_BATTLE_CATALOG) is None

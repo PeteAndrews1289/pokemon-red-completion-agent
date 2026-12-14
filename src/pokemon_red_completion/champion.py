@@ -16,6 +16,10 @@ from pokemon_red_completion.battle_actions import (
     recovery_request_matches,
 )
 from pokemon_red_completion.battle_plan import RedBattlePlanId
+from pokemon_red_completion.battle_recovery import (
+    ProtectedRecoveryError,
+    settle_spent_heal_replacement,
+)
 from pokemon_red_completion.battle_runtime import (
     BattleIntent,
     BattleRecoveryCapability,
@@ -51,6 +55,7 @@ from pokemon_red_completion.participation import summarize_party_participation
 from pokemon_red_completion.silph import (
     DEFAULT_SILPH_TIMING,
     SilphChapterError,
+    _HealingTargetFaintedAfterItem,
     _battle_healing_item,
 )
 from pokemon_red_completion.team_training import COMPLETION_LEVEL_PARITY
@@ -495,6 +500,14 @@ def run_champion_chapter(
             (BattleBoostStat.SPECIAL, 6),
         ),
     )
+    def settle_forced_switch(*, after_spent_heal: bool = False) -> bool:
+        nonlocal forced_switches
+        terminal = _settle_champion_forced_switch(
+            reader, actions, emulator, after_spent_heal=after_spent_heal,
+        )
+        forced_switches += 1
+        return terminal
+
     while True:
         raw = reader.read()
         if _completed(raw):
@@ -533,13 +546,7 @@ def run_champion_chapter(
                 and current.battler_hp == 0
                 and forced_switches < CHAMPION_FORCED_SWITCH_LIMIT
             ):
-                terminal = _settle_champion_forced_switch(
-                    reader,
-                    actions,
-                    emulator,
-                )
-                forced_switches += 1
-                if terminal:
+                if settle_forced_switch():
                     break
                 continue
             if control_request_matches(error.__cause__, _AccuracyBoundary.default_action):
@@ -600,6 +607,12 @@ def run_champion_chapter(
                     DEFAULT_SILPH_TIMING,
                     item,
                 )
+            except _HealingTargetFaintedAfterItem as healing_error:
+                if forced_switches >= CHAMPION_FORCED_SWITCH_LIMIT:
+                    raise ChampionChapterError(
+                        "Champion exhausted its forced-switch allowance."
+                    ) from healing_error
+                terminal_exit = settle_forced_switch(after_spent_heal=True)
             except SilphChapterError as healing_error:
                 raise ChampionChapterError("Champion recovery failed.") from healing_error
             if terminal_exit:
@@ -793,6 +806,8 @@ def _settle_champion_forced_switch(
     reader: PokemonRedStateReader,
     actions: CountingExecutor,
     emulator: EmulatorState,
+    *,
+    after_spent_heal: bool = False,
 ) -> bool:
     """Continue the final battle with the healthiest developed teammate."""
 
@@ -802,6 +817,19 @@ def _settle_champion_forced_switch(
     )
     if target is None:
         raise ChampionChapterError("Champion KO left no living teammate.")
+    if after_spent_heal:
+        try:
+            settle_spent_heal_replacement(
+                actions,
+                reader,
+                emulator,
+                label="Champion spent-heal replacement",
+                wait_frames=DEFAULT_SILPH_TIMING.menu_frames,
+                policy_target=target,
+            )
+        except ProtectedRecoveryError as error:
+            raise ChampionChapterError(str(error)) from error
+        return False
     for pulse_index in range(64):
         raw = reader.read()
         if raw.battle_state == 0:

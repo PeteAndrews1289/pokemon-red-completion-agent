@@ -325,3 +325,20 @@ def test_terminal_referee_preserves_last_foe_damage_and_faint_after_exit():
     row = decision()
     row["state_before"]["party_hp"][1] = 1
     assert not _valid_forced_struggle(row)
+
+
+@pytest.mark.parametrize("level,moves,pp,expected", [
+    (17, (71, 15, 77, 78), (0, 0, 0, 30), True),
+    (16, (71, 15, 77, 78), (0, 0, 0, 30), False),
+    (17, (71, 15, 77, 78), (1, 0, 0, 30), False),
+    (17, (71, 15, 77, 0), (1, 0, 0, 0), False),
+    (17, (71, 15, 78, 0), (0, 0, 30, 0), False),
+])
+def test_struggle_move_learning_preserves_existing_slots(level, moves, pp, expected):
+    old_moves = (71, 15, 77, 0)
+    zero = (0, 0, 0, 0)
+    initial = replace(raw(), party_levels=(16, 8), party_species_ids=(185, 165),
+                      active_party_moves=old_moves, party_moves=(old_moves, zero), party_pp=(zero, zero))
+    final = replace(initial, party_levels=(level, 8), active_party_moves=moves, active_party_pp=pp,
+                    party_moves=(moves, zero), party_pp=(pp, zero))
+    assert struggle._level_up_filled_empty_move(initial, final) == expected

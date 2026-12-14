@@ -574,6 +574,51 @@ def test_battle_healing_recognizes_unspent_active_lead_knockout() -> None:
     )
 
 
+def test_battle_healing_hands_spent_knockout_back_without_more_cancel(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    live = RawGameState(
+        game_started=True,
+        map_id=MapId.LANCES_ROOM,
+        player_x=6,
+        player_y=2,
+        party_count=2,
+        battle_state=2,
+        active_party_index=0,
+        active_party_hp=111,
+        active_party_max_hp=213,
+        party_hp=(111, 32),
+    )
+    fainted = replace(live, active_party_hp=0, party_hp=(0, 32))
+    state = SimpleNamespace(raw=live, stock=2)
+    sent = []
+
+    def pulse(_actions, action, _timing, *_args, **_kwargs):
+        sent.append(action)
+        if sent == [MacroActionKind.CONFIRM] * 3:
+            state.raw = fainted
+            state.stock -= 1
+
+    def menu(raw):
+        return SimpleNamespace(
+            selected_main_command=1,
+            phase=silph_module.BattleMenuPhase.MAIN if raw is live
+            else silph_module.BattleMenuPhase.UNKNOWN,
+        )
+
+    reader = SimpleNamespace(read=lambda: state.raw, read_battle_menu_state=menu)
+    emulator = SimpleNamespace(read_u8=lambda _address: 0)
+    monkeypatch.setattr(silph_module, "_pulse", pulse)
+    monkeypatch.setattr(silph_module, "_select_bag_item", lambda *_args: None)
+    monkeypatch.setattr(silph_module, "_bag", lambda _emulator: {ItemId.FULL_RESTORE: state.stock})
+
+    with pytest.raises(silph_module._HealingTargetFaintedAfterItem):
+        _battle_healing_item(reader, object(), emulator, DEFAULT_SILPH_TIMING, ItemId.FULL_RESTORE)
+
+    assert sent == [MacroActionKind.CONFIRM] * 3
+    assert state.stock == 1
+
+
 def test_battle_healing_can_target_a_nonlead_party_member() -> None:
     raw = RawGameState(
         game_started=True,
@@ -625,13 +670,6 @@ def test_silph_hyper_potion_forwards_the_active_party_target(
         party_index=4,
     )
     assert observed == [(ItemId.HYPER_POTION, 4)]
-
-
-def test_silph_rival_exits_lead_only_recovery_after_target_ko() -> None:
-    source = getsource(_run_rival_with_potions)
-
-    assert "except _HealingTargetFaintedBeforeItem:" in source
-    assert "recovery = rival_recovery_limit" not in source
 
 
 def test_silph_rival_recovery_requires_damage_even_for_a_low_max_hp_reserve() -> None:
@@ -747,6 +785,65 @@ def test_silph_rival_keeps_recovery_budget_after_lead_ko(
     assert healed_targets == [1]
     assert bag[ItemId.HYPER_POTION] == 1
     assert outcomes == []
+
+
+@pytest.mark.parametrize(
+    ("spent_before_knockout", "expected"),
+    [
+        (True, ["knockout", "settle", "continue"]),
+        (False, ["knockout", "settle", "spend", "continue"]),
+    ],
+)
+def test_silph_rival_keeps_the_correct_recovery_budget_after_item_turn_knockout(
+    monkeypatch: pytest.MonkeyPatch, spent_before_knockout: bool, expected: list[str],
+) -> None:
+    live = RawGameState(
+        game_started=True,
+        map_id=MapId.SILPH_CO_7F,
+        player_x=3,
+        player_y=2,
+        party_count=2,
+        battle_state=2,
+        party_hp=(40, 35),
+        active_party_index=0,
+        active_party_hp=40,
+        active_party_max_hp=120,
+    )
+    fainted = replace(live, party_hp=(0, 35), active_party_hp=0)
+    reader = SimpleNamespace(raw=live)
+    reader.read = lambda: reader.raw
+    reader.read_battle_menu_state = lambda _raw: SimpleNamespace(
+        phase=silph_module.BattleMenuPhase.UNKNOWN
+    )
+    calls = []
+
+    def heal(*_args, **_kwargs):
+        if not calls:
+            calls.append("knockout")
+            reader.raw = fainted
+            if spent_before_knockout:
+                raise silph_module._HealingTargetFaintedAfterItem("spent")
+            raise silph_module._HealingTargetFaintedBeforeItem("unspent")
+        calls.append("spend")
+        return False
+
+    def settle(*_args):
+        calls.append("settle")
+        reader.raw = replace(fainted, active_party_index=1, active_party_hp=35)
+        return False
+
+    monkeypatch.setattr(silph_module, "_bag", lambda _emulator: {ItemId.HYPER_POTION: 1})
+    monkeypatch.setattr(silph_module, "_battle_x_special", lambda *_args: None)
+    monkeypatch.setattr(silph_module, "_run_until", lambda *_args: False)
+    monkeypatch.setattr(silph_module, "_battle_hyper_potion", heal)
+    monkeypatch.setattr(silph_module, "_settle_silph_rival_forced_switch", settle)
+    monkeypatch.setattr(
+        silph_module, "_run_battle", lambda *_args, **_kwargs: calls.append("continue")
+    )
+
+    _run_rival_with_potions(reader, object(), object(), DEFAULT_SILPH_TIMING)
+
+    assert calls == expected
 
 
 def test_silph_rival_reentry_preserves_the_exact_bounded_recovery_intent(
@@ -1628,3 +1725,39 @@ def test_ice_beam_errand_verifies_each_city_step_and_door_transition() -> None:
     assert '"Celadon Ice Beam Mart approach"' in source
     assert '"Celadon Ice Beam Center return"' in source
     assert source.count("_move_verified(") >= 2
+
+
+@pytest.mark.parametrize("missed_steps", [0, 1, 3])
+def test_third_floor_door_waits_for_an_observed_step(missed_steps: int) -> None:
+    timing = replace(silph_module.DEFAULT_SILPH_TIMING, movement_retries=3)
+    raw = replace(_terminal(), map_id=MapId.SILPH_CO_3F, player_x=18, player_y=7)
+    moves = []
+    door_open = False
+
+    def execute(action: MacroAction) -> None:
+        nonlocal raw, door_open
+        if action.kind is MacroActionKind.MOVE:
+            moves.append(action.value)
+            if action.value == "down" and len(moves) > missed_steps:
+                raw = replace(raw, player_y=8)
+        if action.kind is MacroActionKind.INTERACT:
+            assert (raw.player_x, raw.player_y, moves[-1]) == (18, 8, "left")
+            door_open = True
+
+    def read_event_byte(address: int) -> int:
+        flag = int(EventFlag.SILPH_CO_3_UNLOCKED_DOOR_2)
+        assert address == int(silph_module.RamAddress.EVENT_FLAGS) + flag // 8
+        return (1 << (flag % 8)) if door_open else 0
+
+    reader = SimpleNamespace(read=lambda: raw)
+    actions = SimpleNamespace(execute=execute)
+    emulator = SimpleNamespace(read_u8=read_event_byte)
+    if missed_steps == timing.movement_retries:
+        with pytest.raises(SilphChapterError, match="door approach blocked"):
+            silph_module._open_third_floor_door(actions, reader, emulator, timing)
+        assert moves == ["down"] * timing.movement_retries
+        assert not door_open
+    else:
+        silph_module._open_third_floor_door(actions, reader, emulator, timing)
+        assert moves == ["down"] * (missed_steps + 1) + ["left"]
+        assert door_open

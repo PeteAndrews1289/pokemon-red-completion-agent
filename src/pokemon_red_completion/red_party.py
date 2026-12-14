@@ -297,3 +297,35 @@ class PokemonRedPartyReader:
         count = min(self.memory.read_u8(RamAddress.PARTY_COUNT), PARTY_LIMIT)
         members = tuple(self._read_member(index) for index in range(count))
         return PartyObservation(members=members)
+
+
+
+@dataclass(frozen=True, slots=True)
+class TrainerSnapshotObservation:
+    map_id: int
+    battle_state: int
+    identity: tuple[int, int, int] | None
+    refs: tuple[str, ...]
+    party: PartyObservation
+
+
+def observe_detached_trainer_snapshot(rom_path, payload, *, emulator_factory=None):
+    """Observe authenticated state bytes without ticking or using the live guest."""
+    from .emulator import PyBoyAdapter
+    from .observation import PokemonRedStateReader
+
+    factory = PyBoyAdapter if emulator_factory is None else emulator_factory
+    with factory(rom_path) as guest:
+        guest.load_state_bytes(payload)
+        if guest.frame_count or guest.pressed_buttons or guest.save_state_bytes() != payload:
+            raise ValueError("detached trainer state cannot be read back exactly")
+        reader = PokemonRedStateReader(guest)
+        raw = reader.read()
+        trainer = reader.read_active_trainer_identity() if raw.battle_state == 2 else None
+        party = PokemonRedPartyReader(guest)
+        observed = TrainerSnapshotObservation(
+            raw.map_id, raw.battle_state, trainer, party.preparation_specimen_refs(), party.read()
+        )
+        if guest.frame_count or guest.pressed_buttons or guest.save_state_bytes() != payload:
+            raise ValueError("detached trainer observation changed the state")
+        return observed

@@ -264,31 +264,38 @@ def test_policy_intro_waits_for_native_sendout_from_fainted_lead() -> None:
     assert len(runtime.actions) == 1
 
 
-def test_policy_intro_never_confirms_a_persistent_faint() -> None:
+@pytest.mark.parametrize("battle_state", [1, 2])
+def test_policy_intro_never_confirms_a_persistent_faint(battle_state: int) -> None:
     runtime = MeasuredTurnRuntime()
-    runtime.raw = replace(runtime.raw, active_party_hp=0, party_hp=(0, 42))
+    runtime.raw = replace(runtime.raw, battle_state=battle_state, active_party_hp=0, party_hp=(0, 42))
     runtime.menu = BattleMenuState(BattleMenuPhase.UNKNOWN)
     with pytest.raises(BattleRuntimeTimeoutError):
         advance_battle_to_policy_boundary(
-            runtime, runtime, expected_map=MapId.CERULEAN_CITY, expected_battle_state=2,
+            runtime, runtime, expected_map=MapId.CERULEAN_CITY, expected_battle_state=battle_state,
             timing=replace(BattleRuntimeTiming(), max_runtime_pulses=3),
         )
     assert len(runtime.actions) == 3
     assert all(a.kind is MacroActionKind.WAIT for a in runtime.actions)
 
 
-def test_policy_intro_can_acknowledge_observed_trainer_announcement() -> None:
+@pytest.mark.parametrize(
+    ("battle_state", "observer"),
+    [(2, "trainer_introduction_visible"), (1, "wild_introduction_visible")],
+)
+def test_policy_intro_can_acknowledge_observed_species_announcement(
+    battle_state: int, observer: str,
+) -> None:
     runtime = MeasuredTurnRuntime()
-    runtime.raw = replace(runtime.raw, active_party_hp=0, party_hp=(0, 42))
+    runtime.raw = replace(runtime.raw, battle_state=battle_state, active_party_hp=0, party_hp=(0, 42))
     runtime.menu = BattleMenuState(BattleMenuPhase.UNKNOWN)
-    runtime.trainer_introduction_visible = lambda raw: True
+    setattr(runtime, observer, lambda raw: True)
     def advance(action):
         if action.kind is MacroActionKind.CONFIRM:
             runtime.raw = replace(runtime.raw, active_party_hp=42)
             runtime.menu = BattleMenuState(BattleMenuPhase.MAIN, selected_main_command=0)
     runtime.on_action = advance
     boundary = advance_battle_to_policy_boundary(
-        runtime, runtime, expected_map=MapId.CERULEAN_CITY, expected_battle_state=2,
+        runtime, runtime, expected_map=MapId.CERULEAN_CITY, expected_battle_state=battle_state,
     )
     assert boundary.state.battler_hp == 42
     assert len(runtime.actions) == 2
@@ -673,6 +680,42 @@ def test_trainer_double_ko_dialogue_remains_bounded():
             runtime, runtime, expected_map=MapId.CERULEAN_CITY, timing=timing
         )
     assert sum(a.kind is MacroActionKind.CONFIRM for a in runtime.actions) == 2
+
+
+def test_trainer_double_ko_preserves_moves_through_paginated_learning_offer():
+    runtime = MeasuredTurnRuntime(
+        raw=replace(
+            _raw(battle_state=2, hp=0, enemy_hp=0, party_count=2), party_hp=(0, 35)
+        ),
+        menu=BattleMenuState(BattleMenuPhase.UNKNOWN),
+    )
+    runtime.read_enemy_party_roster_hp = lambda: (0, 0, 0)
+    prompts = (None, ("replace_move", 0), ("abandon_learning", 1), ("abandon_learning", 0), None)
+    inputs = []
+    runtime.read_move_learning_prompt = lambda raw: prompts[len(inputs)]
+    runtime.read_screen_text_rows = lambda: (
+        ("Delete an older", "move to make room") if not inputs else ()
+    )
+
+    def advance(action):
+        if action.kind is not MacroActionKind.WAIT:
+            inputs.append((action.kind, action.value))
+            if len(inputs) == len(prompts):
+                runtime.raw = replace(runtime.raw, battle_state=0)
+
+    runtime.on_action = advance
+    settled = settle_trainer_double_knockout(
+        runtime, runtime, expected_map=MapId.CERULEAN_CITY
+    )
+    assert settled.battle_state == 0
+    assert settled.party_hp == (0, 35)
+    assert inputs == [
+        (MacroActionKind.CANCEL, None),
+        (MacroActionKind.CANCEL, None),
+        (MacroActionKind.MOVE, "up"),
+        (MacroActionKind.CONFIRM, None),
+        (MacroActionKind.CONFIRM, None),
+    ]
 
 
 @pytest.mark.parametrize("roster,index,valid", [
@@ -2982,6 +3025,67 @@ def test_policy_and_safety_gates_use_the_current_active_battler() -> None:
             lambda _raw: 2,
             expected_map=MapId.CERULEAN_CITY,
         )
+
+
+def test_last_permitted_dialogue_pulse_observes_the_selected_pp_spend() -> None:
+    runtime = FakeRuntime()
+    confirmations = []
+
+    def resolve(action: MacroAction) -> None:
+        if action.kind is not MacroActionKind.CONFIRM:
+            return
+        confirmations.append(runtime.menu.phase)
+        if runtime.menu.phase is BattleMenuPhase.MAIN:
+            runtime.menu = BattleMenuState(BattleMenuPhase.MOVE, selected_move_slot=1)
+        elif runtime.menu.phase is BattleMenuPhase.MOVE:
+            runtime.menu = BattleMenuState(BattleMenuPhase.UNKNOWN)
+        else:
+            pp = list(runtime.raw.first_party_pp)
+            pp[0] -= 1
+            runtime.raw = replace(runtime.raw, first_party_pp=tuple(pp), enemy_hp=0, battle_state=0)
+            runtime.controls = READY
+
+    runtime.on_action = resolve
+    run_adaptive_trainer_battle(
+        runtime, runtime, lambda _raw: 1,
+        expected_map=MapId.CERULEAN_CITY,
+        timing=replace(BattleRuntimeTiming(), max_pp_confirmation_pulses=1),
+    )
+    assert confirmations == [BattleMenuPhase.MAIN, BattleMenuPhase.MOVE, BattleMenuPhase.UNKNOWN]
+
+
+@pytest.mark.parametrize("other_slot_spent", [False, True])
+def test_last_pp_poll_accepts_only_a_verified_suppressed_turn(other_slot_spent) -> None:
+    runtime = FakeRuntime(menu=BattleMenuState(BattleMenuPhase.MOVE, selected_move_slot=1))
+    initial = runtime.raw
+    confirmations = []
+
+    def finish_turn(action: MacroAction) -> None:
+        if action.kind is not MacroActionKind.CONFIRM:
+            return
+        confirmations.append(runtime.menu.phase)
+        if runtime.menu.phase is BattleMenuPhase.MOVE:
+            runtime.menu = BattleMenuState(BattleMenuPhase.UNKNOWN)
+        else:
+            pp = list(initial.first_party_pp)
+            if other_slot_spent:
+                pp[1] -= 1
+            runtime.raw = replace(runtime.raw, first_party_pp=tuple(pp))
+            runtime.menu = BattleMenuState(BattleMenuPhase.MAIN, selected_main_command=0)
+
+    runtime.on_action = finish_turn
+    def select():
+        return _confirm_attack_with_pp_gate(
+            runtime, runtime, expected_map=MapId.CERULEAN_CITY, initial_raw=initial,
+            slot=1, initial_pp=35, timing=replace(BattleRuntimeTiming(), max_pp_confirmation_pulses=1),
+            label="last-pulse suppression",
+        )
+    if other_slot_spent:
+        with pytest.raises(BattleRuntimeError):
+            select()
+    else:
+        assert select() is False
+    assert confirmations == [BattleMenuPhase.MOVE, BattleMenuPhase.UNKNOWN]
 
 
 def test_attack_requires_persistent_pp_decrement() -> None:

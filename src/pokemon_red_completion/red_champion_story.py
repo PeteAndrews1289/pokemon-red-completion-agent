@@ -57,14 +57,17 @@ class RedChampionStoryError(RuntimeError):
     """A qualified final-story attempt left its declared contract."""
 
 
-def locked_league_without_revival(raw: RawGameState) -> bool:
-    """The native tournament boundary leaves a living party and no revive stock."""
+def locked_league_without_revival(raw: RawGameState, *, include_living_party: bool = False) -> bool:
+    """Check whether revival can change the party at this locked tournament boundary."""
     return (
         raw.map_id in {MapId.LORELEIS_ROOM, MapId.BRUNOS_ROOM, MapId.AGATHAS_ROOM, MapId.LANCES_ROOM}
         and raw.battle_state == 0
-        and raw.party_hp is not None and any(raw.party_hp) and 0 in raw.party_hp
+        and raw.party_hp is not None and any(raw.party_hp)
         and raw.bag_items is not None
-        and not any(item in (0x35, 0x36) and count for item, count in raw.bag_items)
+        and (
+            (include_living_party and all(raw.party_hp))
+            or (0 in raw.party_hp and not any(item in (0x35, 0x36) and count for item, count in raw.bag_items))
+        )
     )
 
 
@@ -237,6 +240,12 @@ class RedCartridgeChampionSkill:
                 allow_fainted_reserves=True,
                 maximum_level_deficit=self.maximum_level_deficit,
                 allow_uncovered_later=self.allow_uncovered_later,
+                allow_underleveled_opening=self.allow_uncovered_later and 0 in before.raw.party_hp,
+                allow_forced_struggle_entry=(
+                    self.allow_uncovered_later
+                    and bool(getattr(learned.battler, "pp_depleted_switch_screen", False))
+                    and learned.battler.forced_struggle_active(learned.battler.story_authority())
+                ),
                 **(
                     {"allow_status": True}
                     if getattr(
@@ -363,6 +372,34 @@ class RedCartridgeChampionSkill:
         )
         prepare_trainer_lead(runtime, actions, prepared.party, current_quote=quote)
         baseline = reader.read()
+        from .red_lorelei_story import FrozenLoreleiStoryController
+        from .red_trainer_evolution import RedTrainerEvolutionGuard
+        from .collection import CollectionLocation
+        learned = self._prepared_learned_controller
+        evolution_rom = (
+            prepared.world.rom if isinstance(learned, FrozenLoreleiStoryController) else None
+        )
+        evolution_guard = (
+            RedTrainerEvolutionGuard.from_rom(evolution_rom, runtime.emulator)
+            if evolution_rom is not None else None
+        )
+
+        def verified_party_evolution(raw):
+            return (
+                evolution_guard is not None
+                and raw.battle_state == 0
+                and raw.battle_result == 0
+                and raw.event_flags is not None
+                and event_flag_is_set(raw.event_flags, EventFlag.BEAT_CHAMPION_RIVAL)
+                and evolution_guard.matches(baseline, raw)
+            )
+
+        def stored_specimens(collection):
+            return sorted(
+                (member.location.value, member.species_ref, member.level)
+                for member in collection.specimens
+                if member.location is not CollectionLocation.PARTY
+            )
         recovery = (
             self._prepared_learned_controller is not None
             and self._prepared_learned_controller.recovery_contract == "league-profit-recovery-v1"
@@ -432,7 +469,8 @@ class RedCartridgeChampionSkill:
                 else baseline.bag_items
             )
             if (
-                raw.party_species_ids != baseline.party_species_ids
+                (raw.party_species_ids != baseline.party_species_ids
+                 and not verified_party_evolution(raw))
                 or raw.bag_items != expected_bag
                 or raw.badge_bits != baseline.badge_bits
             ):
@@ -510,6 +548,7 @@ class RedCartridgeChampionSkill:
             consume_battle_start_schedule=False,
             move_decision_guard=combat_guard,
             battle_exit_guard=verify_battle_exit,
+            **({"evolution_rom": evolution_rom} if evolution_rom is not None else {}),
         )
         for _ in range(600):
             after = runtime.adapter.observe()
@@ -536,9 +575,18 @@ class RedCartridgeChampionSkill:
                 and (CompletionReferee().inspect(after.game_state).complete)
                 and (not self.rematch or live_champion_verified)
             ):
-                if runtime.emulator.pressed_buttons or dependency_specimen_ledger(
-                    after.collection_observation,
-                ) != dependency_specimen_ledger(prepared.before.collection_observation):
+                before_collection = prepared.before.collection_observation
+                after_collection = after.collection_observation
+                ledger_changed = (
+                    dependency_specimen_ledger(after_collection)
+                    != dependency_specimen_ledger(before_collection)
+                )
+                verified_evolution = (
+                    ledger_changed
+                    and verified_party_evolution(after.raw)
+                    and stored_specimens(after_collection) == stored_specimens(before_collection)
+                )
+                if runtime.emulator.pressed_buttons or (ledger_changed and not verified_evolution):
                     raise RedChampionStoryError(
                         "completion lost living specimens or released controls"
                     )

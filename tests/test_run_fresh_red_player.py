@@ -610,6 +610,12 @@ def test_fresh_driver_renews_same_emulator_and_forwards_policy_without_loading(
         assert first["episode"]["outcomes"][0]["error_type"] == "RouteExecutionError"
         assert len(result["verified_automatic_control_recoveries"]) == 1
         assert not result["pending_automatic_control_recoveries"]
+    realized = json.loads((tmp_path / "REALIZED-CONFIGURATION.json").read_bytes())
+    expected_digest = fresh.RedPlayerConfiguration.from_dict(realized).sha256
+    for segment in sorted((tmp_path / "runs").glob("segment-*/PLAN.json")):
+        recorded = json.loads(segment.read_bytes())
+        assert recorded["configuration"] == realized
+        assert recorded["configuration_sha256"] == expected_digest
     assert all(call["plan"]["goal_selection"] == spec["goal_selection"] for call in calls)
     assert len(recipe_calls) == (
         len(calls) if machine_mode == "boxed_frontier_evolution_bundles_v3" else 0

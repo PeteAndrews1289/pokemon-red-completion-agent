@@ -528,3 +528,58 @@ def test_pending_loan_authenticates_registered_campaign_rollover(tmp_path, fault
     else:
         party, actual = authenticated_preloan_roster(current, conf)
         assert tuple(refs) == actual and len(party.members) == 6
+
+
+@pytest.mark.parametrize("fault", [None, "ambiguous", "forged_terminal"])
+def test_retained_story_episode_uses_the_matching_rematch_bytes(tmp_path, fault):
+    from hashlib import sha256
+
+    from pokemon_red_completion.battle_scenario_capture import (
+        build_battle_scenario_capture_payload,
+        open_battle_scenario_capture,
+    )
+    from pokemon_red_completion.provenance import canonical_sha256
+    from pokemon_red_completion.red_player_configuration import retained_censored_story_episode
+    from pokemon_red_completion.red_trainer_practice_log import TrainerPracticeEventLog
+    from pokemon_red_completion.scenario_lab import ScenarioPartition
+
+    def capture_round(ordinal, terminal):
+        battle = tmp_path / f"battle-{ordinal:04d}"
+        battle.mkdir()
+        capture_id = f"player-trainer-{ordinal:04d}"
+        start = f"initial-{ordinal}".encode()
+        (battle / "initial.state").write_bytes(start)
+        (battle / "initial.state.json").write_bytes(build_battle_scenario_capture_payload(
+            capture_id=capture_id, root_lineage_id="fixture", partition=ScenarioPartition.DEVELOPMENT,
+            state_bytes=start, initial_observation_sha256="c"*64, source_commit="1"*40,
+            source_state_sha256="d"*64, expected_map=134, expected_battle_state=2,
+        ))
+        capture = open_battle_scenario_capture(battle / "initial.state", battle / "initial.state.json")
+        result = dict(capture_id=capture_id, manifest_sha256=capture.manifest_sha256,
+                      stop_reason="decision_budget", decision_count=1, decisions=[{"decision_index": 1}],
+                      battle_won=False, final_battle_state=2)
+        endpoint = dict(final_state_sha256=sha256(terminal).hexdigest(),
+                        outcome_sha256=canonical_sha256(result), actor_returned_win=False,
+                        outer_goal_verification_required=True)
+        (battle / "final.state").write_bytes(terminal)
+        (battle / "outcome.json").write_text(json.dumps(result))
+        (battle / "endpoint.json").write_text(json.dumps(endpoint))
+        log = TrainerPracticeEventLog(battle / "events", run_identity={"capture": capture_id})
+        log.emit({"event": "decision_started", "decision_index": 1})
+        log.emit({"event": "decision_completed", "decision_index": 1})
+        log.finish(endpoint)
+        return battle, result
+
+    capture_round(1, b"earlier")
+    rematch, expected = capture_round(2, b"current")
+    retained = sha256(b"current").hexdigest()
+    if fault == "ambiguous":
+        capture_round(3, b"current")
+        with pytest.raises(ValueError, match="exactly one"):
+            retained_censored_story_episode(tmp_path, retained)
+    elif fault == "forged_terminal":
+        (rematch / "final.state").write_bytes(b"other terminal")
+        with pytest.raises(ValueError, match="authenticate"):
+            retained_censored_story_episode(tmp_path, retained)
+    else:
+        assert retained_censored_story_episode(tmp_path, retained) == expected

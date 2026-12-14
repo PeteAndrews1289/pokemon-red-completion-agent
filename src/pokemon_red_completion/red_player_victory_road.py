@@ -4,6 +4,7 @@ Rival entry, badge dialogues and Strength use the existing native executors.
 The inventory keeps recovery/preparation peers; this adapter never forces them.
 """
 
+from collections import deque
 from dataclasses import asdict, is_dataclass, replace
 from hashlib import sha256
 
@@ -405,6 +406,8 @@ def _puzzle_option(runtime, actions, route, name, contract, record, *, objective
                 runtime.reader,
                 maximum_flees=40,
                 stabilization_frames=120,
+                allow_party_faints=True,
+                emulator=runtime.emulator,
             ),
             interruption_observer=observer,
         )
@@ -612,6 +615,40 @@ def _rival_fly_approach_option(
     )
 
 
+# Carry a walking quote across observed boundaries only after an immediate
+# reversal. An intervening action invalidates it through the cartridge digest.
+_walk_arrivals = deque(maxlen=8)
+
+
+def _walk_boundaries(plan, current_map):
+    boundaries = []
+    for step in plan.steps:
+        if step.expected_map != current_map:
+            current_map = step.expected_map
+            boundaries.append((current_map, step.expected_at))
+    return tuple(boundaries)
+
+
+def _continued_walk(world, start, goal, plan, arrival):
+    if arrival is None or not plan.steps:
+        return plan, ()
+    came_from, remaining = arrival
+    if remaining:
+        next_map, at = remaining[0]
+        try:
+            local = world.plan_feasible_to_map(start, next_map, goal_at=at)
+        except RoutePlanningError:
+            pass
+        else:
+            if _walk_boundaries(local, start.map_id) == ((next_map, at),):
+                return local, remaining[1:]
+    # The feasible quote on this live map immediately retraces the last
+    # boundary. Its remaining crossings explain how to leave the other side.
+    if plan.steps[0].expected_map == came_from:
+        return plan, _walk_boundaries(plan, start.map_id)[1:]
+    return plan, ()
+
+
 def _route_option(
     runtime,
     actions,
@@ -699,6 +736,13 @@ def _route_option(
             return flight
     if plan is None:
         return None
+    remember_walk = phase in {"route22-approach", "route22-return"} and destination_map == int(MapId.ROUTE_22)
+    remaining = ()
+    if remember_walk and _walk_arrivals:
+        digest = sha256(runtime.emulator.save_state_bytes()).digest()
+        arrival = next(((origin, pending) for terminal, goal, origin, pending in reversed(_walk_arrivals)
+                        if terminal == digest and goal == destination_map), None)
+        plan, remaining = _continued_walk(world, start, destination_map, plan, arrival)
     target_map, target_at = destination_map, plan.terminal_at
     first = next((s for s in plan.steps if s.expected_map != raw.map_id), None)
     if first is not None:
@@ -716,6 +760,11 @@ def _route_option(
             runtime.reader,
             runtime.emulator,
         )
+        if remember_walk and target_map != raw.map_id:
+            observed = runtime.reader.read()
+            if (observed.map_id, observed.player_y, observed.player_x) == (target_map, *target_at):
+                terminal = sha256(runtime.emulator.save_state_bytes()).digest()
+                _walk_arrivals.append((terminal, destination_map, raw.map_id, remaining))
         return dict(
             map_id=target_map,
             at=target_at,

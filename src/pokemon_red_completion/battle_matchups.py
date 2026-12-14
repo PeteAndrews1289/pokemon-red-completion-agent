@@ -224,6 +224,37 @@ def best_reserve_matchup(
     return max(reserves, key=PartyMatchupProfile.switch_rank, default=None)
 
 
+def preferred_opening_party_slot(
+    members: Sequence[Mapping[str, object]],
+    opponents: Sequence[tuple[str, int]],
+    catalog: BattleMechanicsCatalog,
+) -> int | None:
+    """Quote the same healthy lead across a known opposition roster.
+
+    Each foe uses the existing reserve matchup facts and ranking. Conflicting
+    choices, empty opposition and unsupported offense produce no recommendation.
+    The quote carries no battle outcome or execution authority.
+    """
+    preferred_slot: int | None = None
+    for species_ref, level in opponents:
+        observation = {
+            "features": {
+                "party": {"members": members},
+                "battle": {"opponent_species_ref": species_ref, "opponent_level": level},
+            }
+        }
+        profiles = project_party_matchups(observation, catalog)
+        qualified = (
+            profile for profile in profiles
+            if profile.safe and not profile.has_status and profile.offensive_power > 0
+        )
+        strongest = max(qualified, key=PartyMatchupProfile.switch_rank, default=None)
+        if strongest is None or preferred_slot is not None and strongest.party_slot != preferred_slot:
+            return None
+        preferred_slot = strongest.party_slot
+    return preferred_slot
+
+
 def project_reserve_control_features(
     observation: Mapping[str, object],
     catalog: BattleMechanicsCatalog,

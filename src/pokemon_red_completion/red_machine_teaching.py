@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .actions import MacroActionKind
+from .actions import MacroAction, MacroActionKind
 from .red_battle_practice_cartridge import _TMHM_MOVES, RedPracticeCartridge
 from .rom import verify_rom_bytes
 
@@ -82,10 +82,34 @@ def _lesson_for_observed_moves(rom, *, item_id, party_slot, replace_slot, specie
     return RedMachineLesson(item_id, party_slot, replace_slot, species_id, moves, move)
 
 
+class RedMachineStartUnavailable(RuntimeError):
+    """The cartridge did not present the Start menu for an owned lesson."""
+
+
+def _open_lesson_bag(actions, emulator, reader, timing):
+    from .lavender import _pulse, _select_cursor, _wait
+
+    for _ in range(2):
+        if (
+            reader.read().battle_state
+            or not reader.read_input_readiness().ready
+            or reader.read_bottom_dialogue_box_visible()
+            or reader.read_overworld_start_menu_visible()
+        ):
+            break
+        actions.execute(MacroAction(MacroActionKind.OPEN_MENU))
+        _wait(actions, timing.wait_frames)
+        if reader.read_overworld_start_menu_visible():
+            _select_cursor(actions, emulator, 2, timing)
+            _pulse(actions, MacroActionKind.CONFIRM, frames=timing.wait_frames)
+            return
+    raise RedMachineStartUnavailable("TM lesson could not observe a rendered Start menu")
+
+
 def execute_machine_lesson(
     emulator, actions, reader, lesson: RedMachineLesson, *, rom: bytes
 ) -> None:
-    from .lavender import LavenderTiming, _close_menus, _open_bag, _select_bag_item, _select_cursor
+    from .lavender import LavenderTiming, _close_menus, _select_bag_item, _select_cursor
     from .red_battle_catalog import RED_BATTLE_CATALOG, pokemon_red_move_ref
     from .surge import _pulse
 
@@ -151,7 +175,7 @@ def execute_machine_lesson(
         return current
 
     timing = LavenderTiming(wait_frames=120)
-    _open_bag(actions, emulator, timing)
+    _open_lesson_bag(actions, emulator, reader, timing)
     _select_bag_item(actions, emulator, lesson.item_id, timing)
     stage = "party"
     for _ in range(96):

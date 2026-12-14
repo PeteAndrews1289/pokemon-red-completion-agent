@@ -21,7 +21,11 @@ from pokemon_red_completion.battle_actions import (
     switch_request_party_index,
 )
 from pokemon_red_completion.battle_plan import RedBattlePlanId
-from pokemon_red_completion.battle_recovery import ProtectedRecoveryError, switch_active_battler
+from pokemon_red_completion.battle_recovery import (
+    ProtectedRecoveryError,
+    settle_spent_heal_replacement,
+    switch_active_battler,
+)
 from pokemon_red_completion.battle_runtime import (
     BattleIntent,
     BattleRecoveryCapability,
@@ -57,6 +61,7 @@ from pokemon_red_completion.red_party import BLASTOISE_SPECIES_ID, JOLTEON_SPECI
 from pokemon_red_completion.silph import (
     DEFAULT_SILPH_TIMING,
     SilphChapterError,
+    _HealingTargetFaintedAfterItem,
     _battle_healing_item,
 )
 from pokemon_red_completion.tower import party_core_intact
@@ -457,6 +462,27 @@ def run_lorelei_chapter(
                     item,
                     party_index=raw.active_party_index or 0,
                 )
+            except _HealingTargetFaintedAfterItem:
+                current = reader.read()
+                replacement = None
+                if current.enemy_species_id in LORELEI_BLASTOISE_TARGETS:
+                    replacement = _lorelei_matchup_switch_target(current, BLASTOISE_SPECIES_ID)
+                elif current.enemy_species_id in LORELEI_JOLTEON_TARGETS and not any(
+                    turn.species in LORELEI_BLASTOISE_TARGETS for turn in turns
+                ):
+                    replacement = _lorelei_matchup_switch_target(current, JOLTEON_SPECIES_ID)
+                try:
+                    settle_spent_heal_replacement(
+                        actions,
+                        reader,
+                        emulator,
+                        label="Lorelei spent-heal replacement",
+                        wait_frames=DEFAULT_SILPH_TIMING.menu_frames,
+                        policy_target=replacement,
+                    )
+                except ProtectedRecoveryError as switch_error:
+                    raise LoreleiChapterError(str(switch_error)) from switch_error
+                terminal_exit = False
             except SilphChapterError as healing_error:
                 raise LoreleiChapterError("Lorelei recovery failed.") from healing_error
             if terminal_exit:

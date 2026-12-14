@@ -637,6 +637,7 @@ def test_real_story_walker_reaches_certified_outdoor_endpoint(
         require_cash_safe: bool = False
         maximum_flees: int = 0
         maximum_scripted_dialogues: int = 0
+        allow_field_faint_dialogue: bool = False
 
         def __call__(self, *unused):
             assert (
@@ -716,3 +717,19 @@ def test_indoor_departure_accepts_only_native_seven_badge_viridian_unlock(monkey
     assert binding.verify(report).status is GoalDecisionOutcome.SUCCEEDED
     assert live.raw.map_id == 1 and live.calls == 0
     assert lesson["completed_objectives"] == ["receive_pokedex"]
+
+
+def test_silph_departure_accepts_only_the_earned_receptionist_event():
+    ready = bytearray(256)
+    for event in (s.EventFlag.BEAT_SILPH_CO_GIOVANNI, s.EventFlag.GOT_MASTER_BALL):
+        byte, bit = divmod(int(event), 8)
+        ready[byte] |= 1 << bit
+    before = N(map_id=s.MapId.SILPH_CO_11F, badge_bits=31, event_flags=bytes(ready))
+    ready[0x397 // 8] |= 1 << (0x397 % 8)
+    after = N(map_id=s.MapId.SAFFRON_CITY, badge_bits=31, event_flags=bytes(ready))
+
+    assert s._indoor_departure_events_preserved(before, after, after.map_id)
+
+    ready[0] ^= 1
+    after.event_flags = bytes(ready)
+    assert not s._indoor_departure_events_preserved(before, after, after.map_id)

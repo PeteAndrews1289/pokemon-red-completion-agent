@@ -18,6 +18,7 @@ from pokemon_red_completion.battle_actions import (
 from pokemon_red_completion.battle_plan import RedBattlePlanId
 from pokemon_red_completion.battle_recovery import (
     ProtectedRecoveryError,
+    settle_spent_heal_replacement,
     switch_active_battler,
 )
 from pokemon_red_completion.battle_runtime import (
@@ -70,6 +71,7 @@ from pokemon_red_completion.red_party import (
 from pokemon_red_completion.silph import (
     DEFAULT_SILPH_TIMING,
     SilphChapterError,
+    _HealingTargetFaintedAfterItem,
     _battle_healing_item,
 )
 from pokemon_red_completion.tower import party_core_intact
@@ -402,6 +404,14 @@ def run_agatha_chapter(
         require_status_clear_before_move=True,
         require_move_between_switches=True,
     )
+    def settle_forced_switch(*, after_spent_heal: bool = False) -> bool:
+        nonlocal forced_switches
+        terminal = _settle_agatha_forced_switch(
+            reader, actions, emulator, after_spent_heal=after_spent_heal,
+        )
+        forced_switches += 1
+        return terminal
+
     while reader.read().battle_state:
         try:
             run_adaptive_trainer_battle(
@@ -430,6 +440,12 @@ def run_agatha_chapter(
                         cause.item,
                         party_index=cause.party_index,
                     )
+                except _HealingTargetFaintedAfterItem as recovery_error:
+                    if forced_switches >= AGATHA_FORCED_SWITCH_LIMIT:
+                        raise AgathaChapterError(
+                            "Agatha exhausted its forced-switch allowance."
+                        ) from recovery_error
+                    terminal_exit = settle_forced_switch(after_spent_heal=True)
                 except SilphChapterError as recovery_error:
                     raise AgathaChapterError(
                         "Agatha specialist recovery failed: "
@@ -481,13 +497,7 @@ def run_agatha_chapter(
                 and forced_switches < AGATHA_FORCED_SWITCH_LIMIT
                 and any(hp > 0 for hp in _party_hp(emulator))
             ):
-                terminal = _settle_agatha_forced_switch(
-                    reader,
-                    actions,
-                    emulator,
-                )
-                forced_switches += 1
-                if terminal:
+                if settle_forced_switch():
                     note_observed_trainer_battle_exit(battle_intent)
                     break
                 continue
@@ -536,6 +546,12 @@ def run_agatha_chapter(
                     item,
                     party_index=raw.active_party_index or 0,
                 )
+            except _HealingTargetFaintedAfterItem as healing_error:
+                if forced_switches >= AGATHA_FORCED_SWITCH_LIMIT:
+                    raise AgathaChapterError(
+                        "Agatha exhausted its forced-switch allowance."
+                    ) from healing_error
+                terminal_exit = settle_forced_switch(after_spent_heal=True)
             except SilphChapterError as healing_error:
                 current = reader.read()
                 raise AgathaChapterError(
@@ -872,6 +888,8 @@ def _settle_agatha_forced_switch(
     reader: PokemonRedStateReader,
     actions: CountingExecutor,
     emulator: EmulatorState,
+    *,
+    after_spent_heal: bool = False,
 ) -> bool:
     """Continue Agatha with a living party member and prove the MAIN menu."""
 
@@ -884,6 +902,19 @@ def _settle_agatha_forced_switch(
     )
     if target is None:
         raise AgathaChapterError("Agatha KO left no living teammate.")
+    if after_spent_heal:
+        try:
+            settle_spent_heal_replacement(
+                actions,
+                reader,
+                emulator,
+                label="Agatha spent-heal replacement",
+                wait_frames=DEFAULT_SILPH_TIMING.menu_frames,
+                policy_target=target,
+            )
+        except ProtectedRecoveryError as error:
+            raise AgathaChapterError(str(error)) from error
+        return False
     for pulse_index in range(64):
         raw = reader.read()
         if raw.battle_state == 0:

@@ -25,6 +25,7 @@ from pokemon_red_completion.gen1_repel import gen1_repel_resource
 from pokemon_red_completion.gen1_story_routing import gen1_story_capabilities
 from pokemon_red_completion.observation import (
     EventFlag,
+    InputReadiness,
     MapId,
     PokemonRedStateReader,
     RawGameState,
@@ -53,6 +54,34 @@ class Gen1FieldBlackoutPending(RouteExecutionError):
     """Observed poison emptied the party; the route has not settled that loss."""
 
 
+def _ship_departure_city_text(
+    reader: PokemonRedStateReader, raw: RawGameState, controls: InputReadiness,
+) -> bool | None:
+    flags = raw.event_flags
+    if (
+        raw.map_id != MapId.VERMILION_CITY
+        or (raw.player_y, raw.player_x) != (30, 18)
+        or raw.battle_state != 0
+        or flags is None
+        or not all(event_flag_is_set(flags, int(flag)) for flag in (
+            EventFlag.GOT_HM01,
+            EventFlag.RUBBED_CAPTAINS_BACK,
+            EventFlag.SS_ANNE_LEFT,
+            EventFlag.STARTED_WALKING_OUT_OF_DOCK,
+            EventFlag.WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT,
+        ))
+        or controls.joy_ignore
+        or controls.simulated_joypad_index
+        or controls.npc_movement_script_table
+        or controls.status_flags_5
+        or controls.movement_flags
+        or controls.walk_counter
+        or controls.player_moving_direction not in (0, 4)
+    ):
+        return None
+    return reader.vermilion_departure_dialogue_complete()
+
+
 @dataclass(slots=True)
 class Gen1TraversalObserver:
     """Project revision-decoded Red/Blue state into portable traversal state."""
@@ -78,7 +107,8 @@ class Gen1TraversalObserver:
         readiness = self.reader.read_input_readiness()
         input_ready = readiness.ready
         if interruption is None and self.reader.read_bottom_dialogue_box_visible():
-            interruption = "scripted_dialogue"
+            departure_text = _ship_departure_city_text(self.reader, raw, readiness)
+            interruption = "native_ship_departure" if departure_text is not None else "scripted_dialogue"
         if (
             interruption is None
             and not input_ready
@@ -225,9 +255,24 @@ class Gen1WildFleeHandler:
     def handle(self, interruption: TraversalSnapshot) -> InterruptionReceipt:
         if interruption.interruption == "native_ship_departure":
             return self._settle_ship_departure(interruption)
-        if interruption.interruption == "scripted_dialogue" and self.allow_field_faint_dialogue:
-            self._raise_new_field_blackout(interruption)
-            return self._dismiss_field_faint(interruption)
+        if interruption.interruption == "scripted_dialogue":
+            if self.allow_field_faint_dialogue:
+                self._raise_new_field_blackout(interruption)
+            current = self.reader.read()
+            # A native purification message has its own resource and
+            # position proof on ordinary routes through the Tower.
+            if (
+                current.map_id == interruption.map_id == int(MapId.POKEMON_TOWER_5F)
+                and (current.player_y, current.player_x) == interruption.at
+                and current.player_y in (8, 9)
+                and current.player_x in (10, 11)
+                and current.event_flags is not None
+                and len(current.event_flags) * 8 > int(EventFlag.IN_PURIFIED_ZONE)
+                and event_flag_is_set(current.event_flags, int(EventFlag.IN_PURIFIED_ZONE))
+            ):
+                return self._dismiss_purified_zone(interruption, current)
+            if self.allow_field_faint_dialogue:
+                return self._dismiss_field_faint(interruption)
         if interruption.interruption != "wild_battle":
             raise RouteExecutionError(f"Gen I route cannot dismiss {interruption.interruption!r}")
         if len(self.evidence) >= self.maximum_flees:
@@ -316,6 +361,12 @@ class Gen1WildFleeHandler:
             kind="wild_battle",
             resumed_map=receipt.map_id,
             resumed_at=(receipt.player_y, receipt.player_x),
+            allows_relocation=(
+                (receipt.player_y, receipt.player_x) != interruption.at
+                and receipt.verified
+                and receipt.battle_result == 2
+                and receipt.map_id == interruption.map_id
+            ),
             details={
                 **receipt.public_dict(),
                 **pending,
@@ -324,22 +375,27 @@ class Gen1WildFleeHandler:
         )
 
     def _settle_ship_departure(self, interruption: TraversalSnapshot) -> InterruptionReceipt:
-        """Wait for one authenticated native animation and its automatic city warp.
+        """Settle the authenticated native ship animation and optional farewell.
 
-        No directional input, dialogue, healing, battle or alternative goal is
-        supplied. The caller retains all costs and must replan its original goal.
+        The caller retains all costs and replans its original goal after the
+        verified automatic city warp and walk.
         """
         before = self.reader.read()
         readiness = self.reader.read_input_readiness()
+        dialogue = self.reader.read_bottom_dialogue_box_visible()
+        pending_dock = (
+            before.ss_anne_departure_pending
+            and not readiness.ready
+            and readiness.joy_ignore == 255
+            and not readiness.npc_movement_script_table
+            and not dialogue
+        )
+        resumed_city = dialogue and _ship_departure_city_text(self.reader, before, readiness) is not None
         if (
             self.ship_departure_evidence
-            or not before.ss_anne_departure_pending
-            or (interruption.map_id, interruption.at) != (before.map_id, (2, 14))
-            or readiness.ready
-            or readiness.joy_ignore != 255
-            or readiness.npc_movement_script_table
+            or (interruption.map_id, interruption.at) != (before.map_id, (before.player_y, before.player_x))
             or self.reader.trainer_engagement_active()
-            or self.reader.read_bottom_dialogue_box_visible()
+            or not (pending_dock or resumed_city)
         ):
             raise RouteExecutionError("ship departure lacks its exact native pending boundary")
         protected = (
@@ -370,6 +426,8 @@ class Gen1WildFleeHandler:
             int(EventFlag.STARTED_WALKING_OUT_OF_DOCK),
             int(EventFlag.WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT),
         }
+        waits = wait_frames = 0
+        page_was_complete = acknowledged = False
         for pulse in range(33):
             current = self.reader.read()
             controls = self.reader.read_input_readiness()
@@ -400,7 +458,6 @@ class Gen1WildFleeHandler:
                 or self.reader.read_all_box_states() != boxes
                 or self.reader.read_pokedex_state() != dex
                 or self.reader.trainer_engagement_active()
-                or self.reader.read_bottom_dialogue_box_visible()
                 or not native_warp_in_flight
                 and (current.map_id, (current.player_y, current.player_x))
                 not in {
@@ -425,7 +482,23 @@ class Gen1WildFleeHandler:
                 )
             ):
                 raise RouteExecutionError("ship departure changed its protected native boundary")
-            if controls.ready:
+            wait_frames_now = 8 if acknowledged else 96
+            dialogue_visible = self.reader.read_bottom_dialogue_box_visible()
+            if dialogue_visible:
+                if current.event_flags != bytes(expected_events):
+                    raise RouteExecutionError("ship departure changed its dialogue boundary")
+                complete = _ship_departure_city_text(self.reader, current, controls)
+                if complete is None:
+                    raise RouteExecutionError("ship departure displayed unfamiliar dialogue")
+                if complete and page_was_complete and not acknowledged:
+                    self.executor.execute(MacroAction(MacroActionKind.CONFIRM))
+                    acknowledged = True
+                    continue
+                page_was_complete = complete
+                wait_frames_now = 8
+            else:
+                page_was_complete = False
+            if not dialogue_visible and controls.ready:
                 if (
                     current.map_id != int(MapId.VERMILION_CITY)
                     or (current.player_y, current.player_x) != (29, 18)
@@ -440,21 +513,24 @@ class Gen1WildFleeHandler:
                     (29, 18),
                     dict(
                         verified=True,
-                        source_map=int(MapId.VERMILION_DOCK),
-                        automatic_native_warp=True,
-                        wait_actions=pulse,
-                        wait_frames_requested=pulse * 96,
+                        source_map=int(before.map_id),
+                        automatic_native_warp=not resumed_city,
+                        wait_actions=waits,
+                        wait_frames_requested=wait_frames,
+                        acknowledged_departure_dialogue=acknowledged,
                         model_queries=0,
                         protected_resources_unchanged=True,
                     ),
                     allows_relocation=True,
-                    allows_map_transition=True,
+                    allows_map_transition=not resumed_city,
                 )
                 self.ship_departure_evidence.append(receipt)
                 return receipt
             if pulse == 32:
                 raise RouteExecutionError("ship departure exceeded its bounded settlement")
-            self.executor.execute(MacroAction(MacroActionKind.WAIT, repeat=96))
+            self.executor.execute(MacroAction(MacroActionKind.WAIT, repeat=wait_frames_now))
+            waits += 1
+            wait_frames += wait_frames_now
         raise AssertionError("unreachable ship departure settlement")
 
     def _raise_new_field_blackout(self, interruption: TraversalSnapshot) -> None:
@@ -526,13 +602,6 @@ class Gen1WildFleeHandler:
         remain errors. This never revives or selects a goal or battle action.
         """
         before, current = self._field_boundary, self.reader.read()
-        if (
-            current.map_id == int(MapId.POKEMON_TOWER_5F)
-            and current.event_flags is not None
-            and len(current.event_flags) * 8 > int(EventFlag.IN_PURIFIED_ZONE)
-            and event_flag_is_set(current.event_flags, int(EventFlag.IN_PURIFIED_ZONE))
-        ):
-            return self._dismiss_purified_zone(interruption, current)
         ready = self.reader.read_input_readiness()
         if (
             before is None
@@ -564,7 +633,9 @@ class Gen1WildFleeHandler:
         handler = Gen1RouteInterruptionHandler(
             self.executor,
             self.reader,
-            maximum_flees=0,
+            # Text dismissal only reports the pending encounter. The route calls
+            # this owner again to perform and debit the actual escape.
+            maximum_flees=max(0, self.maximum_flees - len(self.evidence)),
             maximum_trainer_battles=0,
             stabilization_frames=self.stabilization_frames,
             maximum_scripted_dialogues=1,

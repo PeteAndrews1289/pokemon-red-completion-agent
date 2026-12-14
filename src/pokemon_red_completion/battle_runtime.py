@@ -16,6 +16,8 @@ from enum import StrEnum
 from typing import Protocol
 
 from pokemon_red_completion.actions import MacroAction, MacroActionKind
+from pokemon_red_completion.red_battle_dialogue_settlement import settle_trainer_dialogue
+from pokemon_red_completion.red_battle_menu_settlement import settle_observed_menu
 from pokemon_red_completion.battle_actions import BattleBoostStat
 from pokemon_red_completion.battle_runtime_diagnostics import (
     BattleRuntimeDiagnostic,
@@ -444,9 +446,17 @@ class BattleRuntimeTiming:
     max_sleep_reapplications: int = 2
     max_sleep_turns_per_decision: int = 21
     required_ready_reads: int = 2
+    observe_ready_dialogue: bool = False
+    observe_ready_menus: bool = False
 
     def __post_init__(self) -> None:
+        if type(self.observe_ready_menus) is not bool:
+            raise ValueError("observe_ready_menus must be boolean")
+        if type(self.observe_ready_dialogue) is not bool:
+            raise ValueError("observe_ready_dialogue must be boolean")
         for name in self.__dataclass_fields__:
+            if name in {"observe_ready_dialogue", "observe_ready_menus"}:
+                continue
             value = getattr(self, name)
             if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
                 raise ValueError(f"{name} must be a positive integer")
@@ -582,7 +592,12 @@ def advance_battle_to_policy_boundary(
                     raise BattleRuntimeError(f"{label} ended before a policy boundary.")
                 menu = _validated_menu(reader.read_battle_menu_state(raw), label=label)
                 if menu.phase is BattleMenuPhase.UNKNOWN:
-                    intro = getattr(reader, "trainer_introduction_visible", None)
+                    observer_name = (
+                        "wild_introduction_visible"
+                        if expected_battle_state == _WILD_BATTLE_STATE
+                        else "trainer_introduction_visible"
+                    )
+                    intro = getattr(reader, observer_name, None)
                     if callable(intro) and intro(raw):
                         _pulse(
                             measured,
@@ -908,6 +923,16 @@ def settle_trainer_double_knockout(
             raise BattleRuntimeError("trainer double KO changed its terminal boundary")
         if pulse == timing.max_post_attack_transition_pulses:
             break
+        if _preserve_moves_at_learning_prompt(reader, executor, raw, timing=timing):
+            continue
+        # The replacement question can paginate before its native cursor
+        # appears. Advance that text without approving a move overwrite.
+        screen = getattr(reader, "read_screen_text_rows", None)
+        if callable(screen) and tuple(row.strip() for row in screen() if row.strip()) == (
+            "Delete an older", "move to make room"
+        ):
+            _pulse(executor, MacroAction(MacroActionKind.CANCEL), timing.dialogue_wait_frames)
+            continue
         _pulse(executor, MacroAction(MacroActionKind.CONFIRM), timing.attack_wait_frames)
     raise BattleRuntimeError("trainer double KO exceeded its terminal dialogue bound")
 
@@ -1068,7 +1093,7 @@ def _await_next_battle_decision(
                 if raw.enemy_hp == 0 and (expected_battle_state == 1 or trainer_finished)
                 else MacroActionKind.CANCEL
             )
-            _pulse(executor, MacroAction(action_kind), timing.attack_wait_frames)
+            _pulse_for_dialogue(reader, executor, MacroAction(action_kind), timing, before=raw)
         elif menu.phase is BattleMenuPhase.MOVE:
             raise BattleRuntimeError(f"{label} reached a second move selection before settlement.")
         else:
@@ -1710,10 +1735,9 @@ def _execute_policy_turn(
         }.get(command)
         if direction is None:
             raise BattleRuntimeError(f"{label} exposed an invalid main battle-menu command.")
-        _pulse(
-            executor,
-            MacroAction(MacroActionKind.MOVE, direction),
-            timing.menu_wait_frames,
+        _pulse_for_menu(
+            reader, executor, MacroAction(MacroActionKind.MOVE, direction), timing,
+            before=raw, expected=BattleMenuPhase.MAIN, previous=menu,
         )
         raw = reader.read()
         _require_active_trainer_state(raw, expected_map=expected_map, label=label)
@@ -1724,10 +1748,9 @@ def _execute_policy_turn(
     if menu.selected_main_command != _FIGHT_COMMAND:
         raise BattleRuntimeError(f"{label} could not navigate to FIGHT inside its bound.")
 
-    _pulse(
-        executor,
-        MacroAction(MacroActionKind.CONFIRM),
-        timing.menu_wait_frames,
+    _pulse_for_menu(
+        reader, executor, MacroAction(MacroActionKind.CONFIRM), timing,
+        before=raw, expected=BattleMenuPhase.MOVE, previous=menu,
     )
     trace_phase("await_move_menu")
     move_menu: BattleMenuState | None = None
@@ -1876,10 +1899,9 @@ def _execute_policy_turn(
         if selected_slot is None:
             raise BattleRuntimeError(f"{label} exposed an invalid move-menu cursor.")
         direction = "down" if selected_slot < slot else "up"
-        _pulse(
-            executor,
-            MacroAction(MacroActionKind.MOVE, direction),
-            timing.menu_wait_frames,
+        _pulse_for_menu(
+            reader, executor, MacroAction(MacroActionKind.MOVE, direction), timing,
+            before=raw, expected=BattleMenuPhase.MOVE, previous=menu,
         )
         raw = reader.read()
         _require_active_trainer_state(raw, expected_map=expected_map, label=label)
@@ -1975,7 +1997,7 @@ def _confirm_attack_with_pp_gate(
         timing.attack_wait_frames,
     )
 
-    for _ in range(timing.max_pp_confirmation_pulses):
+    for pulse in range(timing.max_pp_confirmation_pulses + 1):
         raw = reader.read()
         _require_present_turn_state(
             raw,
@@ -2019,6 +2041,17 @@ def _confirm_attack_with_pp_gate(
             return True
         if current_pp != initial_pp:
             raise BattleRuntimeError(f"{label} move slot {slot} changed PP by an invalid amount.")
+        # The last permitted input can be the one that spends PP. Verify its
+        # result before timing out, without issuing another confirmation.
+        if pulse == timing.max_pp_confirmation_pulses:
+            # A suppressed move can return to the command menu on the very
+            # last allowed pulse. An unchanged full PP vector and a fresh MAIN
+            # confirmation are the same proof accepted on earlier pulses.
+            if (raw.battle_state == _ACTIVE_BATTLE_STATE.get()
+                    and observed_pp == initial_raw.battler_pp
+                    and _validated_menu(reader.read_battle_menu_state(raw), label=label).phase is BattleMenuPhase.MAIN):
+                return False
+            break
         if (
             allow_player_faint
             and (raw.battler_hp or 0) <= 0
@@ -2530,14 +2563,11 @@ def _await_selected_turn_effect(
             # enter an unowned FIGHT menu after this PP-proven turn. B advances
             # live-opponent text without selecting FIGHT; terminal KO retains
             # A so post-battle evolution cannot be cancelled here.
-            _pulse(
-                executor,
-                MacroAction(
-                    MacroActionKind.CANCEL if preserve_next_decision and (raw.enemy_hp or 0) > 0
-                    else MacroActionKind.CONFIRM
-                ),
-                timing.attack_wait_frames,
+            action = MacroAction(
+                MacroActionKind.CANCEL if preserve_next_decision and (raw.enemy_hp or 0) > 0
+                else MacroActionKind.CONFIRM
             )
+            _pulse_for_dialogue(reader, executor, action, timing, before=raw)
         elif menu.phase is BattleMenuPhase.MAIN:
             # A stale MAIN signature can appear immediately after PP is spent.
             # B cannot select FIGHT and therefore cannot spend a second PP.
@@ -2896,6 +2926,50 @@ def _require_present_turn_state(
     expected_battle_state = _ACTIVE_BATTLE_STATE.get()
     if raw.battle_state not in {0, expected_battle_state}:
         raise BattleRuntimeError(f"{label} exposed unsupported battle state {raw.battle_state!r}.")
+
+
+def _pulse_for_menu(
+    reader: BattleStateReader,
+    executor: BattleActionExecutor,
+    action: MacroAction,
+    timing: BattleRuntimeTiming,
+    *,
+    before: RawGameState,
+    expected: BattleMenuPhase,
+    previous: BattleMenuState,
+) -> None:
+    if not timing.observe_ready_menus or before.battle_state != _TRAINER_BATTLE_STATE:
+        _pulse(executor, action, timing.menu_wait_frames)
+        return
+    trace_action(action, completed=False)
+    executor.execute(action)
+    trace_action(action, completed=True)
+    settle_observed_menu(
+        reader, lambda frames: _wait(executor, frames), timing.menu_wait_frames,
+        before=before, phase=expected, previous=previous,
+    )
+
+
+def _pulse_for_dialogue(
+    reader: BattleStateReader,
+    executor: BattleActionExecutor,
+    action: MacroAction,
+    timing: BattleRuntimeTiming,
+    *,
+    before: RawGameState,
+) -> None:
+    read_page = getattr(reader, "read_dialogue_continue_page", None)
+    if not timing.observe_ready_dialogue or before.battle_state != _TRAINER_BATTLE_STATE or not callable(read_page):
+        _pulse(executor, action, timing.attack_wait_frames)
+        return
+    previous = read_page()
+    trace_action(action, completed=False)
+    executor.execute(action)
+    trace_action(action, completed=True)
+    settle_trainer_dialogue(
+        reader, lambda frames: _wait(executor, frames), timing.attack_wait_frames,
+        before=before, previous_page=previous,
+    )
 
 
 def _pulse(

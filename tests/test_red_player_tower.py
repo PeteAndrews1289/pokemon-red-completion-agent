@@ -467,14 +467,16 @@ def test_ordinary_wild_can_interrupt_the_final_step_before_the_ghost(monkeypatch
 
 @pytest.mark.parametrize("phase", ["rescue", "flute"])
 @pytest.mark.parametrize("fault", [None, "missing", "cash", "hp", "bag", "object", "after_facing"])
-def test_fuji_interaction_readonly_admission_and_exact_outcome(monkeypatch, phase, fault):
+@pytest.mark.parametrize("lead_hp", [20, 0])
+def test_fuji_interaction_readonly_admission_and_exact_outcome(monkeypatch, phase, fault, lead_hp):
     index = 4 if phase == "rescue" else 5
     raw = N(
         map_id=148 if phase == "rescue" else 149,
         battle_state=0,
         event_flags=flags(*((271, 273, 274, 275) if phase == "rescue" else (279, 1231))),
         bag_items=((72, 1),),
-        party_hp=(20,),
+        party_hp=(lead_hp,),
+        party_max_hp=(20,),
         party_pp=((10,),),
         party_status=(0,),
         party_species_ids=(9,),
@@ -547,6 +549,7 @@ def test_fuji_interaction_readonly_admission_and_exact_outcome(monkeypatch, phas
         assert actions.actions_executed == 0
         return
     binding = s.fuji_binding(rt, actions, route=Route())
+    assert binding.can_defer_team_recovery is (lead_hp == 20)
     assert actions.actions_executed == 0
     if fault:
         with pytest.raises(ValueError):

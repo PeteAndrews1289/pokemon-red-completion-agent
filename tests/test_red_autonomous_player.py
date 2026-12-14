@@ -687,3 +687,19 @@ def test_semantically_aliased_menu_executes_only_saved_choice_as_support(tmp_pat
         outcome = json.loads((step / "outcome.json").read_text())
         assert outcome["learning_eligible"] is False
         assert outcome["support_role"] == "equivalent_goal_exploration"
+
+
+@pytest.mark.parametrize(("overrides", "expected"), [
+    ({}, True),
+    ({"buttons_released": False}, False),
+    ({"input_ready": False}, False),
+    ({"battle_state": 2}, False),
+    ({"completed_objectives": ["defeat_champion"]}, False),
+    ({"completed_objectives": ["enter_hall_of_fame"]}, False),
+])
+def test_timed_hall_of_fame_requires_both_objectives_and_released_field(overrides, expected):
+    from pokemon_red_completion.red_autonomous_player import timed_hall_of_fame_reached
+
+    facts = dict(buttons_released=True, input_ready=True, battle_state=0,
+                 completed_objectives=["defeat_champion", "enter_hall_of_fame"])
+    assert timed_hall_of_fame_reached(facts | overrides) is expected

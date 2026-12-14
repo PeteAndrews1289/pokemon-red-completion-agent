@@ -1,6 +1,7 @@
 """Portable measured XP work, with no identity or promised completion cost."""
 
 from dataclasses import asdict, dataclass
+from math import log
 
 LEVEL_WORKLOAD_SCHEMA = "pokemon.core.option-level-workload.v1"
 LEVEL_WORKLOAD_NAMES = ("present", "current_level", "target_level", "level_gain", "remaining_xp")
@@ -41,3 +42,35 @@ def level_workload_feature_names():
 
 def level_workload_vector(workload):
     return (0.,) * len(LEVEL_WORKLOAD_NAMES) if workload is None else workload.vector()
+
+
+def weight_training_probe(probabilities, remaining_xp, probe_xp):
+    """Weight an existing recovery draw by one observed dose of trainee XP."""
+    if type(probe_xp) is not int or probe_xp <= 0:
+        raise ValueError("training probe requires positive observed XP")
+
+    weights = tuple(
+        probability * min(1.0, probe_xp / remaining)
+        if remaining is not None
+        else probability
+        for probability, remaining in zip(probabilities, remaining_xp, strict=True)
+    )
+    total = sum(weights)
+    if total <= 0.0:
+        raise ValueError("training probe has no available probability mass")
+    if weights == tuple(probabilities):
+        return weights
+    return tuple(weight / total for weight in weights)
+
+
+def scores_with_training_workload(scores, remaining_xp, probe_xp):
+    """Apply the observed training weight before ranking model scores."""
+    if type(probe_xp) is not int or probe_xp <= 0:
+        raise ValueError("training probe requires positive observed XP")
+
+    return tuple(
+        score + log(probe_xp / remaining)
+        if score is not None and remaining is not None and remaining > probe_xp
+        else score
+        for score, remaining in zip(scores, remaining_xp, strict=True)
+    )

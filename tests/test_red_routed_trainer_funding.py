@@ -1291,6 +1291,7 @@ def test_real_return_composition_uses_observed_surf_not_fainted_fly(
     class Transition:
         def __init__(self, **kwargs):
             assert kwargs["allow_surf"] is True
+            assert 0 < kwargs["maximum_scripted_dialogues"] <= 4
             assert kwargs["destination_map"] == int(MapId.CINNABAR_POKECENTER)
 
         def __call__(self, *_):

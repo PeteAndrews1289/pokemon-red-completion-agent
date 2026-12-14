@@ -228,8 +228,14 @@ class RedTrainerPartyPlan:
     allow_status: bool = False
     allow_uncovered_later: bool = False
 
+    forced_struggle_entry: bool = False
+    underleveled_opening: bool = False
+
     @property
     def lead(self) -> RedCaptureLeadPlan:
+        if self.forced_struggle_entry:
+            first_living = next(m for m in self.party.members if m.hp > 0)
+            return RedCaptureLeadPlan(first_living.slot - 1, self.party)
         return RedCaptureLeadPlan(self.matchups[0][0].party_slot - 1, self.party)
 
     def require_current(self, party: PartyObservation, quote: TrainerPartyQuote) -> None:
@@ -242,13 +248,15 @@ class RedTrainerPartyPlan:
             maximum_level_deficit=self.maximum_level_deficit,
             allow_status=self.allow_status,
             allow_uncovered_later=self.allow_uncovered_later,
+            allow_forced_struggle_entry=self.forced_struggle_entry,
+            allow_underleveled_opening=self.underleveled_opening,
         ):
             raise RedTrainerPartyError("trainer party, roster or preparation plan changed")
 
     def public_dict(self) -> dict[str, object]:
         return {
             "schema": "pokemon.red.trainer-party-preparation.v1",
-            "authority": "deterministic-matchup-preparation",
+            "authority": "native-forced-struggle-entry" if self.forced_struggle_entry else "deterministic-matchup-preparation",
             "opponent_count": len(self.matchups),
             "candidate_counts": [len(candidates) for candidates in self.matchups],
             "opening_party_slot": self.lead.target_index + 1,
@@ -259,6 +267,7 @@ class RedTrainerPartyPlan:
             "victory_predicted": False,
             "battle_execution_qualified": False,
             "training_examples": 0,
+            **({"underleveled_opening": True} if self.underleveled_opening else {}),
             **({"uncovered_roster_positions": [i for i, candidates in enumerate(self.matchups, 1) if not candidates]}
                if self.allow_uncovered_later else {}),
             **(
@@ -279,6 +288,8 @@ def plan_trainer_party(
     maximum_level_deficit: int = 5,
     allow_status: bool = False,
     allow_uncovered_later: bool = False,
+    allow_forced_struggle_entry: bool = False,
+    allow_underleveled_opening: bool = False,
 ) -> RedTrainerPartyPlan:
     """Require at least one observed matchup per quoted opponent, then plan the lead.
 
@@ -306,10 +317,35 @@ def plan_trainer_party(
         )
         for member in quote.party
     )
+    if type(allow_underleveled_opening) is not bool or (
+        allow_underleveled_opening and not (allow_uncovered_later and allow_fainted_reserves)
+    ):
+        raise RedTrainerPartyError("underleveled opening requires partial coverage and fainted reserves")
+    underleveled_opening = False
+    if (allow_underleveled_opening and not matchups[0] and party.fainted_count):
+        opening = quote.party[0]
+        candidates = trainer_matchup_candidates(
+            party, opponent_species=opening.internal_species, opponent_level=opening.level,
+            minimum_hp_ratio=minimum_hp_ratio, maximum_level_deficit=100, allow_status=allow_status,
+        )
+        if candidates:
+            # Keep a real damaging move and every other screen. The locked
+            # party may legally fight despite the reserve's level disadvantage.
+            matchups = (candidates, *matchups[1:])
+            underleveled_opening = True
     uncovered = tuple(index + 1 for index, candidates in enumerate(matchups) if not candidates)
     if type(allow_uncovered_later) is not bool:
         raise RedTrainerPartyError("uncovered-later-matchup allowance must be boolean")
-    if uncovered and (not allow_uncovered_later or not matchups[0]):
+    if type(allow_forced_struggle_entry) is not bool:
+        raise RedTrainerPartyError("forced Struggle entry requires a boolean")
+    living = tuple(member for member in party.members if member.hp > 0)
+    forced_struggle = bool(
+        allow_forced_struggle_entry and allow_uncovered_later and allow_fainted_reserves
+        and living and not any(matchups)
+        and all(any(move.is_known for move in member.moves)
+                and all(move.current_pp == 0 for move in member.moves) for member in living)
+    )
+    if uncovered and (not allow_uncovered_later or not matchups[0]) and not forced_struggle:
         raise RedTrainerPartyError(
             f"no qualified offensive matchup for roster positions {uncovered}"
         )
@@ -322,7 +358,52 @@ def plan_trainer_party(
         maximum_level_deficit,
         allow_status,
         allow_uncovered_later,
+        forced_struggle,
+        underleveled_opening,
     )
+
+
+from contextlib import contextmanager
+from contextvars import ContextVar
+
+_timed_league_lead = ContextVar("timed_league_lead", default=None)
+
+
+@contextmanager
+def timed_league_lead_scope(memory, record, *, completed=()):
+    token = _timed_league_lead.set((memory, record, frozenset(completed)))
+    try:
+        yield
+    finally:
+        _timed_league_lead.reset(token)
+
+
+def _timed_opening_lead(runtime, plan, current_quote):
+    lead = plan.lead
+    scope = _timed_league_lead.get()
+    if scope is None or scope[0].reviewed_league_lead or plan.forced_struggle_entry:
+        return lead
+    from .red_player_league_options import LEAGUE_PLAYER_TARGETS
+
+    owner = getattr(runtime, "league_story_battle_controller", None)
+    if owner is None or owner.contract.objective_id != LEAGUE_PLAYER_TARGETS[-1].objective_id:
+        return lead
+    if owner.contract.objective_id in scope[2]:
+        return lead
+    trainer, _, roster = owner.contract.trainer_identity
+    if (trainer, roster) != (current_quote.opponent_id, current_quote.trainer_set):
+        return lead
+    # The current native roster plan has already verified each distinct matchup.
+    slots = tuple(dict.fromkeys(row.party_slot for row in plan.matchups[0]))
+    first = lead.target_index + 1
+    if len(slots) < 2:
+        return lead
+    alternate = 1 if first != 1 and 1 in slots else next(slot for slot in slots if slot != first)
+    memory, record, _ = scope
+    record(dict(ordinary_slot=first, selected_slot=alternate, eligible_slots=list(slots),
+                native_objective=owner.contract.objective_id))
+    memory.record_league_lead_review()
+    return RedCaptureLeadPlan(alternate - 1, plan.party)
 
 
 def prepare_trainer_lead(
@@ -341,6 +422,6 @@ def prepare_trainer_lead(
     return prepare_observed_lead(
         runtime,
         actions,
-        plan.lead,
+        _timed_opening_lead(runtime, plan, current_quote),
         label="cartridge-roster matchup lead",
     )

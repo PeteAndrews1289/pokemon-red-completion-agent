@@ -519,6 +519,7 @@ def run(plan_path):
                         source_sha256=context["state_sha256"],
                         context_sha256=c.digest(parent / "CONTEXT.json"),
                         inherited_spent=spent,
+                        configuration=configuration.to_dict(),
                         configuration_sha256=configuration.sha256,
                         **({"fit_allowed": plan["fit_allowed"], "copy_back": plan["copy_back"]}
                            if plan.get("compare_evolution_recipient_yield") or
@@ -718,6 +719,19 @@ def run(plan_path):
                     ),
                     flush=True,
                 )
+                if (
+                    plan.get("timed_hall_of_fame_finish") is True
+                    and row.get("episode", {}).get("stop_reason") == "declared_consequence_complete"
+                    and {"defeat_champion", "enter_hall_of_fame"} <= set(row["completed"])
+                    and row.get("paired_context_authenticated") is True
+                    and row.get("released") is True
+                    and row.get("error") is None
+                ):
+                    result.update(
+                        terminal_reason="timed_hall_of_fame", hall_of_fame=True,
+                        hall_of_fame_checkpoint=str(output), official_completion_candidate=False,
+                    )
+                    break
                 if (
                     reason not in AUTOMATIC_CONTINUATIONS
                     and reason != "automatic_safe_stop_setback"

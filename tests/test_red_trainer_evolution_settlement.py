@@ -9,7 +9,8 @@ from pokemon_red_completion.actions import MacroActionKind
 @pytest.mark.parametrize("roster", [(0, 0), (0, 1), None, (), (False,), (-1,)])
 def test_confirm_only_after_verified_final_trainer_ko(monkeypatch, roster):
     raw = N(battle_state=2, battler_hp=10, enemy_hp=0,
-            active_party_index=0, battler_pp=(10, 10, 0, 0))
+            active_party_index=0, active_party_species_id=28, battler_level=36,
+            battler_moves=(33, 39, 0, 0), battler_pp=(10, 10, 0, 0))
     reader = N(
         read=lambda: raw,
         read_enemy_party_roster_hp=lambda: roster,

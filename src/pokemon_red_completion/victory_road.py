@@ -81,7 +81,11 @@ from pokemon_red_completion.saffron import (
     MART_4F_TO_5F,
     MART_TO_CITY,
 )
-from pokemon_red_completion.silph import DEFAULT_SILPH_TIMING, _battle_hyper_potion
+from pokemon_red_completion.silph import (
+    DEFAULT_SILPH_TIMING,
+    _HealingTargetFaintedAfterItem,
+    _battle_hyper_potion,
+)
 from pokemon_red_completion.tower import party_core_intact
 
 VICTORY_ROAD_CHECKPOINT_COUNT = 9
@@ -959,6 +963,41 @@ def _defeat_route22_rival(
     pivot_heals = 0
     faint_pivots = 0
     team_pivots = 0
+
+    def settle_faint(cause: Exception) -> bool:
+        nonlocal faint_pivots
+        party_hp = _party_hp(emulator)
+        target = _route22_fainted_pivot_target(reader.read(), party_hp)
+        if target is None:
+            return False
+        if faint_pivots >= max(0, len(party_hp) - 1):
+            raise VictoryRoadChapterError(
+                "Route 22 rival exhausted its living-party continuation bound."
+            ) from cause
+        _route22_switch_with_faint_continuation(
+            actions,
+            reader,
+            emulator,
+            target,
+            label="Route 22 rival fainted-member continuation",
+        )
+        faint_pivots += 1
+        return True
+
+    def use_potion() -> None:
+        nonlocal potions_used, last_recovery_turn
+        try:
+            _battle_hyper_potion(reader, actions, emulator, DEFAULT_SILPH_TIMING)
+        except _HealingTargetFaintedAfterItem as error:
+            potions_used += 1
+            if not settle_faint(error):
+                raise VictoryRoadChapterError(
+                    "Route 22 rival lost its spent-potion replacement boundary."
+                ) from error
+        else:
+            potions_used += 1
+        last_recovery_turn = len(turns)
+
     while reader.read().battle_state:
         try:
             run_adaptive_trainer_battle(
@@ -986,24 +1025,7 @@ def _defeat_route22_rival(
             cause = error.__cause__
             learned_pivot = learned_switch_party_index(cause)
             failed = reader.read()
-            continuation_target = _route22_fainted_pivot_target(
-                failed,
-                _party_hp(emulator),
-            )
-            if continuation_target is not None:
-                party_hp = _party_hp(emulator)
-                if faint_pivots >= max(0, len(party_hp) - 1):
-                    raise VictoryRoadChapterError(
-                        "Route 22 rival exhausted its living-party continuation bound."
-                    ) from error
-                _route22_switch_with_faint_continuation(
-                    actions,
-                    reader,
-                    emulator,
-                    continuation_target,
-                    label="Route 22 rival fainted-member continuation",
-                )
-                faint_pivots += 1
+            if settle_faint(error):
                 continue
             if (
                 not recovery_request_matches(cause, _HealBoundary)
@@ -1035,9 +1057,7 @@ def _defeat_route22_rival(
                             f"and no Hyper Potion left: party_hp={_party_hp(emulator)!r}, "
                             f"potions={potions_used}, team_pivots={team_pivots}."
                         ) from error
-                    _battle_hyper_potion(reader, actions, emulator, DEFAULT_SILPH_TIMING)
-                    potions_used += 1
-                    last_recovery_turn = len(turns)
+                    use_potion()
                     continue
                 pivot_target = _route22_switch_with_faint_continuation(
                     actions,
@@ -1055,9 +1075,7 @@ def _defeat_route22_rival(
                 raise VictoryRoadChapterError(
                     "Route 22 rival exceeded the bounded recovery reserve."
                 ) from error
-            _battle_hyper_potion(reader, actions, emulator, DEFAULT_SILPH_TIMING)
-            potions_used += 1
-            last_recovery_turn = len(turns)
+            use_potion()
     _settle_confirm(actions, reader, 30)
     return tuple(turns), potions_used
 

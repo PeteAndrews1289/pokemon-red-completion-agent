@@ -60,7 +60,32 @@ def test_second_faint_still_requires_exact_native_changes(fault):
         run_transition(already_cleared=True, fault=fault, secondary_hp=1)
 
 
-def run_transition(*, already_cleared=False, fault=None, secondary_hp=3):
+@pytest.mark.parametrize(
+    ("fault", "limit", "spent", "pending"),
+    [
+        ("wild", 2, 1, True),
+        ("wild", 1, 1, False),
+        ("wild", 0, 0, False),
+        ("trainer", 2, 0, False),
+        ("moving_wild", 2, 0, False),
+        ("wild_with_debit", 2, 0, False),
+    ],
+)
+def test_faint_text_hands_only_a_funded_same_tile_wild_encounter_to_the_route(
+    fault, limit, spent, pending
+):
+    if not pending:
+        with pytest.raises(RouteExecutionError, match="entered a battle|protected resources"):
+            run_transition(already_cleared=True, fault=fault, limit=limit, spent=spent)
+        return
+    receipt = run_transition(already_cleared=True, fault=fault, limit=limit, spent=spent)
+    assert receipt.kind == "scripted_dialogue"
+    assert receipt.details["new_fainted_slots"] == [2]
+    assert receipt.details["pending_interruption_kind"] == "wild_battle"
+    assert receipt.details["battle_started_during_dialogue"]
+
+
+def run_transition(*, already_cleared=False, fault=None, secondary_hp=3, limit=0, spent=0):
     initial = replace(
         raw(),
         map_id=6,
@@ -92,6 +117,12 @@ def run_transition(*, already_cleared=False, fault=None, secondary_hp=3):
                     elif fault == "different_second":
                         changes["party_status"] = (8, 0, 16)
                     elif fault == "second_with_debit":
+                        changes["player_money"] = 99
+                if fault in {"wild", "trainer", "moving_wild", "wild_with_debit"}:
+                    changes["battle_state"] = 2 if fault == "trainer" else 1
+                    if fault == "moving_wild":
+                        changes["player_x"] = 11
+                    if fault == "wild_with_debit":
                         changes["player_money"] = 99
                 if fault == "living_cure":
                     changes["party_status"] = (8, 0, 0)
@@ -131,11 +162,12 @@ def run_transition(*, already_cleared=False, fault=None, secondary_hp=3):
     handler = Gen1WildFleeHandler(
         Port(),
         reader_as_real(fake),
-        0,
+        limit,
         24,
         allow_party_faints=True,
         allow_field_faint_dialogue=True,
     )
+    handler.evidence.extend([object()] * spent)
     current_status = (
         0 if already_cleared or fault == "new_poison" else 24 if fault == "mixed_status" else 8
     )

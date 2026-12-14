@@ -410,3 +410,65 @@ def test_registration_loss_rejects_otherwise_valid_win():
     f[1].read_pokedex_state = lambda: SimpleNamespace(owned_species=next(values))
     with pytest.raises(TrainerBattleLifecycleError, match="handoff"):
         run(f)
+
+
+@pytest.mark.parametrize("fault", [None, "survivor", "wrong_result", "enemy_fainted", "short_episode", "other_stop"])
+def test_last_budgeted_story_turn_can_witness_a_blackout(fault):
+    state, reader, battler, executor = fixture("lost")
+    battler.model_sha256 = FROZEN_K_SHA256
+    battler.qualification_sha256 = K_QUALIFICATION_SHA256
+    original = battler.continue_battle
+
+    def final_turn(*args, **kwargs):
+        episode = original(*args, **kwargs)
+        episode.stop_reason = "unsupported_move" if fault == "other_stop" else "decision_budget"
+        episode.decisions = [None] * (79 if fault == "short_episode" else 80)
+        episode.final_battle_state = 2
+        state.raw = replace(
+            state.raw, party_hp=(1, 0) if fault == "survivor" else (0, 0),
+            enemy_hp=0 if fault == "enemy_fainted" else 142,
+            battle_result=0 if fault == "wrong_result" else 1,
+        )
+        return episode
+
+    battler.continue_battle = final_turn
+    result = continue_learned_trainer_battle(
+        battler, reader, executor, trainer_identity=(230, 30, 4), defeated_event=8,
+        ordinary_victory_money=480, timing=BattleRuntimeTiming(), story_authority=True,
+    )
+    if fault:
+        assert result.outcome == "unresolved"
+        assert not state.actions
+    else:
+        assert result.outcome == "lost" and result.field_ready
+        assert result.money_delta == -853 and result.episode.stop_reason == "decision_budget"
+        assert state.raw.party_hp == state.raw.party_max_hp
+
+
+@pytest.mark.parametrize("event_frame,expected_waits", [(0, 0), (4, 4), (None, 12)])
+def test_story_win_waits_for_delayed_native_event(event_frame, expected_waits):
+    state, reader, battler, executor = fixture("won", None if event_frame == 0 else "event")
+    battler.model_sha256 = FROZEN_K_SHA256
+    battler.qualification_sha256 = K_QUALIFICATION_SHA256
+
+    def advance(action):
+        assert action.kind is MacroActionKind.WAIT and action.repeat == 1
+        state.actions.append(action)
+        if len(state.actions) == event_frame:
+            state.raw = replace(state.raw, event_flags=bytes((0, 1, 0, 0)))
+
+    executor.execute = advance
+
+    def settle():
+        return continue_learned_trainer_battle(
+            battler, reader, executor, trainer_identity=(230, 30, 4),
+            defeated_event=8, ordinary_victory_money=480,
+            timing=BattleRuntimeTiming(), story_authority=True,
+        )
+
+    if event_frame is None:
+        with pytest.raises(TrainerBattleLifecycleError, match="outcome verification"):
+            settle()
+    else:
+        assert settle().outcome == "won"
+    assert len(state.actions) == expected_waits

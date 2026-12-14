@@ -84,6 +84,42 @@ class GoalSearchMemory:
 
     _collection_training: dict[str, CollectionTrainingCost] = field(default_factory=dict, init=False, repr=False)
 
+    _battle_arrival: str | None = field(default=None, init=False, repr=False)
+    _battle_deferrals: dict[str, tuple[int, int]] = field(default_factory=dict, init=False, repr=False)
+
+    @property
+    def battle_arrival(self):
+        return self._battle_arrival
+
+    def record_battle_arrival(self, objective):
+        if objective is not None and (type(objective) is not str or not 0 < len(objective) <= 160):
+            raise ValueError("Invalid battle arrival")
+        self._battle_arrival = objective
+
+    def encounter_deferral(self, key, *, clear=False):
+        if type(key) is not str or _SHA.fullmatch(key) is None:
+            raise ValueError("Invalid battle opportunity")
+        count, reset = self._battle_deferrals.get(key, (0, 0))
+        if clear:
+            if count:
+                self._battle_deferrals[key] = (count, count)
+            return 0
+        if (not count and len(self._battle_deferrals) >= _MAX_ENTRIES) or count >= _MAX_COUNTER:
+            raise ValueError("Timed battle history exceeds its bound")
+        self._battle_deferrals[key] = (count+1, reset)
+        return count+1-reset
+
+    _reviewed_league_lead: bool = field(default=False, init=False, repr=False)
+
+    @property
+    def reviewed_league_lead(self) -> bool:
+        return self._reviewed_league_lead
+
+    def record_league_lead_review(self) -> None:
+        if self._reviewed_league_lead:
+            raise ValueError("League lead review already recorded")
+        self._reviewed_league_lead = True
+
     def collection_training_cost(self, key: str) -> CollectionTrainingCost | None:
         if not isinstance(key, str) or _SHA.fullmatch(key) is None:
             raise ValueError("invalid collection training context")
@@ -159,7 +195,10 @@ class GoalSearchMemory:
     def private_dict(self) -> dict[str, object]:
         return {"schema": SEARCH_MEMORY_SCHEMA, "entries": {
             key: self._entries[key].public_dict() for key in sorted(self._entries)
-        }, **({"movement_visits": sorted(self._movement_visits)} if self._movement_visits else {}),
+        }, **({"battle_arrival": self._battle_arrival} if self._battle_arrival else {}),
+            **({"battle_deferrals": {k:list(v) for k,v in sorted(self._battle_deferrals.items())}} if self._battle_deferrals else {}),
+            **({"reviewed_league_lead": True} if self._reviewed_league_lead else {}),
+            **({"movement_visits": sorted(self._movement_visits)} if self._movement_visits else {}),
                 **({"movement_returns": dict(sorted(self._movement_returns.items()))}
                    if self._movement_returns else {}),
                 **({"costly_search_failures": {k: list(v) for k, v in sorted(self._costly_search_failures.items())}}
@@ -169,11 +208,17 @@ class GoalSearchMemory:
 
     def require_extension(self, previous: GoalSearchMemory) -> None:
         """A child save cannot quietly forget or reduce authenticated effort."""
+        if previous.reviewed_league_lead and not self.reviewed_league_lead:
+            raise ValueError("continued memory lost the League lead review")
         for key, old in previous._collection_training.items():
             current_cost = self._collection_training.get(key)
             if current_cost is None:
                 raise ValueError("continued collection training memory lost an observation")
             current_cost.require_extension(old)
+        for key, (count, reset) in previous._battle_deferrals.items():
+            current = self._battle_deferrals.get(key)
+            if current is None or current[0] < count or current[1] < reset:
+                raise ValueError("Continued battle history lost a review")
         if not previous._movement_visits <= self._movement_visits:
             raise ValueError("continued movement memory lost an observation")
         if any(self._movement_returns.get(key, 0) < count
@@ -196,7 +241,7 @@ class GoalSearchMemory:
 
     @classmethod
     def from_private_dict(cls, value: object) -> GoalSearchMemory:
-        if not isinstance(value, Mapping) or not {"schema", "entries"} <= set(value) <= {"schema", "entries", "movement_visits", "movement_returns", "costly_search_failures", "collection_training"} or (
+        if not isinstance(value, Mapping) or not {"schema", "entries"} <= set(value) <= {"schema", "entries", "movement_visits", "movement_returns", "costly_search_failures", "collection_training", "reviewed_league_lead", "battle_arrival", "battle_deferrals"} or (
             value["schema"] != SEARCH_MEMORY_SCHEMA
         ):
             raise ValueError("search memory schema differs")
@@ -204,6 +249,21 @@ class GoalSearchMemory:
         if not isinstance(entries, Mapping) or len(entries) > _MAX_ENTRIES:
             raise ValueError("search memory entries differ")
         result = cls()
+        if "battle_arrival" in value:
+            result.record_battle_arrival(value["battle_arrival"])
+        reviews=value.get("battle_deferrals", {})
+        if not isinstance(reviews, Mapping) or len(reviews)>_MAX_ENTRIES:
+            raise ValueError("Invalid battle review memory")
+        for key, pair in reviews.items():
+            if (type(key) is not str or _SHA.fullmatch(key) is None or type(pair) is not list or len(pair)!=2
+                    or any(type(n) is not int for n in pair) or not 1<=pair[0]<=_MAX_COUNTER
+                    or not 0<=pair[1]<=pair[0]):
+                raise ValueError("Invalid battle deferral counter")
+            result._battle_deferrals[key]=tuple(pair)
+        if "reviewed_league_lead" in value:
+            if value["reviewed_league_lead"] is not True:
+                raise ValueError("invalid League lead review")
+            result.record_league_lead_review()
         training = value.get("collection_training", {})
         if not isinstance(training, Mapping) or len(training) > _MAX_ENTRIES:
             raise ValueError("invalid collection training memory")

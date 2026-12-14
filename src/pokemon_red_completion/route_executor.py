@@ -11,6 +11,7 @@ leak into the routing core.
 from __future__ import annotations
 
 from collections.abc import Mapping
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Protocol
@@ -18,6 +19,15 @@ from typing import Protocol
 from pokemon_red_completion.actions import MacroAction, MacroActionKind
 from pokemon_red_completion.global_router import Coordinate
 from pokemon_red_completion.route_plan import RoutePlan, RoutePlanningError, RouteStep
+
+
+
+_interrupted_step: ContextVar[RouteStep | None] = ContextVar("interrupted_route_step", default=None)
+
+
+def interrupted_route_step() -> RouteStep | None:
+    """Return the movement whose attempted execution triggered this handler."""
+    return _interrupted_step.get()
 
 
 class RouteExecutionFailureReason(StrEnum):
@@ -228,6 +238,7 @@ class RouteExecutionLimits:
     retry_wait_frames: int = 24
     readiness_wait_frames: int = 24
     transition_settle_frames: int = 120
+    transition_ready_probe_frames: int | None = None
 
     def __post_init__(self) -> None:
         for name, value in (
@@ -243,6 +254,11 @@ class RouteExecutionLimits:
         ):
             if type(value) is not int or value <= 0:  # noqa: E721
                 raise ValueError(f"{name} must be a positive integer")
+        probe_frames = self.transition_ready_probe_frames
+        if probe_frames is not None and (
+            type(probe_frames) is not int or not 0 < probe_frames < self.transition_settle_frames
+        ):
+            raise ValueError("transition readiness probe must be shorter than the ordinary settle")
         if self.replan_after_unchanged > self.max_step_attempts:
             raise ValueError("replanning cannot begin after the step-attempt budget")
 
@@ -674,7 +690,11 @@ def _execute_route(
                         f"unhandled route interruption {observed.interruption!r}",
                         reason=RouteExecutionFailureReason.INTERRUPTION_UNRECOVERED,
                     )
-                receipt = interruption_handler.handle(observed)
+                token = _interrupted_step.set(step)
+                try:
+                    receipt = interruption_handler.handle(observed)
+                finally:
+                    _interrupted_step.reset(token)
                 relocation_receipt = receipt
                 interruptions.append(receipt)
                 step_interruptions += 1
@@ -728,9 +748,25 @@ def _execute_route(
                 # Neither is an acknowledgement
                 # until one bounded wait exposes the exact terminal state.
                 _require_interruption_capacity(len(interruptions), limits)
-                _wait(actions, limits.transition_settle_frames)
-                trace.wait_actions += 1
-                observed = observer.observe()
+                settle_frames = limits.transition_settle_frames
+                probe_frames = limits.transition_ready_probe_frames
+                if (
+                    probe_frames is not None
+                    and crossed_map_before_coordinates
+                    and handled_hazard is None
+                    and _settled_transition_landing(observed, step)
+                ):
+                    _wait(actions, probe_frames)
+                    trace.wait_actions += 1
+                    observed = observer.observe()
+                    settle_frames = (
+                        0 if _settled_transition_landing(observed, step)
+                        else settle_frames - probe_frames
+                    )
+                if settle_frames:
+                    _wait(actions, settle_frames)
+                    trace.wait_actions += 1
+                    observed = observer.observe()
                 trace.last_observation = observed
                 while observed.interruption is not None:
                     if len(interruptions) >= limits.max_interruptions:
@@ -1230,6 +1266,15 @@ def _wait_until_ready(
 
 def _wait(actions: RouteActionPort, frames: int) -> None:
     actions.execute(MacroAction(MacroActionKind.WAIT, repeat=frames))
+
+
+def _settled_transition_landing(snapshot: TraversalSnapshot, step: RouteStep) -> bool:
+    return (
+        snapshot.ready
+        and snapshot.interruption is None
+        and _matches(snapshot, step.expected_map, step.expected_at, mode=step.expected_mode)
+        and not any(hazard.at == snapshot.at for hazard in snapshot.hazards)
+    )
 
 
 def _matches(

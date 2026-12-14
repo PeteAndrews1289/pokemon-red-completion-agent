@@ -537,7 +537,7 @@ resource legality. A verified ordinary loss is a failed goal, never a victory.
     partial_coverage = False
     if (rematch and not train_owner and not availability.executable
             and str(availability.reason).startswith("no qualified offensive matchup for roster positions")
-            and locked_league_without_revival(before)):
+            and locked_league_without_revival(before, include_living_party=not champion)):
         skill = replace(skill, allow_uncovered_later=True)
         availability = skill.availability(runtime.adapter.observe().game_state)
         partial_coverage = availability.executable

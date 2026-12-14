@@ -432,7 +432,10 @@ class Gen1FieldMovePort:
             raise Gen1FieldMoveError("Strength requires ordinary walking mode")
         party_index, submenu_row = strength_menu_indices(before)
         if self.memory.read_u8(RamAddress.STATUS_FLAGS_1) & STRENGTH_ACTIVE_MASK:
-            if not self.reader.read_input_readiness().ready:
+            if (
+                not self.reader.read_input_readiness().ready
+                or self.reader.read_bottom_dialogue_box_visible()
+            ):
                 raise Gen1FieldMoveError("active Strength boundary is not ready for input")
             return Gen1StrengthReceipt(
                 source_map,
@@ -461,6 +464,7 @@ class Gen1FieldMovePort:
                 self.memory.read_u8(RamAddress.STATUS_FLAGS_1) & STRENGTH_ACTIVE_MASK
                 and confirmations >= STRENGTH_POST_FLAG_CONFIRMATIONS
                 and self.reader.read_input_readiness().ready
+                and not self.reader.read_bottom_dialogue_box_visible()
             ):
                 _require_protected_field_state("Strength", before, after)
                 return Gen1StrengthReceipt(

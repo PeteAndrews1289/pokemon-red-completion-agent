@@ -40,6 +40,7 @@ SAFFRON_GYM_OPEN = "story:saffron_gym_open"
 SAFFRON_GYM_ROCKET_GUARD_AT = (4, 34)
 ROUTE_12_SNORLAX_CLEARED = "story:route_12_snorlax_cleared"
 ROUTE_12_SNORLAX_AT = (62, 10)
+TOWER_MAROWAK_CLEARED = "story:tower_marowak_cleared"
 SEAFOAM_CURRENT_CONTROL = "field:seafoam_current_control"
 SEAFOAM_INTERIOR_MAP_IDS = frozenset(range(0x9F, 0xA3))
 SAFARI_ADMISSION_SUPPORTED = "service:safari_admission_supported"
@@ -211,6 +212,20 @@ ROUTE_12_SNORLAX_REQUIREMENTS = tuple(
     )
 )
 
+# Entering this tile before victory starts the scripted ghost encounter.
+# The dedicated story action owns that input. Preserve ordinary movement away
+# from the trigger on a recovered save.
+TOWER_MAROWAK_REQUIREMENTS = tuple(
+    LocalPassageRequirement(
+        map_id=int(MapId.POKEMON_TOWER_6F),
+        source_at=approach,
+        target_at=(16, 10),
+        predicate=TOWER_MAROWAK_CLEARED,
+    )
+    for approach in ((15, 10), (16, 9), (16, 11))
+)
+
+
 GEN1_STORY_PASSAGE_REQUIREMENTS = (
     *SAFFRON_GUARD_GATE_REQUIREMENTS,
     *CERULEAN_ROBBED_HOUSE_REQUIREMENTS,
@@ -280,6 +295,12 @@ def observe_gen1_story_predicates(raw: RawGameState) -> tuple[PredicateObservati
         route_12_snorlax_state = PredicateState.SATISFIED
     else:
         route_12_snorlax_state = PredicateState.UNSATISFIED
+    if not raw.game_started or raw.event_flags is None:
+        marowak_state = PredicateState.UNKNOWN
+    elif event_flag_is_set(raw.event_flags, int(EventFlag.BEAT_GHOST_MAROWAK)):
+        marowak_state = PredicateState.SATISFIED
+    else:
+        marowak_state = PredicateState.UNSATISFIED
     if not raw.game_started or raw.bag_items is None:
         bicycle_state = PredicateState.UNKNOWN
     elif any(item == int(ItemId.BICYCLE) and quantity > 0 for item, quantity in raw.bag_items):
@@ -304,6 +325,7 @@ def observe_gen1_story_predicates(raw: RawGameState) -> tuple[PredicateObservati
         PredicateObservation(SILPH_ENTRANCE_OPEN, silph_state),
         PredicateObservation(SAFFRON_GYM_OPEN, gym_state),
         PredicateObservation(ROUTE_12_SNORLAX_CLEARED, route_12_snorlax_state),
+        PredicateObservation(TOWER_MAROWAK_CLEARED, marowak_state),
         PredicateObservation(BICYCLE_CARRIED, bicycle_state),
         PredicateObservation(CINNABAR_GYM_KEY_CARRIED, gym_key_state),
         PredicateObservation(PEWTER_EAST_EXIT_OPEN, pewter_exit_state),
@@ -316,6 +338,15 @@ def gen1_story_capabilities(raw: RawGameState) -> frozenset[str]:
     return satisfied_predicates(observe_gen1_story_predicates(raw))
 
 
+def apply_gen1_tower_marowak_requirement(
+    graphs: Mapping[int, LocalGraph],
+) -> dict[int, LocalGraph]:
+    """Require the observed ghost victory when the Tower floor is routed."""
+    if int(MapId.POKEMON_TOWER_6F) not in graphs:
+        return dict(graphs)
+    return apply_local_passage_requirements(graphs, TOWER_MAROWAK_REQUIREMENTS)
+
+
 def apply_gen1_story_requirements(
     graphs: Mapping[int, LocalGraph],
 ) -> dict[int, LocalGraph]:
@@ -323,6 +354,7 @@ def apply_gen1_story_requirements(
 
     story_bound = apply_local_passage_requirements(graphs, GEN1_STORY_PASSAGE_REQUIREMENTS)
     story_bound = apply_gen1_pewter_exit_requirement(story_bound)
+    story_bound = apply_gen1_tower_marowak_requirement(story_bound)
     story_bound = apply_gen1_cinnabar_gym_requirement(story_bound)
     admission_bound = apply_gen1_safari_admission_requirement(story_bound)
     current_bound = apply_gen1_seafoam_current_requirements(admission_bound)

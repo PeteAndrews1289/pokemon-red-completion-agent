@@ -318,7 +318,8 @@ def pairs_by_ref(pairs):
     return ((b.binding_ref, descriptor) for b, descriptor in pairs)
 
 
-def test_adapter_passes_single_member_plan_to_existing_routed_executor(monkeypatch):
+@pytest.mark.parametrize("short_limit", [None, 4, 12])
+def test_adapter_passes_single_member_plan_to_existing_routed_executor(monkeypatch, short_limit):
     import pokemon_red_completion.red_player_member_preparation as module
     from pokemon_red_completion.red_party_preparation import preparation_trainee
 
@@ -333,15 +334,19 @@ def test_adapter_passes_single_member_plan_to_existing_routed_executor(monkeypat
 
     def route(runtime, actions, **kwargs):
         intent = kwargs["plan"]
-        passed.append(intent)
+        cap = kwargs['maximum_battles']
+        passed.append((intent, cap))
+        if cap == 4:
+            assert kwargs['maximum_recoveries'] == 1
+            assert kwargs['repeat_health_limited_zero_progress'] is False
         trainee = preparation_trainee(intent, intent.roster)
         binding = _binding(GoalKind.DEVELOP_TEAM, binding_ref="same-origin-home", calls=[])
 
         def execute():
-            executed.append((trainee.specimen_ref, dict(intent.targets)[trainee.specimen_ref]))
+            executed.append(((trainee.specimen_ref, dict(intent.targets)[trainee.specimen_ref]), cap))
             return binding.execute()
 
-        return replace(binding, execute=execute)
+        return replace(binding, execute=execute, estimated_effort=cap / 12)
 
     monkeypatch.setattr(module, "routed_preparation_binding", route)
     result = module.member_preparation_options(
@@ -349,13 +354,22 @@ def test_adapter_passes_single_member_plan_to_existing_routed_executor(monkeypat
         opponent_levels=(18, 21), forecast_ref="preview", home_map=41,
         route=SimpleNamespace(rom=b"not-a-cartridge"),
         maximum_level_gain=1,
+        maximum_battles=12,
+        maximum_recoveries=1,
+        repeat_health_limited_zero_progress=True,
+        short_encounter_limit=short_limit,
     )
-    assert len(result) == 4 and len({b.binding_ref for b, _ in result}) == 4
+    option_count = 8 if short_limit == 4 else 4
+    assert len(result) == len({b.binding_ref for b, _ in result}) == option_count
+    if short_limit == 4:
+        assert [b.estimated_effort for b, _ in result] == [1, 1 / 3] * 4
+        assert all(full[1] == short[1] for full, short in zip(result[::2], result[1::2], strict=True))
     assert all(f.target_level == f.current_level + 1 for _, f in result)
     assert not executed
-    for index in (2, 0, 3, 1):
+    for index in reversed(range(option_count)):
         result[index][0].execute()
-        assert executed[-1] == passed[index].targets[0]
+        intent, cap = passed[index]
+        assert executed[-1] == (intent.targets[0], cap)
     assert plan.roster == members
 
 

@@ -18,6 +18,7 @@ class MacroActionKind(StrEnum):
     USE_ITEM = "use_item"
     RECOVER = "recover"
     FIELD_MOVE = "field_move"
+    CYCLING_ROAD_CONTROL = "cycling_road_control"
 
 
 @dataclass(frozen=True, slots=True)

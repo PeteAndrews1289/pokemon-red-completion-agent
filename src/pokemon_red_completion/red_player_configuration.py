@@ -117,6 +117,52 @@ def checkpoint_quiescent(result):
     )
 
 
+def retained_censored_story_episode(archive: Path, terminal_sha256: str) -> dict:
+    """Authenticate the one decision-limit episode that owns a retained terminal."""
+    from .battle_scenario_capture import open_battle_scenario_capture
+    from .provenance import canonical_sha256
+    from .red_trainer_practice_log import verify_trainer_practice_event_log
+
+    matches = []
+    for directory in sorted(archive.glob("battle-*")):
+        endpoint_path = directory / "endpoint.json"
+        if endpoint_path.is_file():
+            endpoint = json.loads(endpoint_path.read_bytes())
+            if endpoint.get("final_state_sha256") == terminal_sha256:
+                matches.append((directory, endpoint))
+    if len(matches) != 1:
+        raise ValueError("Retained terminal requires exactly one native trainer episode")
+
+    directory, endpoint = matches[0]
+    episode = json.loads((directory / "outcome.json").read_bytes())
+    capture = open_battle_scenario_capture(directory / "initial.state", directory / "initial.state.json")
+    if (
+        sha256((directory / "final.state").read_bytes()).hexdigest() != terminal_sha256
+        or endpoint.get("outcome_sha256") != canonical_sha256(episode)
+        or endpoint.get("actor_returned_win") is not False
+        or endpoint.get("outer_goal_verification_required") is not True
+        or episode.get("capture_id") != capture.manifest.capture_id
+        or episode.get("manifest_sha256") != capture.manifest_sha256
+        or episode.get("stop_reason") != "decision_budget"
+        or episode.get("battle_won") is not False
+        or episode.get("final_battle_state") != 2
+        or episode.get("decision_count") != len(episode["decisions"])
+    ):
+        raise ValueError("Retained trainer episode does not authenticate its terminal")
+
+    events = directory / "events"
+    log = verify_trainer_practice_event_log(events)
+    last = json.loads((events / f"event-{log['event_count']:05d}.json").read_bytes())["payload"]
+    if (
+        log["terminal_event"] != "run_finished"
+        or log["started_decisions"] != episode["decision_count"]
+        or log["completed_decisions"] != episode["decision_count"]
+        or last.get("outcome") != endpoint
+    ):
+        raise ValueError("Retained trainer event log does not close the selected episode")
+    return episode
+
+
 def _sha(value):
     return (
         isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
@@ -612,6 +658,52 @@ def _failed_wild_acquisition_faint(reader, result, outcome):
             and original not in {73, 74, 75, 131, 132})
 
 
+def _failed_victory_road_escape(reader, result, outcome):
+    """Recognize a released, ordinary wild faint during Victory Road story travel."""
+    from .observation import GEN1_INTERNAL_SPECIES_IDS
+    from .red_player_victory_road import CAVE_MAPS
+
+    after = outcome.get("after") or {}
+    observed = after.get("diagnostics") or {}
+    chain = outcome.get("error_chain") or ()
+    if (
+        outcome.get("selected_kind") != "advance_story"
+        or outcome.get("failure_phase") != "execution"
+        or outcome.get("error_type") != "RouteExecutionError"
+        or outcome.get("error") not in {
+            "cartridge-composed route flee lost its protected encounter boundary.",
+            "cartridge-composed route: escape party HP invalid or new faint",
+        }
+        or not chain or not isinstance(chain[0], dict)
+        or chain[0].get("error") != outcome["error"]
+        or chain[0].get("reason_code") != "world_state_diverged"
+        or result.get("continuation_reason") != "native_execution_error"
+        or result.get("field_ready") is not False or not checkpoint_quiescent(result)
+        or (outcome.get("before") or {}).get("battle_state") != 0
+        or after.get("battle_state") != 1 or after.get("buttons_released") is not True
+        or observed.get("map_id") not in CAVE_MAPS
+    ):
+        return False
+    raw = reader.read()
+    active = raw.active_party_index
+    if (
+        raw.battle_state != 1 or raw.enemy_hp <= 0
+        or type(active) is not int or not 0 <= active < len(raw.party_hp)
+        or raw.party_hp[active] != 0 or not any(raw.party_hp)
+        or tuple(observed.get("party_hp") or ()) != tuple(raw.party_hp)
+        or any(observed.get(k) != getattr(raw, k) for k in (
+            "map_id", "player_y", "player_x", "active_party_index", "enemy_species_id", "enemy_hp"
+        ))
+    ):
+        return False
+    identity_reader = getattr(reader, "read_retained_wild_identity", None)
+    identity = identity_reader() if callable(identity_reader) else None
+    original = getattr(identity, "original_species_id", None)
+    return type(original) is int and original in GEN1_INTERNAL_SPECIES_IDS and original not in {
+        73, 74, 75, 131, 132
+    }
+
+
 def _failed_fuji_facing_encounter(reader, result, outcome):
     """Recognize the released ordinary encounter left by the old Fuji turn."""
     from .observation import MapId, RawGameState
@@ -699,6 +791,7 @@ def _retained_capture_inventory(runtime, actions, *, parent, output):
                     and (
                         _failed_wild_acquisition_faint(runtime.reader, result, last)
                         or _failed_fuji_facing_encounter(runtime.reader, result, last)
+                        or _failed_victory_road_escape(runtime.reader, result, last)
                     )
                 )
             )
@@ -1469,6 +1562,11 @@ def assemble_configured_player(
 
     def enumerate_allowed(*args):
         if training_admission is None and scoped_train_composition is None and production_train_scope is None:
+            from .red_strength_dialogue_recovery import strength_dialogue_inventory
+
+            dialogue = strength_dialogue_inventory(args[0], args[1], parent)
+            if dialogue is not None:
+                return dialogue
             retained = _retained_field_blackout_inventory(args[0], args[1], parent=parent)
             if retained is not None:
                 return retained
@@ -1687,9 +1785,20 @@ def assemble_configured_player(
                 storage_reader=runtime.reader,
             )
         if training_admission is None and not pending_loan and custody_document is None:
+            from .red_ordinary_trainer_origin import retained_ordinary_trainer_origin
+            from .red_party import observe_detached_trainer_snapshot
+
             origin = _retained_battle_level_origin(parent, runtime, configuration, guard)
             if origin is not None:
                 guard = replace(guard, retained_story_origin=origin)
+            else:
+                ordinary = retained_ordinary_trainer_origin(
+                    parent, runtime, configuration, guard, rom_path=backend.c.ROM,
+                    observe=observe_detached_trainer_snapshot,
+                )
+                if ordinary is not None:
+                    guard = replace(guard, retained_story_origin=ordinary.party,
+                                    retained_ordinary_origin=ordinary)
         if dict(configuration.assembly_flags)["protect_party_species"]:
             raise ValueError(
                 "temporary loans require retained individuals, not fixed species reserves"
@@ -1762,9 +1871,97 @@ def assemble_configured_player(
     return payload, factory, menu, holder, dict(source, configuration_sha256=configuration.sha256)
 
 
+def _battle_level_origin_party(observed, current, refs):
+    from .party import MoveObservation, PartyMemberObservation, PartyObservation, StatusCondition
+    rows = {row['specimen_ref']: row for row in observed}
+    if len(rows) != len(observed) or set(rows) != set(refs):
+        raise ValueError('retained battle level origin changed roster identity')
+    members = []
+    for slot, (ref, live) in enumerate(zip(refs, current.members, strict=True), 1):
+        row = dict(rows[ref])
+        row.pop('specimen_ref')
+        row['status'] = StatusCondition(row['status'])
+        row['moves'] = tuple(MoveObservation(*pair) for pair in row['moves'])
+        old = PartyMemberObservation(slot=slot, **row)
+        if (old.species_id != live.species_id or old.level > live.level
+                or old.experience is None or live.experience is None
+                or old.experience > live.experience):
+            raise ValueError('retained battle level origin has incoherent progress')
+        members.append(old)
+    return PartyObservation(tuple(members))
+
+
+def _field_story_level_origin(parent, result, expected, map_id, configuration, current, refs):
+    """Recover the pre-fight levels from an authenticated field-to-battle censor."""
+    handoff = result.get('qualified_native_control_handoff') or {}
+    outcomes = (result.get('episode') or {}).get('outcomes', [])
+    if not handoff.get('censored_story_battle') or not outcomes:
+        return None
+    last = outcomes[-1]
+    if (last.get('error_type') != 'StoryBattleDecisionBudgetReached'
+            or last['before'].get('battle_state') != 0 or last['after'].get('battle_state') != 2):
+        return None
+    context_bytes = (parent / 'CONTEXT.json').read_bytes()
+    context = json.loads(context_bytes)
+    plan = json.loads((parent / 'PLAN.json').read_bytes())
+    step = parent / 'native' / 'episode' / f"step-{last['ordinal']:03d}"
+    before = last['before_state_sha256']
+    if (
+        not checkpoint_quiescent(result) or not result.get('paired_context_authenticated')
+        or result.get('field_ready') is not False or result.get('map_id') != map_id
+        or result['configuration_sha256'] != configuration.sha256
+        or handoff.get('qualified') is not True or handoff.get('inputs') != 0
+        or handoff.get('frames') != 0 or handoff.get('model_queries') != 0
+        or handoff.get('binding_ref') != 'pokemon.red:retained-engagement:' + expected
+        or handoff.get('state_sha256') != expected
+        or result['state_sha256'] != expected or context['state_sha256'] != expected
+        or sha256((parent / 'terminal.state').read_bytes()).hexdigest() != expected
+        or sha256(context_bytes).hexdigest() != result['context_sha256']
+        or result['spent'] != context['spent'] or not context['lesson']['in_battle']
+        or last['after']['player_lesson'] != context['lesson']
+        or last['after']['diagnostics']['map_id'] != map_id
+        or last['terminal_state_sha256'] != expected
+        or json.loads((step / 'outcome.json').read_bytes()) != last
+        or sha256((step / 'before.state').read_bytes()).hexdigest() != before
+        or sha256((step / 'terminal.state').read_bytes()).hexdigest() != expected
+        or (outcomes[-2]['terminal_state_sha256'] if len(outcomes)>1 else plan['source_sha256']) != before
+    ):
+        raise ValueError('field battle level origin lacks its authenticated handoff')
+    matches = []
+    for endpoint in parent.glob('league-*/battle-*/endpoint.json'):
+        record = json.loads(endpoint.read_bytes())
+        if record.get('final_state_sha256') == expected:
+            matches.append((endpoint.parent, record))
+    if len(matches) != 1:
+        return None
+    battle, record = matches[0]
+    capture = json.loads((battle / 'initial.state.json').read_bytes())
+    episode_bytes = (battle / 'outcome.json').read_bytes()
+    episode = json.loads(episode_bytes)
+    if (
+        record.get('actor_returned_win') is not False
+        or record.get('outcome_sha256') != canonical_sha256(episode)
+        or episode.get('stop_reason') != 'decision_budget' or episode['final_battle_state'] != 2
+        or capture['expected_map'] != map_id or capture['expected_battle_state'] != 2
+        or capture['source_state_sha256'] != plan['source_sha256']
+        or sha256((battle / 'initial.state').read_bytes()).hexdigest() != capture['state_sha256']
+        or sha256((battle / 'final.state').read_bytes()).hexdigest() != expected
+    ):
+        raise ValueError('field battle level origin lacks its native decision endpoint')
+    before_party = last['before']['player_lesson']['party']
+    for edge in ('before','after'):
+        facts = last[edge]
+        if not facts['retained_party_continuation']['native_identity_verified']:
+            raise ValueError('field battle level origin lacks native roster identity')
+        for member in facts['player_lesson']['party']:
+            bound = facts['retained_party_continuation']['individuals'][member['specimen_ref']]
+            if (member['level'],member['experience']) != (bound['level'],bound['experience']):
+                raise ValueError('field battle level origin disagrees with observed progress')
+    return _battle_level_origin_party(before_party, current, refs)
+
+
 def _retained_battle_level_origin(parent, runtime, configuration, guard):
     """Carry the last proven level origin across contiguous retained combat."""
-    from .party import MoveObservation, PartyMemberObservation, PartyObservation, StatusCondition
     from .observation import MapId
 
     if guard.field_carrier is not None or runtime.reader.read().battle_state != 2:
@@ -1789,6 +1986,9 @@ def _retained_battle_level_origin(parent, runtime, configuration, guard):
         result = json.loads((parent / 'RESULT.json').read_bytes())
         handoff = result.get('qualified_native_control_handoff') or {}
         if not (handoff.get('retained_outcome_censor') and handoff.get('censored_story_battle')):
+            field_origin = _field_story_level_origin(parent, result, expected, raw.map_id, configuration, current, refs)
+            if field_origin is not None:
+                origin = field_origin
             break
         plan = json.loads((parent / 'PLAN.json').read_bytes())
         context_bytes = (parent / 'CONTEXT.json').read_bytes()
@@ -1835,22 +2035,7 @@ def _retained_battle_level_origin(parent, runtime, configuration, guard):
             or canonical_sha256(outcome['before']['player_lesson']) != canonical_sha256(previous['lesson'])
         ):
             raise ValueError('retained battle level source is not the bound predecessor')
-        rows = {row['specimen_ref']: row for row in previous['lesson']['party']}
-        if len(rows) != len(previous['lesson']['party']) or set(rows) != set(refs):
-            raise ValueError('retained battle level origin changed roster identity')
-        members = []
-        for slot, (ref, live) in enumerate(zip(refs, current.members, strict=True), 1):
-            row = dict(rows[ref])
-            row.pop('specimen_ref')
-            row['status'] = StatusCondition(row['status'])
-            row['moves'] = tuple(MoveObservation(*pair) for pair in row['moves'])
-            old = PartyMemberObservation(slot=slot, **row)
-            if (old.species_id != live.species_id or old.level > live.level
-                    or old.experience is None or live.experience is None
-                    or old.experience > live.experience):
-                raise ValueError('retained battle level origin has incoherent progress')
-            members.append(old)
-        origin = PartyObservation(tuple(members))
+        origin = _battle_level_origin_party(previous['lesson']['party'], current, refs)
         parent, expected = prior, plan['source_sha256']
     else:
         raise ValueError('retained battle level origin exceeded its ancestry bound')

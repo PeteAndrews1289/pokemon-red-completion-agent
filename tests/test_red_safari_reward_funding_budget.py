@@ -5,7 +5,7 @@ from pokemon_red_completion import red_player_safari_rewards as s
 
 
 @pytest.mark.parametrize('place', ['city','center_entrance','center_stance'])
-@pytest.mark.parametrize('fault', [None,'funds','bag','fulfilled','not_ready','no_objective','no_approach','wrong_map'])
+@pytest.mark.parametrize('fault', [None,'funds','bag','fulfilled','not_ready','no_objective','no_approach','wrong_map','poison'])
 def test_reward_admission_demand_requires_supported_nonmoney_path(monkeypatch,place,fault):
     raw=N(map_id=int(s.MapId.FUCHSIA_CITY) if place=='city' else int(s.MapId.FUCHSIA_POKECENTER),
         player_y=3 if place=='center_stance' else 4,player_x=3 if place=='center_stance' else 18,
@@ -14,6 +14,7 @@ def test_reward_admission_demand_requires_supported_nonmoney_path(monkeypatch,pl
     if fault=='bag':raw.bag_items=tuple((i,1) for i in range(1,20))
     if fault=='fulfilled':raw.bag_items=((int(s.ItemId.HM04_STRENGTH),1),)
     if fault=='wrong_map':raw.map_id=0
+    raw.party_status=(8,) if fault=='poison' else (0,)
     available=[] if fault=='no_objective' else [N(id='obtain_surf')]
     rt=N(reader=N(read=lambda:deepcopy(raw)),adapter=N(observe=lambda:N(game_state='observed'),
         graph=N(available_objectives=lambda state:available)))

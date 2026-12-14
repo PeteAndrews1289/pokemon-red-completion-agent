@@ -30,7 +30,7 @@ def setup(monkeypatch, which="third", status="complete"):
         adapter=N(graph=N(available_objectives=lambda _: (N(id="liberate_silph"),))),
     )
     actions, route = N(actions_executed=0), N(rom=b"rom", allow_surf=True)
-    contract = N(trainer_identity=(230, 30, 25))
+    contract = N(trainer_identity=(242, 42, 8) if which == "rival" else (230, 30, 25))
     actor = N(require_story_contract=checked.append, development_story_scope=object())
     monkeypatch.setattr(s, "_field_ready", lambda _: True)
     monkeypatch.setattr(s, "_raw_party_fully_restored", lambda r: r.full)
@@ -46,7 +46,7 @@ def setup(monkeypatch, which="third", status="complete"):
     monkeypatch.setattr(s, "silph_continuation_contract", lambda *a, **kw: contract)
     monkeypatch.setattr(s, "trainer_party_quote", lambda *a: N(party=(N(level=28), N(level=28))))
     monkeypatch.setattr(
-        s, "FrozenStoryBattleController", lambda a, c, **kw: N(actor=a, contracts=c)
+        s, "FrozenStoryBattleController", lambda a, c, **kw: N(actor=a, contracts=c, **kw)
     )
 
     def phase(*args, **kw):
@@ -96,6 +96,7 @@ def test_native_prerequisite_phase_has_real_preview_and_exact_actor(monkeypatch,
     assert challenge.maximum_level_deficit == -0.05
     report = binding.execute()
     assert calls[0]["phase"] == which
+    assert calls[0]["controller"].maximum_decisions == (160 if which == "rival" else 80)
     assert calls[0]["rival_from_center"] is (which == "rival")
     assert calls[0]["recovered_from_center"] is (which != "rival")
     assert calls[0]["ordinary_game_economy"] is True
@@ -197,3 +198,64 @@ def test_stale_actor_and_state_refused_before_input(monkeypatch):
     with pytest.raises(ValueError, match="stale"):
         binding.execute()
     assert actions.actions_executed == 0 and not calls
+
+
+@pytest.mark.parametrize("allow_direct", [True, False])
+def test_doorway_offers_rival_before_full_restoration(monkeypatch, allow_direct):
+    rt, actions, route, actor, raw, _, _, _, calls = setup(monkeypatch, "rival")
+    raw.map_id, raw.player_x, raw.player_y, raw.full = int(s.MapId.SILPH_CO_3F), 18, 8, False
+    monkeypatch.setattr(s, "direct_silph_rival_field", lambda field: field is raw)
+    monkeypatch.setattr(s, "story_travel_binding", lambda *a, **k: pytest.fail("unused Center route"))
+    offer = s.silph_continuation_story_option(
+        rt, actions, None, route=route, battler=actor, combat_levels=(38,),
+        allow_direct_rival=allow_direct,
+    )
+    assert not calls
+    if not allow_direct:
+        assert offer is None
+        return
+    binding, challenge = offer
+    assert challenge.opposition_known and binding.binding_ref.startswith("pokemon.red:silph-rival-direct:")
+    report = binding.execute()
+    assert calls[0]["direct_rival"] and not calls[0]["rival_from_center"]
+    assert binding.verify(report).status is GoalDecisionOutcome.SUCCEEDED
+
+
+
+@pytest.mark.parametrize("obstacle", [None, "fainted", "empty_pp", "poison", "wrong_tile", "unearned", "full_bag"])
+def test_giovanni_is_a_local_choice_after_the_11f_rocket(monkeypatch, obstacle):
+    rt, actions, route, actor, raw, _, _, _, calls = setup(monkeypatch, "giovanni")
+    raw.map_id, raw.player_x, raw.player_y = int(s.MapId.SILPH_CO_11F), 3, 12
+    raw.full = False
+    raw.party_hp, raw.party_status = (97, 0), (0, 0)
+    raw.party_moves, raw.party_pp = ((91, 0, 0, 0),), ((8, 0, 0, 0),)
+    if obstacle == "fainted":
+        raw.party_hp = (0, 0)
+    elif obstacle == "empty_pp":
+        raw.party_pp = ((0xC0, 0, 0, 0),)
+    elif obstacle == "poison":
+        raw.party_status = (8, 0)
+    elif obstacle == "wrong_tile":
+        raw.player_x = 2
+    elif obstacle == "unearned":
+        raw.event_flags.remove(int(s.EventFlag.BEAT_SILPH_CO_11F_TRAINER_0))
+        # The earlier earned prerequisites still exist, but their center
+        # continuation cannot be offered while the party is unhealed.
+    elif obstacle == "full_bag":
+        raw.bag_items += tuple((i, 1) for i in range(100, 119))
+    monkeypatch.setattr(s, "story_travel_binding", lambda *a, **k: pytest.fail("unused Center route"))
+
+    offer = s.silph_continuation_story_option(
+        rt, actions, None, route=route, battler=actor, combat_levels=(40,),
+    )
+
+    assert actions.actions_executed == 0
+    if obstacle is not None:
+        assert offer is None
+        return
+    binding, challenge = offer
+    assert challenge.opposition_known
+    report = binding.execute()
+    assert calls[0]["phase"] == "giovanni"
+    assert not calls[0]["recovered_from_center"] and not calls[0]["rival_from_center"]
+    assert binding.verify(report).status is GoalDecisionOutcome.SUCCEEDED

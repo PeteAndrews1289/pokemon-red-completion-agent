@@ -37,7 +37,12 @@ from .red_goal_skills import (
 from .red_party_preparation import observe_preparation_members, preparation_trainee
 from .red_player_cash_exposure import certified_cash_safe_transition
 from .red_player_lesson import capture_player_lesson_snapshot
-from .red_player_preparation_binding import preparation_binding, preparation_estimated_effort
+from .red_player_preparation_binding import (
+    observed_preparation_route,
+    preparation_binding,
+    preparation_estimated_effort,
+    preparation_route_from_home,
+)
 from .red_training_ground_route import ground_route_capability_projector
 from .route import COMPLETION_QUEST
 from .route_executor import RouteExecutionError, RouteExecutionFailureReason
@@ -551,6 +556,7 @@ def routed_preparation_binding(
     home_map,
     route,
     include_indigo_lobby=False,
+    menu_route_quote=None,
     **kwargs,
 ):
     """Route to a declared supported home, then freshly bind the existing dose."""
@@ -611,23 +617,21 @@ def routed_preparation_binding(
         runtime.reader,
         capability_projector=ground_route_capability_projector(route, runtime.emulator),
     ).observe()
-    try:
-        travel = route.route_world.plan_feasible_to_map(start, home_map, goal_at=nurse_at)
-    except RoutePlanningError:
+    if menu_route_quote is None:
+        from functools import partial
+
+        menu_route_quote = partial(observed_preparation_route, route)
+    travel = menu_route_quote(start, home_map, goal_at=nurse_at)
+    if travel is None:
         return None
     if not travel.steps and healthy:
-        return preparation_binding(runtime, actions, route=route, **kwargs)
+        return preparation_binding(runtime, actions, route=route, menu_route_quote=menu_route_quote, **kwargs)
     # Quote the same child venue leg from a typed geometric terminal. This is
     # not a destination observation or an executable child bound before arrival.
-    from .red_living_dex_provider_plan import red_living_dex_route_terminal_snapshot
-
-    home = red_living_dex_route_terminal_snapshot(route.route_world, start, travel)
-    corridor = kwargs["corridor"]
-    try:
-        child_travel = route.route_world.plan_feasible_to_map(
-            home, corridor.map_id, goal_at=corridor.origin_at
-        )
-    except RoutePlanningError:
+    child_travel = preparation_route_from_home(
+        route.route_world, start, travel, kwargs["corridor"], menu_route_quote=menu_route_quote
+    )
+    if child_travel is None:
         return None
     effort = preparation_estimated_effort(child_travel.cost, battles, approach_cost=travel.cost)
     state = runtime.emulator.save_state_bytes()

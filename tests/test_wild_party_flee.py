@@ -452,3 +452,44 @@ def test_verified_escape_retains_native_burn_and_hp_cost():
     assert evidence.native_status_changes == ((2, 0, 16),)
     assert evidence.final_hp == evidence.initial_hp - 7
     assert not replace(evidence, status_changes_allowed=False).verified
+
+
+@pytest.mark.parametrize(
+    "issued, landing, battle_result, debit, accepted",
+    [
+        (True, 15, 2, 0, True),
+        (False, 15, 2, 0, False),
+        (True, 16, 2, 0, False),
+        (True, 15, 0, 0, False),
+        (True, 15, 2, 1, False),
+    ],
+)
+def test_native_run_can_relocate_only_after_entering_the_issued_tile(
+    monkeypatch, issued, landing, battle_result, debit, accepted,
+):
+    from pokemon_red_completion import wild_party_flee
+    from pokemon_red_completion.route_plan import RouteStep
+
+    move = RouteStep(17, (9, 14), "down", 17, (10, 14), "walk", MacroActionKind.MOVE, "land", "land")
+    monkeypatch.setattr(wild_party_flee, "interrupted_route_step", lambda: move if issued else None)
+    before = replace(state(), active_party_index=1, active_party_hp=140)
+    after = replace(before, player_x=landing, battle_state=0, battle_result=battle_result,
+                    player_money=before.player_money-debit)
+    live = [before]
+
+    def execute(action):
+        if action.kind is MacroActionKind.CONFIRM:
+            live[0] = after
+        else:
+            assert action.kind is MacroActionKind.WAIT
+
+    reader = NS(read=lambda: live[0], read_input_readiness=lambda: NS(ready=True),
+                read_battle_menu_state=lambda _: NS(phase=BattleMenuPhase.MAIN, selected_main_command=3))
+    options = dict(expected_map_id=17, route_name="test native step", stabilization_frames=24, error_type=RuntimeError)
+    if accepted:
+        result = flee_with_fainted_lead(NS(execute=execute), reader, before, **options)
+        assert result.verified and (result.player_y, result.player_x) == (10, 15)
+        assert result.pp_preserved and result.run_attempts == 1
+    else:
+        with pytest.raises(RuntimeError, match="escape boundary changed|protected state changed"):
+            flee_with_fainted_lead(NS(execute=execute), reader, before, **options)

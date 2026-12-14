@@ -206,8 +206,7 @@ def mansion_secret_key_option(runtime, actions, _, *, route):
     before, lesson = capture_player_lesson_snapshot(runtime)
     raw = before.raw
     if (
-        raw.map_id not in MANSION_MAPS
-        or raw.bag_items is None
+        raw.bag_items is None
         or len(raw.bag_items) >= 20
         or dict(raw.bag_items).get(int(ItemId.SECRET_KEY), 0)
         or raw.player_money is None
@@ -216,6 +215,23 @@ def mansion_secret_key_option(runtime, actions, _, *, route):
         or OBJECTIVE
         not in {o.id for o in runtime.adapter.graph.available_objectives(before.game_state)}
     ):
+        return None
+    if raw.map_id in (MapId.FUCHSIA_POKECENTER, MapId.FUCHSIA_CITY):
+        # After a nurse trip, the key itself may be out of reach from here.
+        # Quote the door or the ordinary onward approach through the same goal.
+        indoors = raw.map_id == MapId.FUCHSIA_POKECENTER
+        travel = story_travel_binding(
+            runtime,
+            actions,
+            objective_id=OBJECTIVE,
+            route=route,
+            intermediate_map=int(MapId.FUCHSIA_CITY) if indoors else None,
+            stop_at_map_boundary=indoors,
+        )
+        if travel is not None:
+            return travel, OptionChallenge(False, False, 0.0, 0.0, 0.0)
+        return None
+    if raw.map_id not in MANSION_MAPS:
         return None
     verify_rom_bytes(route.rom)
     switch = event_flag_is_set(raw.event_flags, int(EventFlag.MANSION_SWITCH_ON))

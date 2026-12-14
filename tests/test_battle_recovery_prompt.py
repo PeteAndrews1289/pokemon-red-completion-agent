@@ -240,3 +240,42 @@ def test_prompt_closed_outcome_hands_back_only_opted_in_field_exit(close_at, all
                                          allow_closed_outcome=allowed)
     assert seen.count(MacroActionKind.CANCEL) == (1 if close_at == "decline" else 2)
     assert set(seen) == {MacroActionKind.CANCEL, MacroActionKind.WAIT}
+
+
+
+@pytest.mark.parametrize("cursor", [0, 1])
+def test_declined_switch_preserves_moves_at_the_native_abandon_prompt(cursor):
+    reader = PromptReader()
+    stage = "switch"
+    actions = []
+    reader.read_battle_menu_state = lambda raw: SimpleNamespace(
+        phase=BattleMenuPhase.MAIN if stage == "main" else BattleMenuPhase.UNKNOWN,
+    )
+    reader.read_move_learning_prompt = lambda raw: ("abandon_learning", cursor) if stage == "learning" else None
+
+    def execute(action):
+        nonlocal stage, cursor
+        if action.kind is MacroActionKind.WAIT:
+            return
+        actions.append((action.kind, action.value))
+        if stage == "switch":
+            assert action.kind is MacroActionKind.CANCEL
+            reader.prompt = False
+            stage = "learning"
+        elif action.kind is MacroActionKind.MOVE:
+            assert stage == "learning" and cursor == 1 and action.value == "up"
+            cursor = 0
+        else:
+            assert stage == "learning" and cursor == 0 and action.kind is MacroActionKind.CONFIRM
+            stage = "main"
+
+    selected = cursor
+    resolve_trainer_switch_prompt(
+        SimpleNamespace(execute=execute), reader, reader, target_index=None, label="test",
+    )
+
+    expected = [(MacroActionKind.CANCEL, None)]
+    if selected == 1:
+        expected.append((MacroActionKind.MOVE, "up"))
+    assert actions == expected + [(MacroActionKind.CONFIRM, None)]
+    assert stage == "main"

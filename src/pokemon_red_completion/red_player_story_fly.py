@@ -14,7 +14,9 @@ from .global_router import GlobalRouterError, find_macro_path
 from .goal_manager import GoalDecisionOutcome, GoalFailureReason, GoalKind
 from .goal_manager_composition_qualification import HardCompositionActionLimiter
 from .goal_manager_runtime import ExecutableGoalBinding, GoalExecutionReport, GoalVerification
-from .observation import RED_FLY_TOWN_NAMES, Badge, MapId, OverworldMovementMode, semantic_facts
+from .observation import (
+    RED_FLY_TOWN_NAMES, Badge, EventFlag, MapId, OverworldMovementMode, event_flag_is_set, semantic_facts,
+)
 from .player_option_story_unit import OptionStoryUnit
 from .provenance import canonical_sha256
 from .red_collection_fly import red_fly_landings
@@ -296,6 +298,25 @@ def story_fly_binding(
     )
 
 
+def _indoor_departure_events_preserved(before, after, destination):
+    if fly_story_events_preserved(before, after, destination, departure=False):
+        return True
+    # The native lobby restores its receptionist after the President reward.
+    if (
+        before.map_id != MapId.SILPH_CO_11F
+        or destination != MapId.SAFFRON_CITY
+        or after.map_id != destination
+        or before.badge_bits != after.badge_bits
+        or not event_flag_is_set(before.event_flags, EventFlag.BEAT_SILPH_CO_GIOVANNI)
+        or not event_flag_is_set(before.event_flags, EventFlag.GOT_MASTER_BALL)
+    ):
+        return False
+    expected = bytearray(before.event_flags)
+    byte, bit = divmod(0x397, 8)  # EVENT_SILPH_CO_RECEPTIONIST_AT_DESK
+    expected[byte] |= 1 << bit
+    return bytes(expected) == after.event_flags
+
+
 def _indoor_departure_binding(
     runtime,
     actions,
@@ -350,7 +371,7 @@ def _indoor_departure_binding(
             == (departure.terminal_map, *departure.terminal_at)
             and runtime.reader.read_overworld_movement_mode() is OverworldMovementMode.WALKING
             and all(getattr(after, name) == getattr(raw, name) for name in _PROTECTED)
-            and fly_story_events_preserved(raw, after, departure.terminal_map, departure=False)
+            and _indoor_departure_events_preserved(raw, after, departure.terminal_map)
         )
 
     def execute():

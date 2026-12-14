@@ -90,6 +90,69 @@ def test_exhausted_partial_restores_once_keeps_failed_target_and_full_cost(monke
         binding.execute()
 
 
+@pytest.mark.parametrize("changed_record", [None, "status", "nonwinning_exits", "purchases"])
+def test_fully_ready_nonwinning_single_encounter_is_a_charged_failed_dose(monkeypatch, changed_record):
+    from pokemon_red_completion.red_autonomous_player import AutonomousSnapshot
+    from pokemon_red_completion.red_integrated_play import ordinary_player_setback
+
+    runtime, actions, kwargs, member, _, nursing, _ = ready_fixture(
+        monkeypatch, completed=False, worn=False
+    )
+    kwargs.update(maximum_battles=1, maximum_recoveries=0)
+
+    def dose(**kw):
+        assert kw["maximum_battles"] == 1 and kw["restore_on_return"] is False
+        actions.actions_executed += 5
+        runtime.emulator.frame_count += 200
+        result = dict(
+            status="no_progress", stop_reason="encounter_limit", encounters=1,
+            battles=0, nonwinning_exits=1, xp_gained=0, purchases=0, sales=0,
+            learned_preparation=False, health_limited_return=False,
+        )
+        if changed_record:
+            result[changed_record] = 2
+        return result
+
+    def snapshot():
+        return AutonomousSnapshot(
+            runtime.emulator.save_state_bytes(),
+            dict(
+                actions=actions.actions_executed, completed_actions=actions.actions_executed,
+                frames=runtime.emulator.frame_count, cash=3000, battle_state=0,
+                bag_items=[[4, 1]],
+                input_ready=True, buttons_released=True,
+                owned_species=["pokemon:national:007"],
+                specimen_counts={"pokemon:national:007": 1},
+                completed_objectives=["starter"],
+                player_lesson=dict(
+                    schema="pokemon.red.player-lesson-snapshot.v1",
+                    party=[dict(specimen_ref="starter", level=member.level, experience=member.experience)],
+                ),
+            ),
+            True,
+        )
+
+    monkeypatch.setattr(p, "execute_wild_preparation", dose)
+    before = snapshot()
+    binding = p.preparation_binding(runtime, actions, restore_exhausted_partial=True, **kwargs)
+    result = binding.execute()
+    verification = binding.verify(result)
+    after = snapshot()
+    assert not nursing and (result.actions_executed, result.frames_executed) == (5, 200)
+    assert verification.status is GoalDecisionOutcome.FAILED
+    if changed_record:
+        assert verification.failure_reason is GoalFailureReason.OUTCOME_NOT_VERIFIED
+        assert not ordinary_player_setback(binding, before, after, result, verification, None)
+    else:
+        assert verification.failure_reason is GoalFailureReason.EXECUTION_BUDGET_EXHAUSTED
+        assert ordinary_player_setback(binding, before, after, result, verification, None)
+        changed_bag = replace(after, facts=dict(after.facts) | {"bag_items": [[4, 2]]})
+        assert not ordinary_player_setback(binding, before, changed_bag, result, verification, None)
+        assert result.evidence["bounded_partial_preparation"]["schema"] == (
+            "pokemon.red.preparation-empty-encounter.v1"
+        )
+
+
 def test_default_partial_keeps_recovery_as_next_goal_and_unchanged_binding_identity(monkeypatch):
     rt, a, kw, _, health, nursing, _, _ = exhausted_fixture(monkeypatch)
     default = p.preparation_binding(rt, a, **kw)
@@ -233,44 +296,49 @@ def test_partial_endpoint_requires_metered_port_before_field_work(monkeypatch):
         field.routed_preparation_binding(rt, a, home_map=41, restore_exhausted_partial=True, **kw)
 
 
-def test_configured_global_preparation_constructor_explicitly_enables_partial_support():
+@pytest.mark.parametrize("quantum,expected_retry", [(None, True), (1, False), (2, True), (64, True)])
+def test_configured_preparation_applies_the_same_limits_to_both_venue_paths(quantum, expected_retry):
     helper = (
         Path(p.__file__).resolve().parents[2]
         / "runtime_helpers/red_whole_player_inventory_20261006.py"
     )
     tree = ast.parse(helper.read_text())
-    configured = [
-        n
-        for n in ast.walk(tree)
-        if isinstance(n, ast.Call)
-        and isinstance(n.func, ast.Name)
-        and n.func.id == "member_preparation_options"
-    ]
-    assert len(configured) == 1
-    flags = {k.arg: k.value for k in configured[0].keywords}
-    assert isinstance(flags["restore_exhausted_partial"], ast.Constant)
-    assert flags["restore_exhausted_partial"].value is True
-    assert isinstance(flags["maximum_battles"], ast.Name)
-    assert isinstance(flags["maximum_recoveries"], ast.Name)
-    assert flags["maximum_battles"].id == "preparation_battles"
-    assert flags["maximum_recoveries"].id == "preparation_recoveries"
-    limits = [
-        n
-        for n in ast.walk(tree)
-        if isinstance(n, ast.Assign)
-        and isinstance(n.value, ast.Call)
-        and isinstance(n.value.func, ast.Name)
-        and n.value.func.id == "preparation_encounter_limits"
-    ]
-    assert len(limits) == 1 and len(limits[0].targets) == 1
-    assert isinstance(limits[0].targets[0], ast.Tuple)
-    assert [n.id for n in limits[0].targets[0].elts] == [
-        "preparation_battles",
-        "preparation_recoveries",
-    ]
-    assert len(limits[0].value.args) == 1
-    assert limits[0].value.args[0].id == "preparation_encounter_quantum"
-    assert p.preparation_encounter_limits(None) == (64, 63)
+    constructors = {
+        node.func.id: {keyword.arg: keyword.value for keyword in node.keywords}
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id in {"member_preparation_options", "learned_member_preparation_options"}
+    }
+    assert constructors.keys() == {"member_preparation_options", "learned_member_preparation_options"}
+
+    limits, = (
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assign)
+        and isinstance(node.value, ast.Call)
+        and isinstance(node.value.func, ast.Name)
+        and node.value.func.id == "preparation_encounter_limits"
+    )
+    # Evaluate the production argument wiring without creating an emulator.
+    context = {
+        "preparation_encounter_quantum": quantum,
+        "preparation_encounter_limits": p.preparation_encounter_limits,
+    }
+    exec(compile(ast.Module(body=[limits], type_ignores=[]), str(helper), "exec"), context)
+    battles, recoveries = p.preparation_encounter_limits(quantum)
+    expected = {
+        "maximum_battles": battles,
+        "maximum_recoveries": recoveries,
+        "repeat_health_limited_zero_progress": expected_retry,
+        "restore_exhausted_partial": True,
+    }
+    for flags in constructors.values():
+        observed = {
+            key: eval(compile(ast.Expression(flags[key]), str(helper), "eval"), context)
+            for key in expected
+        }
+        assert observed == expected
 
 
 def test_two_doses_preserve_original_failed_receipts_and_charge_final_nurse_once(monkeypatch):
@@ -439,3 +507,42 @@ def test_settled_wild_loss_retains_original_target_and_zero_xp_across_doses(monk
     assert report.evidence["trainee_xp_gained_across_doses"] == 0
     assert report.evidence["party_xp_gained_across_doses"] == 0
 
+
+
+@pytest.mark.parametrize(
+    ("last_encounters","last_xp","last_status","qualified"),
+    [(2, 0, "no_progress", True), (1, 0, "no_progress", False),
+     (2, 3, "no_progress", False), (2, 0, "unknown", False)],
+)
+def test_last_zero_xp_encounter_can_exhaust_a_course_with_earned_trainee_progress(
+    monkeypatch, last_encounters, last_xp, last_status, qualified
+):
+    runtime, actions, kwargs, member, health, nursing, _ = ready_fixture(monkeypatch)
+    kwargs.update(maximum_battles=3, maximum_recoveries=3)
+    remaining = []
+    def dose(**settings):
+        remaining.append(settings["maximum_battles"])
+        final = len(remaining) == 2
+        member.level = 5
+        member.experience += last_xp if final else 10
+        health["ready"] = False
+        actions.actions_executed += 5
+        runtime.emulator.frame_count += 200
+        return dict(encounters=last_encounters if final else 1, battles=1,
+                    xp_gained=7 if final else 10, health_limited_return=not final,
+                    status=last_status if final else "complete",
+                    stop_reason="trainee_received_no_xp" if final else "party_hp_below_half")
+    monkeypatch.setattr(p, "execute_wild_preparation", dose)
+    binding = p.preparation_binding(runtime, actions, restore_exhausted_partial=True, **kwargs)
+    report = binding.execute()
+    assert remaining == [3, 2]
+    assert report.evidence["retained_doses"][-1]["result"]["stop_reason"] == "trainee_received_no_xp"
+    if qualified:
+        assert binding.verify(report).failure_reason is GoalFailureReason.EXECUTION_BUDGET_EXHAUSTED
+        assert len(nursing) == 2
+        assert report.evidence["trainee_xp_gained_across_doses"] == 10
+        assert report.evidence["bounded_partial_preparation"]["target_reached"] is False
+    else:
+        assert len(nursing) == 1
+        assert binding.verify(report).failure_reason is GoalFailureReason.OUTCOME_NOT_VERIFIED
+        assert "bounded_partial_preparation" not in report.evidence

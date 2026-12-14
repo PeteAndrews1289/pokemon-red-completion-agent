@@ -310,3 +310,30 @@ def test_depleted_replacement_still_has_finite_nonnegative_descriptive_gain(monk
     rows = module.owned_machine_options(rt, actions, rom=b"fixture")
     assert len(rows) == 2 and not seen
     assert all(0 <= r.candidate.features.dependency_unlock_gain <= 1 for r in rows)
+
+
+def test_risk_tracks_usable_strongest_attack_by_type():
+    moves = (33, 5, 145, 55)
+    pp = (35, 20, 30, 25)
+    assert module.attack_type_loss_risk(179, moves, pp, (33, 61, 145, 55), pp) == pytest.approx(
+        1.0 - 35 * 0.95 / (80 * 0.85)
+    )
+    assert module.attack_type_loss_risk(179, moves, pp, (33, 5, 145, 61), (35, 20, 30, 20)) == 0.0
+    assert module.attack_type_loss_risk(179, (0, 5, 0, 55), (0, 0, 0, 25),
+                                       (0, 61, 0, 55), (0, 20, 0, 25)) == 0.0
+    assert module.attack_type_loss_risk(179, (0, 5, 0, 55), (0, 20, 0, 25),
+                                       (0, 61, 0, 55), (0, 20, 0, 25)) == 1.0
+
+
+def test_attack_type_risk_changes_no_legal_bindings_or_native_input(monkeypatch):
+    runtime, actions, seen = fixture(monkeypatch)
+    runtime.reader.raw = replace(
+        runtime.reader.raw, party_moves=((33, 5, 145, 55),), party_pp=((35, 20, 30, 25),),
+    )
+    ordinary = module.owned_machine_options(runtime, actions, rom=b"fixture")
+    observed = module.owned_machine_options(runtime, actions, rom=b"fixture", include_attack_type_risk=True)
+    assert [row.binding.binding_ref for row in observed] == [row.binding.binding_ref for row in ordinary]
+    prior, alternative = observed
+    assert prior.candidate.features.party_risk > 0.0
+    assert alternative.candidate.features.party_risk == 0.0
+    assert not seen and runtime.emulator.state == b"source"

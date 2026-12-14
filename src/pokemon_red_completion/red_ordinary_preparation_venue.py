@@ -68,6 +68,27 @@ class OrdinaryPreparationVenue:
             raise ValueError("ordinary venue requires a native home map")
 
 
+def _ordinary_grass_slots(decoded, map_id):
+    tables = tuple(table for table in decoded.get(map_id, ()) if table.medium == "grass")
+    if len(tables) != 1 or len(tables[0].slots) != len(_RED_ENCOUNTER_SLOT_WEIGHTS):
+        raise ValueError("ordinary venue requires a complete native grass table")
+    return tables[0].slots
+
+
+def ordinary_venue_level_totals(rom, map_ids):
+    """Sum wild levels weighted by their native encounter slots.
+
+    Each sum shares the same denominator of 256. Callers must establish
+    route and executor availability before selecting the maximum.
+    """
+    decoded = wild_encounter_tables(rom)
+    return {
+        map_id: sum(level * weight for (level, _), weight in zip(
+            _ordinary_grass_slots(decoded, map_id), _RED_ENCOUNTER_SLOT_WEIGHTS, strict=True))
+        for map_id in set(map_ids)
+    }
+
+
 def build_ordinary_preparation_venue_menu(observation, *, rom, trainee, target_level, venues, geometry_quotes=None):
     """Project all executable sibling venues for one exact member/target.
 
@@ -96,11 +117,9 @@ def build_ordinary_preparation_venue_menu(observation, *, rom, trainee, target_l
     tables = []
     areas = []
     for venue_index, venue in enumerate(venues):
-        blocks = tuple(t for t in decoded.get(venue.corridor.map_id, ()) if t.medium == "grass")
-        if len(blocks) != 1 or len(blocks[0].slots) != len(_RED_ENCOUNTER_SLOT_WEIGHTS):
-            raise ValueError("ordinary venue requires a complete native grass table")
-        tables.append(blocks[0].slots)
-        levels = tuple(level for level, _ in blocks[0].slots)
+        slots = _ordinary_grass_slots(decoded, venue.corridor.map_id)
+        tables.append(slots)
+        levels = tuple(level for level, _ in slots)
         # Existing coarse healer capability is asserted only when the canonical
         # native return is actually quotable. Its distance is a separate feature.
         geometry = None if geometry_quotes is None else geometry_quotes[venue_index]

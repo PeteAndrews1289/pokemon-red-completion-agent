@@ -203,3 +203,19 @@ def test_surf_flag_requires_matching_executor_before_observation():
         s.silph_card_key_story_option(
             None, None, None, route=N(allow_surf=False), battler=None, allow_surf=True
         )
+
+
+def test_a_legally_open_door_admits_the_rival_without_a_rocket_win():
+    events = bytearray(256)
+
+    def earn(event):
+        byte, bit = divmod(int(event), 8)
+        events[byte] |= 1 << bit
+
+    earn(s.EventFlag.BEAT_SILPH_CO_5F_TRAINER_0)
+    party = N(bag_items=((int(s.ItemId.CARD_KEY), 1),), event_flags=bytes(events))
+    assert s.silph_continuation_phase(party) == "third"
+
+    earn(s.EventFlag.SILPH_CO_3_UNLOCKED_DOOR_2)
+    party.event_flags = bytes(events)
+    assert s.silph_continuation_phase(party) == "rival"

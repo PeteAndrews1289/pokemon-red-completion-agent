@@ -14,6 +14,7 @@ from .red_pc_storage import face_pc_boundary
 from .red_player_cash_exposure import certified_cash_safe_transition
 from .red_player_field_goals import _field_ready
 from .red_player_lesson import capture_player_lesson_snapshot
+from .red_silph_reward import reward_vitals_preserved
 from .rom import verify_rom_bytes
 from .route_plan import RoutePlanningError
 
@@ -107,8 +108,11 @@ def captain_interaction_binding(runtime, actions, *, route):
             or current.player_money != raw.player_money
             or current.badge_bits != raw.badge_bits
             or current.party_species_ids != raw.party_species_ids
-            or current.party_hp != raw.party_hp
-            or current.party_status != raw.party_status
+            or current.party_levels != raw.party_levels
+            or current.party_max_hp != raw.party_max_hp
+            or current.party_moves != raw.party_moves
+            or current.party_pp != raw.party_pp
+            or not reward_vitals_preserved(raw, current)
             or runtime.reader.read_ss_anne_rival_script() != 4
         ):
             raise RuntimeError("Captain Cut reward or preserved resources not verified")

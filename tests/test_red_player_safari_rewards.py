@@ -79,7 +79,9 @@ def test_safari_encounters_may_add_seen_but_not_change_owned(owned, seen, expect
     assert s.safari_registrations_preserved(before, after) is expected
 
 
-@pytest.mark.parametrize("fault", [None, "cash", "full", "map", "already_exchanged", "stale"])
+@pytest.mark.parametrize(
+    "fault", [None, "cash", "full", "map", "already_exchanged", "stale", "poison"],
+)
 def test_safari_offer_is_read_only_and_guards_admission(monkeypatch, fault):
     raw = N(
         map_id=154,
@@ -96,6 +98,7 @@ def test_safari_offer_is_read_only_and_guards_admission(monkeypatch, fault):
         raw.map_id = 7
     if fault == "already_exchanged":
         raw.bag_items = ((199, 1),)
+    raw.party_status = (8,) if fault == "poison" else (0,)
     rt = N(
         reader=N(read=lambda: deepcopy(raw)),
         emulator=N(save_state_bytes=lambda: repr(raw).encode()),
@@ -311,8 +314,10 @@ def test_native_reward_requires_exact_resources_and_event(monkeypatch, fault):
 
 
 @pytest.mark.parametrize("remaining", [0, 1, 3])
-@pytest.mark.parametrize("fault", [None, "grass", "one_way", "cash", "never_expires"])
+@pytest.mark.parametrize("fault", [None, "grass", "one_way", "cash", "never_expires", "double_step"])
 def test_time_up_uses_native_walking_and_preserves_resources(monkeypatch, remaining, fault):
+    if remaining == 0 and fault == "double_step":
+        pytest.skip("a zero-step session has no movement before time-up")
     from pokemon_red_completion import safari
 
     raw = N(
@@ -358,15 +363,18 @@ def test_time_up_uses_native_walking_and_preserves_resources(monkeypatch, remain
     world.with_current_observation = lambda _: world
     moves = []
 
-    def move(actions, reader, em, directions, *args, **kwargs):
+    def move(actions, reader, em, directions, timing, *args, **kwargs):
+        assert timing.movement_frames == 24
+        assert timing.wait_frames == safari.DEFAULT_SAFARI_TIMING.wait_frames
         moves.extend(directions)
         raw.player_x = 2 if directions[0] == "right" else 1
-        session.safari_steps -= 1
+        session.safari_steps -= 2 if fault == "double_step" else 1
         return 0
 
     def pulse(actions, kind, value=None, **kwargs):
         if kind is MacroActionKind.MOVE:
             moves.append(value)
+            assert kwargs["frames"] == 24
             assert session.safari_steps == 0
             if fault != "never_expires":
                 raw.map_id = int(s.MapId.SAFARI_ZONE_GATE)

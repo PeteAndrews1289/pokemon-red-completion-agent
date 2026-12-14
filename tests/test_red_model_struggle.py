@@ -160,6 +160,51 @@ def test_living_reserve_is_legal_for_selected_but_never_forced_struggle(monkeypa
     assert sum(a.kind is MacroActionKind.CONFIRM for a in native.actions) == 1
 
 
+@pytest.mark.parametrize("observed_before_confirmation", [True, False])
+def test_own_wrap_can_suppress_zero_pp_struggle(monkeypatch, observed_before_confirmation):
+    from pokemon_red_completion import battle_runtime
+
+    monkeypatch.setattr(battle_runtime, "_preserve_moves_at_learning_prompt", lambda *a, **k: False)
+
+    class WrapContinuation(Native):
+        def execute(self, action):
+            result = super().execute(action)
+            if action.kind is MacroActionKind.CONFIRM:
+                self.raw = replace(self.raw, player_using_trapping_move=True)
+            elif action.kind is MacroActionKind.CANCEL:
+                self.raw = replace(self.raw, party_hp=(66, 80))
+            return result
+
+    native = WrapContinuation(own_hp=66, enemy_hp=88, selected=False)
+    native.raw = replace(
+        native.raw,
+        party_hp=(66, 80),
+        active_party_hp=66,
+        enemy_hp=91,
+        enemy_using_trapping_move=False,
+        player_using_trapping_move=observed_before_confirmation,
+    )
+    result = execute_model_struggle_turn(native, native, expected_map=120)
+    proof = result.public_dict()
+    assert proof["suppression"] == "player_trapping"
+    assert proof["execution_claim"] == "suppressed_before_selection"
+    assert not proof["cartridge_selection_observed"]
+    assert proof["selected_move_ref"] is None
+    assert proof["pp_spent"] == 0
+    assert result.final_state.enemy_hp == 88
+    assert result.final_state.party_hp == (66, 80)
+    assert result.final_state.battler_pp == (0, 0, 0, 0)
+    assert sum(a.kind is MacroActionKind.CONFIRM for a in native.actions) == 1
+
+
+def test_own_trapping_flag_still_requires_a_menu_departure():
+    native = Native(stuck=True, selected=False)
+    native.raw = replace(native.raw, player_using_trapping_move=True)
+    with pytest.raises(BattleRuntimeError, match="selection/departure unproved"):
+        execute_model_struggle_turn(native, native, expected_map=120)
+    assert sum(a.kind is MacroActionKind.CONFIRM for a in native.actions) == 1
+
+
 @pytest.mark.parametrize(
     "changes",
     [

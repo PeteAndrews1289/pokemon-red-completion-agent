@@ -5608,6 +5608,24 @@ class PokemonRedStateReader:
             for row in range(18)
         )
 
+    def vermilion_departure_dialogue_complete(self) -> bool | None:
+        """Recognize the native departure page without acknowledging it."""
+        if (
+            not self.read_bottom_dialogue_box_visible()
+            or self.read_trainer_dialogue_context()[1] != 3
+            or self.read_overworld_start_menu_visible()
+        ):
+            return None
+        rows = self.read_screen_text_rows()
+        if any(row.strip() for index, row in enumerate(rows) if index != 14):
+            return None
+        # Revision-0 Vermilion text 3 after the ship has left. Check the
+        # native tiles so the final punctuation is part of the identity.
+        expected = bytes.fromhex("93a7a47fb2a7a8af7fb2a4b37fb2a0a8abe8")
+        start = int(RamAddress.TILE_MAP) + 14 * 20 + 1
+        observed = bytes(self._memory.read_u8(start + i) for i in range(len(expected))).rstrip(b"\x7f")
+        return observed == expected if expected.startswith(observed) else None
+
     def named_field_faint_visible(self, slot: int) -> bool:
         """Match the message's printed name against this party slot's native nickname."""
         if type(slot) is not int or not 1 <= slot <= 6 or not self.read_bottom_dialogue_box_visible():
@@ -5623,6 +5641,16 @@ class PokemonRedStateReader:
         line = int(RamAddress.TILE_MAP) + 14 * 20 + 1
         return (bytes(self._memory.read_u8(line+i) for i in range(len(name))) == name
                 and self._memory.read_u8(line+len(name)) == 0x7F)
+
+    def wild_introduction_visible(self, raw: RawGameState) -> bool:
+        """Identify a visible wild send-out announcement before the first command."""
+        if raw.battle_state != 1 or self._active_menu_cursor():
+            return False
+        words = " ".join(" ".join(self.read_screen_text_rows()[12:]).split())
+        if words in {"GHOST appeared", "SILPH SCOPE unveiled the", "unveiled the GHOST identity"}:
+            return True
+        parts = words.split()
+        return len(parts) >= 3 and parts[0] == "Wild" and parts[-1] == "appeared"
 
     def trainer_introduction_visible(self, raw: RawGameState) -> bool:
         """Recognize the pre-send-out announcement, never a replacement menu."""
@@ -5735,6 +5763,19 @@ class PokemonRedStateReader:
             == (0x79, *(0x7A for _ in range(18)), 0x7B)
             and self._memory.read_u8(start + 5 * 20) == 0x7D
             and self._memory.read_u8(start + 5 * 20 + 19) == 0x7E
+        )
+
+    def read_dialogue_continue_page(self) -> bytes | None:
+        """Read visible text when the native standard box shows its down arrow."""
+        base = int(RamAddress.TILE_MAP)
+        down_arrow_at = base + 16 * 20 + 18
+        if self._memory.read_u8(down_arrow_at) != 0xEE or not self.read_bottom_dialogue_box_visible():
+            return None
+        return bytes(
+            self._memory.read_u8(base + row * 20 + column)
+            for row in (14, 16)
+            for column in range(1, 19)
+            if row != 16 or column != 18
         )
 
     def read_input_readiness(self) -> InputReadiness:

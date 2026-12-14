@@ -59,7 +59,7 @@ if TYPE_CHECKING:
 from .player_option_challenge import OptionChallenge
 from .player_option_level_workload import OptionLevelWorkload
 from .player_option_preparation import OptionPreparation
-from .player_readiness import PlayerReadiness
+from .player_readiness import CONTEXT_NAMES, PlayerReadiness
 from .player_sequence_policy import SequenceChoiceContext, SequencePolicy
 
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -418,6 +418,8 @@ class RedLiveOptionChoice:
     consequence_cash_prediction: str | None = None
     form_balanced_exploration: bool = False
 
+    timed_return_receipt_sha256: str | None = None
+
     def __post_init__(self) -> None:
         if not isinstance(self.options, RedLiveOptionSet):
             raise TypeError("live mixed-family choice needs a RedLiveOptionSet")
@@ -551,7 +553,24 @@ class RedLiveOptionChoice:
                 for i, p in enumerate(self.probabilities)
             ):
                 raise RedLiveOptionMenuError("highest-score probabilities differ")
-        if self.sequence_policy is not None and self.sequence_policy.selection_mode != "sample":
+        if self.timed_return_receipt_sha256 is not None:
+            if (type(self.timed_return_receipt_sha256) is not str
+                    or _SHA256.fullmatch(self.timed_return_receipt_sha256) is None
+                    or self.sequence_policy is None or self.sequence_policy.selection_mode == "sample"
+                    or self.mode is not RedLiveOptionSelectionMode.MODEL_EXPLORATION
+                    or self.branch_recovery is not None or self.consequence_head_sha256 is not None):
+                raise RedLiveOptionMenuError("Timed battle review has invalid authority")
+            indices = self.options.menu.available_indices
+            values = [self.scores[i] for i in indices]
+            if any(value is None for value in values):
+                raise RedLiveOptionMenuError("Timed battle review lacks learned scores")
+            index, chances, balanced, _ = _draw_available_options(
+                self.options, indices, values, max(values), self.sequence_policy,
+                self.seed, self.sequence_policy.exploration_mix, True, False)
+            if ((index, tuple(chances), balanced)
+                    != (self.selected_candidate_index, self.probabilities, self.kind_balanced_exploration)):
+                raise RedLiveOptionMenuError("Timed battle probabilities do not replay")
+        elif self.sequence_policy is not None and self.sequence_policy.selection_mode != "sample":
             if self.mode in {RedLiveOptionSelectionMode.MODEL_GREEDY, RedLiveOptionSelectionMode.MODEL_EXPLORATION}:
                 escape = _recurrence_escape(self.options, self.scores, self.sequence_policy, self.sequence_context)
                 if (self.mode is RedLiveOptionSelectionMode.MODEL_EXPLORATION) != escape:
@@ -620,6 +639,10 @@ class RedLiveOptionChoice:
                 head_sha256=self.sequence_policy.head.model_sha256,
                 context_sha256=canonical_sha256(self.sequence_context.document()),
             )
+        if self.timed_return_receipt_sha256 is not None:
+            result["policy_id"] = "red-timed-battle-return-v1"
+            result["sequence"]["recurrence_escape_triggered"] = False
+            result["timed_return_receipt_sha256"] = self.timed_return_receipt_sha256
         if self.consequence_head_sha256 is not None:
             result["policy_id"] = "red-live-challenge-consequence-v2"
             consequence: dict[str, object] = dict(
@@ -911,6 +934,59 @@ def build_red_live_option_set(
     )
 
 
+def scores_with_optional_route_effort(
+    options: RedLiveOptionSet,
+    scores: tuple[float | None, ...],
+) -> tuple[float | None, ...]:
+    """Price an optional acquisition against the least effort of a legal story goal."""
+    candidates = options.menu.candidates
+    available = options.menu.available_indices
+    reference = min(
+        (candidates[index].features.execution_effort for index in available
+         if candidates[index].features.kind is LivingDexOptionKind.UNLOCK_ACCESS
+         and candidates[index].features.dependency_unlock_gain == 1.0
+         and candidates[index].features.execution_effort > 0.0),
+        default=None,
+    )
+    if reference is None:
+        return scores
+
+    adjusted = list(scores)
+    for index in available:
+        score = scores[index]
+        features = candidates[index].features
+        if (score is not None and features.kind is LivingDexOptionKind.ACQUIRE
+                and features.dependency_unlock_gain == 0.0
+                and features.execution_effort > reference):
+            adjusted[index] = score + math.log(reference / features.execution_effort)
+    return tuple(adjusted)
+
+
+def scores_with_story_retry_cost(
+    options: RedLiveOptionSet,
+    scores: tuple[float | None, ...],
+    sequence_context: SequenceChoiceContext | None,
+) -> tuple[float | None, ...]:
+    """Charge the objective's observed losses while a recent blackout is relevant."""
+    if sequence_context is None:
+        return scores
+
+    lost = CONTEXT_NAMES.index("recent.lost")
+    fainted = CONTEXT_NAMES.index("recent.fainted_fraction")
+    adjusted = list(scores)
+    for index in options.menu.available_indices:
+        candidate = options.menu.candidates[index]
+        readiness = candidate.readiness
+        progress = sequence_context.histories[index]
+        score = scores[index]
+        if (score is not None and candidate.features.kind is LivingDexOptionKind.UNLOCK_ACCESS
+                and readiness is not None and readiness.history_observed
+                and readiness.values[lost] == readiness.values[fainted] == 1.0
+                and progress.reported_losses > 0 and progress.observed_quest_gains == 0):
+            adjusted[index] = score - math.log1p(progress.reported_losses)
+    return tuple(adjusted)
+
+
 def select_red_live_option(
     model: LivingDexOptionValueModel,
     options: RedLiveOptionSet,
@@ -925,6 +1001,8 @@ def select_red_live_option(
     sequence_policy: SequencePolicy | None = None,
     sequence_context: SequenceChoiceContext | None = None,
     form_balanced_exploration: bool = False,
+    price_optional_routes: bool = False,
+    price_story_retries: bool = False,
 ) -> RedLiveOptionChoice:
     """Select one private binding without executing it or creating a teacher label.
 
@@ -934,6 +1012,10 @@ def select_red_live_option(
     by many same-kind variants. Propensities stay exact and recorded; scores,
     model, utility and the greedy production path are unchanged.
     """
+    if type(price_optional_routes) is not bool:
+        raise RedLiveOptionMenuError("optional route effort authority must be boolean")
+    if type(price_story_retries) is not bool:
+        raise RedLiveOptionMenuError("story retry cost authority must be boolean")
     if type(form_balanced_exploration) is not bool or (
         form_balanced_exploration
         and (not kind_balanced_exploration or greedy_selection or sequence_policy is not None)
@@ -1028,6 +1110,10 @@ def select_red_live_option(
         raw_scores = sequence_policy.scores(model, options.menu, sequence_context)
     if len(raw_scores) != len(options.bindings):
         raise RedLiveOptionMenuError("mixed live model score width differs")
+    if price_optional_routes:
+        raw_scores = scores_with_optional_route_effort(options, tuple(raw_scores))
+    if price_story_retries:
+        raw_scores = scores_with_story_retry_cost(options, tuple(raw_scores), sequence_context)
     available = options.menu.available_indices
     concrete: list[float] = []
     for index in available:
@@ -1051,6 +1137,31 @@ def select_red_live_option(
             sequence_policy,
             sequence_context,
         )
+    selected_index, probabilities_list, balanced, form = _draw_available_options(
+        options, available, concrete, peak, sequence_policy, seed, exploration_mix,
+        kind_balanced_exploration, form_balanced_exploration,
+    )
+    scores = tuple(None if value is None else float(value) for value in raw_scores)
+    return RedLiveOptionChoice(
+        options,
+        selected_index,
+        RedLiveOptionSelectionMode.MODEL_EXPLORATION,
+        scores,
+        tuple(probabilities_list),
+        seed,
+        model_sha256,
+        sequence_policy,
+        sequence_context,
+        kind_balanced_exploration=balanced,
+        form_balanced_exploration=form,
+    )
+
+
+RED_LIVE_FORM_BALANCED_OPTION_POLICY = "red-live-form-balanced-option-v1"
+
+
+def _draw_available_options(options, available, concrete, peak, sequence_policy, seed,
+                            exploration_mix, kind_balanced_exploration, form_balanced_exploration):
     exponentials = [math.exp(value - peak) for value in concrete]
     balanced = kind_balanced_exploration and (
         sequence_policy is None or sequence_policy.kind_balanced_exploration
@@ -1087,23 +1198,48 @@ def select_red_live_option(
         weights=probabilities_list,
         k=1,
     )[0]
-    scores = tuple(None if value is None else float(value) for value in raw_scores)
-    return RedLiveOptionChoice(
-        options,
-        selected_index,
-        RedLiveOptionSelectionMode.MODEL_EXPLORATION,
-        scores,
-        tuple(probabilities_list),
-        seed,
-        model_sha256,
-        sequence_policy,
-        sequence_context,
-        kind_balanced_exploration=balanced,
-        form_balanced_exploration=form,
-    )
+    return selected_index, probabilities_list, balanced, form
 
 
-RED_LIVE_FORM_BALANCED_OPTION_POLICY = "red-live-form-balanced-option-v1"
+def review_timed_battle_return(choice, before, memory):
+    """Reuse the normal learned sampler after repeated healthy deferrals at one real battle."""
+    if not memory.battle_arrival or not isinstance(choice, RedLiveOptionChoice):
+        return choice, None
+    if (choice.sequence_policy is None or choice.consequence_head_sha256 is not None
+            or choice.branch_recovery is not None or choice.consequence_receipt_json is not None):
+        return choice, None
+    options = choice.options
+    available = options.menu.available_indices
+    battles = tuple(i for i in available if options.binding(i).story_objective_ref == memory.battle_arrival
+                    and options.binding(i).binding_ref.startswith("pokemon.red:story-battle:"))
+    if not battles:
+        return choice, None
+    facts = before.facts
+    location = facts["diagnostics"]
+    key = canonical_sha256([memory.battle_arrival, location["map_id"],location["player_x"],location["player_y"],
+                            sorted(facts["completed_objectives"])])
+    if choice.selected_candidate_index in battles:
+        memory.encounter_deferral(key, clear=True)
+        return choice, None
+    if (choice.mode is not RedLiveOptionSelectionMode.MODEL_GREEDY
+            or choice.selected_binding.kind not in (GoalKind.RESTORE_TEAM, GoalKind.DEVELOP_TEAM)
+            or not location["party_hp"] or location["party_hp"]!=location["party_max_hp"]
+            or any(location["party_status"])):
+        return choice, None
+    count = memory.encounter_deferral(key)
+    if count < 3:
+        return choice, None
+    concrete = [choice.scores[i] for i in available]
+    selected, probabilities, balanced, _ = _draw_available_options(
+        options, available, concrete, max(concrete), choice.sequence_policy, choice.seed,
+        choice.sequence_policy.exploration_mix, True, False)
+    if selected in battles:
+        memory.encounter_deferral(key, clear=True)
+    review = dict(parent=choice.public_dict(), state=before.sha256, count=count, proposal=choice.selected_candidate_index,
+                  sampled=selected, probabilities=probabilities, battle_indices=list(battles), key=key)
+    return replace(choice, timed_return_receipt_sha256=canonical_sha256(review),
+                   selected_candidate_index=selected, probabilities=tuple(probabilities),
+                   mode=RedLiveOptionSelectionMode.MODEL_EXPLORATION,kind_balanced_exploration=balanced), review
 
 
 def public_option_form(candidate: LivingDexOptionCandidate) -> str | None:
@@ -1187,14 +1323,20 @@ def _red_live_option_safety_choice(
     )
     safety_question = question
     if question is not None:
-        pp_only = {
-            b.binding_ref
-            for b in options.original_bindings.bindings
-            if not b.health_safety_recovery
+        local_interaction_available = any(
+            options.bindings[index].can_defer_team_recovery
+            and options.menu.candidates[index].challenge is not None
+            and not options.menu.candidates[index].challenge.combat_required
+            for index in options.menu.available_indices
+        )
+        health_override_exclusions = {
+            binding.binding_ref
+            for binding in options.original_bindings.bindings
+            if binding.kind is GoalKind.RESTORE_TEAM
+            and (local_interaction_available or not binding.health_safety_recovery)
         }
-        if pp_only:
-            # Mask only the health-safety override's inventory. The model still
-            # receives the identical actual PP option, feature vector and stock.
+        if health_override_exclusions:
+            # Limit the deterministic health choice. The model receives the full menu.
             safety_question = replace(
                 question,
                 opportunities=tuple(
@@ -1206,7 +1348,7 @@ def _red_live_option_safety_choice(
                         estimated_risk=None,
                         resource_quote=None,
                     )
-                    if o.binding_ref in pp_only
+                    if o.binding_ref in health_override_exclusions
                     else o
                     for o in question.opportunities
                 ),

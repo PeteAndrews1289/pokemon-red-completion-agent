@@ -1,6 +1,7 @@
 from dataclasses import replace
 
 import pytest
+from test_observation import RecordingMemory
 from test_gen1_route_runtime import FakeReader, raw, reader_as_real
 
 from pokemon_red_completion.actions import MacroActionKind
@@ -9,7 +10,7 @@ from pokemon_red_completion.gen1_route_runtime import (
     Gen1TraversalObserver,
     Gen1WildFleeHandler,
 )
-from pokemon_red_completion.observation import EventFlag, InputReadiness, MapId
+from pokemon_red_completion.observation import EventFlag, InputReadiness, MapId, PokemonRedStateReader, RamAddress
 from pokemon_red_completion.route_executor import RouteExecutionError, TraversalSnapshot
 
 
@@ -216,3 +217,79 @@ def test_half_loaded_native_warp_requires_its_exact_locked_script_boundary(fault
         with pytest.raises(RouteExecutionError):
             handler.handle(observed)
         assert len(actions) == 1
+
+
+@pytest.mark.parametrize("display", ("partial", "full", "unrelated", "wrong_id", "other_row", "menu"))
+def test_departure_reader_requires_the_native_text_tiles(monkeypatch, display):
+    first = int(RamAddress.TILE_MAP) + 14 * 20 + 1
+    message = bytes.fromhex("93a7a47fb2a7a8af7fb2a4b37fb2a0a8abe8")
+    text = message[:6].ljust(18,b"\x7f") if display == "partial" else message
+    tiles = {first + i: value for i, value in enumerate(text)}
+    if display == "unrelated":
+        tiles[first + 17] = 0xE7
+    if display == "other_row":
+        tiles[int(RamAddress.TILE_MAP) + 15 * 20 + 1] = 0x93
+    reader = PokemonRedStateReader(RecordingMemory(tiles))
+    monkeypatch.setattr(reader, "read_bottom_dialogue_box_visible", lambda: True)
+    monkeypatch.setattr(reader, "read_trainer_dialogue_context",
+                        lambda: (22997, 4 if display == "wrong_id" else 3))
+    monkeypatch.setattr(reader, "read_overworld_start_menu_visible", lambda: display == "menu")
+    expected = {"partial": False, "full": True}.get(display)
+    assert reader.vermilion_departure_dialogue_complete() is expected
+
+
+@pytest.mark.parametrize("fault", [None, "unfamiliar", "custody"])
+def test_ship_departure_waits_for_a_stable_page_and_acknowledges_once(fault):
+    reader, port, handler, observed, actions = setup()
+    default_readiness = reader.read_input_readiness
+    render_waits = 0
+    confirms = 0
+
+    def departure_dialogue():
+        if fault == "unfamiliar":
+            return None
+        return render_waits > 0
+
+    def readiness():
+        if reader.dialogue_visible:
+            # The overworld control flags alone can report ready while text is still open.
+            return InputReadiness(0, 0, 0, 0, 0)
+        return default_readiness()
+
+    def execute(action):
+        nonlocal render_waits, confirms
+        actions.append(action)
+        if len(actions) == 1:
+            assert action.kind is MacroActionKind.WAIT and action.repeat == 96
+            reader.raw = replace(reader.raw, map_id=MapId.VERMILION_CITY,
+                                 player_y=30, player_x=18, event_flags=flags(*FINISHED))
+            reader.dialogue_visible = True
+        elif action.kind is MacroActionKind.CONFIRM:
+            assert render_waits == 2 and reader.dialogue_visible
+            confirms += 1
+            reader.dialogue_visible = False
+        elif confirms:
+            assert action.kind is MacroActionKind.WAIT and action.repeat == 8
+            reader.ready = True
+            reader.raw = replace(reader.raw, player_y=29)
+        else:
+            assert action.kind is MacroActionKind.WAIT and action.repeat == 8
+            render_waits += 1
+            if fault == "custody":
+                reader.raw = replace(reader.raw, party_hp=(39,))
+        return action
+
+    reader.vermilion_departure_dialogue_complete = departure_dialogue
+    reader.read_input_readiness = readiness
+    port.execute = execute
+    if fault is not None:
+        with pytest.raises(RouteExecutionError):
+            handler.handle(observed)
+        assert confirms == 0
+        assert not handler.ship_departure_evidence
+    else:
+        receipt = handler.handle(observed)
+        assert receipt.resumed_at == (29,18) and confirms == 1
+        assert receipt.details["acknowledged_departure_dialogue"]
+        assert receipt.details["wait_actions"] == 4
+        assert receipt.details["wait_frames_requested"] == 120

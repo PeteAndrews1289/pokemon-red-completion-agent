@@ -1,11 +1,16 @@
+from dataclasses import replace
+
 import pytest
 
 import pokemon_red_completion.victory_road as victory_road
+from pokemon_red_completion.battle_actions import BattleControlRequest
 from pokemon_red_completion.battle_recovery import (
     PROTECTED_RECOVERY_MAX_ATTACK_PULSES,
     ProtectedRecoveryError,
 )
+from pokemon_red_completion.battle_runtime import BattleRuntimeError
 from pokemon_red_completion.observation import EventFlag, ItemId, MapId, RawGameState
+from pokemon_red_completion.silph import _HealingTargetFaintedAfterItem
 from pokemon_red_completion.victory_road import (
     BADGE_CHECK_EVENTS,
     CENTER_TO_ROUTE_22,
@@ -139,6 +144,55 @@ def test_route22_recovery_rejects_unverified_battle_exit(monkeypatch) -> None:
             1,
             heal_lead=True,
         )
+
+
+def test_route22_spent_heal_reuses_faint_continuation_and_bills_one_potion(monkeypatch):
+    reader = _RecoveryReader(replace(
+        _raw_with_event(EventFlag.BEAT_ROUTE_22_RIVAL_2ND_BATTLE),
+        battle_state=2,
+        active_party_index=0,
+        active_party_hp=20,
+        party_hp=(20, 0, 62),
+        enemy_species_id=0x97,
+        enemy_hp=100,
+    ))
+    calls = []
+
+    def fight(_reader, _actions, policy, **_kwargs):
+        if reader.raw.active_party_index == 0:
+            try:
+                policy(reader.raw)
+            except BattleControlRequest as request:
+                raise BattleRuntimeError("recovery boundary") from request
+            raise AssertionError("expected low-health recovery")
+        assert reader.raw.active_party_index == 2
+        calls.append("continued")
+        reader.raw = replace(reader.raw, battle_state=0)
+
+    def potion(_reader, _actions, _emulator, _timing):
+        calls.append("spent")
+        reader.raw = replace(reader.raw, active_party_hp=0, party_hp=(0, 0, 62))
+        raise _HealingTargetFaintedAfterItem("one owned dose spent")
+
+    def switch(_actions, _reader, _emulator, target, *, label):
+        assert target == 2
+        calls.append(label)
+        reader.raw = replace(reader.raw, active_party_index=target, active_party_hp=62)
+        return target
+
+    monkeypatch.setattr(victory_road, "_pulse", lambda *_args: None)
+    monkeypatch.setattr(victory_road, "_settle_confirm", lambda *_args: None)
+    monkeypatch.setattr(victory_road, "_bag", lambda _: {ItemId.HYPER_POTION: 1})
+    monkeypatch.setattr(victory_road, "_party_hp", lambda _: reader.raw.party_hp)
+    monkeypatch.setattr(victory_road, "run_adaptive_trainer_battle", fight)
+    monkeypatch.setattr(victory_road, "_battle_hyper_potion", potion)
+    monkeypatch.setattr(victory_road, "_route22_switch_with_faint_continuation", switch)
+
+    turns, potions_used = victory_road._defeat_route22_rival(object(), reader, object())
+
+    assert turns == ()
+    assert potions_used == 1
+    assert calls == ["spent", "Route 22 rival fainted-member continuation", "continued"]
 
 
 def test_victory_road_routes_are_live_qualified() -> None:

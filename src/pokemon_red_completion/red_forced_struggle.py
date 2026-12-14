@@ -188,6 +188,33 @@ def execute_disabled_forced_struggle_turn(
     )
 
 
+def _level_up_filled_empty_move(initial: RawGameState, final: RawGameState) -> bool:
+    slot = initial.active_party_index
+    if (slot is None or slot != final.active_party_index
+            or initial.party_species_ids is None or initial.party_species_ids != final.party_species_ids
+            or not initial.party_levels or not final.party_levels
+            or not 0 <= slot < min(len(initial.party_levels), len(final.party_levels))
+            or final.party_levels[slot] <= initial.party_levels[slot]):
+        return False
+    for state in (initial, final):
+        if (not state.party_moves or not state.party_pp
+                or slot >= min(len(state.party_moves), len(state.party_pp))
+                or state.party_moves[slot] != state.battler_moves
+                or state.party_pp[slot] != state.battler_pp
+                or len(state.battler_moves) != 4 or len(state.battler_pp) != 4):
+            return False
+    added = False
+    for move, pp, new_move, new_pp in zip(
+        initial.battler_moves, initial.battler_pp, final.battler_moves, final.battler_pp, strict=True
+    ):
+        if (move, pp) == (new_move, new_pp):
+            continue
+        if added or move != 0 or pp != 0 or new_move <= 0 or new_move in initial.battler_moves or not 1 <= new_pp <= 40:
+            return False
+        added = True
+    return added
+
+
 def _execute_struggle_turn(
     reader, executor, *, expected_map, timing, model_selected, disabled_only=False
 ):
@@ -213,8 +240,8 @@ def _execute_struggle_turn(
     if menu.phase is not BattleMenuPhase.MAIN or reader.trainer_switch_prompt_visible(initial):
         raise BattleRuntimeError("forced Struggle requires an unambiguous MAIN boundary")
     measured = _MeasuredTurnExecutor(executor)
-    # Red skips move selection entirely during sleep/freeze or an enemy's
-    # ongoing trapping turn. An old selected-move byte is not fresh evidence.
+    # Sleep, freeze and a continuing trap can advance without selecting a
+    # move. The previous selected-move byte does not identify that turn.
     status = initial.battler_status or 0
     suppression = (
         "sleep"
@@ -223,6 +250,8 @@ def _execute_struggle_turn(
         if status & 32
         else "trapping"
         if initial.enemy_using_trapping_move
+        else "player_trapping"
+        if initial.player_using_trapping_move is True
         else None
     )
     token = _ACTIVE_BATTLE_STATE.set(2)
@@ -259,6 +288,14 @@ def _execute_struggle_turn(
             menu = _validated_menu(reader.read_battle_menu_state(raw), label=label)
             departed |= menu.phase is not BattleMenuPhase.MAIN
             selected |= reader.read_player_struggle_selected()
+            if (
+                suppression is None
+                and not selected
+                and raw.player_using_trapping_move is True
+                and raw.active_party_index == initial.active_party_index
+                and raw.battler_pp == initial.battler_pp
+            ):
+                suppression = "player_trapping"
             if menu.phase is BattleMenuPhase.MOVE:
                 raise BattleRuntimeError("forced Struggle unexpectedly opened move selection")
             if departed and (selected or suppression is not None):
@@ -285,7 +322,8 @@ def _execute_struggle_turn(
             final.battle_state == 2 and final.active_party_index != initial.active_party_index
         ):
             raise BattleRuntimeError("forced Struggle changed battle/active identity")
-        if final.battle_state == 2 and final.battler_pp != initial.battler_pp:
+        if (final.battle_state == 2 and final.battler_pp != initial.battler_pp
+                and not (selected and _level_up_filled_empty_move(initial, final))):
             raise BattleRuntimeError("forced Struggle changed PP")
         roster = _terminal_enemy_roster_hp(reader) if final.battle_state == 0 else None
         if final.battle_state == 0 and (

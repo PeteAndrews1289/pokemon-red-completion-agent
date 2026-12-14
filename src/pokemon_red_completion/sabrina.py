@@ -16,6 +16,10 @@ from pokemon_red_completion.battle_actions import (
     recovery_request_matches,
 )
 from pokemon_red_completion.battle_plan import RedBattlePlanId
+from pokemon_red_completion.battle_recovery import (
+    ProtectedRecoveryError,
+    settle_spent_heal_replacement,
+)
 from pokemon_red_completion.battle_runtime import (
     BattleIntent,
     BattleRecoveryCapability,
@@ -27,6 +31,7 @@ from pokemon_red_completion.battle_runtime import (
 from pokemon_red_completion.celadon import _bag, _money, _party_hp, _party_max_hp, _party_status
 from pokemon_red_completion.dojo import _prove_center_field_control
 from pokemon_red_completion.executor import ChapterExecutor, CountingExecutor
+from pokemon_red_completion.gen1_route_runtime import strongest_usable_move_slot
 from pokemon_red_completion.observation import (
     Badge,
     EventFlag,
@@ -42,6 +47,7 @@ from pokemon_red_completion.silph import (
     DEFAULT_SILPH_TIMING,
     EmulatorState,
     SilphTiming,
+    _HealingTargetFaintedAfterItem,
     _await_trainer_battle,
     _battle_hyper_potion,
     _battle_x_special,
@@ -325,19 +331,23 @@ def run_sabrina_chapter(
         )
 
     turns: list[SabrinaTurn] = []
+    spent_heal_replacement = False
 
     def policy(raw: RawGameState) -> int:
+        if spent_heal_replacement and raw.active_party_index not in {None, 0}:
+            return strongest_usable_move_slot(raw)
         return _sabrina_move_slot(raw)
 
     def record_turn(raw: RawGameState, slot: int) -> None:
+        reserve = spent_heal_replacement and raw.active_party_index not in {None, 0}
         turns.append(
             SabrinaTurn(
                 raw.enemy_species_id or 0,
                 raw.enemy_level or 0,
                 raw.enemy_hp or 0,
-                raw.first_party_hp or 0,
-                raw.first_party_status or 0,
-                raw.first_party_pp or (0, 0, 0, 0),
+                (raw.battler_hp if reserve else raw.first_party_hp) or 0,
+                (raw.battler_status if reserve else raw.first_party_status) or 0,
+                (raw.battler_pp if reserve else raw.first_party_pp) or (0, 0, 0, 0),
                 slot,
             )
         )
@@ -361,7 +371,17 @@ def run_sabrina_chapter(
             raise SabrinaChapterError(
                 "Sabrina recovery exhausted its live Hyper Potion reserve."
             )
-        _battle_hyper_potion(reader, actions, emulator, timing)
+        try:
+            _battle_hyper_potion(reader, actions, emulator, timing)
+        except _HealingTargetFaintedAfterItem:
+            try:
+                settle_spent_heal_replacement(
+                    actions, reader, emulator, label="Sabrina spent-heal replacement",
+                    wait_frames=timing.menu_frames,
+                )
+            except ProtectedRecoveryError as switch_error:
+                raise SabrinaChapterError(str(switch_error)) from switch_error
+            spent_heal_replacement = True
 
     if require_teacher_strategy_evidence and _encounter_party(turns) != SABRINA_PARTY:
         raise SabrinaChapterError(f"Sabrina party or turn policy changed: {turns!r}.")

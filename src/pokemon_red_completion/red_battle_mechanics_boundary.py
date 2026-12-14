@@ -50,6 +50,33 @@ def capped_stat_choices(observation, catalog, legal_moves):
     return tuple(s for s in legal_moves if s not in removed), tuple(removed)
 
 
+
+def redundant_persistent_status_choices(observation, catalog, legal_moves):
+    """Screen pure status attempts against a foe with visible paralysis.
+
+    The battle model still chooses among the other legal moves and switches.
+    Sleep can expire during a turn. Treat missing or uncertain observations
+    as ordinary choices and preserve the menu when every move is redundant.
+    """
+    features = observation["features"]
+    if features["battle"].get("opponent_status") != "paralysis":
+        return legal_moves, ()
+    by_slot = {
+        move["slot_index"] + 1: move["move_ref"]
+        for move in features["party"]["lead"]["moves"]
+    }
+    effects = {"SLEEP_EFFECT", "POISON_EFFECT", "PARALYZE_EFFECT"}
+    removed = tuple(
+        slot
+        for slot in legal_moves
+        if catalog.resolve_move(by_slot[slot]).category == "status"
+        and catalog.move_effect(by_slot[slot]) in effects
+    )
+    if len(removed) == len(legal_moves):
+        return legal_moves, ()
+    return tuple(slot for slot in legal_moves if slot not in removed), removed
+
+
 def immunity_choices(observation, prepared, catalog, legal_moves):
     """Remove proven-immune ordinary damage only with a productive alternative.
 

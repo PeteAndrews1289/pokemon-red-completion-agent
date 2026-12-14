@@ -1004,3 +1004,67 @@ def test_certified_mechanics_refuse_untyped_descriptor_before_input(monkeypatch)
             story_unit={"mode": "movement", "requires_further_selected_unit": True},
         )
     assert state.payload == b"source" and actions.actions_executed == 0 and not calls
+
+
+@pytest.mark.parametrize("fault", [None, "special", "map", "enemy", "living", "no_reserve", "buttons", "error", "custody"])
+def test_released_escape_faint_requires_bound_ordinary_encounter(fault):
+    from pokemon_red_completion.red_player_configuration import _failed_victory_road_escape
+
+    raw = N(map_id=198, player_y=5, player_x=1, active_party_index=0,
+            enemy_species_id=39, enemy_hp=94, party_hp=(0, 40), battle_state=1)
+    recorded = vars(raw).copy()
+    message = "cartridge-composed route flee lost its protected encounter boundary."
+    outcome = dict(selected_kind="advance_story", failure_phase="execution",
+                   before={"battle_state": 0}, after=dict(battle_state=1, buttons_released=True, diagnostics=recorded),
+                   error_type="RouteExecutionError", error=message,
+                   error_chain=[dict(error=message, reason_code="world_state_diverged")])
+    result = dict(continuation_reason="native_execution_error", field_ready=False, released=True, worker_stopped=True)
+    original = 39
+    if fault == "special":
+        original = 73
+    elif fault == "map":
+        recorded["map_id"] = 1
+    elif fault == "enemy":
+        raw.enemy_hp += 1
+    elif fault == "living":
+        recorded["party_hp"] = raw.party_hp = (1, 40)
+    elif fault == "no_reserve":
+        recorded["party_hp"] = raw.party_hp = (0, 0)
+    elif fault == "buttons":
+        outcome["after"]["buttons_released"] = False
+    elif fault == "error":
+        outcome["error_chain"][0]["reason_code"] = "route_not_found"
+    elif fault == "custody":
+        result["released"] = False
+    reader = N(read=lambda: raw, read_retained_wild_identity=lambda: N(original_species_id=original))
+    assert _failed_victory_road_escape(reader, result, outcome) is (fault is None)
+
+
+def test_reversed_walk_keeps_the_quoted_gate_exit():
+    def step(map_id, at):
+        return N(expected_map=map_id, expected_at=at)
+    start = N(map_id=22)
+    first = N(steps=(step(23, (62, 0)), step(23, (61, 0)),
+                     step(87, (7, 4)), step(23, (15, 10))))
+    assert s._continued_walk(None, start, 33, first, None) == (first, ())
+    assert s._continued_walk(None, start, 33, first, (17, ())) == (first, ())
+    plan, pending = s._continued_walk(None, start, 33, first, (23, ()))
+    assert plan is first and pending == ((87, (7, 4)), (23, (15, 10)))
+    local = N(steps=(step(23, (61, 0)), step(87, (7, 4))))
+    def quote(observed, target, *, goal_at):
+        assert observed.map_id == 23 and (target, goal_at) == pending[0]
+        return local
+    world = N(plan_feasible_to_map=quote)
+    assert s._continued_walk(world, N(map_id=23), 33, first, (22, pending)) == (local, pending[1:])
+
+
+@pytest.mark.parametrize("unreachable", [True, False])
+def test_walking_continuation_discards_blocked_or_different_gate_exit(unreachable):
+    expected = (23, (15, 10))
+    def quote(start, target, *, goal_at):
+        if unreachable:
+            raise RoutePlanningError("blocked")
+        return N(steps=(N(expected_map=23, expected_at=(22, 10)),))
+    plan = N(steps=(N(expected_map=87, expected_at=(6, 4)),))
+    assert s._continued_walk(N(plan_feasible_to_map=quote), N(map_id=87), 33,
+                             plan, (23, (expected,))) == (plan, ())

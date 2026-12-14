@@ -35,7 +35,7 @@ h1{font-size:29px;letter-spacing:-1px;margin:4px 0 0;font-weight:650}h2{font-siz
 <section class="panel"><div class="heading"><h2>Party</h2><span class="small">LAST RECORDED BOUNDARY</span></div><div class="party" id="party"><p class="empty-party">Party details have not been recorded yet.</p></div></section>
 <section class="panel"><div class="heading"><h2>Recent decisions</h2><span class="small">NEWEST FIRST</span></div><div class="table-scroll"><table><thead><tr><th>Goal</th><th>Chosen by</th><th>Result</th><th>Time</th></tr></thead><tbody id="recent"><tr><td colspan="4" class="muted">No recorded choices yet.</td></tr></tbody></table></div></section>
 </div>
-<section class="panel" style="margin-top:20px"><div class="heading"><h2>Milestone splits</h2><span class="small" id="split-basis">Awaiting timing receipts</span></div><p class="notice" style="padding:0 20px">First confirmed at an observed boundary. Events inside one action share an interval. Earlier checkpoint milestones have unknown times.</p><div class="table-scroll"><table><thead><tr><th>Milestone</th><th>Elapsed</th><th>Frames</th><th>Since prior confirmation</th><th id="split-delta-label">Δ baseline frames</th></tr></thead><tbody id="splits"><tr><td colspan="5" class="muted">No measured splits yet.</td></tr></tbody></table></div></section>
+<section class="panel" style="margin-top:20px"><div class="heading"><h2>Milestone splits</h2><span class="small" id="split-basis">Awaiting timing receipts</span></div><p class="notice" style="padding:0 20px">First confirmed at an observed boundary. Events inside one action share an interval. Earlier checkpoint milestones have unknown times.</p><div class="table-scroll"><table><thead><tr><th>Milestone</th><th class="game-clock" hidden>In-game time</th><th class="game-clock" hidden>Previous solo</th><th class="game-clock" hidden>In-game difference</th><th>Elapsed</th><th>Frames</th><th>Since prior confirmation</th><th id="split-delta-label">Δ baseline frames</th></tr></thead><tbody id="splits"><tr><td colspan="5" class="muted">No measured splits yet.</td></tr></tbody></table></div></section>
 <footer><span>No game controls · No save editing · No runtime LLM calls from this viewer</span><span id="updated">Waiting for recorded data</span><a href="/">Detailed observer view</a></footer>
 </main><script>
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString();
@@ -69,12 +69,14 @@ function render(data){
 }
 function renderSplits(report){
  const body=$('splits');body.replaceChildren();
+ const clocks=report?.cartridge_comparison;document.querySelectorAll('th.game-clock').forEach(th=>th.hidden=!clocks);
  if(!report||!Array.isArray(report.rows)){text('split-basis','Awaiting timing receipts');const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.className='muted';td.textContent='No measured splits yet.';tr.append(td);body.append(tr);return;}
  text('split-delta-label',report.comparison?.reference_role==='live_reference'?`Δ ${report.comparison.reference_label} (live)`:'Δ baseline frames');
  text('split-basis',`${report.timing_started===false?'NOT LAUNCHED · CLOCK NOT STARTED':report.restoration_disclosed?'FRESH ORIGIN · RESTORED CONTINUATION':report.scope==='checkpoint'?'CHECKPOINT WINDOW':'FRESH START'} · ${report.timing_started===false?'PENDING MILESTONES':report.wall_basis==='sum_recorded_goal_phases'?'RECORDED GOAL PHASES':report.wall_basis==='sum_native_segment_wall'?'SUM OF ACTIVE NATIVE SEGMENTS':report.wall_basis?.startsWith('opening_plus_')?'OPENING + ACTIVE NATIVE CLOCK':'NATIVE SESSION WALL'}`);
  const baseline=new Map((report.comparison?.rows||[]).map(r=>[r.id,r]));
  report.rows.forEach(r=>{const tr=document.createElement('tr'),d=baseline.get(r.id)?.delta;
  const values=[r.label,r.status==='already_completed'?'Already completed · time unknown':r.elapsed?duration(r.elapsed.wall_seconds):'Pending',r.elapsed?fmt(r.elapsed.frames):'—',r.segment?duration(r.segment.wall_seconds):'—',d?`${d.frames>0?'+':''}${fmt(d.frames)}`:'—'];
+ if(clocks){const c=clocks[r.id];values.splice(1,0,c?.current??(r.status==='pending'?'Pending':'—'),c?.baseline??'—',c?.difference??'—');}
  values.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});body.append(tr);});
 }
 async function refresh(){try{const response=await fetch('/api/status',{cache:'no-store',signal:AbortSignal.timeout(4000)});if(!response.ok)throw Error('status unavailable');render(await response.json());}catch{text('status','Viewer disconnected');$('dot').className='dot stopped';text('frame-tag','DISCONNECTED / LAST FRAME');text('screen-state','No current connection');}finally{setTimeout(refresh,750);}}

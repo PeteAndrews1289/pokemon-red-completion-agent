@@ -188,6 +188,7 @@ def _restore_funding_party(router):
         full_event_offsets=True,
         observe_terrain=True,
         allow_surf=runtime.trainer_funding_surf,
+        maximum_scripted_dialogues=4,
         destination_map=route.terminal_map,
         destination_at=(3, 3),
     )

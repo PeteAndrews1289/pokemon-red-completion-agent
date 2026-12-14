@@ -22,7 +22,7 @@ class ControllerPort(Protocol):
 
 
 class BorrowedLiveController:
-    """Forward controls without giving a nested skill reset or close authority."""
+    """Forward controls and passive observations while the caller owns the session."""
 
     def __init__(self, session: Any, *, error_type: type[Exception] = RuntimeError) -> None:
         self.session = session
@@ -30,13 +30,20 @@ class BorrowedLiveController:
         self.initialized = False
 
     def load_state_bytes(self, payload: bytes) -> None:
-        if self.initialized or self.session.save_state_bytes() != payload:
+        if self.initialized or self.save_state_bytes() != payload:
             raise self.error_type("live trainer state differs or reset attempted")
         self.initialized = True
 
     @property
     def frame_count(self) -> int:
         return self.session.frame_count
+
+    @property
+    def pressed_buttons(self) -> frozenset[str]:
+        return self.session.pressed_buttons
+
+    def save_state_bytes(self) -> bytes:
+        return self.session.save_state_bytes()
 
     def press(self, button: str) -> None:
         self.session.press(button)
@@ -542,6 +549,9 @@ class FrameSafeExecutor:
         return self._timing
 
     def execute(self, action: MacroAction) -> ExecutedAction:
+        if action.kind is MacroActionKind.CYCLING_ROAD_CONTROL:
+            buttons, frames = _execute_cycling_road_control(self._controller, action, self._timing)
+            return ExecutedAction(action, buttons, frames)
         button = self._button_for(action)
         if button is None:
             frames = self._timing.wait_frames * action.repeat
@@ -660,3 +670,135 @@ class CountingExecutor:
         record = getattr(self.delegate, "record_diagnostic_event", None)
         if callable(record):
             record(kind, payload)
+
+
+class CyclingRoadControlError(RuntimeError):
+    """The native bicycle action could not settle at its observed boundary."""
+
+
+def _cycling_position(reader):
+    raw = reader.read()
+    return raw.map_id, raw.player_y, raw.player_x
+
+
+def _settle_cycling_input(reader, controller, *, limit=100):
+    for _ in range(limit):
+        raw = reader.read()
+        if raw.battle_state or reader.trainer_engagement_active() or reader.read_bottom_dialogue_box_visible():
+            return
+        if reader.read_input_readiness().ready:
+            return
+        controller.tick(1)
+    raise CyclingRoadControlError("Cycling Road input did not settle")
+
+
+class _BrakeAtWildExit:
+    """Apply the normal brake at the first frame back on the slope."""
+
+    def __init__(self, controller, reader, slope_map):
+        self.controller = controller
+        self.reader = reader
+        self.slope_map = slope_map
+        self.braked = False
+
+    def press(self, button):
+        if button != "b" or not self.braked:
+            self.controller.press(button)
+
+    def release(self, button):
+        if not self.braked or button != "b":
+            self.controller.release(button)
+
+    def tick(self, frames):
+        if self.braked:
+            self.controller.tick(frames)
+            return
+        for index in range(frames):
+            self.controller.tick(1)
+            raw = self.reader.read()
+            if raw.battle_state == 0 and raw.map_id == self.slope_map:
+                if "b" not in self.controller.pressed_buttons:
+                    self.controller.press("b")
+                self.braked = True
+                remaining = frames - index - 1
+                if remaining:
+                    self.controller.tick(remaining)
+                return
+
+
+def _flee_with_brake(controller, reader, timing):
+    from .battle_runtime import advance_battle_to_policy_boundary
+    from .observation import MapId
+    from .route_1_wild import flee_wild
+
+    brake = _BrakeAtWildExit(controller, reader, MapId.ROUTE_17)
+    controls = FrameSafeExecutor(brake, timing)
+    advance_battle_to_policy_boundary(
+        reader, controls, expected_map=MapId.ROUTE_17, expected_battle_state=1,
+        label="Cycling Road wild encounter",
+    )
+    wild = reader.read()
+    if reader.read_wild_capture_identity() is None:
+        raise CyclingRoadControlError("Cycling Road opponent could not be verified")
+    evidence = flee_wild(
+        controls, reader, wild, expected_map_id=MapId.ROUTE_17, route_name="Cycling Road",
+        stabilization_frames=1, error_type=CyclingRoadControlError,
+    )
+    if not brake.braked or not evidence.verified:
+        raise CyclingRoadControlError("Cycling Road escape did not resume at the braked boundary")
+
+
+def _execute_cycling_road_control(controller, action, timing):
+    """Run one native slope step, brake, or safe wild escape inside the action recorder."""
+
+    from .observation import MapId, OverworldMovementMode, PokemonRedStateReader
+
+    operation = action.value
+    if action.repeat != 1 or operation not in ("brake", "wild_flee", "down", "left", "right", "up"):
+        raise ValueError("Cycling Road requires one declared input")
+    if controller.pressed_buttons:
+        raise CyclingRoadControlError("Cycling Road input requires released controls")
+    reader = PokemonRedStateReader(controller)
+    before = reader.read()
+    if before.map_id != MapId.ROUTE_17 or reader.read_overworld_movement_mode() != OverworldMovementMode.BIKING:
+        raise CyclingRoadControlError("Cycling Road input requires the native slope and a mounted Bicycle")
+
+    start = controller.frame_count
+    if operation == "wild_flee":
+        if before.battle_state != 1:
+            raise CyclingRoadControlError("Cycling Road escape requires an active wild battle")
+        try:
+            _flee_with_brake(controller, reader, timing)
+        finally:
+            if "b" in controller.pressed_buttons:
+                controller.release("b")
+        return (), controller.frame_count - start
+
+    if before.battle_state != 0 or reader.trainer_engagement_active() or reader.read_bottom_dialogue_box_visible():
+        raise CyclingRoadControlError("Cycling Road movement requires the overworld")
+    if operation != "brake" and not reader.read_input_readiness().ready:
+        raise CyclingRoadControlError("Cycling Road step requires settled control")
+
+    use_brake = operation != "down"
+    if use_brake:
+        controller.press("b")
+    try:
+        if operation != "brake":
+            initial = _cycling_position(reader)
+            controller.press(operation)
+            try:
+                for _ in range(32):
+                    controller.tick(1)
+                    state = reader.read()
+                    if (state.map_id, state.player_y, state.player_x) != initial or state.battle_state:
+                        break
+            finally:
+                controller.release(operation)
+            if not use_brake:
+                controller.press("b")
+        _settle_cycling_input(reader, controller)
+    finally:
+        if "b" in controller.pressed_buttons:
+            controller.release("b")
+    buttons = ("b",) if operation == "brake" else (operation, "b")
+    return buttons, controller.frame_count - start

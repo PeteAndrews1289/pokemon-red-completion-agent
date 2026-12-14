@@ -65,11 +65,13 @@ def use_active_full_restore(
     expected: RawGameState,
     incoming_bound: int,
     wait_frames: int = 180,
+    allow_fainted_reserves: bool = False,
 ) -> RawGameState:
     """Use exactly one owned item; bound all menus and verify the enemy reply.
 
     Caller owns the strategic HP calculation and resource budget. This executor
     does not select a different member, attack, retry a spent item or rewind.
+    An explicit experiment may keep already fainted reserves in the roster.
     """
     raw = reader.read()
     slot = raw.active_party_index
@@ -82,7 +84,9 @@ def use_active_full_restore(
         or raw.party_status is None
         or raw.bag_items is None
         or not 0 <= slot < len(raw.party_hp)
-        or not all(hp > 0 for hp in raw.party_hp)
+        or raw.party_hp[slot] <= 0
+        or type(allow_fainted_reserves) is not bool
+        or (not allow_fainted_reserves and not all(hp > 0 for hp in raw.party_hp))
         or reader.read_battle_menu_state(raw).phase is not BattleMenuPhase.MAIN
         or type(incoming_bound) is not int
         or incoming_bound < 0
@@ -105,7 +109,9 @@ def use_active_full_restore(
             or after.active_party_index != slot
             or after.party_species_ids != raw.party_species_ids
             or after.party_hp is None
-            or not all(hp > 0 for hp in after.party_hp)
+            or slot >= len(after.party_hp)
+            or after.party_hp[slot] <= 0
+            or (not allow_fainted_reserves and not all(hp > 0 for hp in after.party_hp))
         ):
             raise ProtectedRecoveryError("Full Restore lost its living trainer boundary")
         if reader.read_battle_menu_state(after).phase is BattleMenuPhase.MAIN:

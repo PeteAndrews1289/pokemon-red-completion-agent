@@ -372,3 +372,21 @@ def test_cartridge_final_class_opt_in_is_forwarded_not_inferred(monkeypatch, all
         with pytest.raises(ValueError, match="explicit final-class"):
             story.StoryTrainerContract.from_cartridge(b"rom", NS(event_flags=b""), **args)
     assert calls == [allowed]
+
+
+@pytest.mark.parametrize("change", ["none", "other_hp", "same_sleep", "extra_sleep", "switched", "healed", "left_battle"])
+def test_sleep_turn_at_trainer_introduction_requires_matching_native_evidence(change):
+    from types import SimpleNamespace
+    from pokemon_red_completion.red_story_battle import _sleep_turn_during_introduction
+
+    common = dict(battle_state=2, map_id=113, active_party_index=0, party_count=2,
+                  party_levels=(30, 68), party_max_hp=(88, 225))
+    before = SimpleNamespace(**common, party_hp=(88, 63), party_status=(5, 0))
+    fields = dict(common, party_hp=(48, 63), party_status=(4, 0))
+    overrides = {
+        "none": {}, "other_hp": {"party_hp": (48, 60)}, "same_sleep": {"party_status": (5, 0)},
+        "extra_sleep": {"party_status": (3, 0)}, "switched": {"active_party_index": 1},
+        "healed": {"party_hp": (88, 63)}, "left_battle": {"battle_state": 0},
+    }
+    fields.update(overrides[change])
+    assert _sleep_turn_during_introduction(before, SimpleNamespace(**fields)) is (change == "none")

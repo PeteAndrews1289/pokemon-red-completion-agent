@@ -231,6 +231,25 @@ def test_invalid_preparation_level_override(value):
         plan_trainer_party(party(), quote((22, 130, 55)), maximum_level_deficit=value)
 
 
+def test_locked_reserve_can_open_with_a_real_move_below_the_normal_level_screen():
+    members = (
+        PartyMemberObservation(1, 132, 41, 128, 194, moves=(MoveObservation(29, 15),)),
+        PartyMemberObservation(2, 5, 14, 35, 35, moves=(MoveObservation(64, 35),)),
+        PartyMemberObservation(3, 28, 68, 0, 217, moves=(MoveObservation(57, 4),)),
+    )
+    living_reserve = PartyObservation(members)
+    ghost = quote((14, 94, 56))
+    limits = dict(allow_uncovered_later=True, allow_fainted_reserves=True, maximum_level_deficit=30)
+    with pytest.raises(RedTrainerPartyError, match="no qualified offensive matchup"):
+        plan_trainer_party(living_reserve, ghost, **limits)
+    plan = plan_trainer_party(living_reserve, ghost, allow_underleveled_opening=True, **limits)
+    assert plan.lead.target_index == 1 and plan.public_dict()["underleveled_opening"]
+    plan.require_current(living_reserve, ghost)
+    spent = replace(members[1], moves=(MoveObservation(64, 0),))
+    with pytest.raises(RedTrainerPartyError):
+        plan.require_current(PartyObservation((members[0], spent, members[2])), ghost)
+
+
 def test_fainted_passenger_refuses_trainer_preparation():
     observed = party()
     observed = replace(observed, members=(observed.members[0], replace(observed.members[1], hp=0)))
@@ -323,3 +342,37 @@ def test_explicit_later_coverage_keeps_the_opening_requirement():
     assert partial.public_dict()["preferred_party_slots"] == [2, None]
     with pytest.raises(RedTrainerPartyError, match="roster positions"):
         plan_trainer_party(observed, quote(uncovered_later, easy_opening), allow_uncovered_later=True)
+
+
+def test_forced_struggle_entry_revalidates_the_first_living_member_and_move_pp():
+    full = party()
+    enemy = quote((34, 95, 55))
+    fainted = replace(full.members[0], hp=0)
+    exhausted = replace(full.members[1], moves=(MoveObservation(57, 0),))
+    observed = PartyObservation((fainted, exhausted))
+    options = dict(allow_fainted_reserves=True, allow_uncovered_later=True)
+    with pytest.raises(RedTrainerPartyError, match="no qualified"):
+        plan_trainer_party(observed, enemy, **options)
+    plan = plan_trainer_party(observed, enemy, allow_forced_struggle_entry=True, **options)
+    assert plan.lead.target_index == 1
+    assert plan.public_dict()["candidate_counts"] == [0]
+    assert plan.public_dict()["authority"] == "native-forced-struggle-entry"
+    assert not plan.public_dict()["victory_predicted"]
+    plan.require_current(observed, enemy)
+    for replacement in (full.members[1], fainted):
+        with pytest.raises(RedTrainerPartyError):
+            plan.require_current(PartyObservation((fainted, replace(replacement, slot=2))), enemy)
+
+
+@pytest.mark.parametrize("remaining_move", [MoveObservation(0, 0), MoveObservation(45, 1)])
+def test_forced_struggle_entry_requires_known_moves_and_complete_exhaustion(remaining_move):
+    observed = party()
+    roster = PartyObservation((
+        replace(observed.members[0], hp=0),
+        replace(observed.members[1], moves=(remaining_move,)),
+    ))
+    with pytest.raises(RedTrainerPartyError, match="no qualified"):
+        plan_trainer_party(
+            roster, quote((34, 95, 55)), allow_fainted_reserves=True,
+            allow_uncovered_later=True, allow_forced_struggle_entry=True,
+        )

@@ -10,38 +10,36 @@ from pokemon_red_completion.red_player_gym_switches import (
 )
 
 
-def test_search_visits_every_can_without_solution_reads():
+def test_first_lock_sweeps_only_possible_cans_without_solution_reads():
     history = []
-    for i in range(30):
-        assert next_can(history, (False, False)) == i % 15
-        history.append(dict(can=i % 15, before=[False, False], after=[False, False]))
+    for target in tuple(range(0, len(CANS), 2)) * 2:
+        assert next_can(history, (False, False)) == target
+        history.append(dict(can=target, before=[False, False], after=[False, False]))
     assert next_can(history, (True, True)) is None
 
 
-def test_second_lock_search_rotates_adjacent_choices_across_resets():
-    history = [dict(can=4, before=[False, False], after=[True, False])]
-    choices = []
-    for _ in range(4):
-        target = next_can(history, (True, False))
-        choices.append(target)
-        assert sum(abs(a - b) for a, b in zip(CANS[target], CANS[4], strict=True)) == 2
-        history.append(dict(can=target, first_can=4, before=[True, False], after=[False, False]))
-        history.append(dict(can=4, before=[False, False], after=[True, False]))
-    assert len(set(choices)) == 4
-    with pytest.raises(ValueError):
+@pytest.mark.parametrize(
+    ("first", "candidates"),
+    [(0, [3, 0]), (2, [5, 0]), (4, [7, 0]), (6, [3, 7, 9, 0]),
+     (8, [5, 7, 11, 0]), (10, [13, 0]), (12, [13, 0]), (14, [13, 0])],
+)
+def test_second_lock_rotates_possible_draws_across_resets(first, candidates):
+    first_opened = dict(can=first, before=[False, False], after=[True, False])
+    history = [first_opened]
+    for target in candidates + candidates[:1]:
+        assert next_can(history, (True, False)) == target
+        history.append(dict(can=target, first_can=first, before=[True, False], after=[False, False]))
+        history.append(first_opened)
+
+
+def test_second_lock_requires_the_observed_first_check():
+    with pytest.raises(ValueError, match="observed interaction history"):
         next_can([], (True, False))
 
 
-def test_gen1_bug_fallback_includes_can_zero_from_nonadjacent_first():
-    history = [dict(can=14, before=[False, False], after=[True, False])]
-    choices = []
-    for _ in range(3):
-        choices.append(next_can(history, (True, False)))
-        history.append(
-            dict(can=choices[-1], first_can=14, before=[True, False], after=[False, False])
-        )
-        history.append(dict(can=14, before=[False, False], after=[True, False]))
-    assert choices == [11, 13, 0]
+def test_first_lock_sweep_can_resume_an_old_odd_can_check():
+    history = [dict(can=13, before=[False, False], after=[False, False])]
+    assert next_can(history, (False, False)) == 14
 
 
 def test_visible_event_flags_not_hidden_solution_indices():
@@ -122,3 +120,15 @@ def test_native_can_binding_preserves_resources_and_is_single_use(monkeypatch, f
             binding.execute()
     if fault:
         assert not records and not history
+
+
+def test_native_poison_debit_matches_walk_and_omits_healthy_party_members():
+    from pokemon_red_completion.red_player_gym_switches import _verified_gym_walk
+
+    before = N(map_id=92, party_hp=(9, 20), party_status=(8, 0), event_flags=bytes(320))
+    after = N(map_id=92, player_y=6, player_x=1, party_hp=(5, 20), event_flags=bytes(320))
+    result = _verified_gym_walk(before, after, at=(6, 1), first=31, last=15, steps=16, actions=16)
+    assert result["poison_ticks"] == 4 and result["party_hp_debits"] == (4, 0)
+    after.party_hp = (5, 19)
+    with pytest.raises(RuntimeError, match="beyond verified native poison"):
+        _verified_gym_walk(before, after, at=(6, 1), first=31, last=15, steps=16, actions=16)

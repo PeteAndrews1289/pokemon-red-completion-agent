@@ -27,7 +27,10 @@ from .goal_search_memory import GoalSearchMemory
 from .post_battle_strategy import BattleAftermath
 from .provenance import canonical_sha256
 from .red_autonomous_player import AutonomousSnapshot, _record, _write, run_autonomous_options
-from .red_integrated_play import settled_player_boundary
+from .red_integrated_play import (
+    authenticated_retained_capture_loss as _ordinary_retained_capture_loss,
+    settled_player_boundary,
+)
 from .red_player_curriculum import NativePlayerCurriculum, PlayerCurriculumCompletion
 from .red_player_lesson import capture_player_lesson_snapshot
 from .red_player_lesson_runtime import (
@@ -1139,45 +1142,6 @@ def validate_settlement_refinement_scope(
     return True
 
 
-def _ordinary_retained_capture_loss(capture, before, after, report, verdict, before_raw, after_raw):
-    """Recognize the verified consumed Route12 loss without granting a catch."""
-    from .observation import EventFlag, ItemId, MapId
-    from .red_player_wild_recovery import static_escape_expected_events
-    from .red_static_capture import RedStaticCaptureTarget
-
-    if (not capture or before_raw is None or after_raw is None
-            or verdict.status is not GoalDecisionOutcome.FAILED
-            or verdict.failure_reason is not GoalFailureReason.RESOURCE_LOST
-            or report.evidence.get("captured") is not False):
-        return False
-    loss = report.evidence.get("lost_static_target")
-    if not isinstance(loss, dict):
-        return False
-    try:
-        target = RedStaticCaptureTarget(**loss)
-        if (target.species_number != 143 or target.map_id != int(MapId.ROUTE_12)
-                or target.event_flag != int(EventFlag.BEAT_ROUTE12_SNORLAX)
-                or before_raw.map_id != target.map_id or before_raw.battle_state != 1):
-            return False
-        expected_events = static_escape_expected_events(before_raw, target)
-    except (TypeError, ValueError):
-        return False
-    if after_raw.bag_items is None:
-        return False
-    stock = dict(after_raw.bag_items)
-    return (
-        after_raw.battle_state == 0
-        and after_raw.event_flags == expected_events
-        and all(getattr(before_raw, key) == getattr(after_raw, key)
-                for key in ("map_id", "player_x", "player_y", "player_money", "badge_bits"))
-        and not any(stock.get(int(ball), 0) for ball in (
-            ItemId.POKE_BALL, ItemId.GREAT_BALL, ItemId.ULTRA_BALL, ItemId.MASTER_BALL))
-        and all(before.facts.get(key) is not None
-                and before.facts[key] == after.facts.get(key)
-                for key in ("cash", "owned_species", "specimen_counts"))
-    )
-
-
 def run_native_continuous_player(
     *,
     store,
@@ -1243,6 +1207,7 @@ def run_native_continuous_player(
     train_selector_authentication=None,
     production_train_scope=None,
     record_milestone_splits: bool = False,
+    timed_hall_of_fame_finish: bool = False,
 ):
     """Execute one isolated, already authorized native episode; never reset it."""
     if type(record_milestone_splits) is not bool:
@@ -1825,6 +1790,7 @@ def run_native_continuous_player(
             consequence_challenge_ref=consequence_challenge_ref,
             consequence_objective_ref=consequence_objective_ref,
             stop_after_outcome=finish_with_declared_task,
+            **({"timed_hall_of_fame_finish": True} if timed_hall_of_fame_finish else {}),
             train_inference_scope=train_inference_scope,
             **({"train_selector_scope": train_selector_scope}
                if train_selector_scope is not None else {}),
@@ -1913,6 +1879,65 @@ def finalize_native_player_session(session, search_memory, *, preface_cash_debit
         session.consequence.finish()
 
 
+def _registrations_during_settled_setbacks(collector):
+    """Keep incidental evolutions on the paid action that actually earned them."""
+    incidental = set()
+    for row in getattr(collector, "outcomes", ()):
+        if (
+            row.get("ordinary_setback") is not True
+            or row.get("verification") != "failed"
+            or row.get("safe_terminal") is not True
+            or row.get("error_type") is not None
+        ):
+            continue
+        after = row["after"]
+        if (
+            after.get("buttons_released") is not True
+            or after.get("input_ready") is not True
+            or after.get("battle_state") != 0
+        ):
+            continue
+        evidence = row.get("evidence") or {}
+        boundary = row["terminal_state_sha256"]
+        route = evidence.get("route_setback") or {}
+        settled_route = (
+            route.get("schema") == "pokemon.red.settled-route-trainer-recovery.v1"
+            and route.get("verified") is True
+            and route.get("terminal_sha256") == boundary
+        )
+        preparation = evidence.get("preparation") or {}
+        doses = preparation.get("retained_doses") or ()
+        partial = preparation.get("bounded_partial_preparation") or {}
+        allowance = partial.get("encounter_allowance")
+        settled_at_limit = (
+            partial.get("schema") == "pokemon.red.preparation-partial.v1"
+            and partial.get("stop_reason") == "encounter_limit"
+            and preparation.get("stop_reason") == "encounter_limit"
+            and type(allowance) is int
+            and allowance > 0
+            and partial.get("encounters") == allowance == preparation.get("encounters_across_doses")
+            and partial.get("target_reached") is False
+            and partial.get("fully_restored") is True
+            and partial.get("terminal_sha256") == boundary
+        )
+        settled_health_return = (
+            preparation.get("health_limited_return") is True
+            and preparation.get("status") == "no_progress"
+            and doses
+            and doses[-1].get("target_reached") is False
+            and doses[-1].get("verification") == "failed"
+            and doses[-1].get("terminal_sha256") == boundary
+        )
+        settled_preparation = (
+            row.get("selected_kind") == "develop_team"
+            and evidence.get("mechanic") == "routed_preparation"
+            and (settled_at_limit or settled_health_return)
+        )
+        if settled_route or settled_preparation:
+            incidental.update(set(after["owned_species"]) - set(row["before"]["owned_species"]))
+    return incidental
+
+
 def finish_native_registration_task(session, collector, *, initial_owned, task_sha256):
     """Stop only after a real newly observed native registration at a safe boundary.
 
@@ -1925,6 +1950,11 @@ def finish_native_registration_task(session, collector, *, initial_owned, task_s
         snapshot = session.snapshot()
         if not snapshot.safe:
             raise ValueError("registration task cannot mark an unsafe terminal")
+        gained = {f"pokemon:national:{n:03d}" for n in owned - initial_owned}
+        if gained <= _registrations_during_settled_setbacks(collector):
+            # Keep the earned species and all paid actions. No successful task
+            # label belongs to a failed action or to an unrelated later action.
+            return stop
         collector.mark_task_terminal(task_sha256=task_sha256, boundary_sha256=snapshot.sha256)
         return True
     return stop

@@ -82,3 +82,55 @@ def test_selected_cut_transport_uses_metered_field_port_and_rejects_surf_replan(
     loan._walk(runtime,actions,world,center,(3,3),allow_cut=True)
     assert recorded==[(actions,port)]
 
+
+@pytest.mark.parametrize("stop", ["new_faint", "stale_state", "status_only"])
+def test_temporary_loan_walk_replans_only_from_its_verified_new_faint(monkeypatch, stop):
+    from hashlib import sha256
+    from test_settled_wild_route_recovery import run_handler
+    import pokemon_red_completion.red_routed_recovery as recovery
+
+    with pytest.raises(recovery.SettledNativeWildRecovery) as caught:
+        run_handler(status=stop == "status_only")
+    interruption = caught.value
+    release = b"metered escape at the loan venue"
+    interruption.evidence["terminal_sha256"] = sha256(release).hexdigest()
+    raw = N(party_hp=(30, 30), battle_state=0)
+    reader = N(read=lambda: raw, read_bottom_dialogue_box_visible=lambda: False,
+               read_input_readiness=lambda: N(ready=True))
+    checks = []
+    guard = N(field_carrier=None, verify=lambda: checks.append("custody"))
+    runtime = N(reader=reader, adapter=N(party_guard=guard),
+                emulator=N(save_state_bytes=lambda: b"other cartridge" if stop == "stale_state" else release))
+    position = [(2, 9)]
+    observer = N(observe=lambda: TraversalSnapshot(227, position[0], True))
+    monkeypatch.setattr(loan, "Gen1TraversalObserver", lambda reader: observer)
+    monkeypatch.setattr(loan, "prepare_center_departure", lambda *args: None)
+    world = N(plan_feasible_to_map=lambda *args, **kwargs: route("right", MacroActionKind.MOVE))
+    world.with_current_observation = lambda reader: world
+    arrivals = []
+
+    def new_handler(actions, reader, *, allow_wild_faints, emulator, **kwargs):
+        assert allow_wild_faints and emulator is runtime.emulator
+        living = tuple(i for i, hp in enumerate(reader.read().party_hp) if hp > 0)
+        return N(post_prep_living_slots=living, verified_trainer_income=0)
+
+    def execute(plan, actions, traversal, **kwargs):
+        arrivals.append(tuple(raw.party_hp))
+        if len(arrivals) == 1:
+            raw.party_hp = tuple(interruption.evidence["party_hp"])
+            raise interruption
+        position[0] = (2, 10)
+        return N(passed=True)
+
+    monkeypatch.setattr(recovery, "guarded_collection_route_handler", new_handler)
+    monkeypatch.setattr(loan, "execute_route", execute)
+    if stop == "new_faint":
+        assert loan._walk(runtime, object(), world, 227, (2, 10), venue_return=True) == 0
+        assert arrivals == [(30, 30), (0, 30)]
+        assert checks == ["custody"]
+    else:
+        with pytest.raises(recovery.SettledNativeWildRecovery):
+            loan._walk(runtime, object(), world, 227, (2, 10), venue_return=True)
+        assert arrivals == [(30, 30)]
+        assert checks == []
+

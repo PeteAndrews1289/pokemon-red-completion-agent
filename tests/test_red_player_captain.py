@@ -14,6 +14,10 @@ def fixture(monkeypatch, fault=None):
     raw.map_id, raw.party_status, raw.event_flags = 101, (0,), flags()
     if fault == "full":
         raw.bag_items = tuple((i, 1) for i in range(1, 21))
+    raw.party_levels, raw.party_max_hp = (29,), (48,)
+    raw.party_moves, raw.party_pp = ((34, 39, 91, 61),), ((15, 30, 10, 20),)
+    if fault in {"poison_walk", "heals_poisoned_lead"}:
+        raw.party_hp, raw.party_status = (46,), (8,)
     initial = copy(raw)
     target = N(sprite_index=1, picture_id=46, at=(2, 4))
     rt.reader.read_current_map_objects = lambda: (target,)
@@ -39,7 +43,17 @@ def fixture(monkeypatch, fault=None):
         "map_object_events",
         lambda *a: (N(object_index=1, sprite_id=46, movement=255, y=2, x=4),),
     )
-    monkeypatch.setattr(s, "face_pc_boundary", lambda *a: None)
+    def approach(*args):
+        if fault == "poison_walk":
+            raw.party_hp = (44,)
+        elif fault == "heals_poisoned_lead":
+            raw.party_hp = (48,)
+        elif fault == "healthy_hp_loss":
+            raw.party_hp = (1,)
+        elif fault == "pp_changed":
+            raw.party_pp = ((14, 30, 10, 20),)
+
+    monkeypatch.setattr(s, "face_pc_boundary", approach)
     inputs = []
 
     def act(action):
@@ -69,7 +83,7 @@ def test_captain_requires_native_reward_and_rejects_reuse(monkeypatch):
         binding.execute()
 
 
-@pytest.mark.parametrize("fault", ["events", "item", "cash", "battle"])
+@pytest.mark.parametrize("fault", ["events", "item", "cash", "battle", "heals_poisoned_lead", "healthy_hp_loss", "pp_changed"])
 def test_captain_does_not_credit_false_or_unowned_reward(monkeypatch, fault):
     _, binding, _, lesson = fixture(monkeypatch, fault)
     with pytest.raises((RuntimeError, ValueError)):
@@ -89,3 +103,11 @@ def test_stale_captain_refuses_without_input(monkeypatch):
     with pytest.raises(ValueError, match="stale"):
         binding.execute()
     assert not inputs
+
+
+def test_captain_keeps_an_earned_reward_after_native_walk_poison(monkeypatch):
+    _, binding, _, lesson = fixture(monkeypatch, "poison_walk")
+    report = binding.execute()
+    assert report.evidence["objective_completed"]
+    assert binding.verify(report).status is GoalDecisionOutcome.SUCCEEDED
+    assert "obtain_cut" in lesson["completed_objectives"]

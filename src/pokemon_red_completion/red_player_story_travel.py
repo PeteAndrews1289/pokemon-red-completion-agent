@@ -312,13 +312,22 @@ def story_travel_binding(
         selected_route = replace(cash_route or route, destination_map=destination, destination_at=terminal_at)
         if isinstance(selected_route, RedVermilionGroundTransition) and selected_route.allow_field_faint_dialogue:
             selected_route = replace(selected_route, stop_on_native_field_faint=True)
+        trip_reader = runtime.reader
+        witness = None
+        if (isinstance(selected_route, RedVermilionGroundTransition)
+                and selected_route.allow_field_faint_dialogue
+                and any((status & 8) and hp > 0 for status, hp in zip(raw.party_status or (), raw.party_hp or ()))):
+            from .red_story_field_recovery import FieldTripReader
+            witness = FieldTripReader(runtime.reader, raw)
+            trip_reader = witness
         try:
-            selected_route(actions, runtime.reader, runtime.emulator)
+            selected_route(actions, trip_reader, runtime.emulator)
         except SettledNativeFieldRecovery as recovery:
             from .red_story_field_recovery import certify_story_field_recovery
             field_recovery = certify_story_field_recovery(
                 recovery, raw, runtime.reader.read(), state,
                 runtime.emulator.save_state_bytes(), objective_id,
+                lobby=witness.lobby if witness is not None else None,
             )
         if field_recovery is not None:
             if not _field_ready(runtime):

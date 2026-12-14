@@ -128,6 +128,36 @@ def test_routed_quote_reuses_child_plus_only_approach_cost(monkeypatch, cap):
     assert not doses and actions.actions_executed == rt.emulator.frame_count == 0
 
 
+def test_venue_unreachable_directly_can_bind_through_nurse(monkeypatch):
+    rt, actions, kwargs, _, queries, doses = fixture(monkeypatch)
+    route = kwargs["route"]
+    corridor = kwargs["corridor"]
+    original_quote = route.route_world.plan_feasible_to_map
+    start = f.Gen1TraversalObserver(rt.reader).observe()
+
+    def one_cut_per_leg(origin, destination, *, goal_at):
+        if origin == start and destination == corridor.map_id:
+            raise RoutePlanningError("direct route requires two Cut mutations")
+        return original_quote(origin, destination, goal_at=goal_at)
+
+    route.route_world.plan_feasible_to_map = one_cut_per_leg
+    menu_quote = p.menu_preparation_route_quotes(route)
+    assert menu_quote(start, corridor.map_id, goal_at=corridor.origin_at) is None
+
+    home = menu_quote(start, 41, goal_at=(3, 3))
+    outbound = p.preparation_route_from_home(
+        route.route_world, start, home, corridor, menu_route_quote=menu_quote
+    )
+    assert home.cost + outbound.cost == 205
+
+    binding = f.routed_preparation_binding(
+        rt, actions, home_map=41, menu_route_quote=menu_quote, **kwargs
+    )
+    assert binding is not None
+    assert [destination for _, destination, _ in queries] == [41, corridor.map_id]
+    assert not doses and actions.actions_executed == rt.emulator.frame_count == 0
+
+
 def test_noop_approach_returns_same_real_child(monkeypatch):
     rt, actions, kwargs, _, _, _ = fixture(monkeypatch, at_home=True)
     direct = p.preparation_binding(rt, actions, maximum_battles=3, **kwargs)

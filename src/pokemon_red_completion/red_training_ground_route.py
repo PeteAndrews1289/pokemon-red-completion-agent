@@ -84,6 +84,7 @@ class RedVermilionGroundTransition:
     allow_wild_faints: bool = False
     allow_field_faint_dialogue: bool = False
     stop_on_native_field_faint: bool = False
+    transition_ready_probe_frames: int | None = None
 
     def __post_init__(self) -> None:
         if self.trainer_binding_factory is not None and not callable(self.trainer_binding_factory):
@@ -134,6 +135,11 @@ class RedVermilionGroundTransition:
             or not 1 <= self.transition_settle_frames <= 1200
         ):
             raise ValueError("ground transition settlement must be1..1200frames")
+        probe_frames = self.transition_ready_probe_frames
+        if probe_frames is not None and (
+            type(probe_frames) is not int or not 0 < probe_frames < self.transition_settle_frames
+        ):
+            raise ValueError("ground transition readiness probe must be shorter than its settle")
         if (
             not isinstance(self.excluded_maps, frozenset)
             or any(type(value) is not int or value < 0 for value in self.excluded_maps)
@@ -371,6 +377,7 @@ class RedVermilionGroundTransition:
                 max_replans=16,
                 max_readiness_waits=self.maximum_readiness_waits,
                 transition_settle_frames=self.transition_settle_frames,
+                transition_ready_probe_frames=self.transition_ready_probe_frames,
             ),
         )
         terminal = observer.observe()

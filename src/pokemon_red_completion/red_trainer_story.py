@@ -460,7 +460,7 @@ class RedCartridgeLoreleiSkill:
             not self.rematch or learned is None
             or self.recovery_controller != "scoped-assisted-league-retry-development"
             or learned.battler.source_partition is not ScenarioPartition.DEVELOPMENT
-            or not locked_league_without_revival(raw)
+            or not locked_league_without_revival(raw, include_living_party=True)
         )):
             raise RedTrainerStoryError("partial Elite Four coverage requires the locked development boundary")
         preparation = (
@@ -471,7 +471,8 @@ class RedCartridgeLoreleiSkill:
                                            "development_story_scope", None),
                                    "diagnostic_status_entry", False),
                                maximum_level_deficit=self.maximum_level_deficit,
-                               allow_uncovered_later=self.allow_uncovered_later)
+                               allow_uncovered_later=self.allow_uncovered_later,
+                allow_underleveled_opening=self.allow_uncovered_later and 0 in raw.party_hp)
             if learned is not None and learned.recovery_contract == "league-profit-recovery-v1"
             else
             plan_trainer_party(observation.party, quote, minimum_hp_ratio=0.0)

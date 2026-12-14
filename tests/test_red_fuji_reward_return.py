@@ -77,18 +77,25 @@ def test_tower_return_drops_obsolete_fuji_coordinate_but_keeps_story_actor(monke
         assert kw["stop_at_map_boundary"] is True
         return None if blocked else binding
     monkeypatch.setattr(early, "story_travel_binding", quote)
-    # Native rescue implies these guards are beaten; the planner does not need
-    # to fabricate a fresh trainer when the destination is the reward house.
     raw.event_flags = flags(271, 273, 274, 275, 279, 1231)
+
     def blocked_quote(*a, **kw):
         assert blocked and kw["battler"] is actor
         assert kw["objective_id"] == "rescue_fuji"
         assert kw["frontier"] is True and kw["destination_at"] is None
+        contract = early.StoryTrainerContract(
+            "rescue_fuji", "observed-story-obstruction", raw.map_id, (202, 2, 3), 1380, 70
+        )
+        kw["observe_binding"](contract, binding)
         return binding
+
     monkeypatch.setattr(early, "obstructing_story_battle_binding", blocked_quote)
-    row = early.fuji_story_option(rt, N(), route=route, battler=actor, combat_levels=(37,))
+    actions = N(actions_executed=0)
+    row = early.fuji_story_option(rt, actions, route=route, battler=actor, combat_levels=(37,))
     assert row[0].story_objective_ref == "rescue_fuji"
     assert row[1].combat_required is blocked
+    assert row[1].opposition_known is blocked
+    assert actions.actions_executed == rt.emulator.frame_count == 0
 
 
 def test_obstruction_preview_uses_the_same_reward_house_destination(monkeypatch):

@@ -258,6 +258,9 @@ class StrengthMenuWorld:
     def read_overworld_movement_mode(self) -> OverworldMovementMode:
         return self.mode
 
+    def read_bottom_dialogue_box_visible(self) -> bool:
+        return self.stage in {"strength_dialogue", "boulder_text"}
+
     def read_input_readiness(self) -> InputReadiness:
         return InputReadiness(0, 0, 0, 0, 0)
 
@@ -469,6 +472,67 @@ def test_field_port_activates_strength_and_acknowledges_the_exact_live_flag() ->
     assert not receipt.already_active
     assert world.status_flags_1 & 1
     assert port.strength_receipts == [receipt]
+
+
+
+@dataclass
+class LingeringBoulderTextWorld(StrengthMenuWorld):
+    remaining_text_inputs: int = 2
+
+    def execute(self, action: MacroAction) -> object:
+        if action.kind is MacroActionKind.CONFIRM and self.stage == "boulder_text":
+            self.actions.append(action)
+            self.remaining_text_inputs -= 1
+            if self.remaining_text_inputs == 0:
+                self.stage = "field"
+            return action
+        previous = self.stage
+        result = super().execute(action)
+        if previous == "strength_dialogue" and self.stage == "field":
+            self.stage = "boulder_text"
+        return result
+
+
+def test_strength_finishes_pending_boulder_text_before_releasing_movement() -> None:
+    world = LingeringBoulderTextWorld()
+    port = Gen1FieldMovePort(
+        cast(RouteActionPort, world),
+        cast(PokemonRedStateReader, world),
+        cast(ReadOnlyMemory, world),
+    )
+
+    receipt = port.execute(MacroAction(MacroActionKind.FIELD_MOVE, "strength:activate"))
+
+    assert receipt.confirmation_count == 3
+    assert world.status_flags_1 & 1
+    assert world.stage == "field"
+
+
+def test_strength_cannot_claim_a_ready_field_with_persistent_dialogue() -> None:
+    world = LingeringBoulderTextWorld(remaining_text_inputs=100)
+    port = Gen1FieldMovePort(
+        cast(RouteActionPort, world),
+        cast(PokemonRedStateReader, world),
+        cast(ReadOnlyMemory, world),
+    )
+
+    with pytest.raises(Gen1FieldMoveError):
+        port.execute(MacroAction(MacroActionKind.FIELD_MOVE, "strength:activate"))
+    assert world.stage == "boulder_text"
+    assert port.strength_receipts == []
+
+
+def test_already_active_strength_rejects_an_open_dialogue_without_input() -> None:
+    world = StrengthMenuWorld(stage="boulder_text", status_flags_1=1)
+    port = Gen1FieldMovePort(
+        cast(RouteActionPort, world),
+        cast(PokemonRedStateReader, world),
+        cast(ReadOnlyMemory, world),
+    )
+
+    with pytest.raises(Gen1FieldMoveError, match="not ready"):
+        port.execute(MacroAction(MacroActionKind.FIELD_MOVE, "strength:activate"))
+    assert world.actions == []
 
 
 def test_field_port_strength_is_idempotent_but_still_checks_capability() -> None:

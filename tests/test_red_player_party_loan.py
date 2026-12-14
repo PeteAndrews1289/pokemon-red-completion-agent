@@ -414,3 +414,37 @@ def test_loan_return_keeps_earned_addition_when_guard_started_with_five(monkeypa
     assert len(state.boxes) == int(full)
     if full:
         assert state.boxes[0].preparation_ref == "guest" and state.boxes[0].experience == 9000
+
+
+@pytest.mark.parametrize(
+    "fault", [None, "unreported_income", "unreported_experience", "experience_loss", "boxed_growth"]
+)
+def test_loan_return_preserves_growth_from_verified_route_trainers(monkeypatch, fault):
+    runtime, actions, state, _calls = setup(monkeypatch)
+    earned = 840
+    member = state.members[0]
+
+    def reach_center(*args, **kwargs):
+        receipt = earned
+        state.cash += earned
+        state.members[0] = replace(member, level=member.level + 1, experience=member.experience + 1000)
+        if fault == "unreported_income":
+            receipt -= 1
+        if fault == "unreported_experience":
+            receipt = 0
+            state.cash -= earned
+        if fault == "experience_loss":
+            state.members[0] = replace(member, experience=member.experience - 1)
+        if fault == "boxed_growth":
+            state.boxes[0].experience += 1
+        return receipt
+
+    monkeypatch.setattr(loan, "_reach_center", reach_center)
+    if fault is None:
+        assert loan.restore_guarded_party_loan(runtime, actions, None)
+        assert state.cash == 100 + earned
+        assert state.members[0].experience == member.experience + 1000
+        assert state.refs[-1] == "loan" and state.boxes[0].preparation_ref == "guest"
+    else:
+        with pytest.raises(ValueError, match="party-loan"):
+            loan.restore_guarded_party_loan(runtime, actions, None)

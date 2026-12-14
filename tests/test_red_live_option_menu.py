@@ -231,8 +231,7 @@ def _fishing_candidate(binding_ref: str, *, travel: float) -> LivingDexOptionCan
     )
 
 
-def _model() -> LivingDexOptionValueModel:
-    feature_version = 4
+def _model(feature_version=4) -> LivingDexOptionValueModel:
     names = option_feature_names(feature_version)
     coefficients = np.zeros((len(names), len(LIVING_DEX_OPTION_OUTCOME_NAMES)), dtype=np.float64)
     coefficients[names.index("kind.acquire"), 0] = 10.0
@@ -952,3 +951,144 @@ def test_legacy_sampler_remains_explicitly_reproducible():
     assert choice.kind_balanced_exploration is False
     assert "sampling_rule" not in choice.public_dict()
     assert choice.public_dict()["policy_id"] == "red-live-mixed-option-v1"
+
+
+
+def test_optional_route_effort_keeps_story_and_dependency_choices_available(monkeypatch):
+    from math import log
+
+    calls = []
+    story = replace(
+        _binding(GoalKind.ADVANCE_STORY, binding_ref="story", calls=calls),
+        story_objective_ref="one-native-goal",
+    )
+    acquire = _binding(GoalKind.ACQUIRE_SPECIES, binding_ref="collection", calls=calls)
+    needed = _binding(GoalKind.ACQUIRE_SPECIES, binding_ref="field-role", calls=calls)
+    possible = _fishing_candidate(acquire.binding_ref, travel=0.4)
+    optional = replace(
+        possible,
+        features=replace(possible.features, execution_effort=0.6),
+    )
+    dependency = replace(
+        _fishing_candidate(needed.binding_ref, travel=0.4),
+        features=replace(possible.features, execution_effort=0.6, dependency_unlock_gain=1.0),
+    )
+    values = {"story": 2.0, "collection": 2.6, "field-role": 1.8}
+
+    def frozen_scores(self, menu, utility):
+        return tuple(values[candidate.binding_ref] for candidate in menu.candidates)
+
+    monkeypatch.setattr(LivingDexOptionValueModel, "scores", frozen_scores)
+    for approach, expected in ((False, "story"), (True, "collection")):
+        route = replace(story, story_approach_only=approach)
+        options = build_red_live_option_set(
+            situation=_situation(resources=0.1),
+            binding_set=GoalBindingSet(
+                (route.opportunity,
+                 GoalOpportunity("masked", GoalKind.EXPLORE, GoalAvailability.UNAVAILABLE,
+                                 unavailable_reason=GoalUnavailableReason.NO_LEGAL_TARGET)),
+                (route,),
+            ),
+            supplements=(supplemental_live_option(acquire, optional),
+                         supplemental_live_option(needed, dependency)),
+            model_feature_version=4,
+            ordering_seed_sha256="a" * 64,
+            economy_snapshot=EconomySnapshot(58, ()), target_cash=0,
+        )
+        ordinary = select_red_live_option(_model(), options, seed=1, greedy_selection=True)
+        priced = select_red_live_option(
+            _model(), options, seed=1, greedy_selection=True, price_optional_routes=True,
+        )
+        assert ordinary.selected_binding.binding_ref == "collection"
+        assert priced.selected_binding.binding_ref == expected
+        assert ordinary.options is priced.options
+        scores = dict(zip((binding.binding_ref for binding in options.bindings), priced.scores, strict=True))
+        assert scores["field-role"] == values["field-role"]
+        assert scores["story"] == values["story"]
+        if not approach:
+            assert scores["collection"] == pytest.approx(2.6 + log(0.2 / 0.6))
+        assert not calls
+
+
+
+@pytest.mark.parametrize(
+    ("result", "gains", "discounted"),
+    [("lost", 0, True), ("lost", 1, False), ("won", 0, False)],
+)
+def test_story_retry_cost_requires_a_blackout_and_unproductive_losses(result, gains, discounted):
+    from math import log1p
+
+    from pokemon_red_completion.player_readiness import BUDGET_NAMES, CONTEXT_NAMES, PlayerReadiness
+    from pokemon_red_completion.player_sequence_policy import SequenceChoiceContext
+    from pokemon_red_completion.recorded_branch_history import RecordedBranchHistory
+    from pokemon_red_completion.red_live_option_menu import scores_with_story_retry_cost
+
+    story = replace(
+        _binding(GoalKind.ADVANCE_STORY, binding_ref="rematch", calls=[]),
+        story_objective_ref="progress",
+    )
+    preparation = _binding(GoalKind.DEVELOP_TEAM, binding_ref="prepare", calls=[])
+    facts = {f"recent.{result}": 1.0, "recent.fainted_fraction": float(result == "lost")}
+    readiness = PlayerReadiness(tuple(facts.get(key, 0.0) for key in (*CONTEXT_NAMES, *BUDGET_NAMES)))
+    options = build_red_live_option_set(
+        situation=_situation(),
+        binding_set=GoalBindingSet((story.opportunity, preparation.opportunity), (story, preparation)),
+        supplements=(), model_feature_version=5, ordering_seed_sha256="a" * 64, readiness=readiness,
+        economy_snapshot=EconomySnapshot(0, ()), target_cash=0,
+    )
+    refs = tuple(candidate.binding_ref for candidate in options.menu.candidates)
+    context = SequenceChoiceContext(
+        options.menu.policy_sha256, "b" * 64,
+        (RecordedBranchHistory(3, 18, 120, 0, 0, 2, gains, 0),) * len(refs),
+    )
+    fixed_scores = {"rematch": 7.9, "prepare": 7.1}
+    scores = tuple(fixed_scores[ref] for ref in refs)
+    priced = scores_with_story_retry_cost(options, scores, context)
+    expected = {"rematch": 7.9 - log1p(2) if discounted else 7.9, "prepare": 7.1}
+    assert dict(zip(refs, priced, strict=True)) == pytest.approx(expected)
+    assert scores_with_story_retry_cost(options, scores, None) == scores
+
+
+
+@pytest.mark.parametrize(
+    ("certified", "combat_required", "expected"),
+    [
+        (True, False, RedLiveOptionSelectionMode.MODEL_GREEDY),
+        (False, False, RedLiveOptionSelectionMode.DETERMINISTIC_SAFETY),
+        (True, True, RedLiveOptionSelectionMode.DETERMINISTIC_SAFETY),
+    ],
+)
+def test_authenticated_local_reward_respects_team_recovery_and_replays(certified, combat_required, expected, monkeypatch):
+    from pokemon_red_completion.player_option_challenge import OptionChallenge
+    from pokemon_red_completion.red_recorded_selection_authority import record_selection_authority, replay_selection_authority
+
+    calls = []
+    reward = replace(
+        _binding(GoalKind.ADVANCE_STORY, binding_ref="local-reward", calls=calls),
+        story_objective_ref="milestone",
+        can_defer_team_recovery=certified,
+    )
+    recovery = _binding(GoalKind.RESTORE_TEAM, binding_ref="nurse", calls=calls)
+    bindings = (reward, recovery)
+    options = build_red_live_option_set(
+        situation=_situation(resources=0.1, safety=0.8), supplements=(),
+        binding_set=GoalBindingSet(tuple(binding.opportunity for binding in bindings), bindings),
+        model_feature_version=6, ordering_seed_sha256="a" * 64,
+        challenges={"local-reward": OptionChallenge(combat_required, False, 0.0, 0.0, 0.0)},
+        economy_snapshot=EconomySnapshot(0, ()), target_cash=0,
+    )
+
+    def fixed_scores(self, menu, utility):
+        return tuple(2.0 if row.binding_ref == reward.binding_ref else 1.0 for row in menu.candidates)
+
+    monkeypatch.setattr(LivingDexOptionValueModel, "scores", fixed_scores)
+    model = _model(6)
+    choice = select_red_live_option(model, options, seed=7, greedy_selection=True)
+    assert choice.mode is expected
+    assert choice.selected_binding is (reward if expected is RedLiveOptionSelectionMode.MODEL_GREEDY else recovery)
+    assert len(options.menu.available_indices) == 2
+    assert "team_recovery_deferral_bindings" not in options.public_dict()
+    authority = record_selection_authority(options, allow_earning_exploration=False, greedy_selection=True)
+    intent = dict(menu=options.public_dict(), selection_seed=7, private_selection_authority=authority)
+    assert replay_selection_authority(model, intent, choice.public_dict(), allow_earning_exploration=False) == choice.selected_binding.binding_ref
+    assert calls == []

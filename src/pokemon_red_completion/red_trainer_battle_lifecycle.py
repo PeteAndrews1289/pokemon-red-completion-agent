@@ -281,7 +281,22 @@ def continue_learned_trainer_battle(
     )
     won = won or field_win_candidate
     preserve(raw, victory=won)
-    lost = not episode.battle_won and episode.stop_reason == "party_defeated"
+    # The final allowed decision may also be the turn the last party member faints.
+    # Keep the budget receipt; the normal loss settlement still verifies the blackout.
+    spent_last_turn_on_loss = (
+        story_authority
+        and not episode.battle_won
+        and episode.stop_reason == "decision_budget"
+        and raw.battle_state == 2
+        and raw.battle_result == 1
+        and raw.party_hp is not None
+        and not any(raw.party_hp)
+        and raw.enemy_hp is not None
+        and raw.enemy_hp > 0
+        and episode.final_battle_state == 2
+        and len(episode.decisions) == remaining_decisions
+    )
+    lost = not episode.battle_won and (episode.stop_reason == "party_defeated" or spent_last_turn_on_loss)
     if lost and any(raw.party_hp or ()):
         raise TrainerBattleLifecycleError("loss lacks an observed defeated party")
     if not won and not lost:
@@ -312,6 +327,7 @@ def continue_learned_trainer_battle(
         if won
         else starting_money if lab_rival_loss else starting_money // 2
     )
+    pending_event_frames = 0
     for pulse in range(maximum_settle_pulses + 1):
         raw = reader.read()
         preserve(raw, victory=won)
@@ -334,6 +350,21 @@ def continue_learned_trainer_battle(
                 or eventless_battle_finished(reader, trainer_identity, won=True)
             )
         ):
+            # A paid story win can briefly expose a blank, apparently ready field
+            # before the room script commits its trainer event after evolution.
+            if (
+                won and story_authority and defeated_event is not None
+                and raw.event_flags is not None
+                and not event_flag_is_set(raw.event_flags, defeated_event)
+                and raw.player_money == expected_money
+                and raw.map_id == initial.map_id
+                and raw.battle_result == 0
+                and pending_event_frames < 12
+                and pulse < maximum_settle_pulses
+            ):
+                pending_event_frames += 1
+                executor.execute(MacroAction(MacroActionKind.WAIT, repeat=1))
+                continue
             break
         if pulse == maximum_settle_pulses:
             raise TrainerBattleLifecycleError("battle settlement exhausted its pulse budget")

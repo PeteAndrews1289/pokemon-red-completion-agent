@@ -1,7 +1,7 @@
 """Run frozen and simple fixed trainer controls on TRAIN or DEVELOPMENT.
 
-This baseline deliberately declines optional switches and takes the first living
-forced replacement. It tests the model seam but does not claim learned switching.
+The tactical mode compares legal attacks and available reserves. Fixed attack
+modes decline optional replacements and take the first living forced target.
 """
 
 from __future__ import annotations
@@ -47,6 +47,10 @@ from pokemon_red_completion.red_trainer_practice_log import (
     verify_trainer_practice_event_log,
 )
 from pokemon_red_completion.red_trajectory import PokemonRedObservationEncoder
+from pokemon_red_completion.red_trainer_tactical_policy import (
+    RedTrainerTacticalBaseline,
+    first_living_switch as _first_living_switch_from_observation,
+)
 from pokemon_red_completion.scenario_lab import ScenarioPartition
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,7 +111,7 @@ def _authenticate(plan: object):
     if hashlib.sha256(rom).hexdigest() != ROM_SHA256:
         raise ValueError("trainer baseline Red ROM differs")
     baseline_policy = plan.get("baseline_policy", "frozen-attack")
-    if baseline_policy not in {"frozen-attack", "first-legal-attack"}:
+    if baseline_policy not in {"frozen-attack", "first-legal-attack", "tactical"}:
         raise ValueError("trainer baseline policy differs")
     model = (
         MaskedMLPMoveRanker.from_dict(json.loads(_bound_file(plan.get("model"), "model")))
@@ -147,7 +151,9 @@ def _authenticate(plan: object):
         ))
     ):
         raise ValueError("DEVELOPMENT baseline cannot collect branch targets")
-    if baseline_policy == "first-legal-attack" and any(
+    if baseline_policy == "tactical" and capture.manifest.observation_schema != OBSERVATION_SCHEMA_V2:
+        raise ValueError("tactical baseline requires public battle stats")
+    if baseline_policy in {"first-legal-attack", "tactical"} and any(
         plan.get(name) is not None for name in (
             "matched_choices", "matched_prompt_choices", "matched_forced_choices",
             "matched_timing_offsets",
@@ -184,25 +190,10 @@ def _all_legal_opening_choices(
     return move_choices + switch_choices
 
 
-def _first_living_switch_from_observation(observation: dict[str, object]) -> int:
-    features = observation.get("features")
-    party = features.get("party") if isinstance(features, dict) else None
-    members = party.get("members") if isinstance(party, dict) else None
-    active = party.get("active_index") if isinstance(party, dict) else None
-    if not isinstance(members, list) or type(active) is not int:  # noqa: E721
-        raise ValueError("trainer baseline has no observable switch target")
-    for member in members:
-        if not isinstance(member, dict):
-            continue
-        index, hp = member.get("party_index"), member.get("hp")
-        if type(index) is int and type(hp) is int and index != active and hp > 0:  # noqa: E721
-            return index + 1
-    raise ValueError("trainer baseline has no living switch target")
-
-
 def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
     plan, capture, model = _authenticate(json.loads(plan_path.read_bytes()))
 
+    tactical = plan.get("baseline_policy") == "tactical"
     class AttackBaseline:
         policy_id = (
             "frozen-attack-model-decline-optional-first-legal-forced"
@@ -247,6 +238,8 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
             assert may_decline
             self.last_decision_diagnostics = {"control_rule": "decline_optional"}
             return None
+
+    policy_class = RedTrainerTacticalBaseline if tactical else AttackBaseline
 
     if check_only:
         return {
@@ -296,7 +289,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
         output / "execution-started.json",
         {
             "capture_manifest_sha256": capture.manifest_sha256,
-            "policy_id": AttackBaseline.policy_id,
+            "policy_id": policy_class.policy_id,
             "source_commit": plan["source_commit"],
             "opening_idle_frames": _opening_idle_frames(plan),
         },
@@ -307,7 +300,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
     policy_identity = (
         {"model_sha256": model_binding["sha256"]}
         if isinstance(model_binding, dict)
-        else {"fixed_policy_id": AttackBaseline.policy_id}
+        else {"fixed_policy_id": policy_class.policy_id}
     )
     log = TrainerPracticeEventLog(
         output / "events",
@@ -318,7 +311,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
             "partition": capture.manifest.partition.value,
             "capture_manifest_sha256": capture.manifest_sha256,
             **policy_identity,
-            "policy_id": AttackBaseline.policy_id,
+            "policy_id": policy_class.policy_id,
             "maximum_frames": plan["maximum_frames"],
             "max_decisions": plan["max_decisions"],
             "opening_idle_frames": _opening_idle_frames(plan),
@@ -361,7 +354,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
                     "capture_manifest_sha256": capture.manifest_sha256,
                     "source_commit": plan["source_commit"],
                     "model_sha256": model_binding["sha256"],
-                    "continuation_policy_id": AttackBaseline.policy_id,
+                    "continuation_policy_id": policy_class.policy_id,
                     "first_choice_refs": [choice.semantic_ref for choice in first_choices],
                     "player_turn_horizon": matched_horizon,
                     "max_decisions": 12 if matched_horizon == 4 else 8,
@@ -370,7 +363,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
         result = run_red_trainer_practice_episode(
             capture,
             session_factory=session_factory,
-            policy=AttackBaseline(),
+            policy=policy_class(),
             max_decisions=80,
             opening_idle_frames=_opening_idle_frames(plan),
             event_sink=log.emit,
@@ -414,7 +407,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
                             "partition": "train",
                             "capture_manifest_sha256": capture.manifest_sha256,
                             "model_sha256": model_binding["sha256"],
-                            "policy_id": AttackBaseline.policy_id,
+                            "policy_id": policy_class.policy_id,
                             "first_choice_ref": choice.semantic_ref,
                             "player_turn_horizon": matched_horizon,
                             "max_decisions": 12 if matched_horizon == 4 else 8,
@@ -426,7 +419,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
                 matched = collect_trainer_practice_counterfactuals(
                     capture,
                     session_factory=session_factory,
-                    continuation_policy_factory=AttackBaseline,
+                    continuation_policy_factory=policy_class,
                     first_choices=first_choices,
                     max_decisions=12 if matched_horizon == 4 else 8,
                     player_turn_horizon=matched_horizon,
@@ -509,7 +502,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
                     "capture_manifest_sha256": prompt_capture.manifest_sha256,
                     "source_commit": plan["source_commit"],
                     "model_sha256": model_binding["sha256"],
-                    "continuation_policy_id": AttackBaseline.policy_id,
+                    "continuation_policy_id": policy_class.policy_id,
                     "first_choice_refs": [choice.semantic_ref for choice in prompt_choices],
                     "player_turn_horizon": 1,
                     "max_decisions": 5,
@@ -544,7 +537,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
                             "partition": "train",
                             "capture_manifest_sha256": prompt_capture.manifest_sha256,
                             "model_sha256": model_binding["sha256"],
-                            "policy_id": AttackBaseline.policy_id,
+                            "policy_id": policy_class.policy_id,
                             "first_choice_ref": choice.semantic_ref,
                             "player_turn_horizon": 1,
                             "max_decisions": 5,
@@ -556,7 +549,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
                 matched_prompt = collect_trainer_practice_counterfactuals(
                     prompt_capture,
                     session_factory=session_factory,
-                    continuation_policy_factory=AttackBaseline,
+                    continuation_policy_factory=policy_class,
                     first_choices=prompt_choices,
                     max_decisions=5,
                     player_turn_horizon=1,
@@ -646,7 +639,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
                     "capture_manifest_sha256": forced_capture.manifest_sha256,
                     "source_commit": plan["source_commit"],
                     "model_sha256": model_binding["sha256"],
-                    "continuation_policy_id": AttackBaseline.policy_id,
+                    "continuation_policy_id": policy_class.policy_id,
                     "first_choice_refs": [choice.semantic_ref for choice in forced_choices],
                     "player_turn_horizon": 1,
                     "max_decisions": 5,
@@ -681,7 +674,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
                             "partition": "train",
                             "capture_manifest_sha256": forced_capture.manifest_sha256,
                             "model_sha256": model_binding["sha256"],
-                            "policy_id": AttackBaseline.policy_id,
+                            "policy_id": policy_class.policy_id,
                             "first_choice_ref": choice.semantic_ref,
                             "player_turn_horizon": 1,
                             "max_decisions": 5,
@@ -693,7 +686,7 @@ def run(plan_path: Path, *, check_only: bool = False) -> dict[str, object]:
                 matched_forced = collect_trainer_practice_counterfactuals(
                     forced_capture,
                     session_factory=session_factory,
-                    continuation_policy_factory=AttackBaseline,
+                    continuation_policy_factory=policy_class,
                     first_choices=forced_choices,
                     max_decisions=5,
                     player_turn_horizon=1,

@@ -33,10 +33,12 @@ from pokemon_red_completion.gen1_story_routing import (
     SEAFOAM_INTERIOR_MAP_IDS,
     SILPH_ENTRANCE_OPEN,
     SILPH_ENTRANCE_REQUIREMENTS,
+    TOWER_MAROWAK_CLEARED,
     apply_gen1_cinnabar_gym_requirement,
     apply_gen1_safari_admission_requirement,
     apply_gen1_seafoam_current_requirements,
     apply_gen1_story_requirements,
+    apply_gen1_tower_marowak_requirement,
     gen1_story_capabilities,
     gen1_story_static_object_blockers,
     observe_gen1_story_predicates,
@@ -670,3 +672,33 @@ def test_static_blockers_remove_only_story_displaced_objects() -> None:
     ) == frozenset({(31, 14)})
     with pytest.raises(ValueError, match="lacks story-displaced"):
         gen1_story_static_object_blockers(int(MapId.CERULEAN_CITY), {(12, 28)})
+
+
+def test_tower_passage_requires_native_marowak_victory_and_preserves_egress():
+    trigger = (16, 10)
+    east = (16, 11)
+    graph = LocalGraph({
+        (15, 10): (LocalEdge(trigger, "down"),),
+        (16, 9): (LocalEdge(trigger, "right"),),
+        east: (LocalEdge(trigger, "left"),),
+        trigger: (LocalEdge(east, "right"),),
+    })
+    floor = int(MapId.POKEMON_TOWER_6F)
+    bounded = apply_gen1_tower_marowak_requirement({floor: graph})[floor]
+    flags = bytearray(64)
+    pending = replace(raw(status_flags_1=0, event_flags=bytes(flags)), map_id=floor,
+                      bag_items=((int(ItemId.SILPH_SCOPE), 1),))
+    flag = int(EventFlag.BEAT_GHOST_MAROWAK)
+    flags[flag // 8] |= 1 << (flag % 8)
+    cleared = replace(pending, event_flags=bytes(flags))
+
+    assert TOWER_MAROWAK_CLEARED not in gen1_story_capabilities(pending)
+    assert TOWER_MAROWAK_CLEARED in gen1_story_capabilities(cleared)
+    for approach in ((15, 10), (16, 9), east):
+        with pytest.raises(LocalRouterError, match="no permitted local route"):
+            find_local_path(bounded, approach, trigger, capabilities=gen1_story_capabilities(pending))
+        assert find_local_path(
+            bounded, approach, trigger, capabilities=gen1_story_capabilities(cleared),
+        ).coordinates == (approach, trigger)
+    assert find_local_path(bounded, trigger, east).coordinates == (trigger, east)
+    assert find_local_path(graph, east, trigger).coordinates == (east, trigger)

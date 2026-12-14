@@ -91,3 +91,20 @@ def test_legacy_stopped_display_remains_compatible(run):
 
     snapshot, meta = RedRunReader(run, process_probe=forbidden).read()
     assert snapshot.run_status == "failed" and meta["lifecycle"] == "stopped"
+
+
+@pytest.mark.parametrize(
+    ("timed", "hall", "expected"),
+    [(True, True, "passed"), (False, True, "failed"), (True, False, "failed")],
+)
+def test_timed_hall_finish_requires_the_declared_goal_and_native_result(run, timed, hall, expected):
+    plan = json.loads((run / "PLAN.json").read_text())
+    write(run / "PLAN.json", dict(plan, timed_hall_of_fame_finish=timed))
+    result = explicit(run)
+    result.update(terminal_reason="timed_hall_of_fame", hall_of_fame=hall, passed=False)
+    write(run / "RESULT.json", result)
+    snapshot, metadata = RedRunReader(run, process_probe=lambda *args: False).read()
+    assert snapshot.run_status == expected
+    assert metadata["lifecycle"] == "stopped"
+    if expected == "passed":
+        assert snapshot.stage == "Hall of Fame"

@@ -670,11 +670,7 @@ def run_silph_chapter(
         RedBattlePlanId.SILPH_3F_ROCKET,
     )
     _require_event(emulator, EventFlag.BEAT_SILPH_CO_3F_TRAINER_0)
-    _move(actions, reader, ("down",), timing)
-    _move(actions, reader, ("left",), timing)
-    _interact(actions, timing.dialogue_frames)
-    _confirm_many(actions, 4, timing.dialogue_frames)
-    _require_event(emulator, EventFlag.SILPH_CO_3_UNLOCKED_DOOR_2)
+    _open_third_floor_door(actions, reader, emulator, timing)
     _checkpoint(
         records,
         progress,
@@ -2204,6 +2200,10 @@ class _HealingTargetFaintedBeforeItem(SilphChapterError):
     """The selected lead fainted before a recovery item was consumed."""
 
 
+class _HealingTargetFaintedAfterItem(SilphChapterError):
+    """The active target fainted after one recovery item was consumed."""
+
+
 def _run_until(
     reader: PokemonRedStateReader,
     actions: CountingExecutor,
@@ -2317,7 +2317,9 @@ def _run_rival_with_potions(
                 timing,
                 party_index=target,
             )
-        except _HealingTargetFaintedBeforeItem:
+        except (_HealingTargetFaintedBeforeItem, _HealingTargetFaintedAfterItem) as faint:
+            if isinstance(faint, _HealingTargetFaintedAfterItem):
+                recovery += 1
             current = reader.read()
             current_menu = reader.read_battle_menu_state(current)
             switched_to_healthy_reserve = (
@@ -2661,6 +2663,7 @@ def _battle_healing_item(
     else:
         raise SilphChapterError(f"Could not select party member {party_index + 1}.")
     _pulse(actions, MacroActionKind.CONFIRM, timing, frames=timing.battle_item_frames)
+    active_target = item is not ItemId.REVIVE and raw.active_party_index == party_index
     for _ in range(BATTLE_ITEM_SETTLE_PULSES):
         current = reader.read()
         after = _bag(emulator).get(item, 0)
@@ -2668,6 +2671,11 @@ def _battle_healing_item(
             current.battle_state == 2
             and reader.read_battle_menu_state(current).phase is BattleMenuPhase.MAIN
         ):
+            break
+        if active_target and _battle_healing_item_spent_active_knockout(
+            current, before, after, party_index
+        ):
+            # Stop advancing dialogue. The caller owns replacement settlement.
             break
         if _battle_healing_item_verified_terminal_exit(current, before, after):
             # An opponent can faint from recoil on the item turn. In that
@@ -2685,7 +2693,11 @@ def _battle_healing_item(
         # is rejected even though the semantic target has been reached.
         current = reader.read()
         phase = reader.read_battle_menu_state(current).phase
-        if current.battle_state != 2 or phase is not BattleMenuPhase.MAIN:
+        after = _bag(emulator).get(item, 0)
+        spent_knockout = active_target and _battle_healing_item_spent_active_knockout(
+            current, before, after, party_index
+        )
+        if (current.battle_state != 2 or phase is not BattleMenuPhase.MAIN) and not spent_knockout:
             raise SilphChapterError(
                 f"{label} did not return to the MAIN battle menu: "
                 f"battle_state={current.battle_state}, phase={phase.value}, "
@@ -2693,6 +2705,12 @@ def _battle_healing_item(
                 f"quantity={_bag(emulator).get(item, 0)}."
             )
     after = _bag(emulator).get(item, 0)
+    if active_target and _battle_healing_item_spent_active_knockout(
+        current, before, after, party_index
+    ):
+        raise _HealingTargetFaintedAfterItem(
+            f"{label} active target {party_index + 1} fainted after one dose was consumed."
+        )
     if before - after == 1:
         if item is ItemId.REVIVE and _battle_healing_item_target_hp(current, party_index) == 0:
             raise SilphChapterError(f"{label} was consumed without reviving its target.")
@@ -2744,6 +2762,24 @@ def _battle_healing_item(
         f"target={party_index + 1}, hp={_battle_healing_item_target_hp(current, party_index)}/"
         f"{_battle_healing_item_target_max_hp(current, party_index)}, "
         f"phase={current_menu.phase.value}."
+    )
+
+
+def _battle_healing_item_spent_active_knockout(
+    raw: RawGameState,
+    quantity_before: int,
+    quantity_after: int,
+    party_index: int,
+) -> bool:
+    """Recognize an active KO with a spent dose and a living replacement."""
+    return (
+        raw.battle_state == 2
+        and raw.active_party_index == party_index
+        and raw.battler_hp == 0
+        and raw.party_hp is not None
+        and _battle_healing_item_target_hp(raw, party_index) == 0
+        and any(hp > 0 for hp in raw.party_hp)
+        and quantity_before - quantity_after == 1
     )
 
 
@@ -2852,17 +2888,20 @@ def _return_center_to_seventh(
     reader: PokemonRedStateReader,
     emulator: EmulatorState,
     timing: SilphTiming,
+    *,
+    transit_timing: SilphTiming | None = None,
 ) -> None:
-    _move(actions, reader, CENTER_EXIT, timing)
-    _enter_silph_from_city(actions, reader, timing)
+    transit = timing if transit_timing is None else transit_timing
+    _move(actions, reader, CENTER_EXIT, transit)
+    _enter_silph_from_city(actions, reader, transit)
     _move_verified(
         actions,
         reader,
         SILPH_1F_TO_ELEVATOR,
-        timing,
+        transit,
         "return Silph 1F elevator corridor",
     )
-    _enter_silph_elevator(actions, reader, timing, "return Silph 1F elevator")
+    _enter_silph_elevator(actions, reader, transit, "return Silph 1F elevator")
     _select_elevator_floor(actions, reader, emulator, 2, timing)
     _move(actions, reader, ELEVATOR_EXIT, timing)
     _move(actions, reader, THIRD_TO_SEVENT, timing)
@@ -2917,6 +2956,20 @@ def _heal_party_to_verified_boundary(
             return state
         _pulse(actions, MacroActionKind.CONFIRM, timing, frames=timing.menu_frames)
     raise SilphChapterError(f"{label} did not settle at a fully healed party boundary.")
+
+
+def _open_third_floor_door(
+    actions: CountingExecutor,
+    reader: PokemonRedStateReader,
+    emulator: EmulatorState,
+    timing: SilphTiming,
+) -> None:
+    _move_verified(actions, reader, ("down",), timing, "Silph 3F door approach")
+    _require(reader.read(), MapId.SILPH_CO_3F, (18, 8), "Silph 3F door approach")
+    _move(actions, reader, ("left",), timing)
+    _interact(actions, timing.dialogue_frames)
+    _confirm_many(actions, 4, timing.dialogue_frames)
+    _require_event(emulator, EventFlag.SILPH_CO_3_UNLOCKED_DOOR_2)
 
 
 def _confirm_many(actions: CountingExecutor, count: int, frames: int) -> None:

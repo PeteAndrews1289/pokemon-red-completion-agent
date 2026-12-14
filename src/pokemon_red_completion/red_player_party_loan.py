@@ -24,12 +24,15 @@ from .red_team_training import close_menu
 from .route_executor import execute_route
 
 
+def _party_stock(reader):
+    return tuple(
+        (ref, member.species_id, member.level, member.experience)
+        for ref, member in zip(reader.preparation_specimen_refs(), reader.read().members, strict=True)
+    )
+
+
 def _stock(runtime):
-    guard = runtime.adapter.party_guard
-    party = zip(guard.reader.preparation_specimen_refs(), guard.reader.read().members, strict=True)
-    return Counter(
-        (ref, member.species_id, member.level, member.experience) for ref, member in party
-    ) + Counter(
+    return Counter(_party_stock(runtime.adapter.party_guard.reader)) + Counter(
         (member.preparation_ref, member.species_id, member.level, member.experience)
         for member in runtime.reader.read_box_specimen_identities()
     )
@@ -37,7 +40,10 @@ def _stock(runtime):
 
 def _walk(runtime, actions, world, destination_map, at, *, venue_return=False, allow_cut=False):
     from .red_native_boxed_evolution import native_evolution_pc_replanner
-    from .red_routed_recovery import guarded_collection_route_handler
+    from .red_routed_recovery import (
+        SettledNativeWildRecovery, guarded_collection_route_handler,
+        settled_route_wild_recovery_evidence,
+    )
     from .route_executor import ReplanRequest
     from .route_plan import RoutePlanningError
 
@@ -56,7 +62,7 @@ def _walk(runtime, actions, world, destination_map, at, *, venue_return=False, a
     supported = (lambda p: _supported_plan(p, allow_cut=True)) if allow_cut else _walking_plan
     start = traversal.observe()
     if (start.map_id, start.at) == (destination_map, at):
-        return
+        return 0
     world = world.with_current_observation(runtime.reader)
     try:
         plan = world.plan_feasible_to_map(start, destination_map, goal_at=at)
@@ -69,12 +75,15 @@ def _walk(runtime, actions, world, destination_map, at, *, venue_return=False, a
     if not supported(plan):
         raise ValueError("party-loan return requires supported walking-only transport")
     prepare_center_departure(actions, runtime.reader)
+    named_loan = venue_return and runtime.adapter.party_guard.field_carrier is None
     handler = (
         guarded_collection_route_handler(
             actions,
             runtime.reader,
             route_name="temporary PC loan venue return",
             maximum_scripted_dialogues=4,
+            allow_wild_faints=named_loan,
+            emulator=runtime.emulator if named_loan else None,
         )
         if venue_return
         else None
@@ -95,14 +104,38 @@ def _walk(runtime, actions, world, destination_map, at, *, venue_return=False, a
         from .gen1_field_moves import Gen1FieldMovePort
         route_actions = Gen1FieldMovePort(actions, runtime.reader, runtime.emulator,
             cut_block_swaps={swap.before: swap.after for swap in world.rules.cut_block_swaps})
-    report = execute_route(
-        plan,
-        route_actions,
-        traversal,
-        limits=_ROUTE_LIMITS,
-        interruption_handler=handler,
-        replanner=replan,
-    )
+    try:
+        report = execute_route(
+            plan,
+            route_actions,
+            traversal,
+            limits=_ROUTE_LIMITS,
+            interruption_handler=handler,
+            replanner=replan,
+        )
+    except SettledNativeWildRecovery as interruption:
+        evidence = interruption.evidence
+        raw = runtime.reader.read()
+        if (
+            not named_loan or not settled_route_wild_recovery_evidence(evidence)
+            or sha256(runtime.emulator.save_state_bytes()).hexdigest() != evidence["terminal_sha256"]
+            or list(raw.party_hp or ()) != evidence["party_hp"]
+            or raw.battle_state != 0 or not runtime.reader.read_input_readiness().ready
+            or sum(hp > 0 for hp in raw.party_hp) >= len(handler.post_prep_living_slots)
+        ):
+            raise
+        # Every re-entry consumes a real new faint. All HP, PP and prior costs stand.
+        # Replan the original PC return from the released field with its real survivors.
+        runtime.adapter.party_guard.verify()
+        record = getattr(actions, "record_diagnostic_event", None)
+        if callable(record):
+            record("pc_loan_venue_return_wild_faint", dict(evidence))
+        if allow_cut:
+            from .red_training_ground_route import record_verified_field_cuts
+            record_verified_field_cuts(actions, route_actions)
+        return handler.verified_trainer_income + _walk(
+            runtime, actions, world, destination_map, at, venue_return=True, allow_cut=allow_cut
+        )
     terminal = traversal.observe()
     if (
         not report.passed
@@ -115,6 +148,7 @@ def _walk(runtime, actions, world, destination_map, at, *, venue_return=False, a
     if allow_cut:
         from .red_training_ground_route import record_verified_field_cuts
         record_verified_field_cuts(actions, route_actions)
+    return getattr(handler, "verified_trainer_income", 0)
 
 
 def party_loan_return_center(runtime, world, *, allow_cut=False):
@@ -177,8 +211,7 @@ def _reach_center(runtime, actions, world, *, allow_cut=False):
         if dig is not None:
             execute_dig_escape(world, runtime.reader, runtime.emulator, actions, dig)
             # The authenticated landing is outdoors. Resume the ordinary Center route.
-            _reach_center(runtime, actions, world)
-            return
+            return _reach_center(runtime, actions, world)
         try:
             from red_current_source_preparation_20261004 import native_fly_usable, route_to
         except ModuleNotFoundError as error:
@@ -201,9 +234,8 @@ def _reach_center(runtime, actions, world, *, allow_cut=False):
     if runtime.reader.read().map_id == center:
         return
     if allow_cut:
-        _walk(runtime, actions, world, center, (3, 3), venue_return=True, allow_cut=True)
-    else:
-        _walk(runtime, actions, world, center, (3, 3), venue_return=True)
+        return _walk(runtime, actions, world, center, (3, 3), venue_return=True, allow_cut=True)
+    return _walk(runtime, actions, world, center, (3, 3), venue_return=True)
 
 
 def restore_guarded_party_loan(runtime, actions, world, *, allow_cut_return=False):
@@ -248,11 +280,27 @@ def restore_guarded_party_loan(runtime, actions, world, *, allow_cut_return=Fals
         >= before.collection_observation.box_capacity
     ):
         raise ValueError("party-loan return needs free space in the original box")
+    departing_party = _party_stock(guard.reader)
     if allow_cut_return:
-        _reach_center(runtime, actions, world, allow_cut=True)
+        earned = _reach_center(runtime, actions, world, allow_cut=True)
     else:
-        _reach_center(runtime, actions, world)
-    center = runtime.reader.read().map_id
+        earned = _reach_center(runtime, actions, world)
+    income = 0 if earned is None else earned
+    if type(income) is not int or income < 0:
+        raise ValueError("party-loan return lacks verified trainer income")
+    if income:
+        arriving_party = _party_stock(guard.reader)
+        for prior, current in zip(departing_party, arriving_party, strict=True):
+            if prior[:2] != current[:2] or current[2] < prior[2] or current[3] < prior[3]:
+                raise ValueError("party-loan travel changed a retained specimen")
+        # Only the party on this verified trainer route can earn experience.
+        # The PC must preserve even those new values throughout the exchange.
+        stock.subtract(departing_party)
+        stock.update(arriving_party)
+    center_state = runtime.reader.read()
+    if _stock(runtime) != stock or center_state.player_money != before.raw.player_money + income:
+        raise ValueError("party-loan approach changed unverified stock or money")
+    center = center_state.map_id
     _walk(runtime, actions, world, center, (4, 13))
     face_pc_boundary(actions, runtime.reader, "up")
     open_bills_pc(actions, runtime.reader)
@@ -290,7 +338,7 @@ def restore_guarded_party_loan(runtime, actions, world, *, allow_cut_return=Fals
     if (
         stock != _stock(runtime)
         or before.raw.bag_items != after.raw.bag_items
-        or before.raw.player_money != after.raw.player_money
+        or after.raw.player_money != before.raw.player_money + income
         or before.collection_observation.owned_species != after.collection_observation.owned_species
         or after.raw.battle_state
         or not after.input_ready

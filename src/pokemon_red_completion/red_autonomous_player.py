@@ -430,6 +430,15 @@ def _private_story_contexts(options):
     }
 
 
+def timed_hall_of_fame_reached(facts):
+    return (
+        facts.get("buttons_released") is True
+        and facts.get("input_ready") is True
+        and facts.get("battle_state") == 0
+        and {"defeat_champion", "enter_hall_of_fame"} <= set(facts["completed_objectives"])
+    )
+
+
 def run_autonomous_options(
     *,
     model: LivingDexOptionValueModel,
@@ -452,6 +461,7 @@ def run_autonomous_options(
     sequence_collector=None,
     sequence_policy=None,
     stop_after_outcome=None,
+    timed_hall_of_fame_finish: bool = False,
     consequence_head=None,
     consequence_challenge_ref=None,
     consequence_objective_ref=None,
@@ -761,6 +771,7 @@ def run_autonomous_options(
             "independent_evaluation": False,
             "integrated_play": integrated_play,
             "continuous_player": continuous_player,
+            **({"timed_hall_of_fame_finish": True} if timed_hall_of_fame_finish else {}),
             **({"continue_safe_route_failures": True} if continue_safe_route_failures else {}),
             **({"scoped_train_selector_inference": train_selector_scope.document(),
                 "scoped_train_selector_inference_sha256": train_selector_scope.identity}
@@ -1173,6 +1184,14 @@ def run_autonomous_options(
                 kind_commitment = commitment_after_choice(kind_commitment, kind_receipt)
                 if story_kind_commitment_carrier is not None:
                     story_kind_commitment_carrier.current = kind_commitment
+        if (timed_hall_of_fame_finish and not deterministic_story_branch
+                and not (kind_receipt and kind_receipt.get("overridden") is True)):
+            from .red_live_option_menu import review_timed_battle_return
+            prior_review_memory = memory.private_dict() if memory.battle_arrival else None
+            choice, review = review_timed_battle_return(choice, before, memory)
+            if review is not None:
+                _record(step / "timed-battle-memory-before.json", dict(state=before.sha256, memory=prior_review_memory))
+                _record(step / "timed-battle-return.json", review)
         if isinstance(choice, RedLiveOptionChoice):
             cash_receipt = choice.private_consequence_receipt()
             if cash_receipt is not None:
@@ -1342,7 +1361,16 @@ def run_autonomous_options(
         execution_seconds = verification_seconds = None
         failure_phase = "execution"
         try:
-            report = selected.execute()
+            if timed_hall_of_fame_finish and selected.binding_ref.startswith("league-model-choice:"):
+                from .red_trainer_party import timed_league_lead_scope
+
+                def record_lead(review):
+                    _record(step / "league-lead-review.json", dict(review, state_sha256=before.sha256))
+
+                with timed_league_lead_scope(memory, record_lead, completed=before.facts["completed_objectives"]):
+                    report = selected.execute()
+            else:
+                report = selected.execute()
             execution_seconds = monotonic() - execution_started
             if continuous_player and not isinstance(report, GoalExecutionReport):
                 report = None
@@ -1418,7 +1446,8 @@ def run_autonomous_options(
                 # A commitment may replace the model's kind choice. Its
                 # model_exploration mode is a legacy selection receipt, not
                 # evidence that the model chose the executed action.
-                "learning_eligible": not (deterministic_story_branch or (kind_receipt and kind_receipt.get("overridden") is True))
+                "learning_eligible": getattr(choice, "timed_return_receipt_sha256", None) is None
+                and not (deterministic_story_branch or (kind_receipt and kind_receipt.get("overridden") is True))
                 and choice.mode in {
                     RedLiveOptionSelectionMode.MODEL_EXPLORATION,
                     RedLiveOptionSelectionMode.MODEL_GREEDY,
@@ -1478,6 +1507,13 @@ def run_autonomous_options(
             outcome["elapsed_seconds"] = monotonic() - execution_started
             _record(step / "outcome.json", outcome)
             outcomes.append(outcome)
+            if timed_hall_of_fame_finish:
+                evidence = outcome.get("evidence") or {}
+                arrived = (outcome["selected_kind"] == "advance_story"
+                           and before.facts["diagnostics"]["map_id"] != terminal.facts["diagnostics"]["map_id"])
+                objective = evidence.get("objective") or evidence.get("selected_objective")
+                memory.record_battle_arrival(objective if arrived and isinstance(objective,str) else None)
+
             if collection_cost_frame_horizon is not None and selected.binding_ref in collection_contexts:
                 from .collection_training_cost import measured_training_cost
 
@@ -1608,6 +1644,10 @@ def run_autonomous_options(
                     break
         # A declared consequence is an administrative stop after the admitted
         # outcome. Preserve its measured feedback before closing the segment.
+        if (timed_hall_of_fame_finish and continuous_player and terminal.safe
+                and outcome.get("verification") == "succeeded" and timed_hall_of_fame_reached(terminal.facts)):
+            stop = "declared_consequence_complete"
+            break
         if stop_after_outcome is not None and stop_after_outcome():
             stop = "declared_consequence_complete"
             break

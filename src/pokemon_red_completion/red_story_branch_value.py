@@ -16,6 +16,7 @@ rows only; unknown channels stay unknown and cannot carry utility.
 
 import math
 import random
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field, replace
 
 import numpy as np
@@ -153,15 +154,34 @@ class StoryBranchSegment:
         return dict(schema="pokemon.red.story-branch-segment.v1", **asdict(self))
 
 
+def _settled_story_battle_loss(outcome):
+    if (
+        outcome.get("ordinary_setback") is not True
+        or outcome.get("safe_terminal") is not True
+        or outcome.get("verification") != "failed"
+    ):
+        return False
+    evidence = outcome.get("evidence") or {}
+    battle = evidence.get("battle") or {}
+    phase = evidence.get("phase") or {}
+    return (
+        evidence.get("status") == "lost"
+        or (isinstance(battle, Mapping) and battle.get("outcome") == "lost")
+        or (isinstance(phase, Mapping) and phase.get("status") == "lost")
+    )
+
+
 def segment_after_outcome(segment, selected_binding, outcome):
-    """Close the segment when its objective completes or its units are spent."""
+    """Reopen selection after a completed, defeated, or exhausted commitment."""
     if segment is None:
         return None
     after = set((outcome.get("after") or {}).get("completed_objectives") or ())
     if segment.objective_ref in after:
         return None
     if selected_binding.kind is GoalKind.ADVANCE_STORY and selected_binding.story_objective_ref == segment.objective_ref:
-        return None if segment.remaining <= 1 else replace(segment, remaining=segment.remaining - 1)
+        if _settled_story_battle_loss(outcome) or segment.remaining <= 1:
+            return None
+        return replace(segment, remaining=segment.remaining - 1)
     return segment
 
 
@@ -175,7 +195,8 @@ def tracker_after_outcome(tracker, selected_binding, outcome):
     return tracker.after(
         kind=selected_binding.kind, objective_ref=selected_binding.story_objective_ref,
         actions=max(0, int(counters.get("actions") or 0)), frames=max(0, int(counters.get("frames") or 0)),
-        cash_debits=max(0, spent), cash_credits=max(0, -spent), quest_gains=len(after - before))
+        cash_debits=max(0, spent), cash_credits=max(0, -spent),
+        losses=int(_settled_story_battle_loss(outcome)), quest_gains=len(after - before))
 
 
 READINESS_BRANCH_WIDTH = 14

@@ -1,5 +1,9 @@
 from dataclasses import replace
+from types import SimpleNamespace
 
+import pokemon_red_completion.champion as champion
+from pokemon_red_completion.battle_actions import BattleControlRequest
+from pokemon_red_completion.battle_runtime import BattleRuntimeError
 from pokemon_red_completion.champion import (
     CHAMPION_ARCANINE_FINISH_SAFE_HP,
     CHAMPION_BATTLE_CHECKPOINT_COUNT,
@@ -23,6 +27,7 @@ from pokemon_red_completion.champion import (
     _turns_valid,
 )
 from pokemon_red_completion.observation import EventFlag, ItemId, MapId, RawGameState
+from pokemon_red_completion.silph import _HealingTargetFaintedAfterItem
 
 
 def _events(*flags: EventFlag) -> bytes:
@@ -210,3 +215,91 @@ def test_champion_completion_is_distinct_from_teacher_strategy_evidence() -> Non
     assert not report.teacher_strategy_evidence_passed
     assert report.passed
     assert not replace(report, require_teacher_strategy_evidence=True).passed
+
+
+
+def test_champion_spent_full_restore_keeps_fighting_and_counts_one_dose(monkeypatch) -> None:
+    start = RawGameState(
+        game_started=True,
+        map_id=MapId.CHAMPIONS_ROOM,
+        player_x=4,
+        player_y=3,
+        party_count=6,
+        battle_state=2,
+        party_species_ids=(0x1C, 0x40, 0x76, 0x84, 0x68, 0x2B),
+        first_party_moves=(0x05, 0x46, 0x3B, 0x39),
+        first_party_hp=30,
+        first_party_max_hp=213,
+        active_party_hp=30,
+        active_party_index=0,
+        party_hp=(30, 32, 17, 19, 17, 41),
+        enemy_species_id=0x97,
+        enemy_hp=100,
+        event_flags=_events(EventFlag.BEAT_LANCE).ljust(
+            int(EventFlag.BEAT_CHAMPION_RIVAL) // 8 + 1, b"\x00"
+        ),
+    )
+    state = SimpleNamespace(raw=start)
+    reader = SimpleNamespace(read=lambda: state.raw)
+    emulator = SimpleNamespace(frame_count=0, pressed_buttons=())
+    executor = SimpleNamespace(execute=lambda _action: None)
+    stock = {
+        ItemId.FULL_RESTORE: 2,
+        ItemId.X_ACCURACY: 1,
+        ItemId.X_SPECIAL: (
+            champion.INDIGO_X_SPECIAL_RESERVE
+            - champion.AGATHA_X_SPECIAL_USE
+            - champion.LANCE_X_SPECIAL_USE
+        ),
+    }
+    events = []
+
+    def fight(_reader, _actions, policy, *, intent, **_kwargs):
+        assert intent.objective_id == "defeat_champion"
+        if state.raw.active_party_index == 0:
+            try:
+                policy(state.raw)
+            except BattleControlRequest as request:
+                raise BattleRuntimeError("chapter request") from request
+            raise AssertionError("Chapter did not request its next setup or recovery")
+        events.append("continued")
+        state.raw = replace(
+            state.raw,
+            map_id=MapId.HALL_OF_FAME,
+            battle_state=0,
+            event_flags=_events(EventFlag.BEAT_LANCE, EventFlag.BEAT_CHAMPION_RIVAL),
+        )
+
+    def medicine(_reader, _actions, _emulator, _timing, item):
+        assert item is ItemId.FULL_RESTORE
+        events.append("spent")
+        stock[item] -= 1
+        state.raw = replace(
+            state.raw, first_party_hp=0, active_party_hp=0, party_hp=(0, 32, 17, 19, 17, 41)
+        )
+        raise _HealingTargetFaintedAfterItem("exactly one dose spent")
+
+    def replace_fainted(_actions, _reader, _emulator, *, policy_target, **_kwargs):
+        assert state.raw.battler_hp == 0
+        assert policy_target == 5
+        events.append("forced replacement")
+        state.raw = replace(state.raw, active_party_index=policy_target, active_party_hp=41)
+
+    monkeypatch.setattr(champion, "_bag", lambda _emulator: stock)
+    monkeypatch.setattr(champion, "_party_hp", lambda _emulator: state.raw.party_hp)
+    monkeypatch.setattr(champion, "_party_levels", lambda _emulator: (68, 40, 31, 32, 30, 40))
+    monkeypatch.setattr(champion, "_party_status", lambda _emulator: (0,) * 6)
+    monkeypatch.setattr(champion, "run_adaptive_trainer_battle", fight)
+    monkeypatch.setattr(
+        champion, "_battle_x_accuracy", lambda *_args: stock.pop(ItemId.X_ACCURACY)
+    )
+    monkeypatch.setattr(champion, "_battle_healing_item", medicine)
+    monkeypatch.setattr(champion, "settle_spent_heal_replacement", replace_fainted)
+
+    result = champion.run_champion_chapter(
+        emulator, reader, executor, require_teacher_strategy_evidence=False,
+    )
+
+    assert result.passed
+    assert result.full_restores_used == 1
+    assert events == ["spent", "forced replacement", "continued"]

@@ -866,6 +866,38 @@ def test_zero_xp_recovery_changes_offer_identity_only_when_explicitly_enabled(mo
     assert default0.binding_ref == default1.binding_ref != explicit.binding_ref
     assert actions.actions_executed == rt.emulator.frame_count == 0
 
+def test_reconsideration_returns_verified_empty_outing_to_the_model(monkeypatch):
+    rt, actions, kwargs, mon, calls, heals, rows = zero_progress_recovery_setup(
+        monkeypatch, (False, True), stop_reason="trainee_received_no_xp"
+    )
+    binding = p.preparation_binding(rt, actions, **kwargs, reconsider_unproductive_retreat=True)
+    report = binding.execute()
+
+    assert calls == [8] and heals == []
+    assert [name for name, _ in rows] == ["retained-dose"]
+    assert report.actions_executed == 2 and report.frames_executed == 40
+    assert report.evidence["model_reconsideration"] == dict(
+        terminal_sha256=p.sha256(rt.emulator.save_state_bytes()).hexdigest(),
+        completed_doses=1, trainee_xp_gained=0, remaining_encounters=7,
+        nurse_visits_after_return=0, target_reached=False,
+        reason="eligible_health_retreat_without_trainee_xp",
+    )
+    assert mon.experience == 135
+    assert binding.verify(report).failure_reason is GoalFailureReason.RECOVERY_REQUIRED
+
+
+def test_reconsideration_keeps_a_productive_first_outing(monkeypatch):
+    rt, actions, kwargs, _, calls, heals, _ = zero_progress_recovery_setup(
+        monkeypatch, (True, True)
+    )
+    binding = p.preparation_binding(rt, actions, **kwargs, reconsider_unproductive_retreat=True)
+    report = binding.execute()
+
+    assert calls == [8, 7] and heals == [145]
+    assert "model_reconsideration" not in report.evidence
+    assert binding.verify(report).status.value == "succeeded"
+
+
 @pytest.mark.parametrize("progress", [(False, True), (False, True, False, True)])
 def test_helper_only_xp_health_return_uses_existing_bounded_target_retry(monkeypatch, progress):
     rt, actions, kwargs, mon, calls, heals, rows = zero_progress_recovery_setup(

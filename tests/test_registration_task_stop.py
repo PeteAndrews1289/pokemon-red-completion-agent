@@ -24,3 +24,30 @@ def test_unsafe_boundary_never_marks_completion():
 def test_task_identity_pins_predicate_without_private_target_species():
  d=registration_task_catalog('c'*64);assert d['task_sha256']==canonical_sha256({k:v for k,v in d.items()if k!='task_sha256'})
  assert set(d)=={'schema','rom_sha256','predicate','task_sha256'}
+
+
+def test_incidental_registration_stays_with_the_failed_route_and_does_not_label_the_next_move():
+    session, collector, calls = fixture({23, 24})
+    before = {"owned_species": ["pokemon:national:023"]}
+    after = dict(owned_species=["pokemon:national:023", "pokemon:national:024"],
+                 buttons_released=True, input_ready=True, battle_state=0)
+    state = "a" * 64
+    settled = dict(schema="pokemon.red.settled-route-trainer-recovery.v1", verified=True,
+                   terminal_sha256=state)
+    incident = dict(before=before, after=after, terminal_state_sha256=state, error_type=None,
+                    safe_terminal=True, ordinary_setback=True, verification="failed",
+                    evidence={"route_setback": settled})
+    collector.outcomes = [incident]
+    args = dict(initial_owned=frozenset({23}), task_sha256="b" * 64)
+    assert finish_native_registration_task(session, collector, **args) is False
+    collector.outcomes.append(dict(verification="succeeded", ordinary_setback=False,
+                                   before=after, after=after, terminal_state_sha256=state))
+    assert finish_native_registration_task(session, collector, **args) is False
+    assert calls == ["finish", "finish"]
+
+    session.runtime.reader.read_pokedex_state = lambda: N(owned_species=frozenset({23, 24, 25}))
+    fresh = dict(after, owned_species=[*after["owned_species"], "pokemon:national:025"])
+    collector.outcomes.append(dict(verification="succeeded", ordinary_setback=False,
+                                   before=after, after=fresh, terminal_state_sha256=state))
+    assert finish_native_registration_task(session, collector, **args) is True
+    assert calls[-1] == dict(task_sha256="b" * 64, boundary_sha256=state)

@@ -1431,6 +1431,7 @@ def execute_player_chunk(
     )
     try:
         result["episode"] = run_native_continuous_player(
+            **({"timed_hall_of_fame_finish": True} if plan.get("timed_hall_of_fame_finish") is True else {}),
             **({"record_milestone_splits": True} if plan.get("record_milestone_splits") is True else {}),
             store=store,
             emulator=emulator,

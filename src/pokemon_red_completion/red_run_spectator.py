@@ -535,7 +535,15 @@ class RedRunReader:
             max(0, (end - start).total_seconds()) if start else float(spent.get("seconds") or 0)
         )
         reason = _text(terminal.get("terminal_reason"), "No terminal result")
-        complete = closed and reason == "curriculum_complete" and terminal.get("passed") is True
+        timed_hall = (
+            closed
+            and plan.get("timed_hall_of_fame_finish") is True
+            and reason == "timed_hall_of_fame"
+            and terminal.get("hall_of_fame") is True
+        )
+        complete = timed_hall or (
+            closed and reason == "curriculum_complete" and terminal.get("passed") is True
+        )
         status = (
             "passed" if complete else "failed" if closed else "running" if running else "waiting"
         )
@@ -549,6 +557,9 @@ class RedRunReader:
                 "The retained checkpoint is shown without resuming it."
             )
         )
+        if timed_hall:
+            activity = "Hall of Fame"
+            message = "Hall of Fame reached. The timed campaign is complete."
         snapshot = DashboardSnapshot(
             game="Pokémon Red",
             run_status=status,

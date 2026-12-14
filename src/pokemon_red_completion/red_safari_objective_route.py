@@ -1,10 +1,12 @@
 """Metered observed Safari travel, including its reward house; no capture policy."""
 
+from dataclasses import replace
+
 from .actions import MacroActionKind
 from .gen1_route_runtime import Gen1TraversalObserver
 from .observation import MapId
 from .red_safari_fishing import SAFARI_FISHING_MAPS, SafariFishingInterruptionHandler
-from .route_executor import execute_route
+from .route_executor import DEFAULT_ROUTE_EXECUTION_LIMITS, execute_route
 
 OBJECTIVE_MAPS = SAFARI_FISHING_MAPS | {int(MapId.SAFARI_ZONE_SECRET_HOUSE)}
 
@@ -30,7 +32,10 @@ def require_objective_route(plan, session):
         raise ValueError("Safari objective route is unsupported or exceeds paid steps")
 
 
-def route_safari_objective(controller, reader, actions, world, *, map_id, at):
+def route_safari_objective(
+    controller, reader, actions, world, *, map_id, at,
+    interruption_handler: SafariFishingInterruptionHandler | None = None,
+):
     before = reader.read()
     observer = Gen1TraversalObserver(reader)
     start = observer.observe()
@@ -41,7 +46,10 @@ def route_safari_objective(controller, reader, actions, world, *, map_id, at):
         start, map_id, goal_at=at
     )
     require_objective_route(plan, session)
-    handler = SafariFishingInterruptionHandler(controller, actions, reader)
+    handler = interruption_handler
+    if handler is None:
+        handler = SafariFishingInterruptionHandler(controller, actions, reader)
+    flees_before = handler.flees
 
     def replan(request):
         replacement = world.with_current_blocks(reader.read_current_map_blocks()).replanner()(
@@ -50,7 +58,14 @@ def route_safari_objective(controller, reader, actions, world, *, map_id, at):
         require_objective_route(replacement, reader.read_safari_session_state())
         return replacement
 
-    report = execute_route(plan, actions, observer, interruption_handler=handler, replanner=replan)
+    # The paid reward uses a shared wild-only budget. Keep a spare executor
+    # slot for walking after the last allowed flee. The handler gates another RUN.
+    limits = replace(
+        DEFAULT_ROUTE_EXECUTION_LIMITS, max_interruptions=handler.maximum_flees - flees_before + 1
+    )
+    report = execute_route(
+        plan, actions, observer, interruption_handler=handler, replanner=replan, limits=limits
+    )
     after = reader.read()
     terminal_session = reader.read_safari_session_state()
     for field in (
@@ -83,5 +98,5 @@ def route_safari_objective(controller, reader, actions, world, *, map_id, at):
         "planned_steps": len(plan.steps),
         "steps_before": session.safari_steps,
         "steps_after": terminal_session.safari_steps,
-        "encounters_fled": handler.flees,
+        "encounters_fled": handler.flees - flees_before,
     }

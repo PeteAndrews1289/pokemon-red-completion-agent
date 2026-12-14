@@ -53,19 +53,29 @@ def capture_matches(family, event, *, faint_count=0):
     return mode == "main" and event.get("decision_index") == 1
 
 
-def later_state_capture_matches(event, *, phase, minimum_faints=1):
+def later_state_capture_matches(
+    event, *, phase, minimum_faints=1, require_lowered_stat=False
+):
     """Prospective TRAIN boundary after attrition, independent of eventual returns.
 
     This only selects a state to measure. It grants no actor action or label and
     does not relax the existing curriculum's exact faint buckets.
+
+    The optional filter selects a main-menu boundary where the active Pokémon
+    has a lowered native stat and can still switch to a living reserve.
     """
     if phase not in ("main", "forced_switch") or (
-        type(minimum_faints) is not int or not 1 <= minimum_faints <= 4
+        type(minimum_faints) is not int
+        or not 0 <= minimum_faints <= 4
+        or (minimum_faints == 0 and not require_lowered_stat)
+        or type(require_lowered_stat) is not bool
+        or (require_lowered_stat and phase != "main")
     ):
         raise ValueError("unknown later-state phase or faint minimum")
     if event.get("event") != "decision_started" or event.get("mode") != phase:
         return False
-    hp = event.get("state_before", {}).get("party_hp", [])
+    state = event.get("state_before", {})
+    hp = state.get("party_hp", [])
     if (
         not hp
         or any(type(value) is not int or value < 0 for value in hp)
@@ -73,6 +83,25 @@ def later_state_capture_matches(event, *, phase, minimum_faints=1):
         or sum(value > 0 for value in hp) < 2
     ):
         return False
+    if require_lowered_stat:
+        stages = state.get("player_stat_stages")
+        active = state.get("active_party_slot")
+        slots = event.get("legal_party_slots", [])
+        return (
+            isinstance(stages, (tuple, list))
+            and len(stages) == 6
+            and all(type(stage) is int and 1 <= stage <= 13 for stage in stages)
+            and any(stage < 7 for stage in stages)
+            and type(active) is int
+            and 1 <= active <= len(hp)
+            and hp[active - 1] > 0
+            and isinstance(slots, (tuple, list))
+            and any(
+                type(slot) is int and 1 <= slot <= len(hp)
+                and slot != active and hp[slot - 1] > 0
+                for slot in slots
+            )
+        )
     if phase == "forced_switch":
         slots = event.get("legal_party_slots", [])
         return (

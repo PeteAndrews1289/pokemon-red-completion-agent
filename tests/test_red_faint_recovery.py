@@ -7,12 +7,15 @@ from test_red_goal_skills import _ActionPort, _adapter, _raw, _Reader
 
 from pokemon_red_completion.actions import MacroAction, MacroActionKind
 from pokemon_red_completion.executor import CountingExecutor
+from pokemon_red_completion.gen1_trainer_parties import TrainerPartyMember, TrainerPartyQuote
 from pokemon_red_completion.goal_manager import GoalKind, GoalUnavailableReason
 from pokemon_red_completion.observation import ItemId, MenuCursorState
 from pokemon_red_completion.red_faint_recovery import (
     FieldRecoveryChoice,
     RedFaintAwareFieldRestoreGoalProvider,
     RedFaintRecoveryError,
+    _retained_item_bag_visible,
+    coverage_restoring_revive,
     field_bag_row,
     plan_faint_aware_recovery,
     verify_field_recovery,
@@ -84,6 +87,31 @@ def raw_party(*, hp=(100, 0), maximum=(180, 101), status=(0, 0), bag=((53, 2), (
         bag_items=bag,
         bag_item_ids=tuple(i for i, _ in bag),
     )
+
+
+@pytest.mark.parametrize(
+    ("hp", "first_move", "pp", "bag", "expected"),
+    (
+        ((0, 0, 40), 85, 15, ((53, 1),), FieldRecoveryChoice(1, ItemId.REVIVE, 95, 0)),
+        ((0, 0, 40), 57, 15, ((53, 1),), None),
+        ((0, 190, 40), 85, 15, ((53, 1),), None),
+        ((0, 0, 40), 85, 0, ((53, 1),), None),
+        ((0, 0, 40), 85, 15, ((16, 1),), None),
+    ),
+)
+def test_coverage_revive_requires_one_owned_item_and_one_new_viable_recipient(
+    hp, first_move, pp, bag, expected
+):
+    raw = replace(
+        raw_party(), party_count=3, party_species_ids=(104, 28, 108),
+        party_levels=(55, 55, 10), party_hp=hp, party_max_hp=(160, 190, 40),
+        party_status=(0, 0, 0),
+        party_moves=((first_move, 0, 0, 0), (57, 0, 0, 0), (35, 0, 0, 0)),
+        party_pp=((15, 0, 0, 0), (pp, 0, 0, 0), (15, 0, 0, 0)),
+        bag_items=bag, bag_item_ids=tuple(item for item, _ in bag),
+    )
+    onix = TrainerPartyQuote(244, 1, (TrainerPartyMember(34, 95, 55),), 100, 5500)
+    assert coverage_restoring_revive(raw, onix) == expected
 
 
 def apply_choice(raw, choice):
@@ -466,3 +494,35 @@ def test_ambiguous_or_conflicting_profile_rejected(params):
         parse_red_goal_context_profile(
             _payload(_provider(GoalKind.RESTORE_TEAM, RedGoalMechanic.FIELD_RESTORE, params))
         )
+
+
+@pytest.mark.parametrize("cursor_x,cancel_text,exit_text,selected,expected", [
+    (5, "CANCEL", "EXIT", ">", True),
+    (4, "CANCEL", "EXIT", ">", False),
+    (5, "", "EXIT", ">", False),
+    (5, "CANCEL", "", ">", False),
+    (5, "CANCEL", "EXIT", " ", False),
+])
+def test_retained_bag_requires_the_visible_item_cursor_and_both_menus(
+    cursor_x, cancel_text, exit_text, selected, expected
+):
+    rows = [" " * 20 for _ in range(18)]
+    rows[4] = f"     {selected}ITEM    "
+    rows[10] = cancel_text
+    rows[14] = exit_text
+    reader = SimpleNamespace(
+        read_menu_cursor_state=lambda: MenuCursorState(0, 3, 2, cursor_x, 4),
+        read_screen_text_rows=lambda: tuple(rows),
+    )
+    assert _retained_item_bag_visible(reader) is expected
+
+
+def test_retained_bag_does_not_decode_field_cursor():
+    def invalid_field_cursor():
+        raise ValueError("selected menu index cannot exceed its visible maximum")
+
+    reader = SimpleNamespace(
+        read_menu_cursor_state=invalid_field_cursor,
+        read_screen_text_rows=lambda: tuple(" " * 20 for _ in range(18)),
+    )
+    assert not _retained_item_bag_visible(reader)

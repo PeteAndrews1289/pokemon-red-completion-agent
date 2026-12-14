@@ -754,3 +754,67 @@ def test_missing_fields_fail_closed():
     del ep["decisions"][0]["state_after"]["party_pp"]
     with pytest.raises(ValueError, match="incomplete"):
         project(ep)
+
+
+def _attack_budget_case(move_id=158, *, remaining=0, replacement=None):
+    from pokemon_red_completion.party import MoveObservation, PartyMemberObservation, PartyObservation
+    from pokemon_red_completion.red_battle_catalog import pokemon_red_move_ref, pokemon_red_species_ref
+
+    document = episode()
+    row = document["decisions"][0]
+    row["move_slot"] = 1
+    row["outcome"]["pp_spent"] = 1
+    row["state_before"]["party_pp"] = [[2, 20, 0, 0]]
+    row["state_after"]["party_pp"] = [[1, 20, 0, 0]]
+    loadout = {
+        "species_ref": pokemon_red_species_ref(166),
+        "moves": [
+            {"slot_index": 0, "move_ref": pokemon_red_move_ref(move_id)},
+            {"slot_index": 1, "move_ref": pokemon_red_move_ref(33)},
+        ],
+    }
+    row["observation"]["features"]["party"].update(members=[loadout], lead=loadout)
+    party = PartyObservation((
+        PartyMemberObservation(
+            1, 166, 40, 100, 100,
+            moves=(MoveObservation(replacement or move_id, remaining),
+                   MoveObservation(33, 22 - remaining)),
+        ),
+    ))
+    return document, party
+
+
+def _rematch_stock(document, party):
+    from pokemon_red_completion.red_post_battle_strategy import observed_rematch_damage_pp
+
+    payload = json.dumps(document).encode()
+    return observed_rematch_damage_pp(
+        payload, expected_sha256=hashlib.sha256(payload).hexdigest(), party=party,
+    )
+
+
+def test_rematch_pp_budget_uses_the_paid_move_instead_of_total_stock():
+    empty, empty_party = _attack_budget_case()
+    ready, ready_party = _attack_budget_case(remaining=2)
+    short = _rematch_stock(empty, empty_party)
+    stocked = _rematch_stock(ready, ready_party)
+    assert short.prior_pp_used == stocked.prior_pp_used == 1
+    assert short.prior_moves_used == short.moves_below_prior_use == 1
+    assert short.missing_pp_for_prior_use == 1
+    assert stocked.missing_pp_for_prior_use == stocked.moves_below_prior_use == 0
+
+
+def test_rematch_pp_budget_abstains_for_a_changed_move_or_missing_loadout():
+    changed, changed_party = _attack_budget_case(replacement=98)
+    assert _rematch_stock(changed, changed_party) is None
+    missing, party = _attack_budget_case()
+    missing["decisions"][0]["observation"]["features"]["party"].pop("members")
+    assert _rematch_stock(missing, party) is None
+
+
+def test_rematch_pp_budget_excludes_status_uses_and_rejects_inconsistent_debits():
+    status, status_party = _attack_budget_case(move_id=39)
+    assert _rematch_stock(status, status_party) is None
+    mismatch, party = _attack_budget_case()
+    mismatch["decisions"][0]["outcome"]["pp_spent"] = 0
+    assert _rematch_stock(mismatch, party) is None

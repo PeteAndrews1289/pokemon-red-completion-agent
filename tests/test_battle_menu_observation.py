@@ -256,3 +256,43 @@ def test_battle_menu_reader_rejects_partial_signature_matches(
 
     assert state == BattleMenuState(BattleMenuPhase.UNKNOWN)
     assert RamAddress.CURRENT_MENU_ITEM not in memory.reads
+
+
+@pytest.mark.parametrize(
+    ("battle_state", "cursor", "rows", "expected"),
+    [
+        (1, False, ("GHOST appeared", ""), True),
+        (1, False, ("SILPH SCOPE", "unveiled the"), True),
+        (1, False, ("unveiled the", "GHOST identity"), True),
+        (1, False, ("Wild MAROWAK", "appeared"), True),
+        (1, False, ("Wild PIDGEY", "appeared"), True),
+        (1, False, ("Wild", "appeared"), False),
+        (1, False, ("Use next", "POKEMON"), False),
+        (1, False, ("Wild MAROWAK", "used GROWL"), False),
+        (1, False, ("", ""), False),
+        (1, True, ("Wild MAROWAK", "appeared"), False),
+        (2, False, ("Wild MAROWAK", "appeared"), False),
+        (0, False, ("GHOST appeared", ""), False),
+    ],
+)
+def test_visible_wild_introduction_requires_announcement_without_menu(
+    battle_state: int,
+    cursor: bool,
+    rows: tuple[str, str],
+    expected: bool,
+) -> None:
+    memory = _memory(
+        top_y=0x0E, top_x=0x09, watched_keys=0x11, cursor_tile=0xED if cursor else 0,
+    )
+    for row, text in zip((13, 15), rows, strict=True):
+        for column, character in enumerate(text):
+            if character.isupper():
+                tile = 0x80 + ord(character) - ord("A")
+            elif character.islower():
+                tile = 0xA0 + ord(character) - ord("a")
+            else:
+                tile = 0x7F
+            memory.values[int(RamAddress.TILE_MAP) + row * 20 + column] = tile
+
+    reader = PokemonRedStateReader(memory)
+    assert reader.wild_introduction_visible(_raw(battle_state=battle_state)) is expected

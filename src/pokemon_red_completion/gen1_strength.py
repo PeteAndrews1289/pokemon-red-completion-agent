@@ -166,6 +166,7 @@ class StrengthExecutionTiming:
     settle_frames: int = 120
     max_step_attempts: int = 4
     max_readiness_waits: int = 12
+    walk_poll_frames: int | None = None
 
     def __post_init__(self) -> None:
         for name, value in (
@@ -175,6 +176,11 @@ class StrengthExecutionTiming:
         ):
             if type(value) is not int or value <= 0:  # noqa: E721
                 raise ValueError(f"{name} must be a positive integer")
+        if self.walk_poll_frames is not None and (
+            type(self.walk_poll_frames) is not int
+            or not 0 < self.walk_poll_frames <= self.settle_frames
+        ):
+            raise ValueError("walk polling must fit the native settlement budget")
 
 
 DEFAULT_STRENGTH_EXECUTION_TIMING = StrengthExecutionTiming()
@@ -236,12 +242,12 @@ class Gen1StrengthExecutor:
     interruption_receipts: list[InterruptionReceipt] = field(default_factory=list, init=False)
     _inputs: int = field(default=0, init=False)
     _waits: int = field(default=0, init=False)
-    _verified_lead_hp: int | None = field(default=None, init=False)
+    _verified_party_vitals: tuple[tuple[int, ...], tuple[int, ...]] | None = field(default=None, init=False)
 
     def execute(self, plan: StrengthPlan) -> StrengthExecutionReport:
         if type(self.allow_verified_wild_hp_loss) is not bool:
             raise StrengthPlanningError("Strength wild HP permission must be boolean")
-        self._verified_lead_hp = None
+        self._verified_party_vitals = None
         if (self.interruption_handler is None) != (self.interruption_observer is None):
             raise StrengthPlanningError("Strength interruption recovery needs handler and observer")
         if (self.resource_manager is None) != (self.resource_observer is None):
@@ -302,7 +308,28 @@ class Gen1StrengthExecutor:
                 or after.at != before.at or self.reader.read().battle_state != 0):
             raise StrengthPlanningError("Strength wild escape did not restore the exact boundary")
         settled = self.reader.read()
-        if self.allow_verified_wild_hp_loss and settled.party_hp != raw.party_hp:
+        details = receipt.details
+        if self.allow_verified_wild_hp_loss and details.get("hp_scope") == "whole_party":
+            before_hp, after_hp = raw.party_hp, settled.party_hp
+            status_changes = tuple(
+                (i, old, new) for i, (old, new) in enumerate(
+                    zip(raw.party_status, settled.party_status), 1
+                ) if old != new
+            )
+            if (
+                details.get("verified") is not True or details.get("party_faints_allowed") is not True
+                or not before_hp or len(before_hp) != len(after_hp) or not any(after_hp)
+                or len(raw.party_status) != len(settled.party_status)
+                or any(not 0 <= new <= old for old, new in zip(before_hp, after_hp))
+                or details.get("initial_hp") != sum(before_hp) or details.get("final_hp") != sum(after_hp)
+                or tuple(details.get("new_fainted_slots", ())) != tuple(
+                    i for i, (old, new) in enumerate(zip(before_hp, after_hp), 1) if old and not new
+                )
+                or tuple(tuple(change) for change in details.get("native_status_changes", ())) != status_changes
+            ):
+                raise StrengthPlanningError("Strength party change lacks the exact verified flee proof")
+            self._verified_party_vitals = (settled.party_hp, settled.party_status)
+        elif self.allow_verified_wild_hp_loss and settled.party_hp != raw.party_hp:
             details = receipt.details
             if (
                 not raw.party_hp or not settled.party_hp
@@ -317,13 +344,13 @@ class Gen1StrengthExecutor:
                 raise StrengthPlanningError("Strength HP loss lacks the exact verified flee proof")
             # Adopt only this proven loss. Every other field remains protected,
             # and subsequent overworld inputs cannot invent further HP changes.
-            self._verified_lead_hp = settled.party_hp[0]
+            self._verified_party_vitals = (settled.party_hp, raw.party_status)
         self._require_protected(settled, protected)
 
     def _protected_after_flee(self, expected):
-        if self._verified_lead_hp is None:
+        if self._verified_party_vitals is None:
             return expected
-        return (expected[0], (self._verified_lead_hp, *expected[1][1:]), *expected[2:])
+        return (expected[0], *self._verified_party_vitals, *expected[3:])
 
     def _require_protected(self, raw, expected):
         _require_protected(raw, self._protected_after_flee(expected))
@@ -368,8 +395,9 @@ class Gen1StrengthExecutor:
         protected: tuple[object, ...],
     ) -> None:
         for _ in range(self.timing.max_step_attempts):
-            self._pulse_direction(step.direction)
-            current = self._checked_state(map_id, protected)
+            self.actions.execute(MacroAction(MacroActionKind.MOVE, step.direction.value))
+            self._inputs += 1
+            current = self._settle_walk(map_id, step.result, protected)
             if current == step.result:
                 return
             if current != step.source:
@@ -477,13 +505,31 @@ class Gen1StrengthExecutor:
             )
         )
 
-    def _pulse_direction(self, direction: Direction) -> None:
-        self.actions.execute(MacroAction(MacroActionKind.MOVE, direction.value))
-        self._inputs += 1
-        self.actions.execute(
-            MacroAction(MacroActionKind.WAIT, repeat=self.timing.settle_frames)
-        )
-        self._waits += 1
+    def _settle_walk(
+        self,
+        map_id: int,
+        expected: StrengthState,
+        protected: tuple[object, ...],
+    ) -> StrengthState:
+        remaining = self.timing.settle_frames
+        poll = self.timing.walk_poll_frames
+        while poll is not None and remaining:
+            raw = self.reader.read()
+            if raw.battle_state != 0 or raw.map_id != map_id:
+                break
+            if (
+                (raw.player_y, raw.player_x) == expected.player_at
+                and self.reader.read_input_readiness().ready
+            ):
+                return self._checked_state(map_id, protected)
+            frames = min(poll, remaining)
+            self.actions.execute(MacroAction(MacroActionKind.WAIT, repeat=frames))
+            self._waits += 1
+            remaining -= frames
+        if remaining:
+            self.actions.execute(MacroAction(MacroActionKind.WAIT, repeat=remaining))
+            self._waits += 1
+        return self._checked_state(map_id, protected)
 
     def _wait_ready(
         self,

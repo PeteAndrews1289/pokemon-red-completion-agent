@@ -25,6 +25,22 @@ LESSON_KINDS = frozenset(
 )
 
 
+def lesson_party_rows(party, refs):
+    return [
+        dict(
+            specimen_ref=ref,
+            species_id=m.species_id,
+            level=m.level,
+            experience=m.experience,
+            hp=m.hp,
+            max_hp=m.max_hp,
+            status=m.status.value,
+            moves=[[move.move_id, move.current_pp] for move in m.moves],
+        )
+        for ref, m in zip(refs, party.members, strict=True)
+    ]
+
+
 def capture_player_lesson_snapshot(runtime):
     """Read a coherent boundary without input, rejecting ambiguous specimen keys.
 
@@ -44,19 +60,7 @@ def capture_player_lesson_snapshot(runtime):
         "completed_objectives": sorted(runtime.adapter.graph.completed_ids(observation.game_state)),
         "objective_catalog": sorted(o.id for o in runtime.adapter.graph.objectives),
         "in_battle": bool(observation.raw.battle_state),
-        "party": [
-            dict(
-                specimen_ref=ref,
-                species_id=m.species_id,
-                level=m.level,
-                experience=m.experience,
-                hp=m.hp,
-                max_hp=m.max_hp,
-                status=m.status.value,
-                moves=[[move.move_id, move.current_pp] for move in m.moves],
-            )
-            for ref, m in zip(refs, party.members, strict=True)
-        ],
+        "party": lesson_party_rows(party, refs),
     }
     if runtime.emulator.frame_count != frame:
         raise ValueError("player lesson observation advanced the game")

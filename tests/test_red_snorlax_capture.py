@@ -86,3 +86,30 @@ def test_snorlax_runtime_requires_explicit_optin_then_flute(monkeypatch, allow):
             allow_snorlax=allow,
         )
     assert bool(activated) == allow and not w.calls
+
+
+@pytest.mark.parametrize("fault", [None, "no_flute", "consumed", "wrong_tile", "hidden", "blocked"])
+def test_passage_offer_is_action_free_and_requires_the_live_adjacent_object(monkeypatch, fault):
+    target = RedStaticCaptureTarget(143, 132, 30, 23, 1, 67, (62, 10), 1167)
+    events = bytearray(512)
+    if fault == "consumed":
+        byte, bit = divmod(target.event_flag, 8)
+        events[byte] |= 1 << bit
+    raw = N(map_id=23, player_y=61, player_x=9 if fault == "wrong_tile" else 10,
+            game_started=True, battle_state=0, first_party_hp=20, event_flags=bytes(events),
+            bag_items=() if fault == "no_flute" else ((73, 1),))
+    reader = N(
+        read=lambda: raw,
+        read_input_readiness=lambda: N(ready=fault != "blocked"),
+        read_bottom_dialogue_box_visible=lambda: False,
+        read_current_map_objects=lambda: [N(sprite_index=1, at=(62, 10), visible=fault != "hidden")],
+        read_pokedex_state=lambda: N(owned_species=()),
+    )
+    runtime = N(reader=reader, emulator=N(pressed_buttons=(), save_state_bytes=lambda: b"field"))
+    monkeypatch.setattr(s, "route12_snorlax_target", lambda _rom: target)
+    option = s.route12_snorlax_passage_binding(runtime, None, rom=b"rom")
+    if fault:
+        assert option is None
+    else:
+        assert option.story_objective_ref == "reach_fuchsia"
+        assert option.story_approach_only and option.maximum_cash_debit == 0

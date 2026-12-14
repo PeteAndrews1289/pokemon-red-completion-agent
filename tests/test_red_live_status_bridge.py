@@ -8,7 +8,14 @@ from pokemon_red_completion import red_trainer_practice_episode as live
 @pytest.mark.parametrize("status", [False, True])
 def test_live_wrapper_forwards_status_opt_in_without_loading_or_closing(monkeypatch, status):
     seen = []
-    session = object()
+    class Session:
+        frame_count = 37
+        pressed_buttons = frozenset({"a"})
+
+        def save_state_bytes(self):
+            return b"live capture"
+
+    session = Session()
     capture, policy, executor, guard = object(), object(), object(), object()
 
     def inner(actual, **kwargs):
@@ -20,6 +27,17 @@ def test_live_wrapper_forwards_status_opt_in_without_loading_or_closing(monkeypa
         assert kwargs["allow_stranded_accuracy_move"] is False
         with kwargs["session_factory"]() as borrowed:
             assert isinstance(borrowed, live.BorrowedLiveController)
+            assert borrowed.frame_count == 37
+            assert borrowed.pressed_buttons == frozenset({"a"})
+            assert borrowed.save_state_bytes() == b"live capture"
+            assert borrowed.initialized is False
+            with pytest.raises(live.RedTrainerPracticeEpisodeError, match="differs or reset"):
+                borrowed.load_state_bytes(b"unrelated capture")
+            borrowed.load_state_bytes(b"live capture")
+            assert borrowed.save_state_bytes() == b"live capture"
+            with pytest.raises(live.RedTrainerPracticeEpisodeError, match="differs or reset"):
+                borrowed.load_state_bytes(b"live capture")
+            assert session.frame_count == 37
         seen.append(True)
         return "retained"
 

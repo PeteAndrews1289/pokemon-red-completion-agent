@@ -123,13 +123,22 @@ def early_story_travel_option(runtime, actions, *, objective_id, route, battler,
         )
     )
     if boarding:
-        # The known ticket guard speaks during movement. A poison-only route or
-        # text-free cash certificate cannot settle it. This one-map opt-in keeps
-        # the existing bounded dialogue handler, destination and resource checks;
-        # it grants no combat, spending, captain reward or strategic substitution.
+        # The guard has one scripted dialogue. A living poisoned party member
+        # may faint on the walk to him. Keep that separate, verified field event
+        # available only on a route already equipped to settle it.
+        health = getattr(raw, "party_hp", None) or ()
+        statuses = getattr(raw, "party_status", None) or ()
+        field_faint = (
+            route.allow_field_faint_dialogue
+            and len(health) == len(statuses)
+            and any(
+                type(hp) is int and hp > 0 and type(status) is int and status & 0x08
+                for hp, status in zip(health, statuses, strict=True)
+            )
+        )
         route = replace(
             route, maximum_scripted_dialogues=1, require_cash_safe=False,
-            allow_wild_faints=False, allow_field_faint_dialogue=False,
+            allow_wild_faints=field_faint, allow_field_faint_dialogue=field_faint,
         )
     kwargs = dict(
         frontier=not departing_bill,

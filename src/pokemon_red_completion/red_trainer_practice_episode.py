@@ -109,6 +109,9 @@ class LiveTrainerSession(TrainerPracticeSession, Protocol):
     @property
     def frame_count(self) -> int: ...
 
+    @property
+    def pressed_buttons(self) -> frozenset[str]: ...
+
 
 def _BorrowedTrainerSession(session: LiveTrainerSession) -> BorrowedLiveController:
     return BorrowedLiveController(session, error_type=RedTrainerPracticeEpisodeError)
@@ -966,7 +969,16 @@ def run_red_trainer_practice_episode(
             decisions=tuple(decisions),
             battle_won=False,
             final_battle_state=final.battle_state,
-            stop_reason="decision_budget",
+            # A knockout on the last allowed action is already a paid loss.
+            # The caller owns the blackout dialogue and its cash cost.
+            stop_reason=(
+                "party_defeated"
+                if final.map_id == capture.manifest.expected_map
+                and final.battler_hp == 0
+                and final.party_hp
+                and all(hp == 0 for hp in final.party_hp)
+                else "decision_budget"
+            ),
             final_observation=policy_encoder.snapshot_from_raw(final).to_dict(),
             elapsed_ns=perf_counter_ns() - episode_started_ns,
             opening_idle_frames=opening_idle_frames,

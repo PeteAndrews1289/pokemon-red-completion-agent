@@ -419,3 +419,63 @@ def test_recovered_third_enters_from_center_without_key_return_or_healing(monkey
         ("move", phase.route.THIRD_FLOOR_GUARD),
         ("battle",),
     ]
+
+
+@pytest.mark.parametrize("movement,expected", [(720, 64), (40, 40)])
+def test_recovered_rival_shortens_only_the_walk_to_the_elevator(monkeypatch, movement, expected):
+    from dataclasses import replace
+
+    route = phase.route
+    timing = replace(route.DEFAULT_SILPH_TIMING, movement_frames=movement)
+    raw = NS(party_pp=((25, 0, 0, 0),), party_moves=((44, 0, 0, 0),))
+    observed = []
+
+    def record(label, index):
+        return lambda *args: observed.append((label, args[index]))
+
+    monkeypatch.setattr(route, "_move", record("walk", 3))
+    monkeypatch.setattr(route, "_enter_silph_from_city", record("city", 2))
+    monkeypatch.setattr(route, "_move_verified", record("corridor", 3))
+    monkeypatch.setattr(route, "_enter_silph_elevator", record("door", 2))
+    monkeypatch.setattr(route, "_select_elevator_floor", record("floor", 4))
+    monkeypatch.setattr(route, "_await_trainer_battle", record("battle", 2))
+    phase._approach("rival-center", NS(), NS(read=lambda: raw), NS(), timing)
+    transit = replace(timing, movement_frames=expected)
+    assert observed == [
+        ("walk", transit), ("city", transit), ("corridor", transit), ("door", transit),
+        ("floor", timing), ("walk", timing), ("walk", timing), ("walk", timing), ("battle", timing),
+    ]
+
+
+@pytest.mark.parametrize("obstacle", [None, "poison", "fainted", "wrong_square", "closed", "missing_key"])
+def test_direct_rival_field_needs_the_open_card_key_door_and_living_lead(obstacle):
+    unlocked = int(phase.Event.SILPH_CO_3_UNLOCKED_DOOR_2)
+    flags = bytearray(256)
+    if obstacle != "closed":
+        flags[unlocked // 8] = 1 << (unlocked % 8)
+    field = NS(
+        map_id=phase.MapId.SILPH_CO_3F,
+        player_x=17 if obstacle == "wrong_square" else 18,
+        player_y=8,
+        party_hp=(0, 40) if obstacle == "fainted" else (40, 40),
+        party_status=(0, 0x08 if obstacle == "poison" else 0),
+        bag_items=() if obstacle == "missing_key" else ((int(phase.ItemId.CARD_KEY), 1),),
+        event_flags=bytes(flags),
+    )
+    assert phase.direct_silph_rival_field(field) is (obstacle is None)
+
+
+def test_direct_rival_approach_takes_the_unlocked_warp_then_script(monkeypatch):
+    calls = []
+    lead = NS(party_moves=((33, 0, 0, 0),), party_pp=((20, 0, 0, 0),))
+    reader = NS(read=lambda: lead)
+    monkeypatch.setattr(phase.route, "_move", lambda a, r, directions, t: calls.append(directions))
+    monkeypatch.setattr(phase.route, "_require", lambda raw, map_id, at, label: calls.append((map_id, at)))
+    monkeypatch.setattr(phase.route, "_await_trainer_battle", lambda *args: calls.append("battle"))
+    phase._approach("rival-direct", NS(), reader, NS(), phase.route.DEFAULT_SILPH_TIMING)
+    assert calls == [
+        (*phase.route.THIRD_FLOOR_TO_7F, "down"),
+        (phase.MapId.SILPH_CO_7F, (5, 3)),
+        ("up", "left", "left"),
+        "battle",
+    ]

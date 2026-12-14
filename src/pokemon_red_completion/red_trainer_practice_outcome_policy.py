@@ -34,7 +34,19 @@ from pokemon_red_completion.red_trainer_proposed_control import (
     PROPOSED_CONTROL_SCHEMAS,
     proposed_control,
 )
+from pokemon_red_completion.red_trainer_tactics import tactical_stay_offer
 from pokemon_red_completion.wild_training_objective import WildTrainingObjective
+
+
+def _declined_switch_observation_key(observation: Mapping[str, object]) -> str | None:
+    """Bind a learned prompt choice to the public state apart from its menu."""
+    from pokemon_red_completion.provenance import canonical_sha256
+
+    features = observation.get("features")
+    if not isinstance(features, Mapping) or not all(k in features for k in ("battle", "party", "menu")):
+        return None
+    projected = {key: item for key, item in features.items() if key != "menu"}
+    return canonical_sha256({**observation, "features": projected})
 
 
 class TrainerOutcomePolicyError(ValueError):
@@ -57,9 +69,12 @@ class RedTrainerPracticeOutcomePolicy:
     diagnostic_prompt_stay: bool = False
     screen_capped_status_moves: bool = False
     allow_model_struggle: bool = False
+    experimental_tactical_stay: bool = field(default=False, kw_only=True)
     training_objective: WildTrainingObjective | None = None
     last_decision_diagnostics: dict[str, object] = field(default_factory=dict, init=False)
+    retain_declined_switch_choice: bool = field(default=False, kw_only=True)
     _unanswered_voluntary_switch_opponent: int | None = field(default=None, init=False)
+    _declined_switch_key: str | None = field(default=None, init=False)
     _immune_switch_escape_opponent: int | None = field(default=None, init=False)
     _mechanics_escape_opponent: int | None = field(default=None, init=False)
     _mechanics_escaped_members: set[int] = field(default_factory=set, init=False)
@@ -69,6 +84,8 @@ class RedTrainerPracticeOutcomePolicy:
     )
 
     def __post_init__(self) -> None:
+        if type(self.retain_declined_switch_choice) is not bool:
+            raise TrainerOutcomePolicyError("switch choice continuity requires explicit opt-in")
         if (
             self.training_objective is not None
             and type(self.training_objective) is not WildTrainingObjective
@@ -76,6 +93,8 @@ class RedTrainerPracticeOutcomePolicy:
             raise TrainerOutcomePolicyError("typed selected wild training objective required")
         if not self.policy_id or not self.battle_plan_id:
             raise TrainerOutcomePolicyError("outcome policy identity is missing")
+        if type(self.experimental_tactical_stay) is not bool:
+            raise TrainerOutcomePolicyError("tactical comparison must be explicitly enabled")
         if type(self.allow_model_struggle) is not bool or (
             self.allow_model_struggle
             and not (self.mechanics_aware_choices and self.pp_depleted_switch_screen)
@@ -142,6 +161,14 @@ class RedTrainerPracticeOutcomePolicy:
         self, observation: Mapping[str, object], prepared: PreparedRedBattleScenario
     ) -> BattleAction:
         history = self.history.before(self.battle_plan_id, observation)
+        prior_decline = self._declined_switch_key
+        self._declined_switch_key = None
+        retain_decline = (
+            self.retain_declined_switch_choice
+            and prior_decline is not None
+            and _declined_switch_observation_key(observation) == prior_decline
+            and self._productive_prompt_lead(observation)
+        )
         if self.allow_model_struggle and _semantic_struggle_available(observation):
             return self._choose_model_struggle(observation, history)
         legal_moves = tuple(
@@ -187,7 +214,8 @@ class RedTrainerPracticeOutcomePolicy:
         if damage_reference is not None:
             projected = project_for_head(observation, prepared.features, self.model.move)
             legal_moves = status_choice_slots(projected, legal_moves, damage_reference)
-        switch_masked = self._pending_attack_masked(history, prepared, legal_moves)
+        held_decline = bool(retain_decline and legal_moves)
+        switch_masked = self._pending_attack_masked(history, prepared, legal_moves) or held_decline
         if productive_reserves:
             # Escape only to a reserve with usable nonimmune ordinary damage.
             # The next ordinary attack boundary restores the existing anti-loop rule.
@@ -372,6 +400,17 @@ class RedTrainerPracticeOutcomePolicy:
                         }
                     )
                 self.last_decision_diagnostics["diagnostic_control"] = diagnostic_control
+        if self.experimental_tactical_stay and action.kind is BattleActionKind.SWITCH and legal_moves:
+            alternative = tactical_stay_offer(
+                observation, prepared.features, self.catalog, move_slots=legal_moves,
+                switch_slot=action.party_slot,
+                proposed_move_slot=self.last_decision_diagnostics.get("proposed_move_slot"),
+            )
+            if alternative is not None:
+                action, quotation = alternative
+                self.last_decision_diagnostics.update(
+                    control_choice="attack", tactical_comparison=quotation,
+                )
         if action.kind is BattleActionKind.SELECT_MOVE:
             self._unanswered_voluntary_switch_opponent = None
         elif action.kind is BattleActionKind.SWITCH:
@@ -410,6 +449,8 @@ class RedTrainerPracticeOutcomePolicy:
                 "removed_move_slots": list(capped_removed),
                 "supplied_rules_not_learned": True,
             }
+        if held_decline:
+            self.last_decision_diagnostics["retained_learned_switch_decline"] = True
         self.history.advance(action, observation)
         return action
 
@@ -522,6 +563,7 @@ class RedTrainerPracticeOutcomePolicy:
         forced: bool,
         may_decline: bool,
     ) -> int | None:
+        self._declined_switch_key = None
         if forced == may_decline:
             raise TrainerOutcomePolicyError("switch mode differs")
         history = self.history.before(self.battle_plan_id, observation)
@@ -604,6 +646,8 @@ class RedTrainerPracticeOutcomePolicy:
                 observation
             )
             if learned_stay or diagnostic_stay:
+                if learned_stay and self.retain_declined_switch_choice:
+                    self._declined_switch_key = _declined_switch_observation_key(observation)
                 self.last_decision_diagnostics = {
                     "decision_mode": "prompt",
                     "control_choice": "decline",

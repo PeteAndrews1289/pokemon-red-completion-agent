@@ -77,6 +77,39 @@ _PROTECTED = (
 )
 
 
+def _rival_approach_preserved(before, live, route):
+    if any(getattr(before, key) != getattr(live, key) for key in _PROTECTED if key != "party_hp"):
+        return False
+    if live.party_hp == before.party_hp:
+        return True
+    if (
+        not before.party_hp or not live.party_hp or not before.party_status
+        or len(before.party_hp) != len(live.party_hp)
+        or len(before.party_status) != len(before.party_hp)
+        or route.interruptions or route.replans
+    ):
+        return False
+    # Each acknowledged one-tile walk advances the cartridge poison phase once.
+    # Its initial phase is unknown. All living poisoned members tick together.
+    steps = route.executed_steps
+    if not steps or any(
+        item.step.kind != "walk" or not item.step.stays_on_map
+        or item.step.source_mode != "land" or item.step.expected_mode != "land"
+        or sum(abs(a - b) for a, b in zip(item.step.source_at, item.step.expected_at, strict=True)) != 1
+        for item in steps
+    ):
+        return False
+    doses = set()
+    for old_hp, new_hp, status in zip(before.party_hp, live.party_hp, before.party_status, strict=True):
+        if old_hp > 0 and status & 0x08:
+            if new_hp <= 0:
+                return False
+            doses.add(old_hp - new_hp)
+        elif new_hp != old_hp:
+            return False
+    return len(doses) == 1 and doses.pop() in {len(steps) // 4, (len(steps) + 3) // 4}
+
+
 def await_scripted_rival(reader, actions, *, binding, before, approach, maximum_actions):
     """Only waits/script-owned dialogue. Never selects a battle action or retriggers."""
     if type(maximum_actions) is not int or not 0 <= maximum_actions <= 160:
@@ -155,7 +188,7 @@ def engage_scripted_rival(emulator, reader, actions, *, rom, binding, maximum_ac
         raise ScriptedRivalError("no protected prefix reaches scripted rival")
     approach = options[0]
     plan = world.plan_feasible_to_map(start, start.map_id, goal_at=approach.prefix)
-    execute_route(
+    walked = execute_route(
         plan,
         actions,
         observer,
@@ -180,7 +213,7 @@ def engage_scripted_rival(emulator, reader, actions, *, rom, binding, maximum_ac
     )
     if (
         (live.player_y, live.player_x) != approach.prefix
-        or any(getattr(live, k) != getattr(before, k) for k in _PROTECTED)
+        or not _rival_approach_preserved(before, live, walked)
         or not any(p.prefix == approach.prefix and p.edge == approach.edge for p in candidates)
     ):
         raise ScriptedRivalError("scripted approach changed before trigger")
@@ -189,7 +222,7 @@ def engage_scripted_rival(emulator, reader, actions, *, rom, binding, maximum_ac
         reader,
         actions,
         binding=binding,
-        before=before,
+        before=live,
         approach=approach,
         maximum_actions=maximum_actions - 1,
     )

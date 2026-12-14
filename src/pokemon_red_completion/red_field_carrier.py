@@ -141,7 +141,12 @@ def field_carrier_branches(runtime, actions, observation, *, rom, route, combat_
     return tuple(rows)
 
 
-def _carrier_binding(runtime, actions, rom, route, quote, source, preparation=None, on_commit=None, *, allow_box_switch=False):
+def _carrier_binding(
+    runtime, actions, rom, route, quote, source, preparation=None, on_commit=None,
+    *, allow_box_switch=False, required_move=15,
+):
+    if required_move not in (15, None) or (required_move is None and quote.lesson is not None):
+        raise ValueError("PC exchange requires a supported field role or unchanged League reserve")
     original_guard = runtime.adapter.party_guard
     used, terminal, receipt = False, None, None
 
@@ -154,9 +159,10 @@ def _carrier_binding(runtime, actions, rom, route, quote, source, preparation=No
         a, f = actions.actions_executed, runtime.emulator.frame_count
         # This is not a zero-cash-risk certificate. Existing route support owns
         # encounters/faint boundaries; no additional trainer permission is given.
+        arrival = (4, 13) if required_move is None else (3, 3)
         if (runtime.reader.read().map_id, runtime.reader.read().player_y,
-                runtime.reader.read().player_x) != (quote.center, 3, 3):
-            approach = replace(route, destination_map=quote.center, destination_at=(3, 3))
+                runtime.reader.read().player_x) != (quote.center, *arrival):
+            approach = replace(route, destination_map=quote.center, destination_at=arrival)
             approach(actions, runtime.reader, runtime.emulator)
         if not _field_ready(runtime):
             raise ValueError("field-carrier approach lacks settled Center control")
@@ -171,7 +177,7 @@ def _carrier_binding(runtime, actions, rom, route, quote, source, preparation=No
         before = runtime.reader.read()
         protected_party, stock = _party_resources(runtime), _stock(runtime)
         dex, pc = runtime.reader.read_pokedex_state(), runtime.reader.read_pc_items()
-        custody = FieldCarrierCustody("pending", 15, quote.objective_ref, quote.displaced_ref,
+        custody = FieldCarrierCustody("pending", required_move, quote.objective_ref, quote.displaced_ref,
             quote.carrier_ref, quote.species_id, quote.level, quote.experience,
             original_guard.before, original_guard.refs, original_guard.loanable_refs,
             sha256(source).hexdigest(), preparation)
@@ -209,7 +215,8 @@ def _carrier_binding(runtime, actions, rom, route, quote, source, preparation=No
                 if actual != quote.lesson:
                     raise ValueError("field-carrier actual lesson differs from quote")
                 execute_machine_lesson(runtime.emulator, actions, runtime.reader, actual, rom=rom)
-            _walk(runtime, actions, route.route_world, quote.center, (3, 3))
+            if required_move is not None:
+                _walk(runtime, actions, route.route_world, quote.center, (3, 3))
             after = runtime.reader.read()
             current_resources = _party_resources(runtime)
             deposited = [m for m in runtime.reader.read_box_specimen_identities() if m.preparation_ref == quote.displaced_ref]
@@ -252,11 +259,12 @@ def _carrier_binding(runtime, actions, rom, route, quote, source, preparation=No
             raise
         terminal = runtime.emulator.save_state_bytes()
         receipt = GoalExecutionReport(actions.actions_executed-a, runtime.emulator.frame_count-f,
-            dict(mechanic="owned_field_carrier_exchange", selected_exchange_authority="model_or_disclosed_equivalent_choice",
-                 objective_completed=False, field_move=15, active_field_carrier=True,
+            dict(mechanic=("owned_league_reserve_exchange" if required_move is None
+                           else "owned_field_carrier_exchange"), selected_exchange_authority="model_or_disclosed_equivalent_choice",
+                 objective_completed=False, field_move=required_move, active_field_carrier=required_move is not None,
                  objective=quote.objective_ref, dependency_witness_sha256=quote.dependency_witness_sha256,
                  custody_sha256=canonical_sha256(committed.private_dict()), original_baseline_preserved=True,
-                 trainer_battles=0, no_new_combat_role=True, learned_menu_execution=False,
+                 trainer_battles=0, no_new_combat_role=required_move is not None, learned_menu_execution=False,
                  source_sha256=sha256(source).hexdigest(), terminal_sha256=sha256(terminal).hexdigest()))
         return receipt
 
@@ -266,6 +274,11 @@ def _carrier_binding(runtime, actions, rom, route, quote, source, preparation=No
         runtime.adapter.party_guard.verify_authorized_active_roster()
         return GoalVerification.succeeded() if _field_ready(runtime) else GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED)
 
+    if required_move is None:
+        return ExecutableGoalBinding(
+            "pokemon.red:owned-league-reserve:" + sha256(source).hexdigest() + ":" + canonical_sha256(asdict(quote)),
+            GoalKind.MANAGE_STORAGE, 0.08, 0.15, execute, verify, maximum_cash_debit=0,
+        )
     return ExecutableGoalBinding("pokemon.red:owned-field-carrier:" + sha256(source).hexdigest()+":"+
         canonical_sha256(asdict(quote)) + (":box-switch" if allow_box_switch else ""), GoalKind.ADVANCE_STORY, 0.08, 0.15, execute, verify,
         maximum_cash_debit=None, story_objective_ref=quote.objective_ref, story_approach_only=True,

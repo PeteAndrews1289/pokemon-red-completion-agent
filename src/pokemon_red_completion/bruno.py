@@ -19,7 +19,11 @@ from pokemon_red_completion.battle_actions import (
     switch_request_party_index,
 )
 from pokemon_red_completion.battle_plan import RedBattlePlanId
-from pokemon_red_completion.battle_recovery import ProtectedRecoveryError, switch_active_battler
+from pokemon_red_completion.battle_recovery import (
+    ProtectedRecoveryError,
+    settle_spent_heal_replacement,
+    switch_active_battler,
+)
 from pokemon_red_completion.battle_runtime import (
     BattleIntent,
     BattleRecoveryCapability,
@@ -60,6 +64,7 @@ from pokemon_red_completion.red_party import BLASTOISE_SPECIES_ID, HITMONLEE_SPE
 from pokemon_red_completion.silph import (
     DEFAULT_SILPH_TIMING,
     SilphChapterError,
+    _HealingTargetFaintedAfterItem,
     _battle_healing_item,
 )
 from pokemon_red_completion.tower import party_core_intact
@@ -378,6 +383,26 @@ def run_bruno_chapter(
                     DEFAULT_SILPH_TIMING,
                     item,
                 )
+            except _HealingTargetFaintedAfterItem:
+                current = reader.read()
+                replacement_species = (
+                    HITMONLEE_SPECIES_ID
+                    if current.enemy_species_id == BRUNO_PARTY[0][0]
+                    and not any(turn.active_party_index not in {None, 0} for turn in turns)
+                    else BLASTOISE_SPECIES_ID
+                )
+                try:
+                    settle_spent_heal_replacement(
+                        actions,
+                        reader,
+                        emulator,
+                        label="Bruno spent-heal replacement",
+                        wait_frames=DEFAULT_SILPH_TIMING.menu_frames,
+                        policy_target=_bruno_matchup_switch_target(current, replacement_species),
+                    )
+                except ProtectedRecoveryError as switch_error:
+                    raise BrunoChapterError(str(switch_error)) from switch_error
+                terminal_exit = False
             except SilphChapterError as healing_error:
                 current = reader.read()
                 raise BrunoChapterError(

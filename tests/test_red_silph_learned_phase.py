@@ -6,6 +6,7 @@ from test_red_story_battle import actor, contract
 
 from pokemon_red_completion import red_silph_learned_phase as phase
 from pokemon_red_completion.observation import ItemId, MapId, RawGameState
+from pokemon_red_completion.party import PartyMemberObservation, PartyObservation
 from pokemon_red_completion.red_story_battle import FrozenStoryBattleController
 
 
@@ -37,6 +38,11 @@ from pokemon_red_completion.red_story_battle import FrozenStoryBattleController
         "party_count",
         "species",
         "pokedex",
+        "level_evolution",
+        "wrong_species_in_battle",
+        "extra_registration_in_battle",
+        "missing_evolved_registration",
+        "replaced_specimen_at_pickup",
         "trainer_flag",
         "held_button",
         "not_ready",
@@ -53,8 +59,8 @@ def test_phase_runs_one_learned_boundary_and_never_falls_back(monkeypatch, tmp_p
         party_hp=(50, 40),
         party_max_hp=(50, 40),
         party_status=(0, 0),
-        party_species_ids=(28, 64),
-        party_levels=(30, 29),
+        party_species_ids=(178, 64),
+        party_levels=(35, 29),
         party_moves=((33, 0, 0, 0),) * 2,
         party_pp=((25, 0, 0, 0),) * 2,
         player_money=13420,
@@ -64,7 +70,7 @@ def test_phase_runs_one_learned_boundary_and_never_falls_back(monkeypatch, tmp_p
     state = [raw]
     calls = []
     records = []
-    owned = [{7, 8, 9}]
+    owned = [{7, 8}]
     ready = [True]
     reader = NS(
         read=lambda: state[0],
@@ -77,6 +83,23 @@ def test_phase_runs_one_learned_boundary_and_never_falls_back(monkeypatch, tmp_p
     controller = FrozenStoryBattleController(actor(tmp_path), (c,))
     monkeypatch.setattr(phase, "silph_card_key_battle_contract", lambda *a: c)
     monkeypatch.setattr(phase, "_raw_party_fully_restored", lambda _: True)
+
+    specimen_refs = ["starter", "reserve"]
+
+    def party_observation():
+        current = state[0]
+        return PartyObservation(tuple(
+            PartyMemberObservation(slot + 1, species, level, hp, max_hp, experience=level**3)
+            for slot, (species, level, hp, max_hp) in enumerate(zip(
+                current.party_species_ids, current.party_levels, current.party_hp,
+                current.party_max_hp, strict=True,
+            ))
+        ))
+
+    party_reader = NS(read=party_observation, preparation_specimen_refs=lambda: tuple(specimen_refs))
+    guard = phase.RedTrainerEvolutionGuard(party_reader, party_observation(), tuple(specimen_refs), {(178, 28, 36)})
+    monkeypatch.setattr(phase.RedTrainerEvolutionGuard, "from_rom", lambda *_: guard)
+    monkeypatch.setattr(phase, "internal_to_dex", lambda _: {178: 8, 28: 9})
 
     def approach(*a):
         calls.append("navigation")
@@ -94,6 +117,13 @@ def test_phase_runs_one_learned_boundary_and_never_falls_back(monkeypatch, tmp_p
             party_hp=(48, 40),
             party_status=(8 if str(fault).startswith("poison_") else 0, 0),
         )
+        if fault in {"level_evolution", "missing_evolved_registration", "wrong_species_in_battle"}:
+            evolved = 29 if fault == "wrong_species_in_battle" else 28
+            state[0] = replace(state[0], party_species_ids=(evolved, 64), party_levels=(36, 29))
+            if fault != "missing_evolved_registration":
+                owned[0].add(9)
+        if fault == "extra_registration_in_battle":
+            owned[0].add(10)
         outcome = fault if fault in {"lost", "unresolved"} else "won"
         return NS(
             outcome=outcome,
@@ -136,6 +166,8 @@ def test_phase_runs_one_learned_boundary_and_never_falls_back(monkeypatch, tmp_p
         state[0] = replace(state[0], **changes.get(fault, {}))
         if fault == "pokedex":
             owned[0].add(10)
+        if fault == "replaced_specimen_at_pickup":
+            specimen_refs[0] = "replacement"
         if fault == "held_button":
             emulator.pressed_buttons = frozenset({"a"})
         if fault == "not_ready":
@@ -155,7 +187,7 @@ def test_phase_runs_one_learned_boundary_and_never_falls_back(monkeypatch, tmp_p
             record=lambda *a: records.append(a),
         )
 
-    complete = {None, "poison_tick", "poison_faint", "poison_unchanged"}
+    complete = {None, "level_evolution", "poison_tick", "poison_faint", "poison_unchanged"}
     if fault not in complete | {"lost", "unresolved"}:
         with pytest.raises((ValueError, RuntimeError)):
             execute()

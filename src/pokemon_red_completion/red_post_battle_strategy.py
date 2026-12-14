@@ -9,10 +9,18 @@ import hashlib
 import json
 import re
 from collections import Counter
+from dataclasses import dataclass
 
 from .battle_actions import BattleAction
 from .battle_opposition import observed_opponent_position
+from .party import PartyObservation
 from .post_battle_strategy import BattleAftermath, BattleResult, _integer
+from .red_battle_catalog import (
+    RED_BATTLE_CATALOG,
+    RedBattleCatalogError,
+    pokemon_red_move_ref,
+    pokemon_red_species_ref,
+)
 
 
 def _party(state, size):
@@ -178,6 +186,11 @@ def red_battle_aftermath(payload: bytes, *, expected_sha256: str) -> BattleAfter
     a cartridge roster. Species, map, move and snapshot identities never enter
     the returned semantic context. No winner labels for preparation are created.
     """
+    _, aftermath = _authenticated_episode(payload, expected_sha256)
+    return aftermath
+
+
+def _authenticated_episode(payload, expected_sha256):
     if (
         not isinstance(payload, bytes)
         or len(payload) > 64 * 1024 * 1024
@@ -187,9 +200,102 @@ def red_battle_aftermath(payload: bytes, *, expected_sha256: str) -> BattleAfter
     ):
         raise ValueError("battle episode authentication failed")
     try:
-        return _project(json.loads(payload))
+        episode = json.loads(payload)
+        return episode, _project(episode)
     except (KeyError, TypeError, IndexError, AttributeError) as error:
         raise ValueError("incomplete battle episode evidence") from error
+
+
+@dataclass(frozen=True, slots=True)
+class ObservedDamagePpDemand:
+    """Prior executed attacks and the current stock for the same moves."""
+
+    prior_pp_used: int
+    prior_moves_used: int
+    missing_pp_for_prior_use: int
+    moves_below_prior_use: int
+
+
+def _recorded_loadout(member):
+    return (
+        member["species_ref"],
+        tuple(sorted((move["slot_index"], move["move_ref"]) for move in member["moves"])),
+    )
+
+
+def _current_loadout(member):
+    return (
+        pokemon_red_species_ref(member.species_id),
+        tuple(
+            (slot, pokemon_red_move_ref(move.move_id))
+            for slot, move in enumerate(member.moves)
+            if move.is_known
+        ),
+    )
+
+
+def observed_rematch_damage_pp(
+    payload: bytes, *, expected_sha256: str, party: PartyObservation
+) -> ObservedDamagePpDemand | None:
+    """Describe the stock needed to repeat paid attacks on an authenticated trainer.
+
+    The calling scope must bind the evidence to a rematch on that trainer.
+    The result measures previously observed PP consumption.
+    """
+    if not isinstance(party, PartyObservation):
+        raise TypeError("rematch PP observation needs the current party")
+    episode, _ = _authenticated_episode(payload, expected_sha256)
+    decisions = episode["decisions"]
+    features = decisions[0]["observation"]["features"]
+    members = features["party"].get("members")
+    if features["battle"]["kind"] != "trainer" or not members:
+        return None
+    current = sorted(party.members, key=lambda member: member.slot)
+    try:
+        original = tuple(_recorded_loadout(member) for member in members)
+        if len({species for species, _ in original}) != len(original):
+            return None
+        if original != tuple(_current_loadout(member) for member in current):
+            return None
+
+        uses = Counter()
+        for row in decisions:
+            if row["kind"] != "attack":
+                continue
+            actor = row["observation"]["features"]["party"]
+            member_index = actor["active_index"]
+            if _recorded_loadout(actor["lead"]) != original[member_index]:
+                return None
+            if type(row.get("move_slot")) is not int:
+                return None
+            move_index = row["move_slot"] - 1
+            if not 0 <= move_index < len(current[member_index].moves):
+                return None
+            move = current[member_index].moves[move_index]
+            if not move.is_known:
+                return None
+            mechanics = RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(move.move_id))
+            left = row["state_before"]["party_pp"][member_index][move_index]
+            right = row["state_after"]["party_pp"][member_index][move_index]
+            debit = left - right
+            if debit not in {0, 1} or row["outcome"].get("pp_spent", debit) != debit:
+                return None
+            if debit and mechanics.category != "status":
+                uses[member_index, move_index] += debit
+    except (AttributeError, IndexError, KeyError, TypeError, RedBattleCatalogError):
+        return None
+    if not uses:
+        return None
+    shortages = [
+        max(0, used - current[member].moves[move].current_pp)
+        for (member, move), used in uses.items()
+    ]
+    return ObservedDamagePpDemand(
+        prior_pp_used=sum(uses.values()),
+        prior_moves_used=len(uses),
+        missing_pp_for_prior_use=sum(shortages),
+        moves_below_prior_use=sum(shortage > 0 for shortage in shortages),
+    )
 
 
 def _project(episode):

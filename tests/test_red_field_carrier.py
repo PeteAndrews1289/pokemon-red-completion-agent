@@ -348,3 +348,25 @@ def test_return_preserves_cut_for_a_different_currently_legal_dependency(monkeyp
     c.state.completed.add('defeat_surge');c.state.legal={'reach_lavender'}
     assert mod.field_carrier_return_binding(c.runtime,c.actions,route=c.route)is None
     assert c.runtime.adapter.party_guard.field_carrier==custody
+
+
+
+def test_league_reserve_custody_preserves_boxed_donor_and_reloads_without_a_field_move(monkeypatch):
+    c = case(monkeypatch, known=True)
+    branches(c)[0][0].execute()
+    field_guard = c.runtime.adapter.party_guard
+    custody = replace(field_guard.field_carrier, move_id=None, objective_ref="enter_hall_of_fame")
+    guard = replace(field_guard, field_carrier=custody)
+    c.runtime.adapter.party_guard = guard
+    c.mons[c.target].moves = (84, 65, 0, 0)
+    guard.verify_authorized_active_roster()
+    restored = FieldCarrierCustody.from_private_dict(json.loads(json.dumps(custody.private_dict())))
+    assert restored == custody
+    active = active_carrier_preparation(c.plan, c.runtime, custody)
+    assert next(member for member in active.roster if member.specimen_ref == c.target).purpose is PreparationPurpose.UNDECIDED
+    assert custody.displaced_ref in c.state.box
+    with pytest.raises(ValueError, match="custody declaration differs"):
+        replace(custody, objective_ref="defeat_surge")
+    c.state.box.remove(custody.displaced_ref)
+    with pytest.raises(ValueError, match="lost or duplicated an individual"):
+        guard.verify_authorized_active_roster()

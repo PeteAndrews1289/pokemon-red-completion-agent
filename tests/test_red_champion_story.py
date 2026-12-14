@@ -11,7 +11,7 @@ from pokemon_red_completion.domain import GameMode, GameState
 from pokemon_red_completion.executor import CountingExecutor
 from pokemon_red_completion.gen1_champion_script import ChampionScriptBinding
 from pokemon_red_completion.gen1_trainer_parties import TrainerPartyMember, TrainerPartyQuote
-from pokemon_red_completion.observation import CurrentMapBlocks, EventFlag, FinalLeagueScene
+from pokemon_red_completion.observation import CurrentMapBlocks, EventFlag, FinalLeagueScene, ItemId, MapId
 from pokemon_red_completion.red_goal_context import _build_provider
 from pokemon_red_completion.red_goal_context_profile import bind_cartridge_trainer_story_profile
 from pokemon_red_completion.referee import CHAMPION_DEFEATED_FACT
@@ -375,3 +375,22 @@ def test_changed_origin_refuses_before_preparation_or_entry(monkeypatch, fault):
     with pytest.raises(module.RedChampionStoryError, match="origin"):
         skill.execute()
     assert not inputs and scene["entry"] == 0
+
+
+@pytest.mark.parametrize(
+    ("map_id", "battle", "hp", "bag", "include_living", "eligible"),
+    [
+        (MapId.BRUNOS_ROOM, 0, (8, 4), ((ItemId.REVIVE, 1),), True, True),
+        (MapId.BRUNOS_ROOM, 0, (8, 4), ((ItemId.REVIVE, 1),), False, False),
+        (MapId.BRUNOS_ROOM, 0, (8, 0), ((ItemId.REVIVE, 1),), True, False),
+        (MapId.BRUNOS_ROOM, 0, (8, 0), (), False, True),
+        (MapId.BRUNOS_ROOM, 0, (0, 0), (), True, False),
+        (MapId.INDIGO_PLATEAU, 0, (8, 4), (), True, False),
+        (MapId.BRUNOS_ROOM, 2, (8, 4), (), True, False),
+    ],
+)
+def test_locked_league_revival_checks_for_a_usable_target(
+    map_id, battle, hp, bag, include_living, eligible,
+):
+    raw = replace(_raw(), map_id=map_id, battle_state=battle, party_hp=hp, bag_items=bag)
+    assert module.locked_league_without_revival(raw, include_living_party=include_living) is eligible

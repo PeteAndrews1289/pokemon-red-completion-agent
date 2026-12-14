@@ -13,6 +13,7 @@ from .observation import (
     event_flag_is_set,
 )
 from .route_1_wild import Route1WildFleeEvidence
+from .route_executor import interrupted_route_step
 
 
 def purified_zone_escape_event(before, raw, *, allow_healing=False):
@@ -374,12 +375,30 @@ def flee_with_fainted_lead(
     forced_switch_slots = []
     exit_witness = None
 
+    encounter_at = (encounter.player_y, encounter.player_x)
+    step = interrupted_route_step()
+    entered_issued_tile = (
+        step is not None
+        and step.can_discover_blocker
+        and step.action_kind is MacroActionKind.MOVE
+        and step.expected_map == expected_map_id
+        and step.expected_at == encounter_at
+    )
+
     def check(raw):
         nonlocal exit_witness
+        at = (raw.player_y, raw.player_x)
+        relocated_after_run = (
+            entered_issued_tile
+            and raw.battle_state == 0
+            and raw.battle_result == 2
+            and attempts > 0
+            and sum(abs(a - b) for a, b in zip(at, encounter_at, strict=True)) == 1
+        )
         if (
             raw.map_id != expected_map_id
             or raw.battle_state not in (0, 1)
-            or (raw.player_y, raw.player_x) != (encounter.player_y, encounter.player_x)
+            or (at != encounter_at and not relocated_after_run)
         ):
             raise error_type(f"{route_name} escape boundary changed")
         try:
@@ -558,6 +577,16 @@ def flee_with_fainted_lead(
                 record = getattr(executor, "record_diagnostic_event", None)
                 if callable(record):
                     record("native_wild_roar_exit", evidence.public_dict())
+            if (raw.player_y, raw.player_x) != encounter_at:
+                record = getattr(executor, "record_diagnostic_event", None)
+                if callable(record):
+                    record("native_wild_escape_replan_landing", {
+                        "map": expected_map_id,
+                        "source": encounter_at,
+                        "landing": (raw.player_y, raw.player_x),
+                        "verified_native_run": True,
+                        "protected_resources_verified": True,
+                    })
             note_observed_battle_exit()
             return evidence
         if allow_opponent_ko_exit and raw.enemy_hp == 0:

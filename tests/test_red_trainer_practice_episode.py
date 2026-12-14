@@ -336,6 +336,53 @@ def test_episode_executes_exact_model_move_and_records_terminal(
     assert result.public_dict()["elapsed_ns"] > 0
 
 
+@pytest.mark.parametrize(
+    ("remaining_hp", "active_hp", "final_map", "expected"),
+    [
+        ((0, 0), 0, 120, "party_defeated"),
+        ((0, 12), 0, 120, "decision_budget"),
+        ((0, 0), 1, 120, "decision_budget"),
+        ((0, 0), 0, 121, "decision_budget"),
+    ],
+)
+def test_last_allowed_attack_preserves_observed_blackout(
+    tmp_path, monkeypatch, remaining_hp, active_hp, final_map, expected
+):
+    capture = _capture(tmp_path)
+    session = Session()
+    selected = []
+    snapshot = SimpleNamespace(to_dict=lambda: {"features": {"battle": {"kind": "trainer"}}})
+    monkeypatch.setattr(episode, "PokemonRedStateReader", lambda loaded: loaded)
+    monkeypatch.setattr(
+        episode.PokemonRedObservationEncoder,
+        "from_state_reader",
+        lambda _reader: SimpleNamespace(snapshot_from_raw=lambda _raw: snapshot),
+    )
+    monkeypatch.setattr(episode, "prepare_red_battle_scenario", lambda *_a, **_kw: _prepared())
+
+    def execute(_reader, _actions, *, selected_slot, **_kwargs):
+        selected.append(selected_slot)
+        session.raw = replace(
+            session.raw, map_id=final_map, party_hp=remaining_hp, active_party_hp=active_hp
+        )
+        return object()
+
+    monkeypatch.setattr(episode, "execute_bounded_battle_move_turn", execute)
+    monkeypatch.setattr(
+        episode,
+        "project_red_battle_turn_outcome",
+        lambda _execution: BattleTurnOutcome(True, 1.0, 0.0, True, False, True, 2, 500, 0),
+    )
+    policy = SimpleNamespace(policy_id="last-action", choose_main=lambda *_a: BattleAction.move(2))
+    result = episode.run_red_trainer_practice_episode(
+        capture, session_factory=lambda: session, policy=policy, max_decisions=1
+    )
+    assert selected == [2]
+    assert len(result.decisions) == 1
+    assert result.stop_reason == expected
+    assert not result.battle_won
+
+
 def test_opening_wait_uses_the_same_action_executor_as_battle_actions(tmp_path, monkeypatch):
     capture = _capture(tmp_path)
     session = Session()

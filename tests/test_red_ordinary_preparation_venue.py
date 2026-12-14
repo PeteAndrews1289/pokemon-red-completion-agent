@@ -61,6 +61,17 @@ def test_ordinary_menu_has_decoded_bands_and_truthful_unknown_yield(ordinary):
     assert (menu.bindings[0].minimum_encounter_level, menu.bindings[1].minimum_encounter_level) == (18, 13)
 
 
+def test_weighted_level_uses_all_native_slots(monkeypatch):
+    maps = [venue.corridor.map_id for venue in venues()]
+    monkeypatch.setattr(venue_module, "wild_encounter_tables", lambda _: {
+        maps[0]: (SimpleNamespace(medium="grass", slots=((20, 0x24),) * 10),),
+        maps[1]: (SimpleNamespace(medium="grass", slots=((17, 0x24),) * 9 + ((30, 0x24),)),),
+    })
+    assert venue_module.ordinary_venue_level_totals(b"fixture", maps) == {
+        maps[0]: 20 * 256, maps[1]: 17 * 253 + 30 * 3,
+    }
+
+
 def test_ordinary_venue_features_are_permutation_equivariant(ordinary):
     _, choices = ordinary
     forward = build(ordinary)
@@ -99,9 +110,13 @@ def test_ordinary_venue_projects_k_damaging_moves_not_collection_escape_protocol
     assert all("escaped_species" not in c for c in calls)
 
 
+@pytest.mark.parametrize("short_limit", [None, 4])
 @pytest.mark.parametrize("single_venue", [False, True])
 @pytest.mark.parametrize("task_contract", ["native-level-dose-v1", "party-development.fixed-level-ready-task-cost.v1"])
-def test_batched_ordinary_binding_preserves_member_target_and_executes_selected_venue(monkeypatch, single_venue, task_contract):
+@pytest.mark.parametrize("level_policy", ["learned", "highest", "unreachable_highest"])
+def test_batched_ordinary_binding_preserves_member_target_and_executes_selected_venue(
+    monkeypatch, single_venue, task_contract, short_limit, level_policy,
+):
     import pokemon_red_completion.red_player_member_preparation as module
     from pokemon_red_completion.goal_manager import GoalKind
     from pokemon_red_completion.party_preparation import build_preparation_plan
@@ -126,18 +141,24 @@ def test_batched_ordinary_binding_preserves_member_target_and_executes_selected_
     monkeypatch.setattr(venue_module, "build_ordinary_preparation_venue_menu", lambda *_args, **kwargs:
         SimpleNamespace(candidate_set=candidate_set, semantic_snapshot_sha256="b" * 64))
     bound, executed, records = [], [], []
+    levels = {int(MapId.ROUTE_7): 20 * 256, int(MapId.ROUTE_11): 17 * 256}
+    monkeypatch.setattr(venue_module, "ordinary_venue_level_totals",
+                        lambda _, maps: {map_id: levels[map_id] for map_id in maps})
     def routed(*_args, **kwargs):
         assert callable(kwargs["record"]), "selected child must retain the existing recorder"
         assert kwargs.get("restore_completed_target", False) is (
             task_contract == "party-development.fixed-level-ready-task-cost.v1"
         )
         target, corridor = kwargs["plan"].targets[0], kwargs["corridor"]
-        bound.append((target, corridor.map_id))
+        cap = kwargs['maximum_battles']
+        if level_policy == "unreachable_highest" and not single_venue and corridor.map_id == MapId.ROUTE_7:
+            return None
+        bound.append((target, corridor.map_id, cap))
         binding = _binding(GoalKind.DEVELOP_TEAM, binding_ref="same-origin-home", calls=[])
         def execute():
-            executed.append((target, corridor.map_id))
+            executed.append((target, corridor.map_id, cap))
             return binding.execute()
-        return replace(binding, execute=execute)
+        return replace(binding, execute=execute, estimated_effort=cap / 12)
     monkeypatch.setattr(module, "routed_preparation_binding", routed)
     emulator = SimpleNamespace(save_state_bytes=lambda: b"same", frame_count=0, pressed_buttons=frozenset())
     runtime = SimpleNamespace(emulator=emulator, adapter=SimpleNamespace(observe=lambda: _observation()))
@@ -145,17 +166,32 @@ def test_batched_ordinary_binding_preserves_member_target_and_executes_selected_
     rows = module.learned_member_preparation_options(runtime, SimpleNamespace(actions_executed=0), plan=plan,
         opponent_levels=(18, 21), forecast_ref="preview", route=SimpleNamespace(rom=b"fixture"),
         venues=choices, battler_for_map=lambda _: SimpleNamespace(), venue_policy=policy,
-        maximum_level_gains=(1,), record=lambda *args: records.append(args))
-    assert len(rows) == len(records) == 4
-    assert len(predictions) == (0 if single_venue else 4)
-    assert all(rec[1]["model_selected"] is (not single_venue) for rec in records)
-    assert len(bound) == (4 if single_venue else 8) and not executed
-    assert len({b.binding_ref for b, _ in rows}) == 4
+        maximum_level_gains=(1,), record=lambda *args: records.append(args),
+        maximum_battles=12, short_encounter_limit=short_limit,
+        prefer_highest_encounter_level=level_policy != "learned")
+    short_rows = 4 if short_limit == 4 else 0
+    assert len(rows) == 4 + short_rows and len(records) == 4
+    model_selected = not single_venue and level_policy == "learned"
+    assert len(predictions) == (4 if model_selected else 0)
+    assert all(rec[1]["model_selected"] is model_selected for rec in records)
+    eligible = 1 if single_venue or level_policy == "unreachable_highest" else 2
+    assert len(bound) == 4 * eligible + short_rows and not executed
+    if level_policy != "learned":
+        for _, rec in records:
+            evidence = rec["highest_encounter_level"]
+            assert len(evidence["legal_venues"]) == eligible
+            assert evidence["selected_weighted_level"] == max(
+                venue["weighted_level"] for venue in evidence["legal_venues"])
+            if level_policy == "unreachable_highest" and not single_venue:
+                assert evidence["legal_venues"][0]["map_id"] == MapId.ROUTE_11
+    assert len({b.binding_ref for b, _ in rows}) == 4 + short_rows
     for b, descriptor in rows:
         assert descriptor.target_level == descriptor.current_level + 1
         b.execute()
-    assert all(map_id == choices[0 if single_venue else 1].corridor.map_id for _, map_id in executed)
-    assert {target for target, _ in executed} == {target for target, _ in bound}
+    chosen_index = 0 if single_venue or level_policy == "highest" else 1
+    assert all(map_id == choices[chosen_index].corridor.map_id for _, map_id, _ in executed)
+    assert sum(cap == 4 for _, _, cap in executed) == short_rows
+    assert {target for target, _, _ in executed} == {target for target, _, _ in bound}
     assert plan.roster == members
 @pytest.fixture
 def ordinary_model_record(tmp_path):

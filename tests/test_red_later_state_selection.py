@@ -49,3 +49,34 @@ def test_minimum_not_exact_bucket_and_phase_are_prospective():
 def test_invalid_declaration_fails(phase, count):
     with pytest.raises(ValueError):
         later_state_capture_matches(boundary(), phase=phase, minimum_faints=count)
+
+
+@pytest.mark.parametrize(
+    "stages, slots, seen",
+    [
+        ((7, 6, 7, 7, 7, 7), (3,), True),
+        ((7, 7, 7, 7, 7, 7), (3,), False),
+        ((9, 7, 7, 7, 7, 7), (3,), False),
+        ((7, 6, 7, 7, 7, 7), (1, 2, 4, True), False),
+        ((0, 6, 7, 7, 7, 7), (3,), False),
+        ((7, 6, 7), (3,), False),
+        (None, (3,), False),
+    ],
+)
+def test_lowered_stat_selection_checks_native_stages_and_legal_living_reserve(stages, slots, seen):
+    event = boundary(slots=slots)
+    event["state_before"].update(active_party_slot=2, player_stat_stages=stages)
+    assert later_state_capture_matches(event, phase="main", require_lowered_stat=True) is seen
+    assert later_state_capture_matches(event, phase="main")
+
+
+def test_lowered_stat_selection_requires_main_menu():
+    with pytest.raises(ValueError):
+        later_state_capture_matches(boundary("forced_switch"), phase="forced_switch", require_lowered_stat=True)
+
+
+def test_declared_stat_drop_can_capture_before_a_faint():
+    event = boundary(hp=(40, 30), slots=(2,))
+    event["state_before"].update(active_party_slot=1, player_stat_stages=(7, 6, 7, 7, 7, 7))
+    assert later_state_capture_matches(event, phase="main", minimum_faints=0, require_lowered_stat=True)
+    assert not later_state_capture_matches(event, phase="main", require_lowered_stat=True)

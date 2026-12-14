@@ -244,6 +244,38 @@ def test_existing_reachable_item_or_travel_has_priority_over_puzzle_support(monk
     assert not calls and actions.actions_executed == 0
 
 
+@pytest.mark.parametrize("map_id,intermediate", [
+    (MapId.FUCHSIA_POKECENTER, int(MapId.FUCHSIA_CITY)),
+    (MapId.FUCHSIA_CITY, None),
+])
+def test_available_key_has_ordinary_approach_after_fuchsia_healing(monkeypatch, map_id, intermediate):
+    rt, actions, route, _, state, calls = setup(monkeypatch, map_id=map_id)
+    offered = N(story_objective_ref=s.OBJECTIVE, story_approach_only=True)
+    quoted = []
+
+    def quote(runtime, executor, **scope):
+        assert (runtime, executor) == (rt, actions)
+        assert scope == dict(
+            objective_id=s.OBJECTIVE,
+            route=route,
+            intermediate_map=intermediate,
+            stop_at_map_boundary=intermediate is not None,
+        )
+        quoted.append(scope)
+        return offered
+
+    monkeypatch.setattr(s, "story_travel_binding", quote)
+    binding, challenge = s.mansion_secret_key_option(rt, actions, None, route=route)
+    assert binding is offered and binding.story_approach_only
+    assert not challenge.combat_required
+    assert len(quoted) == 1
+
+    state.available = False
+    assert s.mansion_secret_key_option(rt, actions, None, route=route) is None
+    assert len(quoted) == 1
+    assert not calls and actions.actions_executed == rt.emulator.frame_count == 0
+
+
 @pytest.mark.parametrize("switch", [False, True])
 def test_observed_third_floor_phase_precedes_unobserved_staircase_quote(monkeypatch, switch):
     rt, actions, route, _, state, calls = setup(

@@ -12,6 +12,7 @@ from .observation import EventFlag, ItemId, MapId, event_flag_is_set
 from .player_option_challenge import OptionChallenge
 from .player_option_story_unit import OptionStoryUnit
 from .red_field_item import collect_visible_field_item, red_field_items
+from .red_live_safari import safari_health_stasis_available
 from .red_machine_teaching import execute_machine_lesson, plan_machine_lesson
 from .red_npc_approach import approach_npc
 from .red_paid_safari_departure import exit_paid_search, plan_paid_safari_departure
@@ -25,6 +26,7 @@ from .red_safari_objective_route import (
     require_objective_route,
     route_safari_objective,
 )
+from .red_safari_fishing import SafariFishingInterruptionHandler
 from .route_plan import RoutePlanningError
 
 PROTECTED = (
@@ -80,7 +82,9 @@ def collect_hm_reward(runtime, actions, *, item, events, consumed=None):
     raise RuntimeError("HM reward dialogue did not settle")
 
 
-def safari_approach(runtime, actions, world, *, map_id, target_at, face_target=True):
+def safari_approach(
+    runtime, actions, world, *, map_id, target_at, face_target=True, interruption_handler=None
+):
     """Choose a feasible adjacent stance from cartridge terrain and paid timer."""
     reader = runtime.reader
     start = Gen1TraversalObserver(reader).observe()
@@ -100,7 +104,8 @@ def safari_approach(runtime, actions, world, *, map_id, target_at, face_target=T
         raise ValueError("Safari reward has no step-safe interaction stance")
     _, at, facing = min(candidates)
     evidence = route_safari_objective(
-        runtime.emulator, reader, actions, world, map_id=map_id, at=at
+        runtime.emulator, reader, actions, world, map_id=map_id, at=at,
+        interruption_handler=interruption_handler,
     )
     if face_target:
         face_pc_boundary(actions, reader, facing)
@@ -147,11 +152,11 @@ def expire_paid_safari(runtime, actions, world):
     if not pairs or terrain.grass[at[0]][at[1]]:
         raise ValueError("Safari time-up lacks a safe reversible nongrass pair")
     outward, inward, target = min(pairs)
-    timing = DEFAULT_SAFARI_TIMING
+    # The reversible path has no encounters or warps. Use the measured
+    # shorter settle time there, retaining the normal timing for dialogue.
+    timing = replace(DEFAULT_SAFARI_TIMING, movement_frames=24)
     steps = 0
-    for _ in range(session.safari_steps + 1):
-        if reader.read_safari_session_state().safari_steps == 0:
-            break
+    for remaining in range(session.safari_steps, 0, -1):
         raw = reader.read()
         here = (raw.player_y, raw.player_x)
         if raw.map_id != before.map_id or here not in {at, target}:
@@ -165,8 +170,10 @@ def expire_paid_safari(runtime, actions, world):
             "observed Safari time-up",
             expected_party_species_ids=before.party_species_ids,
         )
+        if reader.read_safari_session_state().safari_steps != remaining - 1:
+            raise RuntimeError("Safari time-up did not consume one walking step")
         steps += 1
-    # Red tests time-up on the next attempted walking step, not on Confirm.
+    # Red tests time-up on the next attempted walking step.
     raw = reader.read()
     here = (raw.player_y, raw.player_x)
     if raw.map_id != before.map_id or here not in {at, target}:
@@ -213,7 +220,8 @@ def safari_reward_admission_funding_budget(
     if not _field_ready(runtime):
         return None
     raw = runtime.reader.read()
-    if (type(raw.player_money) is not int or not 0 <= raw.player_money < 500
+    if (not safari_health_stasis_available(raw)
+            or type(raw.player_money) is not int or not 0 <= raw.player_money < 500
             or raw.map_id not in {int(MapId.FUCHSIA_CITY), int(MapId.FUCHSIA_POKECENTER)}
             or raw.bag_items is None or raw.event_flags is None
             or type(party_slot) is not int or type(replace_slot) is not int
@@ -258,6 +266,8 @@ def safari_rewards_binding(
         or not 1 <= replace_slot <= 4
     ):
         raise ValueError("Safari Surf lesson needs an actual party/move slot")
+    if not safari_health_stasis_available(raw):
+        return None
     bag = dict(raw.bag_items or ())
     surf, teeth = int(ItemId.HM03_SURF), int(ItemId.GOLD_TEETH)
     if bag.get(int(ItemId.HM04_STRENGTH)) or event_flag_is_set(
@@ -329,12 +339,14 @@ def safari_rewards_binding(
                     money_after=receipt.money_after,
                 ),
             )
+        interruption_handler = SafariFishingInterruptionHandler(em, actions, reader)
         if not dict(reader.read().bag_items).get(teeth):
             (target,) = red_field_items(route.rom, teeth)
             retain(
                 "teeth_approach",
                 safari_approach(
-                    runtime, actions, route.route_world, map_id=target.map_id, target_at=target.at
+                    runtime, actions, route.route_world, map_id=target.map_id, target_at=target.at,
+                    interruption_handler=interruption_handler,
                 ),
             )
             collect_visible_field_item(actions, reader, target)
@@ -347,7 +359,8 @@ def safari_rewards_binding(
             retain(
                 "guru_approach",
                 safari_approach(
-                    runtime, actions, route.route_world, map_id=house, target_at=(guru.y, guru.x)
+                    runtime, actions, route.route_world, map_id=house, target_at=(guru.y, guru.x),
+                    interruption_handler=interruption_handler,
                 ),
             )
             live = [o for o in reader.read_current_map_objects() if o.sprite_index == 1]
@@ -384,6 +397,7 @@ def safari_rewards_binding(
                     map_id=target.map_id,
                     target_at=target.at,
                     face_target=False,
+                    interruption_handler=interruption_handler,
                 ),
             )
         try:

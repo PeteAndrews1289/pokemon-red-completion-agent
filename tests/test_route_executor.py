@@ -161,6 +161,39 @@ def test_same_map_warp_waits_for_animated_arrival():
     assert sum(a.kind is MacroActionKind.MOVE for a in world.actions) == 1
 
 
+@pytest.mark.parametrize(
+    ("probe_frames", "late_motion", "waits"),
+    [(None, False, [120]), (24, False, [24]), (24, True, [24, 96])],
+)
+def test_crossing_readiness_probe_can_shortcut_a_confirmed_landing(probe_frames, late_motion, waits):
+    edge = MacroEdge(2, kind="warp", at=(1, 1), arrival_at=(3, 3))
+    graph = MacroGraph({1: (edge,), 2: ()}, warp_locations={1: ((1, 1),)})
+    source = LocalGraph({(1, 0): (LocalEdge((1, 1), "right"),), (1, 1): ()})
+    target = LocalGraph({(3, 3): ()})
+    plan = plan_route(graph, {1: source, 2: target}, 1, (1, 0), 2, goal_at=(3, 3))
+
+    class ObservedWarp(FakeWorld):
+        def execute(self, action):
+            super().execute(action)
+            if late_motion and action.kind is MacroActionKind.WAIT and self.wait_count == 1:
+                self.ready = False
+
+    world = ObservedWarp(at=(1, 0), transitions={(1, (1, 0), "right"): (2, (3, 3))})
+    report = execute_route(
+        plan, world, world,
+        limits=RouteExecutionLimits(transition_ready_probe_frames=probe_frames),
+    )
+    assert report.passed and world.ready and (world.map_id, world.at) == (2, (3, 3))
+    assert [a.repeat for a in world.actions if a.kind is MacroActionKind.WAIT] == waits
+    assert sum(a.kind is MacroActionKind.MOVE for a in world.actions) == 1
+
+
+@pytest.mark.parametrize("probe_frames", [0, True, 120])
+def test_crossing_readiness_probe_must_fit_within_ordinary_settle(probe_frames):
+    with pytest.raises(ValueError, match="readiness probe"):
+        RouteExecutionLimits(transition_ready_probe_frames=probe_frames)
+
+
 @dataclass
 class FakeResourceManager:
     world: FakeWorld
@@ -691,6 +724,26 @@ def test_an_interruption_does_not_consume_a_same_coordinate_step() -> None:
     assert len(report.interruptions) == 1
     assert report.interruptions[0].kind == "wild_battle"
     assert report.executed_steps[0].interruption_count == 1
+
+
+
+def test_handler_sees_the_issued_step_only_during_its_interruption():
+    from pokemon_red_completion.route_executor import interrupted_route_step
+
+    plan, _, _ = connection_plan()
+    world = FakeWorld(
+        transitions={(1, (0, 0), "right"): (1, (0, 1)), (1, (0, 1), "up"): (2, (5, 0))},
+        interrupt_on={(1, (0, 0), "right"): "wild_battle"},
+    )
+
+    class InspectingHandler(ClearingHandler):
+        def handle(self, observed):
+            assert interrupted_route_step() == plan.steps[0]
+            return super().handle(observed)
+
+    assert interrupted_route_step() is None
+    assert execute_route(plan, world, world, interruption_handler=InspectingHandler(world)).passed
+    assert interrupted_route_step() is None
 
 
 def test_repeated_live_blocking_replans_around_the_discovered_square() -> None:

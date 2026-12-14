@@ -131,6 +131,49 @@ def test_voluntary_switch_yields_new_trainer_prompt_without_answering(monkeypatc
     assert simulation.active == 1 and simulation.stage == "trainer_prompt"
 
 
+
+@pytest.mark.parametrize("outcome", ["main", "stuck", "changed_pp", "wrong_slot"])
+def test_switch_move_menu_only_cancels_for_the_selected_battler(monkeypatch, outcome):
+    simulation = _SwitchSimulation()
+    monkeypatch.setattr(battle_recovery, "_party_hp", lambda _: (50, 30, 20))
+    original_execute = simulation.execute
+    original_menu = simulation.read_battle_menu_state
+    original_read = simulation.read
+    menu_inputs = []
+
+    def execute(action):
+        switching = simulation.stage == "switching"
+        if simulation.stage == "move" and action.kind is not MacroActionKind.WAIT:
+            menu_inputs.append(action.kind)
+            if action.kind is MacroActionKind.CANCEL and outcome != "stuck":
+                simulation.stage = "main"
+        original_execute(action)
+        if switching and simulation.stage == "main":
+            simulation.stage = "move"
+            if outcome == "wrong_slot":
+                simulation.active = 0
+
+    def menu(raw):
+        if simulation.stage == "move":
+            return BattleMenuState(BattleMenuPhase.MOVE, selected_move_slot=1)
+        return original_menu(raw)
+
+    def raw():
+        pp = 8 if menu_inputs and outcome == "changed_pp" else 9
+        return replace(original_read(), party_hp=(50, 30, 20), party_pp=((3,), (pp,), (2,)))
+
+    simulation.execute = execute
+    simulation.read_battle_menu_state = menu
+    simulation.read = raw
+    if outcome == "main":
+        battle_recovery.switch_active_battler(simulation, simulation, simulation, 1, label="selected reserve")
+        assert simulation.stage == "main" and simulation.active == 1
+    else:
+        with pytest.raises(battle_recovery.ProtectedRecoveryError, match="move menu"):
+            battle_recovery.switch_active_battler(simulation, simulation, simulation, 1, label="selected reserve")
+    assert menu_inputs == ([] if outcome == "wrong_slot" else [MacroActionKind.CANCEL])
+
+
 def test_retained_forced_party_menu_still_owns_input_after_hp_and_index_load(monkeypatch):
     simulation = _SwitchSimulation(party_size=4)
     simulation.stage = "party"
@@ -425,10 +468,11 @@ def test_forced_switch_executes_the_only_living_late_six_party_slot(
     simulation = _SwitchSimulation(party_size=6)
     simulation.stage = "faint_dialogue"
     original_read = simulation.read
+    party_hp = tuple(30 if index == target_index else 0 for index in range(6))
 
     def read() -> RawGameState:
         raw = original_read()
-        return replace(raw, active_party_hp=0 if simulation.active == 0 else 30)
+        return replace(raw, active_party_hp=party_hp[simulation.active], party_hp=party_hp)
 
     simulation.read = read  # type: ignore[method-assign]
     original_execute = simulation.execute
@@ -451,24 +495,32 @@ def test_forced_switch_executes_the_only_living_late_six_party_slot(
         original_execute(action)
 
     simulation.execute = execute  # type: ignore[method-assign]
-    party_hp = tuple(30 if index == target_index else 0 for index in range(6))
-    monkeypatch.setattr(battle_recovery, "_party_hp", lambda _emulator: party_hp)
     monkeypatch.setattr(
         battle_recovery,
         "_forced_party_menu_ready",
         lambda _emulator, party_size: simulation.stage == "party" and party_size == 6,
     )
 
-    battle_recovery.switch_active_battler(
-        simulation,
-        simulation,
-        simulation,
-        target_index,
-        label="six-party forced replacement",
+    battle_recovery.settle_spent_heal_replacement(
+        simulation, simulation, simulation, label="six-party forced replacement", wait_frames=180,
     )
 
     assert simulation.active == target_index
     assert simulation.stage == "main"
+
+
+@pytest.mark.parametrize(("state", "hp", "target"), ((2, (0, 17, 9), None), (0, (0, 17, 0), 1)))
+def test_spent_heal_replacement_refuses_unowned_or_closed_battle(state, hp, target) -> None:
+    simulation = _SwitchSimulation()
+    raw = replace(simulation.read(), battle_state=state, active_party_hp=0, party_hp=hp)
+    reader = SimpleNamespace(read=lambda: raw)
+
+    with pytest.raises(battle_recovery.ProtectedRecoveryError):
+        battle_recovery.settle_spent_heal_replacement(
+            simulation, reader, simulation, label="spent heal", wait_frames=180, policy_target=target,
+        )
+
+    assert simulation.actions == []
 
 
 def test_forced_switch_ignores_stale_cursor_until_delayed_party_menu(monkeypatch) -> None:

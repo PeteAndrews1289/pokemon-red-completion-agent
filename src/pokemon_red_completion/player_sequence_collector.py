@@ -199,6 +199,13 @@ class SequenceTraceCollector:
             or menu.policy_sha256 != document["menu_sha256"]
         ):
             raise ValueError("sequence pre-input decision differs")
+        step = self.root / f"step-{ordinal:03d}"
+        if document.get("timed_return_receipt_sha256") is not None or (step / "timed-battle-return.json").exists():
+            from .red_sequence_receipts import recorded_timed_battle_return
+            plan = json.loads((self.root / "plan.json").read_bytes())
+            before = json.loads((step / "before.json").read_bytes())
+            if recorded_timed_battle_return(step, plan, intent, persisted, before):
+                return
         if recorded_story_continuation(self.root / f"step-{ordinal:03d}",
                                        json.loads((self.root / "plan.json").read_bytes()),
                                        intent, persisted):

@@ -14,6 +14,7 @@ from .party import PartyObservation
 from .provenance import canonical_sha256
 from .red_goal_manager import PokemonRedGoalStateAdapter
 from .red_party import PokemonRedPartyReader
+from .red_ordinary_trainer_origin import RetainedOrdinaryTrainerOrigin
 from .red_trainer_evolution import level_evolution_edges
 
 
@@ -145,6 +146,7 @@ class RedPlayerPartyGuard:
     loanable_refs: frozenset[str] = frozenset()
     field_carrier: object = None
     retained_story_origin: PartyObservation | None = None
+    retained_ordinary_origin: RetainedOrdinaryTrainerOrigin | None = None
 
     @classmethod
     def from_rom(cls, rom, emulator, *, loanable_refs=frozenset(), storage_reader=None):

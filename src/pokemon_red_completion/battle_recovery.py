@@ -62,6 +62,35 @@ def sole_living_switch_target(
     return candidates[0] if len(candidates) == 1 else None
 
 
+def settle_spent_heal_replacement(
+    actions: ActionExecutor,
+    reader: PokemonRedStateReader,
+    emulator: EmulatorState,
+    *,
+    label: str,
+    wait_frames: int,
+    policy_target: int | None = None,
+) -> None:
+    """Settle a verified heal-turn KO using an owned or compulsory choice."""
+    raw = reader.read()
+    party = raw.party_hp or ()
+    active = raw.active_party_index
+    if (
+        raw.battle_state != 2
+        or raw.battler_hp != 0
+        or active is None
+        or not 0 <= active < len(party)
+        or party[active] != 0
+    ):
+        raise ProtectedRecoveryError(f"{label} lost the spent-heal knockout boundary.")
+    target = sole_living_switch_target(party, active) if policy_target is None else policy_target
+    if target is None or target == active:
+        raise ProtectedRecoveryError(f"{label} lacks an owned living replacement choice.")
+    switch_active_battler(
+        actions, reader, emulator, target, label=label, wait_frames=wait_frames,
+    )
+
+
 def switch_active_battler(
     actions: ActionExecutor,
     reader: PokemonRedStateReader,
@@ -147,11 +176,22 @@ def switch_active_battler(
             if (allow_faint_outcome or allow_wild_field_return) and settled.battle_state == 0:
                 return
             raise ProtectedRecoveryError(f"{label} left its active battle during the switch.")
-        if (
-            settled.active_party_index == party_index
-            and reader.read_battle_menu_state(settled).phase is BattleMenuPhase.MAIN
-        ):
+        phase = reader.read_battle_menu_state(settled).phase
+        if phase is BattleMenuPhase.MAIN and settled.active_party_index == party_index:
             return
+        if phase is BattleMenuPhase.MOVE:
+            # Fast dialogue can expose FIGHT's move list while settling the switch.
+            # The selected switch owns no move. Back out once and verify the turn.
+            if settled.active_party_index != party_index or settled.party_pp is None or settled.party_hp is None:
+                raise ProtectedRecoveryError(f"{label} reached an unverified move menu during the switch.")
+            _pulse(actions, MacroActionKind.CANCEL, wait_frames=wait_frames)
+            returned = reader.read()
+            protected = ("active_party_index", "battle_state", "party_hp", "party_pp", "party_status",
+                         "party_species_ids", "party_moves", "enemy_species_id", "enemy_hp")
+            if (all(getattr(returned, key) == getattr(settled, key) for key in protected)
+                    and reader.read_battle_menu_state(returned).phase is BattleMenuPhase.MAIN):
+                return
+            raise ProtectedRecoveryError(f"{label} could not leave the move menu with an unchanged battle turn.")
         _pulse(
             actions,
             MacroActionKind.CANCEL if (pulse_index + 1) % 4 == 0 else MacroActionKind.CONFIRM,
@@ -248,6 +288,14 @@ def resolve_trainer_switch_prompt(
             pass
         elif reader.read_battle_menu_state(after).phase is BattleMenuPhase.MAIN:
             return
+        detector = getattr(reader, "read_move_learning_prompt", None)
+        learning = detector(after) if callable(detector) else None
+        if learning is not None:
+            from .battle_runtime import move_learning_preservation_action
+
+            action = move_learning_preservation_action(learning)
+            _pulse(actions, action.kind, action.value, wait_frames=wait_frames)
+            continue
         # A confirm arriving as text finishes can enter FIGHT; a second one
         # would select an unowned attack. B advances battle text and backs out
         # of a transient move menu, but cannot choose an attack. The intended

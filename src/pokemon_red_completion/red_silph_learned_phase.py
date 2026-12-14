@@ -2,6 +2,8 @@
 
 from dataclasses import asdict
 
+from .gen1_cartridge import internal_to_dex
+from .red_trainer_evolution import RedTrainerEvolutionGuard
 from .actions import MacroAction, MacroActionKind
 from .battle_plan import RedBattlePlanId
 from .executor import CountingExecutor
@@ -57,6 +59,7 @@ def run_learned_silph_card_key_phase(
         raise ValueError("learned Silph phase has stale scope, inventory or recovery state")
     actions = CountingExecutor(executor)
     initial_frames = emulator.frame_count
+    evolution = RedTrainerEvolutionGuard.from_rom(rom, emulator)
     owned_before = frozenset(reader.read_pokedex_state().owned_species)
     record("story-contract", asdict(contract))
     _approach_first_silph_battle(actions, reader, emulator, timing)
@@ -79,6 +82,15 @@ def run_learned_silph_card_key_phase(
             "battle_outcome": result.outcome,
             "model_goal_queries": 0,
         }
+    if not evolution.matches(before, result.final_state):
+        raise RuntimeError("Silph fight changed the protected party outside a verified level evolution")
+    dex = internal_to_dex(rom)
+    evolved_species = {dex[new] for old, new in zip(
+        before.party_species_ids, result.final_state.party_species_ids, strict=True
+    ) if old != new}
+    owned_after_battle = frozenset(reader.read_pokedex_state().owned_species)
+    if owned_after_battle != owned_before | evolved_species:
+        raise RuntimeError("Silph fight changed owned species outside a verified level evolution")
     _collect_silph_card_key(actions, reader, emulator, timing)
     # Close only observed pickup dialogue; never blindly interact again.
     for _ in range(32):
@@ -98,7 +110,8 @@ def run_learned_silph_card_key_phase(
     if (
         dict(after.bag_items or ()) != expected_bag
         or after.party_count != before.party_count
-        or after.party_species_ids != before.party_species_ids
+        or after.party_species_ids != result.final_state.party_species_ids
+        or evolution.party_reader.preparation_specimen_refs() != evolution.specimen_refs
         or after.party_levels != result.final_state.party_levels
         or after.party_moves != result.final_state.party_moves
         or after.party_max_hp != result.final_state.party_max_hp
@@ -107,7 +120,7 @@ def run_learned_silph_card_key_phase(
         or not reward_vitals_preserved(result.final_state, after)
         or after.party_pp != result.final_state.party_pp
         or after.player_money != result.final_state.player_money
-        or frozenset(reader.read_pokedex_state().owned_species) != owned_before
+        or frozenset(reader.read_pokedex_state().owned_species) != owned_after_battle
         or not event_flag_is_set(after.event_flags, contract.defeated_event)
         or after.battle_state
         or not reader.read_input_readiness().ready

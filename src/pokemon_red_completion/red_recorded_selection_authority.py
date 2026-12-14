@@ -36,10 +36,12 @@ def record_selection_authority(options, *, allow_earning_exploration: bool,
     support = isinstance(options, RedPlayerSupport)
     original = options.bindings if support else options.original_bindings
     bindings = original.bindings if support else options.bindings
+    deferrals = sorted(binding.binding_ref for binding in bindings if binding.can_defer_team_recovery)
     return dict(
         schema="pokemon.red.recorded-selection-authority.v1",
         allow_earning_exploration=allow_earning_exploration,
         **({"greedy_selection": True} if greedy_selection else {}),
+        **({"team_recovery_deferral_bindings": deferrals} if deferrals else {}),
         situation=None if support else asdict(options.situation),
         opportunities=[_opportunity_document(o) for o in original.opportunities],
         original_binding_refs=[b.binding_ref for b in original.bindings],
@@ -72,10 +74,11 @@ def _inert(*args, **kwargs):
     raise RuntimeError("recorded selector replay cannot execute or verify a goal")
 
 
-def _binding(o):
+def _binding(o, deferrals):
     return ExecutableGoalBinding(
         o.binding_ref, o.kind, o.estimated_effort, o.estimated_risk,
         _inert, _inert, resource_quote=o.resource_quote, search_history=o.search_history,
+        can_defer_team_recovery=o.binding_ref in deferrals,
     )
 
 
@@ -85,11 +88,19 @@ def _restore_recorded_options(intent):
     opportunities = tuple(_restore_opportunity(o) for o in document["opportunities"])
     refs = document["original_binding_refs"]
     by_ref = {o.binding_ref: o for o in opportunities}
+    live = tuple(_restore_opportunity(o) for o in document["live_bindings"])
+    deferrals = document.get("team_recovery_deferral_bindings", [])
+    if (
+        type(deferrals) is not list or any(type(ref) is not str for ref in deferrals)
+        or deferrals != sorted(set(deferrals))
+        or not set(deferrals) <= {o.binding_ref for o in live}
+    ):
+        raise ValueError("recorded team recovery deferral differs")
     original = GoalBindingSet(
-        opportunities, tuple(_binding(by_ref[r]) for r in refs),
+        opportunities, tuple(_binding(by_ref[r], deferrals) for r in refs),
         document["allow_resource_variants"],
     )
-    bindings = tuple(_binding(_restore_opportunity(o)) for o in document["live_bindings"])
+    bindings = tuple(_binding(o, deferrals) for o in live)
     menu = intent["menu"]
     options: RedPlayerSupport | RedLiveOptionSet
     if menu["schema"] == "pokemon.red.player-support.v1":

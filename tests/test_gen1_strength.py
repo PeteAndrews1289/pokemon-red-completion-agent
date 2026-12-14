@@ -9,6 +9,7 @@ from pokemon_red_completion.actions import MacroAction, MacroActionKind
 from pokemon_red_completion.gen1_strength import (
     STRENGTH_PUSH_COST,
     Gen1StrengthExecutor,
+    StrengthExecutionTiming,
     StrengthBoulder,
     StrengthGoal,
     StrengthPlanningError,
@@ -374,6 +375,47 @@ def test_executor_requires_the_held_pulse_engine_flag_and_exact_result() -> None
 
 
 @dataclass
+class DelayedStrengthWalk(StrengthWorld):
+    walk_frames_remaining: int = 0
+
+    def read_input_readiness(self) -> InputReadiness:
+        return replace(super().read_input_readiness(), walk_counter=self.walk_frames_remaining)
+
+    def execute(self, action: MacroAction) -> object:
+        prev = self.raw
+        result = super().execute(action)
+        if action.kind is MacroActionKind.MOVE and self.raw != prev:
+            self.walk_frames_remaining = 24
+        elif action.kind is MacroActionKind.WAIT:
+            self.walk_frames_remaining = max(0, self.walk_frames_remaining - action.repeat)
+        return result
+
+
+@pytest.mark.parametrize(("poll_frames", "walk_waits"), [(None, [120]), (12, [12, 12])])
+def test_walk_timing_checks_readiness_and_keeps_the_full_boulder_wait(poll_frames, walk_waits):
+    plan = plan_strength(
+        terrain((".....", ".....")),
+        rules(),
+        StrengthState((0, 0), (StrengthBoulder(1, (0, 2)),)),
+        StrengthGoal((0, 3)),
+        raw((0, 0)),
+    )
+    world = DelayedStrengthWalk()
+    timing = StrengthExecutionTiming(walk_poll_frames=poll_frames)
+    executor = Gen1StrengthExecutor(
+        cast(RouteActionPort, world), cast(PokemonRedStateReader, world),
+        cast(ReadOnlyMemory, world), timing=timing,
+    )
+
+    report = executor.execute(plan)
+
+    assert report.passed
+    assert report.controller_inputs == 2
+    assert [a.repeat for a in world.actions if a.kind is MacroActionKind.WAIT] == [*walk_waits, 120]
+    assert report.pushes[0].pushed_flag_observed
+
+
+@dataclass
 class StrengthResourceManager:
     world: StrengthWorld
 
@@ -536,7 +578,8 @@ def test_executor_fails_closed_if_a_push_moves_the_player_or_lacks_engine_ack() 
         "handler_failure",
     ],
 )
-def test_strength_wild_recovery_keeps_exact_state_and_resource_guards(fault):
+@pytest.mark.parametrize("poll_frames", [None, 12])
+def test_strength_wild_recovery_keeps_exact_state_and_resource_guards(fault, poll_frames):
     from types import SimpleNamespace
 
     from pokemon_red_completion.route_executor import InterruptionReceipt
@@ -591,12 +634,14 @@ def test_strength_wild_recovery_keeps_exact_state_and_resource_guards(fault):
         world,
         world,
         world,
+        timing=StrengthExecutionTiming(walk_poll_frames=poll_frames),
         interruption_observer=None if fault == "unbound" else SimpleNamespace(observe=observe),
         interruption_handler=None if fault == "unbound" else SimpleNamespace(handle=recover),
     )
     if fault is None:
         report = executor.execute(plan)
         assert report.passed and len(report.interruptions) == len(seen) == 1
+        assert world.actions[1] == MacroAction(MacroActionKind.WAIT, repeat=120)
         assert [a.value for a in world.actions if a.kind is MacroActionKind.MOVE] == [
             "right",
             "right",
@@ -824,3 +869,40 @@ def test_strength_wild_damage_permission_must_be_boolean(permission):
         Gen1StrengthExecutor(world, world, world,
                             allow_verified_wild_hp_loss=permission).execute(plan)
     assert not world.actions
+
+
+@pytest.mark.parametrize("fault", [None, "heal_reserve", "faint_slot", "status", "pp", "unverified"])
+def test_strength_checks_whole_party_escape_receipt(fault):
+    from types import SimpleNamespace
+    from pokemon_red_completion.gen1_strength import _protected_state
+    from pokemon_red_completion.route_executor import InterruptionReceipt
+
+    world = StrengthWorld()
+    world.raw = replace(world.raw, battle_state=1, party_count=2, party_hp=(10, 8), party_status=(0, 0))
+    before = world.raw
+    at = (before.player_y, before.player_x)
+
+    def observe():
+        fighting = world.raw.battle_state == 1
+        return TraversalSnapshot(7, at, ready=not fighting, interruption="wild_battle" if fighting else None)
+
+    def escape(snapshot):
+        hp = (0, 9 if fault == "heal_reserve" else 7)
+        world.raw = replace(before, battle_state=0, party_hp=hp, party_status=(0, 8))
+        if fault == "pp":
+            world.raw = replace(world.raw, party_pp=((0,),))
+        return InterruptionReceipt("wild_battle", 7, at, details=dict(
+            verified=fault != "unverified", hp_scope="whole_party", party_faints_allowed=True,
+            initial_hp=18, final_hp=sum(hp), new_fainted_slots=[] if fault == "faint_slot" else [1],
+            native_status_changes=[] if fault == "status" else [[2, 0, 8]],
+        ))
+
+    controller = Gen1StrengthExecutor(world, world, world, allow_verified_wild_hp_loss=True,
+                                      interruption_handler=SimpleNamespace(handle=escape),
+                                      interruption_observer=SimpleNamespace(observe=observe))
+    if fault is None:
+        controller._settle_wild(7, _protected_state(before))
+        assert world.raw.party_hp == (0, 7)
+    else:
+        with pytest.raises(StrengthPlanningError):
+            controller._settle_wild(7, _protected_state(before))

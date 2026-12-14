@@ -15,6 +15,7 @@ from pokemon_red_completion.gen1_route_runtime import (
     strongest_usable_move_slot,
 )
 from pokemon_red_completion.observation import (
+    EventFlag,
     SAFFRON_GUARD_ACCESS_MASK,
     InputReadiness,
     MapId,
@@ -512,6 +513,64 @@ def test_combined_handler_closes_defeated_trainer_dialogue_without_a_battle() ->
         "verified": True,
     }
     assert executor.actions == 1
+
+
+@pytest.mark.parametrize(
+    "fault", [None, "unrelated", "off_zone", "stale", "unhealed", "cash"]
+)
+def test_ordinary_wild_route_acknowledges_only_verified_tower_purification(fault):
+    flag = int(EventFlag.IN_PURIFIED_ZONE)
+    event_flags = bytearray(flag // 8 + 1)
+    if fault != "unrelated":
+        event_flags[flag // 8] |= 1 << (flag % 8)
+    tile = (9, 12) if fault == "off_zone" else (9, 10)
+    state = replace(
+        raw(),
+        map_id=MapId.POKEMON_TOWER_5F,
+        player_y=tile[0],
+        player_x=tile[1],
+        party_hp=(19 if fault == "unhealed" else 20,),
+        party_max_hp=(20,),
+        party_status=(0,),
+        player_money=1200,
+        event_flags=bytes(event_flags),
+    )
+    fake = FakeReader(state, ready=False, dialogue_visible=True)
+    fake.read_all_box_states = lambda: ()
+    fake.read_pokedex_state = lambda: ()
+    cancels = []
+
+    class Port:
+        def execute(self, action):
+            if action.kind is MacroActionKind.CANCEL:
+                cancels.append(action)
+                fake.ready = True
+                fake.dialogue_visible = False
+                if fault == "cash":
+                    fake.raw = replace(fake.raw, player_money=1199)
+
+    handler = Gen1WildFleeHandler(Port(), reader_as_real(fake), 0, 120)
+    reported_tile = (9, 11) if fault == "stale" else tile
+    boundary = TraversalSnapshot(
+        MapId.POKEMON_TOWER_5F, reported_tile, False, "scripted_dialogue"
+    )
+    if fault is None:
+        receipt = handler.handle(boundary)
+        assert receipt.details["native_purified_zone"]
+        assert receipt.details["already_healed"]
+        assert not receipt.allows_relocation
+        assert len(cancels) == 1
+    else:
+        expected = {
+            "unrelated": "cannot dismiss",
+            "off_zone": "cannot dismiss",
+            "stale": "cannot dismiss",
+            "unhealed": "lacks native whole-party healing",
+            "cash": "changed protected resources",
+        }[fault]
+        with pytest.raises(RouteExecutionError, match=expected):
+            handler.handle(boundary)
+        assert len(cancels) == (1 if fault == "cash" else 0)
 
 
 def test_combined_handler_boundedly_dismisses_a_scripted_route_dialogue() -> None:

@@ -92,3 +92,83 @@ def test_failed_story_route_requires_exact_boundary_custody_and_no_success(fault
     terminal=AutonomousSnapshot(b"terminal",after,True)
     report=GoalExecutionReport(2,32,evidence)
     assert ordinary_player_setback(binding,before,terminal,report,GoalVerification.failed(reason),error) is (fault is None)
+
+
+@pytest.mark.parametrize("fault", [None, "no_lobby", "wrong_map", "unpaid_flag", "changed_receipt", "missing_receipt"])
+def test_poison_trip_carries_only_the_witnessed_receptionist_flag(fault):
+    from test_static_approach_passive_entry import flags
+    from pokemon_red_completion.observation import MapId
+    from pokemon_red_completion.red_story_field_recovery import FieldTripReader, settled_trip_event_flags
+
+    before = N(map_id=int(MapId.SAFFRON_POKECENTER), event_flags=flags(1935))
+    lobby = N(map_id=int(MapId.SILPH_CO_1F), event_flags=flags(1935, 919))
+    terminal = N(map_id=before.map_id, event_flags=lobby.event_flags)
+    if fault == "wrong_map":
+        lobby.map_id = before.map_id
+    if fault == "unpaid_flag":
+        terminal.event_flags = flags(1935, 919, 11)
+    path = (before, terminal) if fault == "no_lobby" else (before, lobby, terminal)
+    observations = iter(path)
+    witness = FieldTripReader(N(read=lambda: next(observations)), before)
+    for expected in path:
+        assert witness.read() is expected
+    observed = witness.lobby
+    evidence = {}
+    if observed is not None and fault != "missing_receipt":
+        evidence = {
+            "observed_lobby_entry": {"map_id": observed.map_id, "event_flags": observed.event_flags.hex()},
+            "incidental_map_entry_events": ["silph_receptionist_returns_to_desk"],
+        }
+        if fault == "changed_receipt":
+            evidence["observed_lobby_entry"]["event_flags"] = before.event_flags.hex()
+
+    def snapshot(raw):
+        return N(facts={"movement_event_flags": raw.event_flags.hex(), "diagnostics": {"map_id": raw.map_id}})
+
+    assert settled_trip_event_flags(snapshot(before), snapshot(terminal), evidence) is (fault is None)
+
+
+@pytest.mark.parametrize(
+    "fault", [None, "state", "tile", "wrong_kind", "unverified", "pending_trainer", "still_fighting", "relocated"]
+)
+def test_faint_reassessment_waits_for_the_independently_verified_wild_escape(fault):
+    handler, raw = fixture()
+    position = (232, (16, 27))
+    state = [b"start"]
+    handler.emulator.save_state_bytes = lambda: state[0]
+    receipt = N(kind="scripted_dialogue", resumed_map=232, resumed_at=position[1],
+                details=dict(native_field_faint=True, verified=True, new_fainted_slots=[2],
+                             pending_interruption_kind="wild_battle"))
+    def handle(snapshot):
+        if snapshot.interruption == "scripted_dialogue":
+            state[0] = b"pending"
+            raw.battle_state = 1
+            handler.actions.actions_executed += 2
+            handler.emulator.frame_count += 32
+            return receipt
+        state[0] = b"escaped"
+        raw.battle_state = 1 if fault == "still_fighting" else 0
+        handler.actions.actions_executed += 4
+        handler.emulator.frame_count += 48
+        details = dict(verified=fault != "unverified")
+        if fault == "pending_trainer":
+            details["pending_interruption_kind"] = "trainer_engagement"
+        return N(kind="wild_battle", resumed_map=232, resumed_at=(9, 9) if fault == "relocated" else position[1], details=details)
+    handler.inner.handle = handle
+    assert handler.handle(N(interruption="scripted_dialogue")) is receipt
+    if fault == "state":
+        state[0] = b"changed"
+    encounter = N(interruption="battle:2" if fault == "wrong_kind" else "wild_battle",
+                  map_id=232, at=(2, 4) if fault == "tile" else position[1])
+    if fault is not None:
+        with pytest.raises(RuntimeError, match="lost its observed|did not verify"):
+            handler.handle(encounter)
+        return
+    with pytest.raises(SettledNativeFieldRecovery) as err:
+        handler.handle(encounter)
+    cert = err.value.report.evidence
+    assert (cert["actions"], cert["frames"]) == (6, 80)
+    assert cert["wild_escape_after_faint"]["verified"] is True
+    assert cert["new_fainted_slots"] == [2]
+    assert cert["source_sha256"] == sha256(b"start").hexdigest()
+    assert cert["terminal_sha256"] == sha256(b"escaped").hexdigest()

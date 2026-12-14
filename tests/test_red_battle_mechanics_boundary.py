@@ -11,7 +11,10 @@ from pokemon_red_completion.red_battle_catalog import (
     PokemonRedBattleCatalog,
     pokemon_red_species_ref,
 )
-from pokemon_red_completion.red_battle_mechanics_boundary import immunity_choices
+from pokemon_red_completion.red_battle_mechanics_boundary import (
+    immunity_choices,
+    redundant_persistent_status_choices,
+)
 from pokemon_red_completion.red_trainer_practice_outcome_policy import (
     RedTrainerPracticeOutcomePolicy,
 )
@@ -45,6 +48,30 @@ def prepare(obs, catalog):
         s + 1 for s, allowed in zip(batch.slot_indices, batch.legal_mask, strict=True) if allowed
     )
     return prepared, legal
+
+
+
+def test_visible_paralysis_screens_only_pure_status_moves():
+    obs, catalog = fixture((78, 77, 79, 34), foe_type="water")
+    obs["features"]["battle"]["opponent_status"] = "paralysis"
+    assert redundant_persistent_status_choices(obs, catalog, (1, 2, 3, 4)) == (
+        (4,), (1, 2, 3),
+    )
+
+
+@pytest.mark.parametrize("status", [None, "sleep", "other", "poison"])
+def test_persistent_status_screen_preserves_unqualified_observations(status):
+    obs, catalog = fixture((77, 34), foe_type="water")
+    if status is not None:
+        obs["features"]["battle"]["opponent_status"] = status
+    assert redundant_persistent_status_choices(obs, catalog, (1, 2)) == ((1, 2), ())
+
+
+def test_persistent_status_screen_keeps_volatile_status_and_fallback():
+    obs, catalog = fixture((77, 78, 109), foe_type="water")
+    obs["features"]["battle"]["opponent_status"] = "paralysis"
+    assert redundant_persistent_status_choices(obs, catalog, (1, 2, 3)) == ((3,), (1, 2))
+    assert redundant_persistent_status_choices(obs, catalog, (1, 2)) == ((1, 2), ())
 
 
 def test_immunity_screen_precedes_damage_reference_and_is_opt_in():

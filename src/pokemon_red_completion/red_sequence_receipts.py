@@ -129,6 +129,49 @@ def recorded_story_branch_continuation(step, plan, intent, decision):
     return True
 
 
+def recorded_timed_battle_return(folder, plan, intent, decision, before):
+    path = folder / "timed-battle-return.json"
+    if not path.exists():
+        if decision.get("timed_return_receipt_sha256") is not None:
+            raise ValueError("Missing timed battle receipt")
+        return False
+
+    from types import SimpleNamespace
+    from .goal_search_memory import GoalSearchMemory
+    from .player_sequence_policy import SequenceChoiceContext, SequencePolicy
+    from .red_live_option_menu import RedLiveOptionChoice, RedLiveOptionSelectionMode, review_timed_battle_return
+    from .red_recorded_selection_authority import _restore_recorded_options
+
+    receipt = _read(path)
+    if (decision.get("timed_return_receipt_sha256") != canonical_sha256(receipt)
+            or decision.get("policy_id") != "red-timed-battle-return-v1"
+            or plan.get("timed_hall_of_fame_finish") is not True):
+        raise ValueError("Timed battle receipt or task differs")
+    options = _restore_recorded_options(intent)
+    stories = intent["private_story_contexts"]
+    if (len(stories) != len(options.bindings) or
+            any(x["binding_ref"] != b.binding_ref for x,b in zip(stories, options.bindings, strict=True))):
+        raise ValueError("Timed battle menu identity differs")
+    bindings = tuple(replace(b, story_objective_ref=x["objective_ref"])
+                     for b,x in zip(options.bindings,stories,strict=True))
+    options = replace(options,bindings=bindings)
+    policy = SequencePolicy.from_document(plan["sequence_policy"], expected_sha256=plan["model_sha256"])
+    context = SequenceChoiceContext.from_document(intent["sequence_context"])
+    raw = receipt["parent"]
+    parent = RedLiveOptionChoice(options, raw["selected_candidate_index"], RedLiveOptionSelectionMode.MODEL_GREEDY,
+        tuple(raw["scores"]), tuple(raw["probabilities"]), intent["selection_seed"], policy.model_sha256, policy, context)
+    saved = _read(folder / "timed-battle-memory-before.json")
+    if (parent.public_dict() != raw or before["state_sha256"] != saved["state"]
+            or before["state_sha256"] != intent["state_sha256"]):
+        raise ValueError("Timed battle parent or state differs")
+    memory = GoalSearchMemory.from_private_dict(saved["memory"])
+    replayed, observed = review_timed_battle_return(parent,
+        SimpleNamespace(sha256=saved["state"], facts=before["facts"]), memory)
+    if observed != receipt or replayed.public_dict() != decision:
+        raise ValueError("Timed battle review failed to replay")
+    return True
+
+
 def recorded_story_continuation(step, plan, intent, decision):
     """Recognize recorded deterministic support, not certify its safety or truth."""
     receipt_path = step / "story-kind-commitment.json"
@@ -461,7 +504,8 @@ def _project_rows(
                 declared = SequencePolicy.from_document(spec, expected_sha256=plan["model_sha256"])
                 if declared.selection_mode not in {"stable", "stable_recurrence", "stable_costly_recurrence"}:
                     raise ValueError("sequence greedy choice lacks its declared authority")
-            learned = not story_support and mode in {"model_exploration", "model_greedy"}
+            timed_review = recorded_timed_battle_return(folder, plan, intent, decision, before)
+            learned = not timed_review and not story_support and mode in {"model_exploration", "model_greedy"}
             if story_support and row.get("support_role") != "deterministic_story_continuation":
                 raise ValueError("sequence story support ownership differs")
             if learned and row.get("support_role") is not None:

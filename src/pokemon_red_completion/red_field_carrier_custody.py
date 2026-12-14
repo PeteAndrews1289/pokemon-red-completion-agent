@@ -1,8 +1,8 @@
 """Private, explicit custody for one selected owned field-carrier exchange.
 
 The original six-member identity baseline is immutable. A pending transaction
-permits only its named displacement; committed custody keeps the carrier active
-until a separately selected return. This is not a new combat/preparation role.
+permits only its named displacement. Committed custody keeps an owned field
+carrier or League reserve active until a separately selected return.
 """
 from dataclasses import asdict, dataclass, replace
 
@@ -22,7 +22,7 @@ def _member(document):
 @dataclass(frozen=True)
 class FieldCarrierCustody:
     phase: str
-    move_id: int
+    move_id: int | None
     objective_ref: str
     displaced_ref: str
     carrier_ref: str
@@ -42,9 +42,11 @@ class FieldCarrierCustody:
             if (not isinstance(plan, PreparationPlan) or {m.specimen_ref for m in plan.roster} != set(self.original_refs)
                     or next(m for m in plan.roster if m.specimen_ref == self.displaced_ref).purpose is PreparationPurpose.COMBAT):
                 raise ValueError("field-carrier cannot displace an unrecorded or combat member")
+        required_field_move = type(self.move_id) is int and self.move_id in {15, 19, 57, 70, 148}
+        league_reserve = self.move_id is None and self.objective_ref == "enter_hall_of_fame"
         if (
             self.phase not in {"pending", "active"}
-            or type(self.move_id) is not int or self.move_id not in {15, 19, 57, 70, 148}
+            or not (required_field_move or league_reserve)
             or type(self.objective_ref) is not str or not self.objective_ref
             or type(self.original_refs) is not tuple or len(self.original_refs) != 6
             or len(set(self.original_refs)) != 6
@@ -117,7 +119,7 @@ class FieldCarrierCustody:
             if len(active_refs) != 6 or set(active_refs) != expected:
                 raise ValueError("field-carrier active roster differs from selected exchange")
             carrier = party.members[active_refs.index(self.carrier_ref)]
-            if self.move_id not in {m.move_id for m in carrier.moves}:
+            if self.move_id is not None and self.move_id not in {m.move_id for m in carrier.moves}:
                 raise ValueError("field-carrier lacks its committed field move")
 
 
@@ -166,8 +168,12 @@ def active_carrier_preparation(plan, runtime, custody):
         raise ValueError("field-carrier original preparation roster differs")
     reader = runtime.adapter.party_guard.reader
     refs, members = reader.preparation_specimen_refs(), reader.read().members
+    if custody.move_id is None:
+        purpose, reason = PreparationPurpose.UNDECIDED, "selected owned battle reserve"
+    else:
+        purpose, reason = PreparationPurpose.FIELD_UTILITY, "selected owned field carrier"
     roster = tuple(replace(prior[r], observation=replace(prior[r].observation, slot=i))
-                   if r in prior else PreparationMember(r, m, PreparationPurpose.FIELD_UTILITY, "selected owned field carrier")
+                   if r in prior else PreparationMember(r, m, purpose, reason)
                    for i, (r,m) in enumerate(zip(refs, members, strict=True),1))
     return replace(plan, roster=roster, targets=tuple((r,t) for r,t in plan.targets if r in refs))
 

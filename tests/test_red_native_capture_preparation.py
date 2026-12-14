@@ -174,7 +174,7 @@ def machine(monkeypatch):
     monkeypatch.setattr(
         m, "RedPracticeCartridge", lambda _: NS(species=lambda _: NS(tmhm_moves=(86,)))
     )
-    monkeypatch.setattr(menus, "_open_bag", lambda *_: None)
+    monkeypatch.setattr(m, "_open_lesson_bag", lambda *_: None)
     monkeypatch.setattr(menus, "_select_bag_item", lambda *_: None)
     monkeypatch.setattr(menus, "_close_menus", lambda *_: None)
     monkeypatch.setattr(menus, "_select_cursor", lambda _a, _e, slot, _t: w.choices.append(slot))
