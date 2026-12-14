@@ -1,0 +1,708 @@
+{
+  "schema": "pokemon.red.reflection.v1",
+  "seed": 202611161702301,
+  "as_of": "2026-12-13",
+  "scope": "Existing primary development runs only. Shared prefixes, no new play or fit. The independent stop and native continuations are separate.",
+  "primary_starts": 45,
+  "verified_halls": 36,
+  "paid_comparisons": 35,
+  "best": 45,
+  "best_ticks": 3310888,
+  "median_ticks": 3740435.0,
+  "windows": {
+    "erika": {
+      "start": 327,
+      "end_exclusive": 333,
+      "ticks": 93596
+    },
+    "rival": {
+      "start": 752,
+      "end_exclusive": 757,
+      "ticks": 214433
+    },
+    "lorelei": {
+      "start": 806,
+      "end_exclusive": 814,
+      "ticks": 353379
+    },
+    "detour": {
+      "start": 573,
+      "end_exclusive": 616,
+      "ticks": 103785
+    }
+  },
+  "minimum_xp": 889305,
+  "earliest_lobby": 2711935,
+  "fastest_lobby_to_hall": 137954,
+  "loss_screen": {
+    "met_in_losses": 20,
+    "met_in_wins": 5
+  },
+  "battles": {
+    "league-defeat_lorelei": {
+      "first_wins": 13,
+      "losses_including_retries": 34,
+      "distinct_first": 22,
+      "first_loss_foes": {
+        "19": 23
+      }
+    },
+    "route22-rival": {
+      "first_wins": 7,
+      "losses_including_retries": 49,
+      "distinct_first": 17,
+      "first_loss_foes": {
+        "154": 25,
+        "149": 4
+      }
+    },
+    "league-defeat_champion": {
+      "first_wins": 13,
+      "losses_including_retries": 37,
+      "distinct_first": 28,
+      "first_loss_foes": {
+        "20": 3,
+        "22": 5,
+        "154": 13,
+        "1": 1,
+        "149": 1
+      }
+    },
+    "gym-defeat_erika": {
+      "first_wins": 0,
+      "losses_including_retries": 44,
+      "distinct_first": 5,
+      "first_loss_foes": {
+        "190": 36
+      }
+    }
+  },
+  "actions_checked": "Isolated supplied move check only. No gameplay or outcome prediction.",
+  "signed_inputs": {
+    "SUB12-LEAGUE-20261212.json": "ee43c16079a9a945683e2ec423263998dac9a03e2eacf8883fd854032be2adef",
+    "SUB12-EVENING-20261212.json": "c73f929545f2c40796aded90ec328f99483bf2e74217bfb0d6c351eef4382034",
+    "SUB12-NIGHT-20261212.json": "7a53f7db4e55b07b1ae8a7c8d5600544d01908a33be5c996aec0b3f53831a0ad",
+    "SUB12-COMBINED-20261213.json": "657cce0d67126ef6c678c1c634a452ccd40c341d21d81f467de812b2218158aa",
+    "SUB12-PP-20261213.json": "3cf52ae870cba8eca71b39ee096e7f8b1212bdd78d41e912f637132b1930d32a",
+    "cross-block.json": "8b087ea638140a0887e43b915551a7e806a1c91f106249545d4c188262a7e1e8",
+    "analysis.json": "aebbcf97dd9f225ab72860fd966d441c33e9dfe23ed89e0cd0c2ca0b6de6e221",
+    "sabrina.json": "487d95bc727f2753da11c01ad3b7e7481e113b26e259b1a6d20742f2b9045c1a",
+    "comparison-windows.json": "232cbc15734d425fddac1848b866a93e6c584f456d9f3fefe6d88e1c6e09d73d",
+    "build.py": "8621749845c5803806b6169f00e1e7b486528deda12af9848e893c50b934fc1d"
+  },
+  "metrics": [
+    {
+      "arm": 6,
+      "ticks": 4025897,
+      "shared_prefix": 54,
+      "xp": 1522346,
+      "indigo": [
+        3115946,
+        60
+      ],
+      "losses": {
+        "gym-defeat_erika": 2,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 2,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 2
+      }
+    },
+    {
+      "arm": 7,
+      "ticks": 4604569,
+      "shared_prefix": 54,
+      "xp": 2029396,
+      "indigo": [
+        2920884,
+        57
+      ],
+      "losses": {
+        "gym-defeat_erika": 2,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 3
+      }
+    },
+    {
+      "arm": 8,
+      "ticks": 4795488,
+      "shared_prefix": 54,
+      "xp": 2458426,
+      "indigo": [
+        3048705,
+        59
+      ],
+      "losses": {
+        "gym-defeat_erika": 2,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 2,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 1
+      }
+    },
+    {
+      "arm": 9,
+      "ticks": 4385148,
+      "shared_prefix": 65,
+      "xp": 1621923,
+      "indigo": [
+        3973199,
+        64
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 3,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 1
+      }
+    },
+    {
+      "arm": 10,
+      "ticks": 3370076,
+      "shared_prefix": 748,
+      "xp": 968893,
+      "indigo": [
+        3023838,
+        59
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 2,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 11,
+      "ticks": 3711485,
+      "shared_prefix": 388,
+      "xp": 1367425,
+      "indigo": [
+        3306158,
+        61
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 2,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 12,
+      "ticks": 4036801,
+      "shared_prefix": 707,
+      "xp": 1452353,
+      "indigo": [
+        3112819,
+        60
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 3,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 2
+      }
+    },
+    {
+      "arm": 13,
+      "ticks": 3311008,
+      "shared_prefix": 822,
+      "xp": 889305,
+      "indigo": [
+        2815765,
+        56
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 2,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 15,
+      "ticks": 3496981,
+      "shared_prefix": 573,
+      "xp": 1162615,
+      "indigo": [
+        3359027,
+        62
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 1,
+        "route22-rival": 3,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 16,
+      "ticks": 3791537,
+      "shared_prefix": 388,
+      "xp": 1357012,
+      "indigo": [
+        2921226,
+        58
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 2,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 1
+      }
+    },
+    {
+      "arm": 18,
+      "ticks": 3311008,
+      "shared_prefix": 822,
+      "xp": 889305,
+      "indigo": [
+        2815765,
+        56
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 2,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 20,
+      "ticks": 4035490,
+      "shared_prefix": 707,
+      "xp": 1372371,
+      "indigo": [
+        2711935,
+        55
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 2
+      }
+    },
+    {
+      "arm": 21,
+      "ticks": 3311008,
+      "shared_prefix": 822,
+      "xp": 889305,
+      "indigo": [
+        2815765,
+        56
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 2,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 25,
+      "ticks": 3311008,
+      "shared_prefix": 822,
+      "xp": 889305,
+      "indigo": [
+        2815765,
+        56
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 2,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 26,
+      "ticks": 3554764,
+      "shared_prefix": 327,
+      "xp": 974004,
+      "indigo": [
+        2914370,
+        56
+      ],
+      "losses": {
+        "gym-defeat_erika": 2,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 1
+      }
+    },
+    {
+      "arm": 31,
+      "ticks": 3751693,
+      "shared_prefix": 534,
+      "xp": 1320997,
+      "indigo": [
+        3089823,
+        58
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 2,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 1
+      }
+    },
+    {
+      "arm": 32,
+      "ticks": 3404582,
+      "shared_prefix": 707,
+      "xp": 954471,
+      "indigo": [
+        2804438,
+        55
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 33,
+      "ticks": 3568408,
+      "shared_prefix": 327,
+      "xp": 944106,
+      "indigo": [
+        2914370,
+        56
+      ],
+      "losses": {
+        "gym-defeat_erika": 2,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 2
+      }
+    },
+    {
+      "arm": 34,
+      "ticks": 3663238,
+      "shared_prefix": 423,
+      "xp": 1183185,
+      "indigo": [
+        3159942,
+        58
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 35,
+      "ticks": 4035490,
+      "shared_prefix": 707,
+      "xp": 1372371,
+      "indigo": [
+        2711935,
+        55
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 2
+      }
+    },
+    {
+      "arm": 36,
+      "ticks": 4234630,
+      "shared_prefix": 534,
+      "xp": 1702780,
+      "indigo": [
+        3287456,
+        61
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 3,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 1
+      }
+    },
+    {
+      "arm": 37,
+      "ticks": 3751693,
+      "shared_prefix": 534,
+      "xp": 1320997,
+      "indigo": [
+        3089823,
+        58
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 2,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 1
+      }
+    },
+    {
+      "arm": 38,
+      "ticks": 4234630,
+      "shared_prefix": 534,
+      "xp": 1702780,
+      "indigo": [
+        3287456,
+        61
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 3,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 1
+      }
+    },
+    {
+      "arm": 39,
+      "ticks": 3729177,
+      "shared_prefix": 423,
+      "xp": 1082645,
+      "indigo": [
+        2865448,
+        54
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 0,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 2
+      }
+    },
+    {
+      "arm": 40,
+      "ticks": 3941909,
+      "shared_prefix": 707,
+      "xp": 1360491,
+      "indigo": [
+        3188141,
+        60
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 3,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 2
+      }
+    },
+    {
+      "arm": 41,
+      "ticks": 3949682,
+      "shared_prefix": 423,
+      "xp": 1324441,
+      "indigo": [
+        2839525,
+        54
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 0,
+        "league-defeat_lorelei": 2,
+        "league-defeat_champion": 2
+      }
+    },
+    {
+      "arm": 42,
+      "ticks": 3311763,
+      "shared_prefix": 816,
+      "xp": 889305,
+      "indigo": [
+        2815765,
+        56
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 2,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 43,
+      "ticks": 3832281,
+      "shared_prefix": 423,
+      "xp": 1250719,
+      "indigo": [
+        2839525,
+        54
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 0,
+        "league-defeat_lorelei": 2,
+        "league-defeat_champion": 1
+      }
+    },
+    {
+      "arm": 44,
+      "ticks": 3607760,
+      "shared_prefix": 423,
+      "xp": 1085619,
+      "indigo": [
+        2839525,
+        54
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 0,
+        "league-defeat_lorelei": 2,
+        "league-defeat_champion": 1
+      }
+    },
+    {
+      "arm": 45,
+      "ticks": 3310888,
+      "shared_prefix": 823,
+      "xp": 889305,
+      "indigo": [
+        2815765,
+        56
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 2,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 46,
+      "ticks": 3823850,
+      "shared_prefix": 806,
+      "xp": 1230523,
+      "indigo": [
+        2815765,
+        56
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 2,
+        "league-defeat_champion": 1
+      }
+    },
+    {
+      "arm": 47,
+      "ticks": 3728199,
+      "shared_prefix": 423,
+      "xp": 1101305,
+      "indigo": [
+        2865448,
+        54
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 0,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 2
+      }
+    },
+    {
+      "arm": 48,
+      "ticks": 3538142,
+      "shared_prefix": 327,
+      "xp": 1141042,
+      "indigo": [
+        3192684,
+        60
+      ],
+      "losses": {
+        "gym-defeat_erika": 3,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 2,
+        "league-defeat_lorelei": 1,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 49,
+      "ticks": 3839426,
+      "shared_prefix": 327,
+      "xp": 1382475,
+      "indigo": [
+        3317769,
+        58
+      ],
+      "losses": {
+        "gym-defeat_erika": 2,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 0,
+        "league-defeat_lorelei": 2,
+        "league-defeat_champion": 0
+      }
+    },
+    {
+      "arm": 50,
+      "ticks": 3575341,
+      "shared_prefix": 423,
+      "xp": 974964,
+      "indigo": [
+        2865448,
+        54
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 0,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 2
+      }
+    },
+    {
+      "arm": 51,
+      "ticks": 4272435,
+      "shared_prefix": 423,
+      "xp": 1472044,
+      "indigo": [
+        3256524,
+        58
+      ],
+      "losses": {
+        "gym-defeat_erika": 1,
+        "gym-defeat_sabrina": 0,
+        "route22-rival": 1,
+        "league-defeat_lorelei": 0,
+        "league-defeat_champion": 3
+      }
+    }
+  ],
+  "record_sha256": "3b50fd4f204ab6fdbe64be564f19b161b4d997521d222ae0ca61be6cd8c4fc0b"
+}

@@ -1,0 +1,4223 @@
+{
+  "schema": "pokemon.red.dec13.pp.v1",
+  "seed": 202611161702301,
+  "threshold": 2592000,
+  "previous": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec12-primary-starter-under12-rival-refill-r13/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+    "sha256": "7fe7252eb714f8a7ae58a664947752547c69662a0e6f3139349531384a6b3640"
+  },
+  "previous_ticks": 3311008,
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "paid": [
+    {
+      "case": "trial-dec13-pp-agathareserve",
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/agathareserve/SIGNED-PAID-SHOP-CLOSURE.json",
+        "sha256": "b91fab945c2a37ca3f86025f04037a03fd0ce3717f776e5c49ae8eed57dc7b0a"
+      },
+      "status": "timed_hall_of_fame",
+      "paid": 3925591,
+      "added": 1107274,
+      "inherited": 2818317,
+      "resets": 0,
+      "hall": true,
+      "verified_faints": true,
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/trial-dec13-pp-agathareserve-FAINTS.json",
+        "sha256": "34f859ee3c1573a15530dc87e39af760185e047f496e8d04f9ea57cdf367baf8"
+      },
+      "assigned": [
+        59,
+        65,
+        71,
+        76
+      ],
+      "earned": [
+        59,
+        65,
+        71,
+        76
+      ],
+      "raw": 3893390,
+      "marks": {
+        "Lorelei": [
+          3040371,
+          59,
+          3008170
+        ],
+        "Bruno": [
+          3056367,
+          60,
+          3024166
+        ],
+        "Agatha": [
+          3074958,
+          61,
+          3042757
+        ],
+        "Lance": [
+          3335731,
+          67,
+          3303530
+        ],
+        "Champion": [
+          3925591,
+          78,
+          3893390
+        ],
+        "Hall of Fame": [
+          3925591,
+          78,
+          3893390
+        ]
+      },
+      "base": 32201,
+      "reset": 0,
+      "level": 78,
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/trial-dec13-pp-agathareserve-action-summary.json",
+        "sha256": "80e5c8136f3439d9d8d6d569338df291c4d1cb35688e07b47ccd249356ea3ab4"
+      },
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/trial-dec13-pp-agathareserve.json",
+        "sha256": "82d9e074ecd8ac6f9ec6911ab7df70696087d64b40f233bdc3926368b190e3b2"
+      }
+    },
+    {
+      "case": "trial-dec13-pp-brunoreserve",
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/brunoreserve/SIGNED-PAID-SHOP-CLOSURE.json",
+        "sha256": "13024f90099a2b478ab617c43598df929eed21e8837b541416bcadaad4872203"
+      },
+      "status": "timed_hall_of_fame",
+      "paid": 3925591,
+      "added": 1107274,
+      "inherited": 2818317,
+      "resets": 0,
+      "hall": true,
+      "verified_faints": true,
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/trial-dec13-pp-brunoreserve-FAINTS.json",
+        "sha256": "ce8e0f551382d633c4f3ca69b8a7352107ad24802a513142ba836e7febce5c7a"
+      },
+      "assigned": [
+        59,
+        65,
+        71,
+        76
+      ],
+      "earned": [
+        59,
+        65,
+        71,
+        76
+      ],
+      "raw": 3893390,
+      "marks": {
+        "Lorelei": [
+          3040371,
+          59,
+          3008170
+        ],
+        "Bruno": [
+          3056367,
+          60,
+          3024166
+        ],
+        "Agatha": [
+          3074958,
+          61,
+          3042757
+        ],
+        "Lance": [
+          3335731,
+          67,
+          3303530
+        ],
+        "Champion": [
+          3925591,
+          78,
+          3893390
+        ],
+        "Hall of Fame": [
+          3925591,
+          78,
+          3893390
+        ]
+      },
+      "base": 32201,
+      "reset": 0,
+      "level": 78,
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/trial-dec13-pp-brunoreserve-action-summary.json",
+        "sha256": "f645b9de359fb0e8fb67aa981818c7719589691d97160948128fb44d26959b56"
+      },
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/trial-dec13-pp-brunoreserve.json",
+        "sha256": "fbffbc5e9557e7ed913f48791afd5180fba22eb547f0d80b2fa48e8c3ff65d05"
+      }
+    },
+    {
+      "case": "trial-dec13-pp-dewgong",
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/dewgong/SIGNED-PAID-SHOP-CLOSURE.json",
+        "sha256": "07782979893688e5093f1a87867293cc050320405eea8b72af36547d495aa06d"
+      },
+      "status": "timed_hall_of_fame",
+      "paid": 3885888,
+      "added": 1067571,
+      "inherited": 2818317,
+      "resets": 0,
+      "hall": true,
+      "verified_faints": true,
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/trial-dec13-pp-dewgong-FAINTS.json",
+        "sha256": "27e590384557cc223c17a89ab6d860fb4873c632a012e7eb885c7a545da13b20"
+      },
+      "assigned": [
+        62,
+        68,
+        74,
+        79
+      ],
+      "earned": [
+        62,
+        68,
+        74,
+        79
+      ],
+      "raw": 3853687,
+      "marks": {
+        "Lorelei": [
+          2889502,
+          57,
+          2857301
+        ],
+        "Bruno": [
+          2905200,
+          57,
+          2872999
+        ],
+        "Agatha": [
+          2916804,
+          58,
+          2884603
+        ],
+        "Lance": [
+          3105552,
+          65,
+          3073351
+        ],
+        "Champion": [
+          3885888,
+          81,
+          3853687
+        ],
+        "Hall of Fame": [
+          3885888,
+          81,
+          3853687
+        ]
+      },
+      "base": 32201,
+      "reset": 0,
+      "level": 81,
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/trial-dec13-pp-dewgong-action-summary.json",
+        "sha256": "4422d6657524ba47e2a769a615fb5b73b40b2f0ab895708a00cd111dfa7b5abc"
+      },
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/trial-dec13-pp-dewgong.json",
+        "sha256": "cea863d3f48cf677cdffeeb766dbb133dcee2c57846f45cce9bb3dba4f33233e"
+      }
+    },
+    {
+      "case": "trial-dec13-pp-shortdig",
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/shortdig/SIGNED-PAID-SHOP-CLOSURE.json",
+        "sha256": "40972251cb64dac8fdc2e30cd59f73d7e478eefa76c3027b16d512b90dfc030c"
+      },
+      "status": "native_admission_error",
+      "paid": 3426962,
+      "added": 608645,
+      "inherited": 2818317,
+      "resets": 0,
+      "hall": false,
+      "verified_faints": true,
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/trial-dec13-pp-shortdig-FAINTS.json",
+        "sha256": "06f4341ad073d33033b17b8b56d39d77412cc8c87febdc1650302ef5e66b2d45"
+      },
+      "assigned": [
+        62,
+        69
+      ],
+      "earned": [
+        62,
+        69
+      ],
+      "raw": 3394761,
+      "marks": {
+        "Lorelei": [
+          2890474,
+          57,
+          2858273
+        ],
+        "Bruno": [
+          2906172,
+          57,
+          2873971
+        ],
+        "Agatha": [
+          2917806,
+          58,
+          2885605
+        ],
+        "Lance": [
+          3124359,
+          65,
+          3092158
+        ]
+      },
+      "base": 32201,
+      "reset": 0,
+      "level": 71,
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/trial-dec13-pp-shortdig-action-summary.json",
+        "sha256": "554d71c43dd07a10470c2a9a64615fc2b09d23b460c24d4520eedc6d1a3d52f0"
+      },
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/trial-dec13-pp-shortdig.json",
+        "sha256": "cdf3d2610caa5ee8df1d0082d763a249e3a44c7853ea0974335d6215e7659487"
+      }
+    }
+  ],
+  "fresh": [
+    {
+      "case": "fresh-dec13-primary-starter-under12-bruno-delay-r41",
+      "arm": 41,
+      "lane": 0,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-bruno-delay-r41.json",
+        "sha256": "e03ccd60f90cd32884abd2252971922d8d2139e5289c14b0d0d169870ce42f22"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-bruno-delay-r41-FAINTS.json",
+        "sha256": "556dc9ec0cb06ddb578967116273b3477c068da24e1150dfbced9dfa96501bf3"
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-bruno-delay-r41-action-summary.json",
+        "sha256": "c58f686fe0b43afe1099fdfc65402564aadd4568104fd8ba8d407b7bdf0fa1f2"
+      },
+      "charge_record": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-bruno-delay-r41/COST.json",
+        "sha256": "7d188d42d58479e0e8d54c6ddc2133e5820d97d1af735d719fd537646fcd003c"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-bruno-delay-r41/PLAN.json",
+        "sha256": "7c040678a2a739de8b32c28ec4e650cf835e852f5ff9001f2a4d101e046bcef5"
+      },
+      "recipe": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r41/SOURCE-RECIPE.json",
+        "sha256": "1bfec03cc18e5dffa479a3ee51adbd0d55f9950dfb22d77608f28f039d8e52e9"
+      },
+      "evidence": [
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r41/DISPATCH.json",
+          "sha256": "5fdeaff8fa4e9bd80a88e8985be281cd526754a0e07c2e103ee1a93db991c2ca"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-bruno-delay-r41/SIGNED-FRESH-UNDER12-CLOSURE.json",
+          "sha256": "2088c7d882107c166d1bc942cd8bf27a70baa657566f5d66cb605731bb90a399"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-bruno-delay-r41/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+          "sha256": "f261b249c7af91c27c09c0868b2f2bb1d6b6337f06600d114a09e63799bf6925"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-bruno-delay-r41-SIGNED-CUSTODY.json",
+          "sha256": "87dadf05696715ff0ec4eff57b0d33d52049532acf83937fc624490a0d3d23f4"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-bruno-delay-r41/SIGNED-UNDER12-NATIVE-TIME-REVIEW.json",
+          "sha256": "e26f5a03a956a018abb06f59e4c956499de99fe2e296e5861a5187a0cb2d45c2"
+        }
+      ],
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "outstanding": null,
+      "raw": 3886550,
+      "charged": 3949682,
+      "reset": 63132,
+      "boot": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-bruno-delay-r41/bootstrap/power-on.state",
+        "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+      },
+      "pc": true,
+      "targets": [
+        36,
+        49,
+        58,
+        61,
+        68,
+        74
+      ],
+      "earned": [
+        36,
+        49,
+        58,
+        61,
+        68,
+        74
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          445954,
+          22,
+          445954
+        ],
+        "Surge": [
+          717143,
+          29,
+          717143
+        ],
+        "Erika": [
+          1117853,
+          36,
+          1111300
+        ],
+        "Fuji": [
+          1272572,
+          40,
+          1266019
+        ],
+        "Koga": [
+          1685223,
+          45,
+          1678670
+        ],
+        "Sabrina": [
+          2455770,
+          51,
+          2392638
+        ],
+        "Blaine": [
+          2538367,
+          52,
+          2475235
+        ],
+        "Earth Badge": [
+          2605717,
+          53,
+          2542585
+        ],
+        "Indigo lobby": [
+          2839525,
+          54,
+          2776393
+        ],
+        "Lorelei": [
+          3265998,
+          61,
+          3202866
+        ],
+        "Bruno": [
+          3281142,
+          62,
+          3218010
+        ],
+        "Agatha": [
+          3298911,
+          63,
+          3235779
+        ],
+        "Lance": [
+          3323119,
+          64,
+          3259987
+        ],
+        "Champion": [
+          3949682,
+          77,
+          3886550
+        ],
+        "Hall of Fame": [
+          3949682,
+          77,
+          3886550
+        ]
+      },
+      "story": {
+        "receive_pokedex": [
+          91200,
+          9
+        ],
+        "reach_pewter": [
+          275169,
+          14
+        ],
+        "defeat_brock": [
+          285206,
+          15
+        ],
+        "reach_cerulean": [
+          382147,
+          18
+        ],
+        "defeat_misty": [
+          445954,
+          22
+        ],
+        "help_bill": [
+          551969,
+          26
+        ],
+        "reach_vermilion": [
+          601117,
+          27
+        ],
+        "obtain_cut": [
+          628696,
+          28
+        ],
+        "defeat_surge": [
+          717143,
+          29
+        ],
+        "reach_lavender": [
+          892251,
+          32
+        ],
+        "reach_celadon": [
+          904139,
+          32
+        ],
+        "reach_saffron": [
+          1096679,
+          36
+        ],
+        "defeat_erika": [
+          1117853,
+          36
+        ],
+        "clear_rocket_hideout": [
+          1170505,
+          38
+        ],
+        "obtain_silph_scope": [
+          1171409,
+          38
+        ],
+        "rescue_fuji": [
+          1272572,
+          40
+        ],
+        "reach_fuchsia": [
+          1340553,
+          41
+        ],
+        "obtain_surf": [
+          1441478,
+          41
+        ],
+        "obtain_strength": [
+          1446283,
+          41
+        ],
+        "defeat_koga": [
+          1685223,
+          45
+        ],
+        "reach_cinnabar": [
+          2062672,
+          48
+        ],
+        "liberate_silph": [
+          2429439,
+          50
+        ],
+        "defeat_sabrina": [
+          2455770,
+          51
+        ],
+        "obtain_secret_key": [
+          2485071,
+          51
+        ],
+        "defeat_blaine": [
+          2538367,
+          52
+        ],
+        "defeat_giovanni": [
+          2605717,
+          53
+        ],
+        "cross_victory_road": [
+          2839525,
+          54
+        ],
+        "defeat_lorelei": [
+          3265998,
+          61
+        ],
+        "defeat_bruno": [
+          3281142,
+          62
+        ],
+        "defeat_agatha": [
+          3298911,
+          63
+        ],
+        "defeat_lance": [
+          3323119,
+          64
+        ],
+        "defeat_champion": [
+          3949682,
+          77
+        ],
+        "enter_hall_of_fame": [
+          3949682,
+          77
+        ]
+      },
+      "training": 1349392,
+      "heals": 162043,
+      "level": 77,
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 2094458,
+        "elective_training": 304034,
+        "resupply": 98579,
+        "restore_team": 162043,
+        "other_development": 24951,
+        "recover_control": 116831,
+        "acquire_species": 11786,
+        "failed_action_and_native_continue": 62968,
+        "post_faint_training": 1020407,
+        "manage_storage": 42079
+      },
+      "events": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-bruno-delay-r41/STARTER-ONLY-EVENTS.jsonl",
+        "sha256": "7fc9e4a4f1b995f50461d6e3a3172b4ca58711e62b09ad36a07795ae22a8dfaf"
+      }
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-agatha-delay-r42",
+      "arm": 42,
+      "lane": 1,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-agatha-delay-r42.json",
+        "sha256": "6360e7251cb928f8d75789dfaa7490de702a4ca9b2ac213ec1fe6d1c712bebd7"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-agatha-delay-r42-FAINTS.json",
+        "sha256": "0137b84230bcb21287a5df3b4b0f392ce844e688bde797a35eb19bd4f6b60a3c"
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-agatha-delay-r42-action-summary.json",
+        "sha256": "7a81215f9f0410071005d582de6cb867f9cb1a81f3c8cbd82b4c0f75b99e32d9"
+      },
+      "charge_record": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-agatha-delay-r42/COST.json",
+        "sha256": "6876f3229b7971643eefe74efb012aea0bf59caf0f12c4b6b374e7ce35377772"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-agatha-delay-r42/PLAN.json",
+        "sha256": "5ce4777aec2031d375db23ff0acbdc4402ae414b977d5df590b67447625b55f9"
+      },
+      "recipe": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r42/SOURCE-RECIPE.json",
+        "sha256": "bd1ddb5606f4141dc662260a04663da5a72b3c5e0886f3bd30e74aae1b220321"
+      },
+      "evidence": [
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r42/DISPATCH.json",
+          "sha256": "1f98fce345fe9ca4e7d6817151807f9088435655676af9c332952428c892a165"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-agatha-delay-r42/SIGNED-FRESH-UNDER12-CLOSURE.json",
+          "sha256": "3b839682dc99b77bca041698778e15964b95436761c8d77191aaa137f9005947"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-agatha-delay-r42/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+          "sha256": "f2317afb2ae950121ec70d16b784a955852e484eb96cbe65f194842e10913c88"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-agatha-delay-r42-SIGNED-CUSTODY.json",
+          "sha256": "cf2d206e6a8fab7370809fb45d1ad6da657f58133d716a38f339fb482b98a1e7"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-agatha-delay-r42/SIGNED-UNDER12-NATIVE-TIME-REVIEW.json",
+          "sha256": "f73d861db82939b3a065186708f70f6ab313f815eff3e18bcd18de7600486352"
+        }
+      ],
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "outstanding": null,
+      "raw": 3280548,
+      "charged": 3311763,
+      "reset": 31215,
+      "boot": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-agatha-delay-r42/bootstrap/power-on.state",
+        "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+      },
+      "pc": true,
+      "targets": [
+        36,
+        55,
+        59,
+        62
+      ],
+      "earned": [
+        36,
+        55,
+        59,
+        62
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          445954,
+          22,
+          445954
+        ],
+        "Surge": [
+          717143,
+          29,
+          717143
+        ],
+        "Erika": [
+          1117853,
+          36,
+          1111300
+        ],
+        "Fuji": [
+          1298203,
+          40,
+          1291650
+        ],
+        "Koga": [
+          1544051,
+          44,
+          1537498
+        ],
+        "Sabrina": [
+          2024634,
+          47,
+          2018081
+        ],
+        "Blaine": [
+          2202779,
+          48,
+          2196226
+        ],
+        "Earth Badge": [
+          2365157,
+          51,
+          2358604
+        ],
+        "Indigo lobby": [
+          2815765,
+          56,
+          2784550
+        ],
+        "Lorelei": [
+          3233181,
+          62,
+          3201966
+        ],
+        "Bruno": [
+          3246297,
+          63,
+          3215082
+        ],
+        "Agatha": [
+          3256983,
+          64,
+          3225768
+        ],
+        "Lance": [
+          3285117,
+          65,
+          3253902
+        ],
+        "Champion": [
+          3311763,
+          66,
+          3280548
+        ],
+        "Hall of Fame": [
+          3311763,
+          66,
+          3280548
+        ]
+      },
+      "story": {
+        "receive_pokedex": [
+          91200,
+          9
+        ],
+        "reach_pewter": [
+          275169,
+          14
+        ],
+        "defeat_brock": [
+          285206,
+          15
+        ],
+        "reach_cerulean": [
+          382147,
+          18
+        ],
+        "defeat_misty": [
+          445954,
+          22
+        ],
+        "help_bill": [
+          551969,
+          26
+        ],
+        "reach_vermilion": [
+          601117,
+          27
+        ],
+        "obtain_cut": [
+          628696,
+          28
+        ],
+        "defeat_surge": [
+          717143,
+          29
+        ],
+        "reach_lavender": [
+          892251,
+          32
+        ],
+        "reach_celadon": [
+          904139,
+          32
+        ],
+        "reach_saffron": [
+          1096679,
+          36
+        ],
+        "defeat_erika": [
+          1117853,
+          36
+        ],
+        "clear_rocket_hideout": [
+          1170505,
+          38
+        ],
+        "obtain_silph_scope": [
+          1171409,
+          38
+        ],
+        "rescue_fuji": [
+          1298203,
+          40
+        ],
+        "reach_fuchsia": [
+          1401059,
+          42
+        ],
+        "defeat_koga": [
+          1544051,
+          44
+        ],
+        "obtain_surf": [
+          1747065,
+          45
+        ],
+        "obtain_strength": [
+          1751870,
+          45
+        ],
+        "liberate_silph": [
+          2000667,
+          46
+        ],
+        "defeat_sabrina": [
+          2024634,
+          47
+        ],
+        "reach_cinnabar": [
+          2098708,
+          47
+        ],
+        "obtain_secret_key": [
+          2131090,
+          47
+        ],
+        "defeat_blaine": [
+          2202779,
+          48
+        ],
+        "defeat_giovanni": [
+          2365157,
+          51
+        ],
+        "cross_victory_road": [
+          2815765,
+          56
+        ],
+        "defeat_lorelei": [
+          3233181,
+          62
+        ],
+        "defeat_bruno": [
+          3246297,
+          63
+        ],
+        "defeat_agatha": [
+          3256983,
+          64
+        ],
+        "defeat_lance": [
+          3285117,
+          65
+        ],
+        "defeat_champion": [
+          3311763,
+          66
+        ],
+        "enter_hall_of_fame": [
+          3311763,
+          66
+        ]
+      },
+      "training": 914256,
+      "heals": 139672,
+      "level": 66,
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 1958591,
+        "elective_training": 335281,
+        "resupply": 84188,
+        "restore_team": 139672,
+        "other_development": 24951,
+        "recover_control": 120267,
+        "acquire_species": 11786,
+        "failed_action_and_native_continue": 29906,
+        "post_faint_training": 554024,
+        "manage_storage": 41551
+      },
+      "events": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-agatha-delay-r42/STARTER-ONLY-EVENTS.jsonl",
+        "sha256": "2762916071738a1b2a6ad60672ec10ddc8b149c86cbaec3c4a93815e26cbb161"
+      }
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-champion-delay-r43",
+      "arm": 43,
+      "lane": 2,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-champion-delay-r43.json",
+        "sha256": "9d2ea5d589750aef6c7ebf79dcb0eab5e367b637492dbd4131a839272a90e40f"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-delay-r43-FAINTS.json",
+        "sha256": "4ccbf6af9780a5c89366887606a67eaa0be9c1e58a3e6ba3f3b04e5b39115369"
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-delay-r43-action-summary.json",
+        "sha256": "00c71e92b7b27e7eb72c4186ead84a11a472ba75b9b018d87e7cc86674004668"
+      },
+      "charge_record": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-delay-r43/COST.json",
+        "sha256": "bbe40ba02855b4980c58de33d81b8ee04f6988454700fbeb964c2253cfe2fdbb"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-delay-r43/PLAN.json",
+        "sha256": "fb95864287272eb6bd28f7607d0a4fa63beaebdcfc13202994db448227a3dd61"
+      },
+      "recipe": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r43/SOURCE-RECIPE.json",
+        "sha256": "49bfcd670428311ac1a8d6690b1f35547a80aa27b61e017a1d617167b8c9b721"
+      },
+      "evidence": [
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r43/DISPATCH.json",
+          "sha256": "0e22df0c50aa649edbc9a6c78569452cb98066e0440852ca1cfb2b05cac93ed0"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-delay-r43/SIGNED-FRESH-UNDER12-CLOSURE.json",
+          "sha256": "38853b1b696443ec0a936e5576a7622753f4ec79167b59876f2a03e5e6836cb8"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-delay-r43/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+          "sha256": "ec04a3428e6630c72a17c1eff02160e80d19333256df016cc9d8f355031cf1b0"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-delay-r43-SIGNED-CUSTODY.json",
+          "sha256": "fb795f10b1f7bb1d1777837da6a4f64281634945327a3ab933283d143121544c"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-delay-r43/SIGNED-UNDER12-NATIVE-TIME-REVIEW.json",
+          "sha256": "86aff08ee71deacc6d077e7df67d549deafb20e23353afa457248c1aa2350647"
+        }
+      ],
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "outstanding": null,
+      "raw": 3769149,
+      "charged": 3832281,
+      "reset": 63132,
+      "boot": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-delay-r43/bootstrap/power-on.state",
+        "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+      },
+      "pc": true,
+      "targets": [
+        36,
+        49,
+        58,
+        61,
+        67,
+        72
+      ],
+      "earned": [
+        36,
+        49,
+        58,
+        61,
+        67,
+        72
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          445954,
+          22,
+          445954
+        ],
+        "Surge": [
+          717143,
+          29,
+          717143
+        ],
+        "Erika": [
+          1117853,
+          36,
+          1111300
+        ],
+        "Fuji": [
+          1272572,
+          40,
+          1266019
+        ],
+        "Koga": [
+          1685223,
+          45,
+          1678670
+        ],
+        "Sabrina": [
+          2455770,
+          51,
+          2392638
+        ],
+        "Blaine": [
+          2538367,
+          52,
+          2475235
+        ],
+        "Earth Badge": [
+          2605717,
+          53,
+          2542585
+        ],
+        "Indigo lobby": [
+          2839525,
+          54,
+          2776393
+        ],
+        "Lorelei": [
+          3265998,
+          61,
+          3202866
+        ],
+        "Bruno": [
+          3281142,
+          62,
+          3218010
+        ],
+        "Agatha": [
+          3297180,
+          63,
+          3234048
+        ],
+        "Lance": [
+          3327343,
+          64,
+          3264211
+        ],
+        "Champion": [
+          3832281,
+          75,
+          3769149
+        ],
+        "Hall of Fame": [
+          3832281,
+          75,
+          3769149
+        ]
+      },
+      "story": {
+        "receive_pokedex": [
+          91200,
+          9
+        ],
+        "reach_pewter": [
+          275169,
+          14
+        ],
+        "defeat_brock": [
+          285206,
+          15
+        ],
+        "reach_cerulean": [
+          382147,
+          18
+        ],
+        "defeat_misty": [
+          445954,
+          22
+        ],
+        "help_bill": [
+          551969,
+          26
+        ],
+        "reach_vermilion": [
+          601117,
+          27
+        ],
+        "obtain_cut": [
+          628696,
+          28
+        ],
+        "defeat_surge": [
+          717143,
+          29
+        ],
+        "reach_lavender": [
+          892251,
+          32
+        ],
+        "reach_celadon": [
+          904139,
+          32
+        ],
+        "reach_saffron": [
+          1096679,
+          36
+        ],
+        "defeat_erika": [
+          1117853,
+          36
+        ],
+        "clear_rocket_hideout": [
+          1170505,
+          38
+        ],
+        "obtain_silph_scope": [
+          1171409,
+          38
+        ],
+        "rescue_fuji": [
+          1272572,
+          40
+        ],
+        "reach_fuchsia": [
+          1340553,
+          41
+        ],
+        "obtain_surf": [
+          1441478,
+          41
+        ],
+        "obtain_strength": [
+          1446283,
+          41
+        ],
+        "defeat_koga": [
+          1685223,
+          45
+        ],
+        "reach_cinnabar": [
+          2062672,
+          48
+        ],
+        "liberate_silph": [
+          2429439,
+          50
+        ],
+        "defeat_sabrina": [
+          2455770,
+          51
+        ],
+        "obtain_secret_key": [
+          2485071,
+          51
+        ],
+        "defeat_blaine": [
+          2538367,
+          52
+        ],
+        "defeat_giovanni": [
+          2605717,
+          53
+        ],
+        "cross_victory_road": [
+          2839525,
+          54
+        ],
+        "defeat_lorelei": [
+          3265998,
+          61
+        ],
+        "defeat_bruno": [
+          3281142,
+          62
+        ],
+        "defeat_agatha": [
+          3297180,
+          63
+        ],
+        "defeat_lance": [
+          3327343,
+          64
+        ],
+        "defeat_champion": [
+          3832281,
+          75
+        ],
+        "enter_hall_of_fame": [
+          3832281,
+          75
+        ]
+      },
+      "training": 1275670,
+      "heals": 152407,
+      "level": 75,
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 2063151,
+        "elective_training": 304034,
+        "resupply": 95843,
+        "restore_team": 152407,
+        "other_development": 24951,
+        "recover_control": 116831,
+        "acquire_species": 11786,
+        "failed_action_and_native_continue": 62968,
+        "post_faint_training": 946685,
+        "manage_storage": 42079
+      },
+      "events": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-delay-r43/STARTER-ONLY-EVENTS.jsonl",
+        "sha256": "bdb289e1b5c614c9b605f8fc8dbc04b283cad9043f65b3f19b2e4a75135241eb"
+      }
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-dragonair-reserve-r44",
+      "arm": 44,
+      "lane": 3,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-dragonair-reserve-r44.json",
+        "sha256": "d3ca521c7222438987f4dc4c887eeda04162f8c4ce1857bfd90934d2c4746850"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dragonair-reserve-r44-FAINTS.json",
+        "sha256": "e5e3b751b145df889cf5068b9f166c2dd21e5b72df41c0dc6289be3f402bcd63"
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dragonair-reserve-r44-action-summary.json",
+        "sha256": "e6c9d903459c0a87c98b9c6d37b2f63d8c4fc09ac2cd2f2cdbfeaa87460980cb"
+      },
+      "charge_record": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-reserve-r44/COST.json",
+        "sha256": "c203b851a5fafa3bd6493a77e3bb1e4c37768c30cdba73ae6baddb46c892c077"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-reserve-r44/PLAN.json",
+        "sha256": "9808368639ad34985da44d49209f68138f391c3bce179f389467dc34b2e55c28"
+      },
+      "recipe": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r44/SOURCE-RECIPE.json",
+        "sha256": "7f2d818f35ef82ab63b3e2fc9fcdbfa9fb3f145c89e6092c227317159ec2376d"
+      },
+      "evidence": [
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r44/DISPATCH.json",
+          "sha256": "19e3cb5c57ef88e47e7a2a8ca3c96aa5f6d9211c940d6fda2167482bd518ad0c"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-reserve-r44/SIGNED-FRESH-UNDER12-CLOSURE.json",
+          "sha256": "d20d32de1cf9c6fbcece8803a84850d00fcc7b7f9896f8122cc8883bdb1a3f20"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-reserve-r44/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+          "sha256": "d7136b4f4764b26a30d9aa75396ce3874bfc488c298003d9c1d4a82e1f3b7bc8"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dragonair-reserve-r44-SIGNED-CUSTODY.json",
+          "sha256": "deb530ade7a6dfe9114717cce5bf23e9a0317be734de4ce751295b5c76641572"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-reserve-r44/SIGNED-UNDER12-NATIVE-TIME-REVIEW.json",
+          "sha256": "3e9a1faddb6eae3619c013dea4ac99da3d1c7d2bf66f3215e3019140adc9c765"
+        }
+      ],
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "outstanding": null,
+      "raw": 3544628,
+      "charged": 3607760,
+      "reset": 63132,
+      "boot": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-reserve-r44/bootstrap/power-on.state",
+        "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+      },
+      "pc": true,
+      "targets": [
+        36,
+        49,
+        58,
+        61,
+        68
+      ],
+      "earned": [
+        36,
+        49,
+        58,
+        61,
+        68
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          445954,
+          22,
+          445954
+        ],
+        "Surge": [
+          717143,
+          29,
+          717143
+        ],
+        "Erika": [
+          1117853,
+          36,
+          1111300
+        ],
+        "Fuji": [
+          1272572,
+          40,
+          1266019
+        ],
+        "Koga": [
+          1685223,
+          45,
+          1678670
+        ],
+        "Sabrina": [
+          2455770,
+          51,
+          2392638
+        ],
+        "Blaine": [
+          2538367,
+          52,
+          2475235
+        ],
+        "Earth Badge": [
+          2605717,
+          53,
+          2542585
+        ],
+        "Indigo lobby": [
+          2839525,
+          54,
+          2776393
+        ],
+        "Lorelei": [
+          3265998,
+          61,
+          3202866
+        ],
+        "Bruno": [
+          3282153,
+          62,
+          3219021
+        ],
+        "Agatha": [
+          3292761,
+          63,
+          3229629
+        ],
+        "Lance": [
+          3311719,
+          64,
+          3248587
+        ],
+        "Champion": [
+          3607760,
+          71,
+          3544628
+        ],
+        "Hall of Fame": [
+          3607760,
+          71,
+          3544628
+        ]
+      },
+      "story": {
+        "receive_pokedex": [
+          91200,
+          9
+        ],
+        "reach_pewter": [
+          275169,
+          14
+        ],
+        "defeat_brock": [
+          285206,
+          15
+        ],
+        "reach_cerulean": [
+          382147,
+          18
+        ],
+        "defeat_misty": [
+          445954,
+          22
+        ],
+        "help_bill": [
+          551969,
+          26
+        ],
+        "reach_vermilion": [
+          601117,
+          27
+        ],
+        "obtain_cut": [
+          628696,
+          28
+        ],
+        "defeat_surge": [
+          717143,
+          29
+        ],
+        "reach_lavender": [
+          892251,
+          32
+        ],
+        "reach_celadon": [
+          904139,
+          32
+        ],
+        "reach_saffron": [
+          1096679,
+          36
+        ],
+        "defeat_erika": [
+          1117853,
+          36
+        ],
+        "clear_rocket_hideout": [
+          1170505,
+          38
+        ],
+        "obtain_silph_scope": [
+          1171409,
+          38
+        ],
+        "rescue_fuji": [
+          1272572,
+          40
+        ],
+        "reach_fuchsia": [
+          1340553,
+          41
+        ],
+        "obtain_surf": [
+          1441478,
+          41
+        ],
+        "obtain_strength": [
+          1446283,
+          41
+        ],
+        "defeat_koga": [
+          1685223,
+          45
+        ],
+        "reach_cinnabar": [
+          2062672,
+          48
+        ],
+        "liberate_silph": [
+          2429439,
+          50
+        ],
+        "defeat_sabrina": [
+          2455770,
+          51
+        ],
+        "obtain_secret_key": [
+          2485071,
+          51
+        ],
+        "defeat_blaine": [
+          2538367,
+          52
+        ],
+        "defeat_giovanni": [
+          2605717,
+          53
+        ],
+        "cross_victory_road": [
+          2839525,
+          54
+        ],
+        "defeat_lorelei": [
+          3265998,
+          61
+        ],
+        "defeat_bruno": [
+          3282153,
+          62
+        ],
+        "defeat_agatha": [
+          3292761,
+          63
+        ],
+        "defeat_lance": [
+          3311719,
+          64
+        ],
+        "defeat_champion": [
+          3607760,
+          71
+        ],
+        "enter_hall_of_fame": [
+          3607760,
+          71
+        ]
+      },
+      "training": 1110570,
+      "heals": 142195,
+      "level": 71,
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 2020632,
+        "elective_training": 304034,
+        "resupply": 90059,
+        "restore_team": 142195,
+        "other_development": 24951,
+        "recover_control": 115925,
+        "acquire_species": 11786,
+        "failed_action_and_native_continue": 62968,
+        "post_faint_training": 781585,
+        "manage_storage": 42079
+      },
+      "events": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-reserve-r44/STARTER-ONLY-EVENTS.jsonl",
+        "sha256": "4c0296412c4137949f01bd49d097dfc5596c9b0dcf0ad94f05ee883ca23f8a12"
+      }
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-champion-strength-r45",
+      "arm": 45,
+      "lane": 4,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-champion-strength-r45.json",
+        "sha256": "c7b93cfa1c33fb031c73044e4e74c33e44b87c57da1e1d443bf4e5e38b933b04"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-strength-r45-FAINTS.json",
+        "sha256": "41c7a3127a40f6b63e03af634a6abd570644a144a4bf9bf2e0fdc0cfd6bc3eba"
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-strength-r45-action-summary.json",
+        "sha256": "3dc5c074575b3cf9ca44d5f17940f6c4a7a1177537f8cd501d33b7b2a1dfcc77"
+      },
+      "charge_record": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-strength-r45/COST.json",
+        "sha256": "2aaba17c482acab564f6a370499590c8943ae20fa1d19b20d95364eb3514803b"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-strength-r45/PLAN.json",
+        "sha256": "68733fa4a187b2c452a0e5d9b6c62f79bf4057dd8e4899a73d5d14d5849ab9c8"
+      },
+      "recipe": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r45/SOURCE-RECIPE.json",
+        "sha256": "992aa8d34c06e5beb1af1a358a4aac13bd68567aa21675de7457893a396fe5b1"
+      },
+      "evidence": [
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r45/DISPATCH.json",
+          "sha256": "2d7f9d7bbb5d459a24c312a5250db7b9dcb70486a622a06ac81f631f1aefe440"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-strength-r45/SIGNED-FRESH-UNDER12-CLOSURE.json",
+          "sha256": "15fef21f456d074d7f500379030e73a6ae3d83e25a005eb1223133860bd93620"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-strength-r45/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+          "sha256": "6fd7ee95948aa8075677b98ccba64d28371bbf5eeb1429958fee02bdbd1bcd5f"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-strength-r45-SIGNED-CUSTODY.json",
+          "sha256": "bd6daf1e4a410c255931ebba3be7696073b9c8e01a5aa3e8b02c718462dc716d"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-strength-r45/SIGNED-UNDER12-NATIVE-TIME-REVIEW.json",
+          "sha256": "665a5bceedb3b80a46c8c42cc3a6de9db630aeed8c281dd95d3a29e0d1738eca"
+        }
+      ],
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "outstanding": null,
+      "raw": 3279673,
+      "charged": 3310888,
+      "reset": 31215,
+      "boot": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-strength-r45/bootstrap/power-on.state",
+        "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+      },
+      "pc": true,
+      "targets": [
+        36,
+        55,
+        59,
+        62
+      ],
+      "earned": [
+        36,
+        55,
+        59,
+        62
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          445954,
+          22,
+          445954
+        ],
+        "Surge": [
+          717143,
+          29,
+          717143
+        ],
+        "Erika": [
+          1117853,
+          36,
+          1111300
+        ],
+        "Fuji": [
+          1298203,
+          40,
+          1291650
+        ],
+        "Koga": [
+          1544051,
+          44,
+          1537498
+        ],
+        "Sabrina": [
+          2024634,
+          47,
+          2018081
+        ],
+        "Blaine": [
+          2202779,
+          48,
+          2196226
+        ],
+        "Earth Badge": [
+          2365157,
+          51,
+          2358604
+        ],
+        "Indigo lobby": [
+          2815765,
+          56,
+          2784550
+        ],
+        "Lorelei": [
+          3233181,
+          62,
+          3201966
+        ],
+        "Bruno": [
+          3249108,
+          63,
+          3217893
+        ],
+        "Agatha": [
+          3259716,
+          64,
+          3228501
+        ],
+        "Lance": [
+          3284590,
+          65,
+          3253375
+        ],
+        "Champion": [
+          3310888,
+          66,
+          3279673
+        ],
+        "Hall of Fame": [
+          3310888,
+          66,
+          3279673
+        ]
+      },
+      "story": {
+        "receive_pokedex": [
+          91200,
+          9
+        ],
+        "reach_pewter": [
+          275169,
+          14
+        ],
+        "defeat_brock": [
+          285206,
+          15
+        ],
+        "reach_cerulean": [
+          382147,
+          18
+        ],
+        "defeat_misty": [
+          445954,
+          22
+        ],
+        "help_bill": [
+          551969,
+          26
+        ],
+        "reach_vermilion": [
+          601117,
+          27
+        ],
+        "obtain_cut": [
+          628696,
+          28
+        ],
+        "defeat_surge": [
+          717143,
+          29
+        ],
+        "reach_lavender": [
+          892251,
+          32
+        ],
+        "reach_celadon": [
+          904139,
+          32
+        ],
+        "reach_saffron": [
+          1096679,
+          36
+        ],
+        "defeat_erika": [
+          1117853,
+          36
+        ],
+        "clear_rocket_hideout": [
+          1170505,
+          38
+        ],
+        "obtain_silph_scope": [
+          1171409,
+          38
+        ],
+        "rescue_fuji": [
+          1298203,
+          40
+        ],
+        "reach_fuchsia": [
+          1401059,
+          42
+        ],
+        "defeat_koga": [
+          1544051,
+          44
+        ],
+        "obtain_surf": [
+          1747065,
+          45
+        ],
+        "obtain_strength": [
+          1751870,
+          45
+        ],
+        "liberate_silph": [
+          2000667,
+          46
+        ],
+        "defeat_sabrina": [
+          2024634,
+          47
+        ],
+        "reach_cinnabar": [
+          2098708,
+          47
+        ],
+        "obtain_secret_key": [
+          2131090,
+          47
+        ],
+        "defeat_blaine": [
+          2202779,
+          48
+        ],
+        "defeat_giovanni": [
+          2365157,
+          51
+        ],
+        "cross_victory_road": [
+          2815765,
+          56
+        ],
+        "defeat_lorelei": [
+          3233181,
+          62
+        ],
+        "defeat_bruno": [
+          3249108,
+          63
+        ],
+        "defeat_agatha": [
+          3259716,
+          64
+        ],
+        "defeat_lance": [
+          3284590,
+          65
+        ],
+        "defeat_champion": [
+          3310888,
+          66
+        ],
+        "enter_hall_of_fame": [
+          3310888,
+          66
+        ]
+      },
+      "training": 914256,
+      "heals": 141994,
+      "level": 66,
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 1955394,
+        "elective_training": 335281,
+        "resupply": 84188,
+        "restore_team": 141994,
+        "other_development": 24951,
+        "recover_control": 120267,
+        "acquire_species": 11786,
+        "failed_action_and_native_continue": 29906,
+        "post_faint_training": 554024,
+        "manage_storage": 41551
+      },
+      "events": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-strength-r45/STARTER-ONLY-EVENTS.jsonl",
+        "sha256": "2540977076803fc9df95bf4997b7e939d872ad71335f587dcb5087d351e4cd5e"
+      }
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-dewgong-slam-r46",
+      "arm": 46,
+      "lane": 5,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-dewgong-slam-r46.json",
+        "sha256": "f6239292b81922f06083e330862a49ca1fd74fad83986062a35b2c3c001562ba"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dewgong-slam-r46-FAINTS.json",
+        "sha256": "6cf3600872e82ac0c62e87618511471ceaae67253ac11464f2469969b8f5bdfd"
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dewgong-slam-r46-action-summary.json",
+        "sha256": "071dd5ae39b69022436f2bc8631e8549219b28607ea22cb484fc2391e480290e"
+      },
+      "charge_record": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dewgong-slam-r46/COST.json",
+        "sha256": "f25b671cd26d8ae3f9402d818831e6a4b54b5d406f09b4d600087223d3c4dfe0"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dewgong-slam-r46/PLAN.json",
+        "sha256": "4dc8e2d94a718a30014137c68366309ef036ba1bf8b1143775a2afa6eee524d8"
+      },
+      "recipe": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r46/SOURCE-RECIPE.json",
+        "sha256": "9650bae60d55ae4b9d763e989748a0fffce605bced983bf23b85ca57070d3f00"
+      },
+      "evidence": [
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r46/DISPATCH.json",
+          "sha256": "8638dab22490e50316430952406752c5875c215d2dd4c3d9546601b5e835a9b9"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dewgong-slam-r46/SIGNED-FRESH-UNDER12-CLOSURE.json",
+          "sha256": "0e39f224249289e79a7b512ae420e496136177bc200606f7ee2eca1729c36911"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dewgong-slam-r46/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+          "sha256": "2e59181fd31a715548277a51696d14035ae8f106d856b4eade3bcd17413bb2d2"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dewgong-slam-r46-SIGNED-CUSTODY.json",
+          "sha256": "735441c056fbf3f35146203bb0b9a53a517227938a0e2631f7dcb6a1b35044f3"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dewgong-slam-r46/SIGNED-UNDER12-NATIVE-TIME-REVIEW.json",
+          "sha256": "f050fe9662286a8dad3b5457136027cf53537223e832917735504366d74d848b"
+        }
+      ],
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "outstanding": null,
+      "raw": 3792635,
+      "charged": 3823850,
+      "reset": 31215,
+      "boot": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dewgong-slam-r46/bootstrap/power-on.state",
+        "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+      },
+      "pc": true,
+      "targets": [
+        36,
+        55,
+        59,
+        62,
+        67,
+        73
+      ],
+      "earned": [
+        36,
+        55,
+        59,
+        62,
+        67,
+        73
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          445954,
+          22,
+          445954
+        ],
+        "Surge": [
+          717143,
+          29,
+          717143
+        ],
+        "Erika": [
+          1117853,
+          36,
+          1111300
+        ],
+        "Fuji": [
+          1298203,
+          40,
+          1291650
+        ],
+        "Koga": [
+          1544051,
+          44,
+          1537498
+        ],
+        "Sabrina": [
+          2024634,
+          47,
+          2018081
+        ],
+        "Blaine": [
+          2202779,
+          48,
+          2196226
+        ],
+        "Earth Badge": [
+          2365157,
+          51,
+          2358604
+        ],
+        "Indigo lobby": [
+          2815765,
+          56,
+          2784550
+        ],
+        "Lorelei": [
+          3275718,
+          62,
+          3244503
+        ],
+        "Bruno": [
+          3291759,
+          63,
+          3260544
+        ],
+        "Agatha": [
+          3307113,
+          64,
+          3275898
+        ],
+        "Lance": [
+          3530279,
+          69,
+          3499064
+        ],
+        "Champion": [
+          3823850,
+          76,
+          3792635
+        ],
+        "Hall of Fame": [
+          3823850,
+          76,
+          3792635
+        ]
+      },
+      "story": {
+        "receive_pokedex": [
+          91200,
+          9
+        ],
+        "reach_pewter": [
+          275169,
+          14
+        ],
+        "defeat_brock": [
+          285206,
+          15
+        ],
+        "reach_cerulean": [
+          382147,
+          18
+        ],
+        "defeat_misty": [
+          445954,
+          22
+        ],
+        "help_bill": [
+          551969,
+          26
+        ],
+        "reach_vermilion": [
+          601117,
+          27
+        ],
+        "obtain_cut": [
+          628696,
+          28
+        ],
+        "defeat_surge": [
+          717143,
+          29
+        ],
+        "reach_lavender": [
+          892251,
+          32
+        ],
+        "reach_celadon": [
+          904139,
+          32
+        ],
+        "reach_saffron": [
+          1096679,
+          36
+        ],
+        "defeat_erika": [
+          1117853,
+          36
+        ],
+        "clear_rocket_hideout": [
+          1170505,
+          38
+        ],
+        "obtain_silph_scope": [
+          1171409,
+          38
+        ],
+        "rescue_fuji": [
+          1298203,
+          40
+        ],
+        "reach_fuchsia": [
+          1401059,
+          42
+        ],
+        "defeat_koga": [
+          1544051,
+          44
+        ],
+        "obtain_surf": [
+          1747065,
+          45
+        ],
+        "obtain_strength": [
+          1751870,
+          45
+        ],
+        "liberate_silph": [
+          2000667,
+          46
+        ],
+        "defeat_sabrina": [
+          2024634,
+          47
+        ],
+        "reach_cinnabar": [
+          2098708,
+          47
+        ],
+        "obtain_secret_key": [
+          2131090,
+          47
+        ],
+        "defeat_blaine": [
+          2202779,
+          48
+        ],
+        "defeat_giovanni": [
+          2365157,
+          51
+        ],
+        "cross_victory_road": [
+          2815765,
+          56
+        ],
+        "defeat_lorelei": [
+          3275718,
+          62
+        ],
+        "defeat_bruno": [
+          3291759,
+          63
+        ],
+        "defeat_agatha": [
+          3307113,
+          64
+        ],
+        "defeat_lance": [
+          3530279,
+          69
+        ],
+        "defeat_champion": [
+          3823850,
+          76
+        ],
+        "enter_hall_of_fame": [
+          3823850,
+          76
+        ]
+      },
+      "training": 1255474,
+      "heals": 160978,
+      "level": 76,
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 2094774,
+        "elective_training": 335281,
+        "resupply": 95756,
+        "restore_team": 160978,
+        "other_development": 24951,
+        "recover_control": 122079,
+        "acquire_species": 11786,
+        "failed_action_and_native_continue": 29906,
+        "post_faint_training": 895242,
+        "manage_storage": 41551
+      },
+      "events": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dewgong-slam-r46/STARTER-ONLY-EVENTS.jsonl",
+        "sha256": "436e9bcf9168b7f0f9dc215385a68075b65249030271b68a827cf048a9e92730"
+      }
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-champion-slam-r47",
+      "arm": 47,
+      "lane": 0,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-champion-slam-r47.json",
+        "sha256": "7ddced8fbd9010fb716f19bbccbc4133d83eb221b58ff1a661573477738b164b"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-slam-r47-FAINTS.json",
+        "sha256": "0c661057be488ca481d3fef2c7abd02907b86209cefa94ea4560922962175f84"
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-slam-r47-action-summary.json",
+        "sha256": "ea1479923c094baa91eccc8cce14f0d934a64afa9e1505c5e414956b792dbf53"
+      },
+      "charge_record": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-slam-r47/COST.json",
+        "sha256": "dee43c4b1a57a98acf5650e4d2f3169b6397323cc9ab20c8e15621117002fa4f"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-slam-r47/PLAN.json",
+        "sha256": "e8e1296ea3d20ad954aa12ffe07f7002cb41613179059d8843e44bcbece6ebb4"
+      },
+      "recipe": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r47/SOURCE-RECIPE.json",
+        "sha256": "cf8aab50e1c709ead42ed5726049eca0567a7c9cc6659d98c1a2fa1aa31c7810"
+      },
+      "evidence": [
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r47/DISPATCH.json",
+          "sha256": "30f98e50365949b965deb31ec105d058d441911b1acbcc03a5dea73e26bf1c17"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-slam-r47/SIGNED-FRESH-UNDER12-CLOSURE.json",
+          "sha256": "61de45b109ab4eb44750dfd7cff152d88cf9a9f3e28a56add0423a3d22f8ed26"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-slam-r47/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+          "sha256": "1a2dc06f88e42414a7c4575acd1b7ec304fafd1cec031b59c86d7c692d894b7f"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-slam-r47-SIGNED-CUSTODY.json",
+          "sha256": "0e08b54296629c2c16180d58a725f52ee4998b322029af4c67ecfe91c823e2ae"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-slam-r47/SIGNED-UNDER12-NATIVE-TIME-REVIEW.json",
+          "sha256": "5f84fadc13eabf52438e8aeaae0d766d29511ed52a7ab7ac39475a5f502fabf4"
+        }
+      ],
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "outstanding": null,
+      "raw": 3665067,
+      "charged": 3728199,
+      "reset": 63132,
+      "boot": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-slam-r47/bootstrap/power-on.state",
+        "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+      },
+      "pc": true,
+      "targets": [
+        36,
+        49,
+        61,
+        67,
+        73
+      ],
+      "earned": [
+        36,
+        49,
+        61,
+        67,
+        73
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          445954,
+          22,
+          445954
+        ],
+        "Surge": [
+          717143,
+          29,
+          717143
+        ],
+        "Erika": [
+          1117853,
+          36,
+          1111300
+        ],
+        "Fuji": [
+          1272572,
+          40,
+          1266019
+        ],
+        "Koga": [
+          1685223,
+          45,
+          1678670
+        ],
+        "Sabrina": [
+          2455770,
+          51,
+          2392638
+        ],
+        "Blaine": [
+          2538367,
+          52,
+          2475235
+        ],
+        "Earth Badge": [
+          2605717,
+          53,
+          2542585
+        ],
+        "Indigo lobby": [
+          2865448,
+          54,
+          2802316
+        ],
+        "Lorelei": [
+          2948661,
+          56,
+          2885529
+        ],
+        "Bruno": [
+          2966163,
+          56,
+          2903031
+        ],
+        "Agatha": [
+          2986692,
+          57,
+          2923560
+        ],
+        "Lance": [
+          3197228,
+          64,
+          3134096
+        ],
+        "Champion": [
+          3728199,
+          76,
+          3665067
+        ],
+        "Hall of Fame": [
+          3728199,
+          76,
+          3665067
+        ]
+      },
+      "story": {
+        "receive_pokedex": [
+          91200,
+          9
+        ],
+        "reach_pewter": [
+          275169,
+          14
+        ],
+        "defeat_brock": [
+          285206,
+          15
+        ],
+        "reach_cerulean": [
+          382147,
+          18
+        ],
+        "defeat_misty": [
+          445954,
+          22
+        ],
+        "help_bill": [
+          551969,
+          26
+        ],
+        "reach_vermilion": [
+          601117,
+          27
+        ],
+        "obtain_cut": [
+          628696,
+          28
+        ],
+        "defeat_surge": [
+          717143,
+          29
+        ],
+        "reach_lavender": [
+          892251,
+          32
+        ],
+        "reach_celadon": [
+          904139,
+          32
+        ],
+        "reach_saffron": [
+          1096679,
+          36
+        ],
+        "defeat_erika": [
+          1117853,
+          36
+        ],
+        "clear_rocket_hideout": [
+          1170505,
+          38
+        ],
+        "obtain_silph_scope": [
+          1171409,
+          38
+        ],
+        "rescue_fuji": [
+          1272572,
+          40
+        ],
+        "reach_fuchsia": [
+          1340553,
+          41
+        ],
+        "obtain_surf": [
+          1441478,
+          41
+        ],
+        "obtain_strength": [
+          1446283,
+          41
+        ],
+        "defeat_koga": [
+          1685223,
+          45
+        ],
+        "reach_cinnabar": [
+          2062672,
+          48
+        ],
+        "liberate_silph": [
+          2429439,
+          50
+        ],
+        "defeat_sabrina": [
+          2455770,
+          51
+        ],
+        "obtain_secret_key": [
+          2485071,
+          51
+        ],
+        "defeat_blaine": [
+          2538367,
+          52
+        ],
+        "defeat_giovanni": [
+          2605717,
+          53
+        ],
+        "cross_victory_road": [
+          2865448,
+          54
+        ],
+        "defeat_lorelei": [
+          2948661,
+          56
+        ],
+        "defeat_bruno": [
+          2966163,
+          56
+        ],
+        "defeat_agatha": [
+          2986692,
+          57
+        ],
+        "defeat_lance": [
+          3197228,
+          64
+        ],
+        "defeat_champion": [
+          3728199,
+          76
+        ],
+        "enter_hall_of_fame": [
+          3728199,
+          76
+        ]
+      },
+      "training": 1126256,
+      "heals": 160147,
+      "level": 76,
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 2098665,
+        "elective_training": 304034,
+        "resupply": 96155,
+        "restore_team": 160147,
+        "other_development": 24951,
+        "recover_control": 118597,
+        "acquire_species": 11786,
+        "failed_action_and_native_continue": 62968,
+        "post_faint_training": 797271,
+        "manage_storage": 42079
+      },
+      "events": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-champion-slam-r47/STARTER-ONLY-EVENTS.jsonl",
+        "sha256": "08fbae5d5c6122ca8da8bafd22ad77dfd6b91df3467f1faed27a74ad70bee061"
+      }
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-erika-refill-r48",
+      "arm": 48,
+      "lane": 1,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-erika-refill-r48.json",
+        "sha256": "17a82705ff2867e3da1ff6f5117accc14bd47e295d215c9db958d0ada8065051"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-erika-refill-r48-FAINTS.json",
+        "sha256": "3a0ceaf528be207e0ca1c0e51d834e06c9cac8212f0f12f1b4e4210aeeb50281"
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-erika-refill-r48-action-summary.json",
+        "sha256": "e821609709ce699550ff3caa810a7f7fc14f5da862eeaf7b0f14babae5051b1c"
+      },
+      "charge_record": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-refill-r48/COST.json",
+        "sha256": "fa353f9edb0cc3818ca8d16ec1afad0519f5e12fcdd9b87b5cf9ddc6e1b3f624"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-refill-r48/PLAN.json",
+        "sha256": "71423623fd01dab5335dc850f7d31a6f15f5439daab8f94952bea1c08b6127f9"
+      },
+      "recipe": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r48/SOURCE-RECIPE.json",
+        "sha256": "97b0d8180eccf5bcf1d240b699bd8ae3bbd31bb5b9ef67d399e6c2969f8c875a"
+      },
+      "evidence": [
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r48/DISPATCH.json",
+          "sha256": "24056795fa464c15753aa7949eb7a853a3f2b022e5e62a1693f753594dfd2eb5"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-refill-r48/SIGNED-FRESH-UNDER12-CLOSURE.json",
+          "sha256": "124e7fc936422738bd595f8a5c246878969a7e985e8d12f2f82ba9962e71f03b"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-refill-r48/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+          "sha256": "0134d0e317935c162a5f66142e0a708e51bc718157fa7e1223663f156fb5e94e"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-erika-refill-r48-SIGNED-CUSTODY.json",
+          "sha256": "e14ea23c3211906a05b383ac59c4b7bf0a92eb0abb1812304628512794ff1d8e"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-refill-r48/SIGNED-UNDER12-NATIVE-TIME-REVIEW.json",
+          "sha256": "f37b33386e3d458b08ce90987c90cde3ecc16b2042214823dcfe1315d01cc11e"
+        }
+      ],
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "outstanding": null,
+      "raw": 3460926,
+      "charged": 3538142,
+      "reset": 77216,
+      "boot": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-refill-r48/bootstrap/power-on.state",
+        "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+      },
+      "pc": true,
+      "targets": [
+        36,
+        39,
+        42,
+        57,
+        60,
+        64
+      ],
+      "earned": [
+        36,
+        39,
+        42,
+        57,
+        60,
+        64
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          445954,
+          22,
+          445954
+        ],
+        "Surge": [
+          717143,
+          29,
+          717143
+        ],
+        "Erika": [
+          1427653,
+          42,
+          1393948
+        ],
+        "Fuji": [
+          1593392,
+          45,
+          1559687
+        ],
+        "Koga": [
+          1733457,
+          48,
+          1699752
+        ],
+        "Sabrina": [
+          2302372,
+          51,
+          2268667
+        ],
+        "Blaine": [
+          2481234,
+          51,
+          2447529
+        ],
+        "Earth Badge": [
+          2532741,
+          53,
+          2499036
+        ],
+        "Indigo lobby": [
+          3192684,
+          60,
+          3115468
+        ],
+        "Lorelei": [
+          3466807,
+          64,
+          3389591
+        ],
+        "Bruno": [
+          3482962,
+          65,
+          3405746
+        ],
+        "Agatha": [
+          3493030,
+          66,
+          3415814
+        ],
+        "Lance": [
+          3513254,
+          67,
+          3436038
+        ],
+        "Champion": [
+          3538142,
+          68,
+          3460926
+        ],
+        "Hall of Fame": [
+          3538142,
+          68,
+          3460926
+        ]
+      },
+      "story": {
+        "receive_pokedex": [
+          91200,
+          9
+        ],
+        "reach_pewter": [
+          275169,
+          14
+        ],
+        "defeat_brock": [
+          285206,
+          15
+        ],
+        "reach_cerulean": [
+          382147,
+          18
+        ],
+        "defeat_misty": [
+          445954,
+          22
+        ],
+        "help_bill": [
+          551969,
+          26
+        ],
+        "reach_vermilion": [
+          601117,
+          27
+        ],
+        "obtain_cut": [
+          628696,
+          28
+        ],
+        "defeat_surge": [
+          717143,
+          29
+        ],
+        "reach_lavender": [
+          892251,
+          32
+        ],
+        "reach_celadon": [
+          904139,
+          32
+        ],
+        "reach_saffron": [
+          1012232,
+          33
+        ],
+        "defeat_erika": [
+          1427653,
+          42
+        ],
+        "clear_rocket_hideout": [
+          1486662,
+          43
+        ],
+        "obtain_silph_scope": [
+          1487566,
+          43
+        ],
+        "rescue_fuji": [
+          1593392,
+          45
+        ],
+        "reach_fuchsia": [
+          1692032,
+          46
+        ],
+        "defeat_koga": [
+          1733457,
+          48
+        ],
+        "obtain_surf": [
+          1843855,
+          48
+        ],
+        "obtain_strength": [
+          1848660,
+          48
+        ],
+        "liberate_silph": [
+          2280301,
+          50
+        ],
+        "defeat_sabrina": [
+          2302372,
+          51
+        ],
+        "reach_cinnabar": [
+          2384650,
+          51
+        ],
+        "obtain_secret_key": [
+          2404967,
+          51
+        ],
+        "defeat_blaine": [
+          2481234,
+          51
+        ],
+        "defeat_giovanni": [
+          2532741,
+          53
+        ],
+        "cross_victory_road": [
+          3192684,
+          60
+        ],
+        "defeat_lorelei": [
+          3466807,
+          64
+        ],
+        "defeat_bruno": [
+          3482962,
+          65
+        ],
+        "defeat_agatha": [
+          3493030,
+          66
+        ],
+        "defeat_lance": [
+          3513254,
+          67
+        ],
+        "defeat_champion": [
+          3538142,
+          68
+        ],
+        "enter_hall_of_fame": [
+          3538142,
+          68
+        ]
+      },
+      "training": 1165993,
+      "heals": 145263,
+      "level": 68,
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 1882710,
+        "elective_training": 229580,
+        "resupply": 82513,
+        "restore_team": 145263,
+        "other_development": 24951,
+        "recover_control": 121113,
+        "acquire_species": 11786,
+        "failed_action_and_native_continue": 75667,
+        "post_faint_training": 911462,
+        "manage_storage": 41551
+      },
+      "events": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-refill-r48/STARTER-ONLY-EVENTS.jsonl",
+        "sha256": "f7f832bad5f2f309911808a454af5754a660086fc8aa45898467a34520d3f1c9"
+      }
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-erika-reserve-r49",
+      "arm": 49,
+      "lane": 2,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-erika-reserve-r49.json",
+        "sha256": "48b3a1cbc9979570794f4c0bc90d36f834df2e4624a828ab07278d159f65b83e"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-erika-reserve-r49-FAINTS.json",
+        "sha256": "06647dd5d49c170e804e513ebd41e48edb99fa15e40821a34c61d4b640f101a7"
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-erika-reserve-r49-action-summary.json",
+        "sha256": "952d46b2a3c322829a141babbbb7e192f4be66104ee7332dbdab546f115ce429"
+      },
+      "charge_record": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-reserve-r49/COST.json",
+        "sha256": "753d853b3562ef5c365f145f2c2aabcedafb189173979f65a164ff5d5461856c"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-reserve-r49/PLAN.json",
+        "sha256": "235204d7b32dc3f47ea065db216624c172e748b7efeba942b30155278dce1ce2"
+      },
+      "recipe": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r49/SOURCE-RECIPE.json",
+        "sha256": "865a27b469599a1fedb5613decc55408010fe7c0a818afe148acdcfa90df9850"
+      },
+      "evidence": [
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r49/DISPATCH.json",
+          "sha256": "6bef2bd86741858ebd0513c16995d9f6a2dc42eb7608833d1099524ff6ce136a"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-reserve-r49/SIGNED-FRESH-UNDER12-CLOSURE.json",
+          "sha256": "f85f0847bf9a7f25188cee5ee2952a82abe3b1c8efd4d75ab625234e7acb79bc"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-reserve-r49/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+          "sha256": "f837e0568674f1e9b63a4bc2b9db88021daaf9aa628f2a1109f5e3aa2ee5677f"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-erika-reserve-r49-SIGNED-CUSTODY.json",
+          "sha256": "d403cb1baf6ea2a88b895f7a29cd7b0f302d91cad407885a9c0e60e0fcff677b"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-reserve-r49/SIGNED-UNDER12-NATIVE-TIME-REVIEW.json",
+          "sha256": "46fb7e22404e39ccc6b633b2c2428776169f3e3880f60c8d05100f883fcc7046"
+        }
+      ],
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "outstanding": null,
+      "raw": 3708085,
+      "charged": 3839426,
+      "reset": 131341,
+      "boot": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-reserve-r49/bootstrap/power-on.state",
+        "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+      },
+      "pc": true,
+      "targets": [
+        36,
+        39,
+        50,
+        53,
+        61,
+        64
+      ],
+      "earned": [
+        36,
+        39,
+        50,
+        53,
+        61,
+        64
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          445954,
+          22,
+          445954
+        ],
+        "Surge": [
+          717143,
+          29,
+          717143
+        ],
+        "Erika": [
+          1256688,
+          39,
+          1236986
+        ],
+        "Fuji": [
+          1423439,
+          43,
+          1403737
+        ],
+        "Koga": [
+          1677244,
+          46,
+          1657542
+        ],
+        "Sabrina": [
+          2862982,
+          55,
+          2731641
+        ],
+        "Blaine": [
+          3045874,
+          55,
+          2914533
+        ],
+        "Earth Badge": [
+          3095437,
+          57,
+          2964096
+        ],
+        "Indigo lobby": [
+          3317769,
+          58,
+          3186428
+        ],
+        "Lorelei": [
+          3765373,
+          64,
+          3634032
+        ],
+        "Bruno": [
+          3780874,
+          65,
+          3649533
+        ],
+        "Agatha": [
+          3790942,
+          66,
+          3659601
+        ],
+        "Lance": [
+          3810032,
+          66,
+          3678691
+        ],
+        "Champion": [
+          3839426,
+          68,
+          3708085
+        ],
+        "Hall of Fame": [
+          3839426,
+          68,
+          3708085
+        ]
+      },
+      "story": {
+        "receive_pokedex": [
+          91200,
+          9
+        ],
+        "reach_pewter": [
+          275169,
+          14
+        ],
+        "defeat_brock": [
+          285206,
+          15
+        ],
+        "reach_cerulean": [
+          382147,
+          18
+        ],
+        "defeat_misty": [
+          445954,
+          22
+        ],
+        "help_bill": [
+          551969,
+          26
+        ],
+        "reach_vermilion": [
+          601117,
+          27
+        ],
+        "obtain_cut": [
+          628696,
+          28
+        ],
+        "defeat_surge": [
+          717143,
+          29
+        ],
+        "reach_lavender": [
+          892251,
+          32
+        ],
+        "reach_celadon": [
+          904139,
+          32
+        ],
+        "reach_saffron": [
+          1103755,
+          36
+        ],
+        "defeat_erika": [
+          1256688,
+          39
+        ],
+        "clear_rocket_hideout": [
+          1312109,
+          41
+        ],
+        "obtain_silph_scope": [
+          1313013,
+          41
+        ],
+        "rescue_fuji": [
+          1423439,
+          43
+        ],
+        "reach_fuchsia": [
+          1530873,
+          44
+        ],
+        "defeat_koga": [
+          1677244,
+          46
+        ],
+        "obtain_surf": [
+          2686107,
+          53
+        ],
+        "obtain_strength": [
+          2690912,
+          53
+        ],
+        "liberate_silph": [
+          2837731,
+          54
+        ],
+        "defeat_sabrina": [
+          2862982,
+          55
+        ],
+        "reach_cinnabar": [
+          2942235,
+          55
+        ],
+        "obtain_secret_key": [
+          2973090,
+          55
+        ],
+        "defeat_blaine": [
+          3045874,
+          55
+        ],
+        "defeat_giovanni": [
+          3095437,
+          57
+        ],
+        "cross_victory_road": [
+          3317769,
+          58
+        ],
+        "defeat_lorelei": [
+          3765373,
+          64
+        ],
+        "defeat_bruno": [
+          3780874,
+          65
+        ],
+        "defeat_agatha": [
+          3790942,
+          66
+        ],
+        "defeat_lance": [
+          3810032,
+          66
+        ],
+        "defeat_champion": [
+          3839426,
+          68
+        ],
+        "enter_hall_of_fame": [
+          3839426,
+          68
+        ]
+      },
+      "training": 1407426,
+      "heals": 125404,
+      "level": 68,
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 1917144,
+        "elective_training": 229580,
+        "resupply": 75994,
+        "restore_team": 125404,
+        "other_development": 24951,
+        "recover_control": 117851,
+        "acquire_species": 11786,
+        "failed_action_and_native_continue": 131012,
+        "post_faint_training": 1152895,
+        "manage_storage": 41263
+      },
+      "events": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-erika-reserve-r49/STARTER-ONLY-EVENTS.jsonl",
+        "sha256": "6d11840e278fa9ed22bab733988967b58f82b3c47c694a9179873d4d2b9746bf"
+      }
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-dragonair-speed-r50",
+      "arm": 50,
+      "lane": 3,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-dragonair-speed-r50.json",
+        "sha256": "6c06aa37d09263eee256231f319de67cef87df8632b3e4251e23c44919edc473"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dragonair-speed-r50-FAINTS.json",
+        "sha256": "8644c522eedeb0c879c2b2330b6676a35000efa596701e48d17394970d7b3296"
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dragonair-speed-r50-action-summary.json",
+        "sha256": "307a00f155f0fe61229900cc2fa8f855225ce26c81dcddb16067141bd788fc4e"
+      },
+      "charge_record": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-speed-r50/COST.json",
+        "sha256": "df4fa8d6fb2a2a554f4cde4c7066836cec46d1900bb436696b8cdf8a4f200e12"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-speed-r50/PLAN.json",
+        "sha256": "61be4242c26f692abf6cfdc1cb7023e290518d08fda1a6df8bd7b72180029d42"
+      },
+      "recipe": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r50/SOURCE-RECIPE.json",
+        "sha256": "61239e7dae62024977cbc14ef9671cd0fdfa51871eea56defc73a555c63cdeee"
+      },
+      "evidence": [
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r50/DISPATCH.json",
+          "sha256": "1d8c4859652ca8ac3d25a3ca88768d93916c46902ea5313fb31d5df1bc4713d0"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-speed-r50/SIGNED-FRESH-UNDER12-CLOSURE.json",
+          "sha256": "cd6a996903ef4fe3636649168255d79265c10181a6de80a84f02caf7ecbaf161"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-speed-r50/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+          "sha256": "ffd3bf78f993dcc41b3857d1b2a9b4a3655b4729f1814f65772e10d2fe5ea7bd"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dragonair-speed-r50-SIGNED-CUSTODY.json",
+          "sha256": "f043d87c1d05ef8985652d43a497f00e0402dec245f6bea22daddab5e8128ab3"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-speed-r50/SIGNED-UNDER12-NATIVE-TIME-REVIEW.json",
+          "sha256": "22fec86e39af1dce7702564d08dc4b089510e78cd2264344603aa78fdc5f15e1"
+        }
+      ],
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "outstanding": null,
+      "raw": 3512209,
+      "charged": 3575341,
+      "reset": 63132,
+      "boot": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-speed-r50/bootstrap/power-on.state",
+        "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+      },
+      "pc": true,
+      "targets": [
+        36,
+        49,
+        62,
+        68
+      ],
+      "earned": [
+        36,
+        49,
+        62,
+        68
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          445954,
+          22,
+          445954
+        ],
+        "Surge": [
+          717143,
+          29,
+          717143
+        ],
+        "Erika": [
+          1117853,
+          36,
+          1111300
+        ],
+        "Fuji": [
+          1272572,
+          40,
+          1266019
+        ],
+        "Koga": [
+          1685223,
+          45,
+          1678670
+        ],
+        "Sabrina": [
+          2455770,
+          51,
+          2392638
+        ],
+        "Blaine": [
+          2538367,
+          52,
+          2475235
+        ],
+        "Earth Badge": [
+          2605717,
+          53,
+          2542585
+        ],
+        "Indigo lobby": [
+          2865448,
+          54,
+          2802316
+        ],
+        "Lorelei": [
+          2948661,
+          56,
+          2885529
+        ],
+        "Bruno": [
+          2966163,
+          56,
+          2903031
+        ],
+        "Agatha": [
+          2986692,
+          57,
+          2923560
+        ],
+        "Lance": [
+          3007566,
+          58,
+          2944434
+        ],
+        "Champion": [
+          3575341,
+          71,
+          3512209
+        ],
+        "Hall of Fame": [
+          3575341,
+          71,
+          3512209
+        ]
+      },
+      "story": {
+        "receive_pokedex": [
+          91200,
+          9
+        ],
+        "reach_pewter": [
+          275169,
+          14
+        ],
+        "defeat_brock": [
+          285206,
+          15
+        ],
+        "reach_cerulean": [
+          382147,
+          18
+        ],
+        "defeat_misty": [
+          445954,
+          22
+        ],
+        "help_bill": [
+          551969,
+          26
+        ],
+        "reach_vermilion": [
+          601117,
+          27
+        ],
+        "obtain_cut": [
+          628696,
+          28
+        ],
+        "defeat_surge": [
+          717143,
+          29
+        ],
+        "reach_lavender": [
+          892251,
+          32
+        ],
+        "reach_celadon": [
+          904139,
+          32
+        ],
+        "reach_saffron": [
+          1096679,
+          36
+        ],
+        "defeat_erika": [
+          1117853,
+          36
+        ],
+        "clear_rocket_hideout": [
+          1170505,
+          38
+        ],
+        "obtain_silph_scope": [
+          1171409,
+          38
+        ],
+        "rescue_fuji": [
+          1272572,
+          40
+        ],
+        "reach_fuchsia": [
+          1340553,
+          41
+        ],
+        "obtain_surf": [
+          1441478,
+          41
+        ],
+        "obtain_strength": [
+          1446283,
+          41
+        ],
+        "defeat_koga": [
+          1685223,
+          45
+        ],
+        "reach_cinnabar": [
+          2062672,
+          48
+        ],
+        "liberate_silph": [
+          2429439,
+          50
+        ],
+        "defeat_sabrina": [
+          2455770,
+          51
+        ],
+        "obtain_secret_key": [
+          2485071,
+          51
+        ],
+        "defeat_blaine": [
+          2538367,
+          52
+        ],
+        "defeat_giovanni": [
+          2605717,
+          53
+        ],
+        "cross_victory_road": [
+          2865448,
+          54
+        ],
+        "defeat_lorelei": [
+          2948661,
+          56
+        ],
+        "defeat_bruno": [
+          2966163,
+          56
+        ],
+        "defeat_agatha": [
+          2986692,
+          57
+        ],
+        "defeat_lance": [
+          3007566,
+          58
+        ],
+        "defeat_champion": [
+          3575341,
+          71
+        ],
+        "enter_hall_of_fame": [
+          3575341,
+          71
+        ]
+      },
+      "training": 999915,
+      "heals": 170503,
+      "level": 71,
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 2057538,
+        "elective_training": 304034,
+        "resupply": 101315,
+        "restore_team": 170503,
+        "other_development": 24951,
+        "recover_control": 117691,
+        "acquire_species": 11786,
+        "failed_action_and_native_continue": 62968,
+        "post_faint_training": 670930,
+        "manage_storage": 42079
+      },
+      "events": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-dragonair-speed-r50/STARTER-ONLY-EVENTS.jsonl",
+        "sha256": "5535e7234c6255585c9efe3f1fc2e3222cf5b90b05995ad03defe6451b8acc4f"
+      }
+    },
+    {
+      "case": "fresh-dec13-primary-starter-under12-silph-slam-r51",
+      "arm": 51,
+      "lane": 4,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-silph-slam-r51.json",
+        "sha256": "046ea19cc235f4c80040c5417ee7a76af336107194878f165c0d7c864783e7cf"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-silph-slam-r51-FAINTS.json",
+        "sha256": "e62e29096e69e0b072d1fd24c946841d04a632ab7391e6a4c27384045edbf4ea"
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-silph-slam-r51-action-summary.json",
+        "sha256": "611d1f720662d5df6ac8d759f37a3833ff49ecbf079f141145ddf41632b9d3d9"
+      },
+      "charge_record": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-silph-slam-r51/COST.json",
+        "sha256": "44c692f3137491d21eaf1e1cd32de1c870abd3875a6e1dab8b139ae454fba55e"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-silph-slam-r51/PLAN.json",
+        "sha256": "4f31a25fbde0c2497dd79fa3b9057130fdf163c8d428537d43222e66e1404735"
+      },
+      "recipe": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r51/SOURCE-RECIPE.json",
+        "sha256": "302584a7e27807d4858da532c9e8e0ee1d66a4455c8cb15c26b952ba1022ad48"
+      },
+      "evidence": [
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp-r51/DISPATCH.json",
+          "sha256": "f7de79f7cad7d24b6a60eea0e0c475607bfabe8fe9d4995a80260bf0fd4405a5"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-silph-slam-r51/SIGNED-FRESH-UNDER12-CLOSURE.json",
+          "sha256": "d429b4c8ee22cf01ebf33054a4441d68e188cbaa7b595fe085eea04fb9e58132"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-silph-slam-r51/SIGNED-INDEPENDENT-PRIMARY-STARTER-ONLY-HALL-ADJUDICATION.json",
+          "sha256": "279f0ba0dc03e3b07c3dea80dccb63e86d1df6164e802e284aeecd73aba0fc53"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-silph-slam-r51-SIGNED-CUSTODY.json",
+          "sha256": "f6f42a4ab43235d497830dfa23fbafa379523731732fca0df9451d1d120072d3"
+        },
+        {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-silph-slam-r51/SIGNED-UNDER12-NATIVE-TIME-REVIEW.json",
+          "sha256": "1990e8431c66c9c1d5c3d3f9352b384b644f4583ecefaa7b85a92ebbe4d4ca67"
+        }
+      ],
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "outstanding": null,
+      "raw": 4189229,
+      "charged": 4272435,
+      "reset": 83206,
+      "boot": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-silph-slam-r51/bootstrap/power-on.state",
+        "sha256": "019e0896bd669981bfafa1ba13dab4e7ef2b915ea723ac1956548d851f0520fb"
+      },
+      "pc": true,
+      "targets": [
+        36,
+        49,
+        57,
+        65,
+        71,
+        77
+      ],
+      "earned": [
+        36,
+        49,
+        57,
+        65,
+        71,
+        77
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          445954,
+          22,
+          445954
+        ],
+        "Surge": [
+          717143,
+          29,
+          717143
+        ],
+        "Erika": [
+          1117853,
+          36,
+          1111300
+        ],
+        "Fuji": [
+          1272572,
+          40,
+          1266019
+        ],
+        "Koga": [
+          1685223,
+          45,
+          1678670
+        ],
+        "Sabrina": [
+          2460429,
+          51,
+          2398029
+        ],
+        "Blaine": [
+          2627364,
+          52,
+          2564964
+        ],
+        "Earth Badge": [
+          2687796,
+          53,
+          2625396
+        ],
+        "Indigo lobby": [
+          3256524,
+          58,
+          3173318
+        ],
+        "Lorelei": [
+          3332117,
+          59,
+          3248911
+        ],
+        "Bruno": [
+          3348697,
+          59,
+          3265491
+        ],
+        "Agatha": [
+          3363625,
+          60,
+          3280419
+        ],
+        "Lance": [
+          3384011,
+          61,
+          3300805
+        ],
+        "Champion": [
+          4272435,
+          79,
+          4189229
+        ],
+        "Hall of Fame": [
+          4272435,
+          79,
+          4189229
+        ]
+      },
+      "story": {
+        "receive_pokedex": [
+          91200,
+          9
+        ],
+        "reach_pewter": [
+          275169,
+          14
+        ],
+        "defeat_brock": [
+          285206,
+          15
+        ],
+        "reach_cerulean": [
+          382147,
+          18
+        ],
+        "defeat_misty": [
+          445954,
+          22
+        ],
+        "help_bill": [
+          551969,
+          26
+        ],
+        "reach_vermilion": [
+          601117,
+          27
+        ],
+        "obtain_cut": [
+          628696,
+          28
+        ],
+        "defeat_surge": [
+          717143,
+          29
+        ],
+        "reach_lavender": [
+          892251,
+          32
+        ],
+        "reach_celadon": [
+          904139,
+          32
+        ],
+        "reach_saffron": [
+          1096679,
+          36
+        ],
+        "defeat_erika": [
+          1117853,
+          36
+        ],
+        "clear_rocket_hideout": [
+          1170505,
+          38
+        ],
+        "obtain_silph_scope": [
+          1171409,
+          38
+        ],
+        "rescue_fuji": [
+          1272572,
+          40
+        ],
+        "reach_fuchsia": [
+          1340553,
+          41
+        ],
+        "obtain_surf": [
+          1441478,
+          41
+        ],
+        "obtain_strength": [
+          1446283,
+          41
+        ],
+        "defeat_koga": [
+          1685223,
+          45
+        ],
+        "reach_cinnabar": [
+          2068307,
+          48
+        ],
+        "liberate_silph": [
+          2436990,
+          50
+        ],
+        "defeat_sabrina": [
+          2460429,
+          51
+        ],
+        "obtain_secret_key": [
+          2562852,
+          51
+        ],
+        "defeat_blaine": [
+          2627364,
+          52
+        ],
+        "defeat_giovanni": [
+          2687796,
+          53
+        ],
+        "cross_victory_road": [
+          3256524,
+          58
+        ],
+        "defeat_lorelei": [
+          3332117,
+          59
+        ],
+        "defeat_bruno": [
+          3348697,
+          59
+        ],
+        "defeat_agatha": [
+          3363625,
+          60
+        ],
+        "defeat_lance": [
+          3384011,
+          61
+        ],
+        "defeat_champion": [
+          4272435,
+          79
+        ],
+        "enter_hall_of_fame": [
+          4272435,
+          79
+        ]
+      },
+      "training": 1496995,
+      "heals": 185173,
+      "level": 79,
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 2204004,
+        "elective_training": 304034,
+        "resupply": 112218,
+        "restore_team": 185173,
+        "other_development": 24951,
+        "recover_control": 125957,
+        "acquire_species": 11786,
+        "failed_action_and_native_continue": 82965,
+        "post_faint_training": 1168010,
+        "manage_storage": 41791
+      },
+      "events": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-primary-starter-under12-silph-slam-r51/STARTER-ONLY-EVENTS.jsonl",
+        "sha256": "21305f8159a3f7acf0ebad25b62a7b89f64fa7f4bff1a6b32a8bd915c791e1e0"
+      }
+    }
+  ],
+  "transfer": [
+    {
+      "case": "fresh-dec13-independent-pp-transfer-r4",
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-independent-pp-transfer-r4/SIGNED-INDEPENDENT-NIGHT-CLOSURE.json",
+        "sha256": "df92fc9c0e5935abbbad2aca91e1454cd9dda639cf0b821caa17ae5bdddcc85f"
+      },
+      "field": [
+        {
+          "anchor_sha256": "8b0709690e7d861c136ffa9705b81562d15522a63626c9a9b44109cfe9c0717d",
+          "field": true,
+          "map_id": 2,
+          "source": "c6acdb1f46797756fb4e4a5e3fc899e852b17cda141dea0a1590c9ffdfd5a1f6",
+          "starter_hp": 0,
+          "starter_level": 13
+        }
+      ],
+      "open_target": 34,
+      "raw": 1022009,
+      "reset": 8903,
+      "charged": 1031004,
+      "seed": 8685806523127957914,
+      "title": 92,
+      "earned": [
+        10,
+        16,
+        24
+      ],
+      "targets": [
+        10,
+        16,
+        24,
+        34
+      ],
+      "hall": false,
+      "census": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/independent/custody/fresh-dec13-independent-pp-transfer-r4.json",
+        "sha256": "a5a05b40aa534022aaf965e68efc7962728f6b63b7c845918e622506953b7fd3"
+      },
+      "physical": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/independent/fresh-dec13-independent-pp-transfer-r4-FAINTS.json",
+        "sha256": "65508482e7a2f08f758285f43a02a4d8d2117c9af98ddebf3aa68787c8f7f1e6"
+      },
+      "reason": "native_admission_error",
+      "level": 31,
+      "training": 400239,
+      "heals": 60248,
+      "marks": {
+        "Brock": [
+          364172,
+          16,
+          364080
+        ],
+        "Misty": [
+          707588,
+          25,
+          707496
+        ],
+        "Surge": [
+          980201,
+          30,
+          980109
+        ]
+      },
+      "summary": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-independent-pp-transfer-r4-action-summary.json",
+        "sha256": "0c11d50b1d8e17813cfa4b8a972fa877c237d942bf0cfc2b17414311c85e3d66"
+      }
+    }
+  ],
+  "diagnostic": [],
+  "all_added": 45711535,
+  "hours": [
+    {
+      "hour": 1,
+      "observed": "withheld",
+      "net": "0E-10",
+      "average": "0E-10",
+      "end": "2026-12-13T15:42:06.981431+00:00",
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-HOUR-1.json",
+        "sha256": "c05d00b2bd724def76480dc715c6877574018dc4e65156b85ed6c72f8f004e8d"
+      }
+    },
+    {
+      "hour": 2,
+      "observed": "withheld",
+      "net": "0E-10",
+      "average": "0E-10",
+      "end": "2026-12-13T16:42:08.157755+00:00",
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-HOUR-2.json",
+        "sha256": "ed8a3a4be2cfc2c6ca144d70b2b323c638cfa35d18e713ad734f7bf1c4db37f7"
+      }
+    },
+    {
+      "hour": 3,
+      "observed": "withheld",
+      "net": "0E-10",
+      "average": "0E-10",
+      "end": "2026-12-13T17:42:07.209510+00:00",
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-HOUR-3.json",
+        "sha256": "126919d905306682814723681dbc46e970ec80f853064bd30f6ed3d4fd94a7b0"
+      }
+    }
+  ],
+  "notes": "All power-on clocks include reset charges. Random title wait charged separately on transfer. Only primary fresh verified Halls rank. Shared credits cannot identify project usage.",
+  "primary_and_transfer_census": {
+    "battles": 5392,
+    "choices": 12882,
+    "nonstarter": 0,
+    "physical": 62,
+    "earned": 61,
+    "field_faints": 1,
+    "owed": 1,
+    "battle_faints": 61
+  },
+  "evidence": [
+    {
+      "path": "private-reports/2026-11-05/pokemon-red-current-handoff-november-5/four_run_review_20261119/SUB12-EVENING-20261212.json",
+      "sha256": "c73f929545f2c40796aded90ec328f99483bf2e74217bfb0d6c351eef4382034"
+    },
+    {
+      "path": "private-reports/2026-11-05/pokemon-red-current-handoff-november-5/four_run_review_20261119/SUB12-COMBINED-20261213.json",
+      "sha256": "657cce0d67126ef6c678c1c634a452ccd40c341d21d81f467de812b2218158aa"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-bruno-delay-r41-FAINTS.json",
+      "sha256": "556dc9ec0cb06ddb578967116273b3477c068da24e1150dfbced9dfa96501bf3"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-bruno-delay-r41.json",
+      "sha256": "e03ccd60f90cd32884abd2252971922d8d2139e5289c14b0d0d169870ce42f22"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-agatha-delay-r42-FAINTS.json",
+      "sha256": "0137b84230bcb21287a5df3b4b0f392ce844e688bde797a35eb19bd4f6b60a3c"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-agatha-delay-r42.json",
+      "sha256": "6360e7251cb928f8d75789dfaa7490de702a4ca9b2ac213ec1fe6d1c712bebd7"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-delay-r43-FAINTS.json",
+      "sha256": "4ccbf6af9780a5c89366887606a67eaa0be9c1e58a3e6ba3f3b04e5b39115369"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-champion-delay-r43.json",
+      "sha256": "9d2ea5d589750aef6c7ebf79dcb0eab5e367b637492dbd4131a839272a90e40f"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dragonair-reserve-r44-FAINTS.json",
+      "sha256": "e5e3b751b145df889cf5068b9f166c2dd21e5b72df41c0dc6289be3f402bcd63"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-dragonair-reserve-r44.json",
+      "sha256": "d3ca521c7222438987f4dc4c887eeda04162f8c4ce1857bfd90934d2c4746850"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-strength-r45-FAINTS.json",
+      "sha256": "41c7a3127a40f6b63e03af634a6abd570644a144a4bf9bf2e0fdc0cfd6bc3eba"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-champion-strength-r45.json",
+      "sha256": "c7b93cfa1c33fb031c73044e4e74c33e44b87c57da1e1d443bf4e5e38b933b04"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dewgong-slam-r46-FAINTS.json",
+      "sha256": "6cf3600872e82ac0c62e87618511471ceaae67253ac11464f2469969b8f5bdfd"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-dewgong-slam-r46.json",
+      "sha256": "f6239292b81922f06083e330862a49ca1fd74fad83986062a35b2c3c001562ba"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-champion-slam-r47-FAINTS.json",
+      "sha256": "0c661057be488ca481d3fef2c7abd02907b86209cefa94ea4560922962175f84"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-champion-slam-r47.json",
+      "sha256": "7ddced8fbd9010fb716f19bbccbc4133d83eb221b58ff1a661573477738b164b"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-erika-refill-r48-FAINTS.json",
+      "sha256": "3a0ceaf528be207e0ca1c0e51d834e06c9cac8212f0f12f1b4e4210aeeb50281"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-erika-refill-r48.json",
+      "sha256": "17a82705ff2867e3da1ff6f5117accc14bd47e295d215c9db958d0ada8065051"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-erika-reserve-r49-FAINTS.json",
+      "sha256": "06647dd5d49c170e804e513ebd41e48edb99fa15e40821a34c61d4b640f101a7"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-erika-reserve-r49.json",
+      "sha256": "48b3a1cbc9979570794f4c0bc90d36f834df2e4624a828ab07278d159f65b83e"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-dragonair-speed-r50-FAINTS.json",
+      "sha256": "8644c522eedeb0c879c2b2330b6676a35000efa596701e48d17394970d7b3296"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-dragonair-speed-r50.json",
+      "sha256": "6c06aa37d09263eee256231f319de67cef87df8632b3e4251e23c44919edc473"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/fresh-dec13-primary-starter-under12-silph-slam-r51-FAINTS.json",
+      "sha256": "e62e29096e69e0b072d1fd24c946841d04a632ab7391e6a4c27384045edbf4ea"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/custody/fresh-dec13-primary-starter-under12-silph-slam-r51.json",
+      "sha256": "046ea19cc235f4c80040c5417ee7a76af336107194878f165c0d7c864783e7cf"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec13-independent-pp-transfer-r4/SIGNED-INDEPENDENT-NIGHT-CLOSURE.json",
+      "sha256": "df92fc9c0e5935abbbad2aca91e1454cd9dda639cf0b821caa17ae5bdddcc85f"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/agathareserve/SIGNED-PAID-SHOP-CLOSURE.json",
+      "sha256": "b91fab945c2a37ca3f86025f04037a03fd0ce3717f776e5c49ae8eed57dc7b0a"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/brunoreserve/SIGNED-PAID-SHOP-CLOSURE.json",
+      "sha256": "13024f90099a2b478ab617c43598df929eed21e8837b541416bcadaad4872203"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/dewgong/SIGNED-PAID-SHOP-CLOSURE.json",
+      "sha256": "07782979893688e5093f1a87867293cc050320405eea8b72af36547d495aa06d"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/shortdig/SIGNED-PAID-SHOP-CLOSURE.json",
+      "sha256": "40972251cb64dac8fdc2e30cd59f73d7e478eefa76c3027b16d512b90dfc030c"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-BARRIER-WINDOW.json",
+      "sha256": "ec4cd4bcd347c891ed5be5c9134bd643c00112302fb94e592db7e0ed8b67c45d"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-CAVE-DIVERGENCE.json",
+      "sha256": "4c9f53e1506486e572513e0d3e37adb2febd2c8a60c458b5d7f82de18e4cfd4f"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-CHAMPION-CENSUS.json",
+      "sha256": "ca0f25b98b1e4cbc3e99c3002220c33f6be77ded1fdcb12779f7b5fcf49a768d"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-DELAY-1.json",
+      "sha256": "f614f7f9ec625102c8a08c6a6c2136d22ffbce526a271e49f93b03afba734fec"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-DELAY-2.json",
+      "sha256": "ae94789d572f806b6d5099f9a4f5df85ca28c8878c7de18ef883b4cc914ffa34"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-DELAY-3.json",
+      "sha256": "934597921b88e9115061c58de1cdf2dcb124abe2bd105403cc5aa72a12bf9971"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-ERIKA.json",
+      "sha256": "7931617d5d8bf7528a0edfe12e62367f83f727ce61f3d72ef5509b8f8bda3844"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-EXHAUSTED-STOP.json",
+      "sha256": "9956c1003d040965f16b3ecc755102e6496f1a496d5aa94a2ac3d127cefb8c79"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-FINAL-ALLOWANCE.json",
+      "sha256": "8f0664445bbe1e7df826df416aa83c53c43292d444b9cd074ef5c44db648ea7e"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-FINAL-LANES.json",
+      "sha256": "546e842fbc461572a05f889cc57fc70397504f16f510253a78cd50846303bfc7"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-FIRST-LANCE.json",
+      "sha256": "5afde56fdc956898ade3ceacf69559328aaa49bdb8d1ad50f8fc40729f857338"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-FOLLOWUP.json",
+      "sha256": "bc552b24d0fef40f14257306cdbde29eabbbdbb198ef82184c684299a417b7da"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-HOLD-STRENGTH.json",
+      "sha256": "57cb2010cd68bdabbd41ae8dea926d86e99a7583230c9e0a7571dd10648fca2c"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-LAPRAS-OFFER.json",
+      "sha256": "9ed6724ec44f0d16691f278d749bd16047f86dfb311dae4c6ed71f8855ca48f7"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-MATCHED-TIMING.json",
+      "sha256": "7dd73dbfb8e0c832357272a9be0bef7a7faeab8ebfed1c5ce238109ad6227cf8"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-NATIVE-agathareserve.json",
+      "sha256": "d8dea7888c92fdc3fed4bfd75c5898525b1008ee5f9fd3f6910b529c79b80eec"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-NATIVE-brunoreserve.json",
+      "sha256": "ad223a386b9af066b6a802cfd1d3eede8f92d1b1437a43aa33ddc2707e85db7e"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-NATIVE-dewgong.json",
+      "sha256": "6d9e6ce740e9dc29ce7e10329e143ed2e4792d0b8c189a54844db10523400e63"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-NATIVE-shortdig.json",
+      "sha256": "c5701b45a0defb02bd0c3d3c1bac34f854e3828316a3f74c1b97f276331f0a28"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-OPTIONS.json",
+      "sha256": "2d3ec9b810bc64efd37dccac9f29399761a899677fc2da86a3310c55d3b08b5d"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-OWNED-MACHINES-PP.json",
+      "sha256": "b61ab1e172293d34c7f339a88355842b32882c673c2ec71534c330b0fb5575a5"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PAID-BOUNDARY.json",
+      "sha256": "e8776d63241a4b44b3c0ca447f5f21ae99825a87e7c3b7b57b96d68a9be31cad"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PAID-WINDOWS.json",
+      "sha256": "a9b3be05ae23fdbd923ee1c6b0fce1c8d012235d848f0ece5e7e12ead8648496"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-COMPARE-41.json",
+      "sha256": "04dece7aa37bd03440c3ff1b21a6bfa676fbb61e2637279166aca74c2a383e72"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-COMPARE-42.json",
+      "sha256": "807b4a67be68d43876cad0feccc31bdc369f4e8d677624d301e3db0e729590df"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-COMPARE-43.json",
+      "sha256": "6be23b21ded3f8d0eb739c0b1a291bfb8f769666285f94a5304337acdbf39c94"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-COMPARE-44.json",
+      "sha256": "fd46c39ef11310aa1796ea78a38d56b24c7478fd6fbf128cc1b616544765d8d9"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-COMPARE-45.json",
+      "sha256": "1fef4ef7d4759b70e68a53e2a3df7c62635b5ef0c284d6eedddc1a2315bec44e"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-COMPARE-46.json",
+      "sha256": "051799f03bb1112101b8e6454a4efad5f3206cdccd79802c7b1d76a0785000a1"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-COMPARE-47.json",
+      "sha256": "cf37000920f94bac1014fdcef5e6a92ca309f96846f3f3102b2f90bd26e074c9"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-COMPARE-48.json",
+      "sha256": "3bd44a0782a320c95f88714ae64b37c33c303f501c328c31a1e7e3ff4b55bb10"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-COMPARE-49.json",
+      "sha256": "7aee5152201d48dbe15d667bcf8dcc88ad60fd2f235ccb12075488c0d3253f24"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-COMPARE-50.json",
+      "sha256": "7579569dfec07b2d117f69286d34aedfbe514d509d7f9fae138c5f1211fe1916"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-COMPARE-51.json",
+      "sha256": "2c8ebac21c4bfc90fbf12379c711125074589dadfe575cbed5fb574bfce56d18"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-EXHAUSTION-READBACK.json",
+      "sha256": "fb9c9aba858e5907e1604b7224506bb174f682c2f4744aeae2e09d264742b57c"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-PP-OPENINGS.json",
+      "sha256": "ad0190de245a1e63812bc6c85b5c76504090dc816c7033db7ae34c073637b9b7"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-QUARTER-HOUR.json",
+      "sha256": "6f06a75b4fd23df70e16d6dcf478a9bd74e6a0907d88979f94b2ea74ff736e72"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-QUEUE-PP.json",
+      "sha256": "0e609cf43e17134707ad0e34d6a625be7b373711208b81bb8d0585047ff34a2e"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-REVISED.json",
+      "sha256": "19bb0c1b89524c5b2d24f4c759d8d10d4059727e25e97c7598ddee9f1cadabd7"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-RHYDON-LAST-SURF.json",
+      "sha256": "e3b515d77f02dd4b64fa930749a4b7204da9828bcb8e839172cd986067ca313e"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-SILPH.json",
+      "sha256": "09380b183e2e400956f0344c8fd5da498dbf69de99a32010ce07d253bf9f614e"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-TRAINING-RETURN-REVIEW.json",
+      "sha256": "4dc3be4c009c5f31bad4f62ddfbd0a97cac30231465dade6eeb4206dcffe839b"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-TRANSFER-STOP.json",
+      "sha256": "e123773d9779c44de7720f3450c5dd1d754b5c5fa12c2a067a4b84a7edbf5a81"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-VENUSAUR.json",
+      "sha256": "a706e7f706272204a42b05a7989963f8335204bca90f2b210318c39b934e1611"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-alakazam.json",
+      "sha256": "12e36d87981c61d8ae3b118d1473fbb96a2e20084cd95bc4a40e3d97e66203cf"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-barrier.json",
+      "sha256": "cdfe0d2bc3d8a5e62007184ca4722cbac31c9fb72737147d0ecc49478fc3261d"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-conserve13.json",
+      "sha256": "dcbf4900361df92901699e546318b4a368c1e00dbc39c55e6fe16605bd67627e"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-conserve39.json",
+      "sha256": "0d4a59274c6bba0331268380e806c43f886f30ddc4479182ba9985e5e0b376e0"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-dewgong.json",
+      "sha256": "d3e89c9c2ed20fb388b58c6bd657a0c26484a1bc1876aac955e9fbf837084cbe"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-earlydragon.json",
+      "sha256": "2d658f47eb6c49799b47ade37aa780688d5f584c29f1ffe5d527cff57a0e8884"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-erikacenter.json",
+      "sha256": "cf7452e65bcff82edbf60281b02483912e6807c6073717557e59614aac5d3b0a"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-erikaslam.json",
+      "sha256": "e51eebc9550583aee745f4af8fcb2f3cd365f62d4a6f87d71819dd49500ccccc"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-shortdig.json",
+      "sha256": "d5aafa11c9bd0584208c2260057cd074a47e3fb0e85eece7f241cb867651deda"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-silphsafe.json",
+      "sha256": "d42cd94a49fb54e8c6cb2349d72120de9c07b977bc3db8f04437283b510328cf"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/SIGNED-towerdewgong.json",
+      "sha256": "e133726544fc45faee5c7d9687ff75cf46aed709f60a4bc91e54d091074eebdd"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/independent/SIGNED-ACTUAL-RANDOM-PORTABLE-ENROLLMENT.json",
+      "sha256": "8216d605a4e158319fdd4c35b230657f5fcb5dbde67dd090e3521f67471ffa65"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/independent/SIGNED-COLD-RANDOM-PORTABLE-IMPORTS.json",
+      "sha256": "8b786e23261a3be24acee72d420fb6e00b2b229c0b8f6dae63834b68ac808415"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/independent/SIGNED-NO-REDRAW-REPLICATION.json",
+      "sha256": "f73ee06337c289cb8752488a29b47adf44835522e6d23fdbf9d75aa24ea035ff"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/independent/SIGNED-UID1000-RANDOM-PORTABLE-POWER-ON.json",
+      "sha256": "756deb454480613c3949db1bbc89ee60dd8f7bba7bde2fd9fd1a2f5dab6d5b03"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/independent/SIGNED-UNDER12-FRESH-CANDIDATE.json",
+      "sha256": "76404bc4439b6c33599a86f7794145b16b6655782e9236c65d2939841239930b"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/independent/SIGNED-UNDER12-LANE5-COLD-BROKER.json",
+      "sha256": "cae4ec757fe1b0f567a84a9a6c465dc521285eab3dfbce77604f08024fab319b"
+    }
+  ],
+  "audit": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec13-pp/ledger.py",
+    "sha256": "c1f0ee5727059485a4c2e613d6e3b862b13f1bef92225b8a293d97eb54d68954"
+  },
+  "private_record_sha256": "de11b91be25fd8042877a8b162375724ffef96336f06ade9b59188b83232469d"
+}

@@ -1,0 +1,398 @@
+{
+  "review_date": "2026-12-12",
+  "purpose": "Starter-only development comparison",
+  "ticks_per_second": 60,
+  "goal_exclusive_ticks": 2592000,
+  "new_cartridge_inputs": 0,
+  "new_campaigns": 0,
+  "new_fits": 0,
+  "new_registrations": 0,
+  "primary_seed": 202611161702301,
+  "reviews": {
+    "STARTER-R4-R1-CLOCK-REVIEW-20261212.json": "622ddcfc4639b55f5c0833dd6bc8201833331b7ba2907c10e20998b7e7d4d00b",
+    "STARTER-R4-R1-BATTLE-REVIEW-20261212.json": "127be9db42304f44e273eeeb1f1308ebc2ff797df612ae18002d2fc3fa3e44d0"
+  },
+  "paid_and_staged_receipts": {
+    "dec11-indigo-native-singleton-league-r4/SIGNED-RETAINED-XP-EQUAL-LV64-COMPARISON.json": "b2245a0a2e9d0be80b55e9aa173fcb47c01d6f8802580c7d434d9a92c7da4194",
+    "dec11-indigo-native-singleton-league-r4/SIGNED-INDIGO-SINGLETON-THROUGH-HALL-CLOSURE.json": "aea84bd803f5e1e36ef77fbc85dbc29d8993a5e673d15d9d1a34147ca88ce1d3",
+    "dec11-fresh-moon-indigo-singleton-cold/SIGNED-FRESH-INDIGO-SINGLETON-COMPATIBILITY.json": "22615dd42d3e590b3b1b02b0cd7ecd44b8bcb6a1a026cffa6a32388d41583f2e",
+    "dec11-paid-under12-r1-koga-own-save-restore/SIGNED-R1-KOGA-OWN-SAVE-PAID-SOURCE.json": "5f1b04b93896ec4331abcfda553d20a76c8a25cff4485630297ead43e3da824b",
+    "dec11-paid-r1-erika-native-ice-coverage/SIGNED-STAGED-R1-ERIKA-ICE-COVERAGE.json": "b51cd6db0e8089f9da571cf310b13a7c5db57aa729136a7b73ab3c1d5f61e544",
+    "dec11-sub12-training-nurse-review/SIGNED-R4-KOGA-ROUTE18-PAID-COMPARISON-CONTRACT.json": "24fa96a224877e0a34694a12c25e62ccd5549752673b08af0d2e23d3faba72ef",
+    "dec11-sub12-training-nurse-review/SIGNED-R4-DIRECT-MANSION-PAID-COMPARISON-REGISTERED-TEMPLATE-V2.json": "65410e4629b31ee191c3fd81f39fb4d01a1df734dec07feafc9a3cc2d8c45d53"
+  },
+  "earlier_paid_helper_deposit": {
+    "xp_preserved": 34917,
+    "old_ticks": 271251,
+    "new_ticks": 114638,
+    "delta_ticks": 156613,
+    "fresh": false,
+    "charged_hall_ticks": 5781999
+  },
+  "independent": {
+    "closure": "8360ca29f9193e6aee920d21e8053403d02234524049e8bd47da962c5e202af4",
+    "case": "fresh-dec11-random-portable-starter-hall-r1",
+    "seed": 6524272043445268412,
+    "raw_ticks": 4325773,
+    "charged_ticks": 4608873,
+    "faints": 9,
+    "state_loads": 0
+  },
+  "phase_differences": [
+    {
+      "end": "Brock",
+      "gap": 0,
+      "phase_delta": 0
+    },
+    {
+      "end": "Misty",
+      "gap": 0,
+      "phase_delta": 0
+    },
+    {
+      "end": "Surge",
+      "gap": 0,
+      "phase_delta": 0
+    },
+    {
+      "end": "Erika",
+      "gap": -149315,
+      "phase_delta": -149315
+    },
+    {
+      "end": "Fuji",
+      "gap": -147205,
+      "phase_delta": 2110
+    },
+    {
+      "end": "Koga",
+      "gap": -177108,
+      "phase_delta": -29903
+    },
+    {
+      "end": "Sabrina",
+      "gap": -175639,
+      "phase_delta": 1469
+    },
+    {
+      "end": "Earth Badge",
+      "gap": -97560,
+      "phase_delta": 78079
+    },
+    {
+      "end": "Indigo lobby",
+      "gap": 34884,
+      "phase_delta": 132444
+    },
+    {
+      "end": "Hall of Fame",
+      "gap": 1173245,
+      "phase_delta": 1138361
+    }
+  ],
+  "paired": {
+    "r4": {
+      "case": "fresh-dec11-primary-starter-status-dragonite-koga-pp-mansion-r4",
+      "adjudication": "a77438eaee31ff015aff5cec215fc850df0d613d9b04c93c4d17c7bdf059f45f",
+      "closure": "17cdd9201f38060c0da173fa13e935ac19302d06e0455f9434fd1b126ea418f6",
+      "native_ticks": 3319196,
+      "charged_ticks": 3377717,
+      "outer_action_count": 802,
+      "verified_battle_windows": 435,
+      "reset_debits": 58521,
+      "terminal_levels": [
+        63,
+        13
+      ],
+      "state_loads": 0,
+      "nonstarter_turns": 0,
+      "goal_model": "69386d64bdbd3cfa9ffc9aafc88bcb3d100ed3c59c9290dd1435e62815a388be",
+      "registrations": 4,
+      "policy_source_hashes": {
+        "red_status_battle_features": "e1ab85bac57afab01b74d50aabf3a7904a2e87455947ac28c4a091945f46536b",
+        "red_trainer_practice_outcome_policy": "934fe4cd0a698206783a61b33953a14b54638f6f004496c589e013f0ec8fec8b",
+        "portable_starter_tactics": "5eede8dbb348df986470a4f6b5e111fd8daa713e4af78b36fc5e3ae453f2c5cc",
+        "starter_finishing_admission": "1e0b0850c67cd163336efee54a92968e9c57ba607e77b76d863f76557af1d4ad",
+        "fresh_trainer_readiness": "9b96f545cfd36110de1fa48c9dee9045dfa5f0182b5c9909030f724104b9cd1a"
+      },
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 1836875,
+        "elective_training": 229580,
+        "resupply": 89390,
+        "restore_team": 150677,
+        "other_development": 25237,
+        "post_faint_training": 811681,
+        "recover_control": 108736,
+        "acquire_species": 14810,
+        "failed_action_and_native_continue": 57490,
+        "manage_storage": 41695
+      },
+      "faints": 5,
+      "splits": [
+        {
+          "name": "Brock",
+          "clock": 285206,
+          "duration": 285206,
+          "level": 15
+        },
+        {
+          "name": "Misty",
+          "clock": 526773,
+          "duration": 241567,
+          "level": 24
+        },
+        {
+          "name": "Surge",
+          "clock": 831038,
+          "duration": 304265,
+          "level": 30
+        },
+        {
+          "name": "Erika",
+          "clock": 1368909,
+          "duration": 537871,
+          "level": 40
+        },
+        {
+          "name": "Fuji",
+          "clock": 1564649,
+          "duration": 195740,
+          "level": 43
+        },
+        {
+          "name": "Koga",
+          "clock": 2110177,
+          "duration": 545528,
+          "level": 49
+        },
+        {
+          "name": "Sabrina",
+          "clock": 2468789,
+          "duration": 358612,
+          "level": 52
+        },
+        {
+          "name": "Earth Badge",
+          "clock": 2710247,
+          "duration": 241458,
+          "level": 54
+        },
+        {
+          "name": "Indigo lobby",
+          "clock": 3233640,
+          "duration": 523393,
+          "level": 59
+        },
+        {
+          "name": "Hall of Fame",
+          "clock": 3377717,
+          "duration": 144077,
+          "level": 63
+        }
+      ],
+      "indigo_prebattle_native_save": {
+        "step": "segment-102/native/episode/step-001",
+        "digest": "1bc1443f251bc555ebcfc1167c5462c0e29adbea9786fb09e516c536a2cc75bd",
+        "party": [
+          59,
+          13
+        ],
+        "oddish_deposit_option_enabled": false
+      },
+      "selected_fights": 14,
+      "chain_events": 800,
+      "attack_prompts": 122,
+      "multiple_legal_moves": 122,
+      "single_final_candidate": 122,
+      "post_prediction_tactical_changes": 4,
+      "new_route22_choices": 0
+    },
+    "r1": {
+      "case": "fresh-dec11-primary-starter-under12-r1",
+      "adjudication": "214e6f20e0c8e633c41422651d19933db9299f1011413f32cd9b550eb638eeeb",
+      "closure": "af7799c292a6415d2851477ba01b3b911f7c08c24fca1f550bc4a9d5c7ac977f",
+      "native_ticks": 4288645,
+      "charged_ticks": 4550962,
+      "outer_action_count": 854,
+      "verified_battle_windows": 814,
+      "reset_debits": 262317,
+      "terminal_levels": [
+        77,
+        13
+      ],
+      "state_loads": 0,
+      "nonstarter_turns": 0,
+      "goal_model": "69386d64bdbd3cfa9ffc9aafc88bcb3d100ed3c59c9290dd1435e62815a388be",
+      "registrations": 4,
+      "policy_source_hashes": {
+        "red_status_battle_features": "e1ab85bac57afab01b74d50aabf3a7904a2e87455947ac28c4a091945f46536b",
+        "red_trainer_practice_outcome_policy": "934fe4cd0a698206783a61b33953a14b54638f6f004496c589e013f0ec8fec8b",
+        "portable_starter_tactics": "d02bc63930d5579176df0ab22cc50a140ce16a1dd81ae0204ef660aed4e671b7",
+        "starter_finishing_admission": "1e0b0850c67cd163336efee54a92968e9c57ba607e77b76d863f76557af1d4ad",
+        "fresh_trainer_readiness": "c87e7b8228fd653fce3b56a0c6b6f965bac4a6d074f561df0c9efac98eaba447"
+      },
+      "actions": {
+        "power_on_to_initial": 11546,
+        "advance_story": 1981628,
+        "elective_training": 229580,
+        "resupply": 80793,
+        "restore_team": 166082,
+        "other_development": 25237,
+        "post_faint_training": 1748719,
+        "recover_control": 110552,
+        "acquire_species": 14810,
+        "failed_action_and_native_continue": 125710,
+        "manage_storage": 56305
+      },
+      "faints": 8,
+      "splits": [
+        {
+          "name": "Brock",
+          "clock": 285206,
+          "duration": 285206,
+          "level": 15
+        },
+        {
+          "name": "Misty",
+          "clock": 526773,
+          "duration": 241567,
+          "level": 24
+        },
+        {
+          "name": "Surge",
+          "clock": 831038,
+          "duration": 304265,
+          "level": 30
+        },
+        {
+          "name": "Erika",
+          "clock": 1219594,
+          "duration": 388556,
+          "level": 37
+        },
+        {
+          "name": "Fuji",
+          "clock": 1417444,
+          "duration": 197850,
+          "level": 41
+        },
+        {
+          "name": "Koga",
+          "clock": 1933069,
+          "duration": 515625,
+          "level": 48
+        },
+        {
+          "name": "Sabrina",
+          "clock": 2293150,
+          "duration": 360081,
+          "level": 50
+        },
+        {
+          "name": "Earth Badge",
+          "clock": 2612687,
+          "duration": 319537,
+          "level": 53
+        },
+        {
+          "name": "Indigo lobby",
+          "clock": 3268524,
+          "duration": 655837,
+          "level": 59
+        },
+        {
+          "name": "Hall of Fame",
+          "clock": 4550962,
+          "duration": 1282438,
+          "level": 77
+        }
+      ],
+      "indigo_prebattle_native_save": {
+        "step": "segment-106/native/episode/step-004",
+        "digest": "d436dc3ecc249350fbdda3edb0b68a224eea49f103dfaa5eea84521c430ebe7b",
+        "party": [
+          59,
+          13
+        ],
+        "oddish_deposit_option_enabled": false
+      },
+      "selected_fights": 24,
+      "chain_events": 1528,
+      "attack_prompts": 224,
+      "multiple_legal_moves": 221,
+      "single_final_candidate": 224,
+      "post_prediction_tactical_changes": 14,
+      "new_route22_choices": 3
+    }
+  },
+  "league_recoveries": [
+    {
+      "fight": "Lorelei",
+      "step": "runs/segment-106/native/episode/step-005",
+      "loss_outcome": "7027cbc63bee030a7f98624c692e787f62736188001e3f8aca5efaa743cb14db",
+      "level_at_faint": 60,
+      "continued_at_level": 59,
+      "required": 63,
+      "earned_levels": 4,
+      "wild_wins": 73,
+      "venue": "Victory Road 3F",
+      "single_venue_menus": 2,
+      "outings": 3,
+      "earned_xp": 36356,
+      "training_ticks": 226415,
+      "reset_ticks": 30651,
+      "observations_hash": "4fb50b41efd0dfe1cfed5f906292d976e5311016c462d3689139bcc876e16cda",
+      "training_outcomes": {
+        "step-000": "e2eedd7e3297203b3f5fddd03bd7b467601e055721b3eb7dbf6da12719dd606a",
+        "step-001": "c8ee393489b4778682ec6a017ba4f83ebdc66c30b5e4cd65f9b2b45942e34b4e"
+      }
+    },
+    {
+      "fight": "Lance",
+      "step": "runs/segment-108/native/episode/step-000",
+      "loss_outcome": "d35f8448847b3e5686ab1f6dcef03680a35b8705c797630dc0870c6a652ce3c9",
+      "level_at_faint": 65,
+      "continued_at_level": 63,
+      "required": 68,
+      "earned_levels": 5,
+      "wild_wins": 137,
+      "venue": "Victory Road 3F",
+      "single_venue_menus": 3,
+      "outings": 7,
+      "earned_xp": 67817,
+      "training_ticks": 306073,
+      "reset_ticks": 76746,
+      "observations_hash": "0020d2a7270b4e0ce1b18635aba814c1dc6e899e8b49e495ae8ad4691b2939f7",
+      "training_outcomes": {
+        "step-000": "0b241a156e4998469ac8e7f8fd7946ad6317c00028e4d93f35a236fc9e1c03fc",
+        "step-001": "6674a95431f4116477a2d24c46f9c62983bc1e377945f1f8a2eb5284e6001411",
+        "step-002": "4f0ba1d82d18ce96d5c9eb9b926846adc92810fb3474dd343dafd58ce2b49ff0"
+      }
+    },
+    {
+      "fight": "Champion",
+      "step": "runs/segment-110/native/episode/step-005",
+      "loss_outcome": "f9931b1914a0eb31630f8a01b2800373693cec19ffd1181961e0d027a85ce2a4",
+      "level_at_faint": 71,
+      "continued_at_level": 68,
+      "required": 74,
+      "earned_levels": 6,
+      "wild_wins": 204,
+      "venue": "Victory Road 3F",
+      "single_venue_menus": 4,
+      "outings": 8,
+      "earned_xp": 96687,
+      "training_ticks": 423488,
+      "reset_ticks": 87786,
+      "observations_hash": "5fa142edae41e80835d47a57a62997f284de79bd96a4afc36b449a076c8a57fb",
+      "training_outcomes": {
+        "step-000": "d542ce6ecb2617af4d8d26ace10944ff033ce71f6b121b860ca82a2b237a62d9",
+        "step-001": "7969e70e807f117541154c4cdd291b337d39cd1a10c9766eb3c435910b6f7cdf",
+        "step-002": "3325d69b03ae63b58b7f17fc918d10c8ef5d18297e5eac4c741d5093a27ed01f",
+        "step-003": "ecc0682c31efffa02f1168d1a30adbd3d77576b7f527d40aa54f64d5acf87122"
+      }
+    }
+  ],
+  "record_sha256": "8e8223722a69d253040c308e5ce647c11a87ba1d33eb98db4e581d7e74dc7141"
+}

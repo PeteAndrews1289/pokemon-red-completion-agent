@@ -1,0 +1,604 @@
+{
+  "schema": "pokemon.red.dec12.monitor-review.v1",
+  "script": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/monitor_receipts.py",
+    "sha256": "5e241a2bb66328304d7dea29e21bcdca4c8bd31a8e767b102481d9e48a37f48d"
+  },
+  "block": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-SUB12-LAUNCH-BLOCK.json",
+    "sha256": "d1334f03da97452e170a5b6228ff535eb2d94a02ab0ab2658fd134452522b445"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "lanes": [
+    {
+      "lane": 0,
+      "case": "fresh-dec12-primary-starter-under12-restore-lance-oddish-r4",
+      "paid": false,
+      "seed": 202611161702301,
+      "closure": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec12-primary-starter-under12-restore-lance-oddish-r4/SIGNED-FRESH-UNDER12-CLOSURE.json",
+        "sha256": "392fa5bfe0a3c14332856ef1bc2e8664750b902fc89b0fa0ca679c713f49e6a6"
+      },
+      "level": 58,
+      "raw": 3136173,
+      "resets": 88398,
+      "total": 3224571,
+      "hall": false,
+      "pc": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-OFFLINE-CENSUS-0.json",
+        "sha256": "6c3e7051fabec016ad20bfd40e41137232b94dcc5d677b29404bdd30e84f0baa"
+      },
+      "earned": [
+        24,
+        37,
+        49,
+        57
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          526773,
+          24,
+          526773
+        ],
+        "Surge": [
+          831038,
+          30,
+          831038
+        ],
+        "Erika": [
+          1219594,
+          37,
+          1209949
+        ],
+        "Fuji": [
+          1417444,
+          41,
+          1407799
+        ],
+        "Koga": [
+          1576070,
+          44,
+          1566425
+        ],
+        "Sabrina": [
+          2636773,
+          51,
+          2571425
+        ],
+        "Blaine": [
+          2730616,
+          52,
+          2665268
+        ],
+        "Earth Badge": [
+          2776280,
+          53,
+          2710932
+        ],
+        "Indigo lobby": [
+          3186646,
+          58,
+          3098248
+        ]
+      },
+      "reason": "retained party lost or duplicated an individual",
+      "actions": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/lane-0-action-summary.json",
+        "sha256": "3bbcbdff7dc251a2660200e43642dba129024126ee65670b145c9eb16d1d295b"
+      }
+    },
+    {
+      "lane": 1,
+      "case": "fresh-dec12-primary-starter-under12-oddish-r2",
+      "paid": false,
+      "seed": 202611161702301,
+      "closure": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec12-primary-starter-under12-oddish-r2/SIGNED-FRESH-UNDER12-CLOSURE.json",
+        "sha256": "7dcc9059eaa71ae7bf266b596c4850a5e2809733d0bec389f71849442e3edfcb"
+      },
+      "level": 59,
+      "raw": 3213044,
+      "resets": 58521,
+      "total": 3271565,
+      "hall": false,
+      "pc": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-OFFLINE-CENSUS-1.json",
+        "sha256": "83ca63dd22ac0257baee12b9894cb27b0916801a5569c2c59622b3382fc1c497"
+      },
+      "earned": [
+        24,
+        37,
+        40,
+        49,
+        58
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          526773,
+          24,
+          526773
+        ],
+        "Surge": [
+          831038,
+          30,
+          831038
+        ],
+        "Erika": [
+          1368909,
+          40,
+          1352921
+        ],
+        "Fuji": [
+          1564649,
+          43,
+          1548661
+        ],
+        "Koga": [
+          2110177,
+          49,
+          2072522
+        ],
+        "Sabrina": [
+          2468789,
+          52,
+          2431134
+        ],
+        "Blaine": [
+          2660384,
+          53,
+          2622729
+        ],
+        "Earth Badge": [
+          2710247,
+          54,
+          2672592
+        ],
+        "Indigo lobby": [
+          3233640,
+          59,
+          3175119
+        ]
+      },
+      "reason": "retained party lost or duplicated an individual",
+      "actions": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/lane-1-action-summary.json",
+        "sha256": "30aa40bc8dbe677108185ef334effc3c42d89335cc8c0f1102f5b5c1c8a2c391"
+      }
+    },
+    {
+      "lane": 2,
+      "case": "fresh-dec12-primary-starter-under12-stall-oddish-r5",
+      "paid": false,
+      "seed": 202611161702301,
+      "closure": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec12-primary-starter-under12-stall-oddish-r5/SIGNED-FRESH-UNDER12-CLOSURE.json",
+        "sha256": "e49545495d34bdfcc843555ac18d3d5f569e616ef74c48b4ee9b45f70d3586a1"
+      },
+      "level": 60,
+      "raw": 3093926,
+      "resets": 59945,
+      "total": 3153871,
+      "hall": false,
+      "pc": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-OFFLINE-CENSUS-2.json",
+        "sha256": "a8c4738977a989d9a05c0a3a7f1fadb81d99d59105d4fd9684544ece284f7e6d"
+      },
+      "earned": [
+        24,
+        37,
+        40,
+        56,
+        59
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          526773,
+          24,
+          526773
+        ],
+        "Surge": [
+          831038,
+          30,
+          831038
+        ],
+        "Erika": [
+          1368909,
+          40,
+          1352921
+        ],
+        "Fuji": [
+          1564649,
+          43,
+          1548661
+        ],
+        "Koga": [
+          1726055,
+          46,
+          1710067
+        ],
+        "Sabrina": [
+          2181375,
+          49,
+          2165387
+        ],
+        "Blaine": [
+          2360207,
+          50,
+          2344219
+        ],
+        "Earth Badge": [
+          2412314,
+          52,
+          2396326
+        ],
+        "Indigo lobby": [
+          3115946,
+          60,
+          3056001
+        ]
+      },
+      "reason": "retained party lost or duplicated an individual",
+      "actions": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/lane-2-action-summary.json",
+        "sha256": "62fc00dc71e0d1a1d3a6fd936606c1d24ea018a53b78faf5c804c2ea825a48a1"
+      }
+    },
+    {
+      "lane": 3,
+      "case": "trial-dec12-lane3-erika-native-text-recovery-r1",
+      "paid": true,
+      "seed": 8072341931219682424,
+      "closure": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec12-lane3-erika-native-text-recovery-r1/SIGNED-PAID-ERIKA-NATIVE-CLOSURE.json",
+        "sha256": "d4eef5006b79ae8137c55d664158bb3247feb7e0bf61277cb03ea3866b7b5bf5"
+      },
+      "level": 73,
+      "raw": 4034303,
+      "resets": 269752,
+      "total": 4319870,
+      "hall": true,
+      "pc": null,
+      "earned": [
+        32,
+        38,
+        41,
+        51,
+        60,
+        65,
+        70
+      ],
+      "marks": {
+        "Erika": [
+          1546966,
+          41,
+          1503467
+        ],
+        "Fuji": [
+          1713699,
+          44,
+          1670200
+        ],
+        "Koga": [
+          1975947,
+          47,
+          1932448
+        ],
+        "Sabrina": [
+          2774193,
+          53,
+          2673870
+        ],
+        "Blaine": [
+          2967373,
+          54,
+          2867050
+        ],
+        "Earth Badge": [
+          3017408,
+          55,
+          2917085
+        ],
+        "Indigo lobby": [
+          3180641,
+          56,
+          3080318
+        ],
+        "Lorelei": [
+          3513062,
+          60,
+          3372981
+        ],
+        "Bruno": [
+          3532058,
+          61,
+          3391977
+        ],
+        "Agatha": [
+          3550490,
+          62,
+          3410409
+        ],
+        "Lance": [
+          4293104,
+          72,
+          4007537
+        ],
+        "Champion": [
+          4319870,
+          73,
+          4034303
+        ],
+        "Hall of Fame": [
+          4319870,
+          73,
+          4034303
+        ]
+      },
+      "reason": null,
+      "actions": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/lane-3-action-summary.json",
+        "sha256": "b7683b472bdf67df6cfb4f5b5e2eba19eb9691a691d8e1ca760e2f51581fb114"
+      }
+    },
+    {
+      "lane": 4,
+      "case": "trial-dec12-lane4-erika-native-text-recovery-r1",
+      "paid": true,
+      "seed": 8072341931219682424,
+      "closure": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec12-lane4-erika-native-text-recovery-r1/SIGNED-PAID-ERIKA-NATIVE-CLOSURE.json",
+        "sha256": "95f50f7f9cc2d1128b20e7afa4b849c0468b70ee4c786f54ee3c66755e937dfb"
+      },
+      "level": 71,
+      "raw": 3872624,
+      "resets": 225830,
+      "total": 4114269,
+      "hall": true,
+      "pc": null,
+      "earned": [
+        32,
+        38,
+        41,
+        51,
+        60,
+        63,
+        68
+      ],
+      "marks": {
+        "Erika": [
+          1546966,
+          41,
+          1503467
+        ],
+        "Fuji": [
+          1713699,
+          44,
+          1670200
+        ],
+        "Koga": [
+          1975947,
+          47,
+          1932448
+        ],
+        "Sabrina": [
+          2774409,
+          53,
+          2674086
+        ],
+        "Blaine": [
+          2972847,
+          54,
+          2872524
+        ],
+        "Earth Badge": [
+          3021165,
+          55,
+          2920842
+        ],
+        "Indigo lobby": [
+          3176966,
+          56,
+          3076643
+        ],
+        "Lorelei": [
+          3251492,
+          57,
+          3151169
+        ],
+        "Bruno": [
+          3666376,
+          64,
+          3482346
+        ],
+        "Agatha": [
+          3678520,
+          65,
+          3494490
+        ],
+        "Lance": [
+          4086843,
+          70,
+          3845198
+        ],
+        "Champion": [
+          4114269,
+          71,
+          3872624
+        ],
+        "Hall of Fame": [
+          4114269,
+          71,
+          3872624
+        ]
+      },
+      "reason": null,
+      "actions": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/lane-4-action-summary.json",
+        "sha256": "99a369ce1d6081cfd780205306b94c0822a05d5806a3542a1f78b847f7ac4109"
+      }
+    },
+    {
+      "lane": 5,
+      "case": "fresh-dec12-primary-starter-under12-restore-oddish-r3",
+      "paid": false,
+      "seed": 202611161702301,
+      "closure": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec12-primary-starter-under12-restore-oddish-r3/SIGNED-FRESH-UNDER12-CLOSURE.json",
+        "sha256": "3f9c8f112043a93142b6bfcb4512c2525a8c475abbfaf141217daaacbafa5609"
+      },
+      "level": 58,
+      "raw": 3136173,
+      "resets": 88398,
+      "total": 3224571,
+      "hall": false,
+      "pc": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-OFFLINE-CENSUS-5.json",
+        "sha256": "49d8c6ce682f0e6f013f606ed1045b1840d4535cd54c492398a6f346c2d215fb"
+      },
+      "earned": [
+        24,
+        37,
+        49,
+        57
+      ],
+      "marks": {
+        "Brock": [
+          285206,
+          15,
+          285206
+        ],
+        "Misty": [
+          526773,
+          24,
+          526773
+        ],
+        "Surge": [
+          831038,
+          30,
+          831038
+        ],
+        "Erika": [
+          1219594,
+          37,
+          1209949
+        ],
+        "Fuji": [
+          1417444,
+          41,
+          1407799
+        ],
+        "Koga": [
+          1576070,
+          44,
+          1566425
+        ],
+        "Sabrina": [
+          2636773,
+          51,
+          2571425
+        ],
+        "Blaine": [
+          2730616,
+          52,
+          2665268
+        ],
+        "Earth Badge": [
+          2776280,
+          53,
+          2710932
+        ],
+        "Indigo lobby": [
+          3186646,
+          58,
+          3098248
+        ]
+      },
+      "reason": "retained party lost or duplicated an individual",
+      "actions": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/lane-5-action-summary.json",
+        "sha256": "715140b701a685f08de89c0f1b7b0a9f870bedf1b1e053a417cf63318133e558"
+      }
+    }
+  ],
+  "proofs": {
+    "KOGA-PAIR-THROUGH-STRENGTH": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-KOGA-PAIR-THROUGH-STRENGTH.json",
+      "sha256": "4fd0d3334ff28641d60774f6d8f1bd8f11b7d64155bc0ee8ef9b0919ff1857d9"
+    },
+    "LOW-HP-ACCURACY-SCREEN": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-LOW-HP-ACCURACY-SCREEN.json",
+      "sha256": "b16d7cd7d57877c6af5062a3dcf80e776dc42526fa86c3c3a60d8ddbcb314be9"
+    },
+    "BILL-HEAL-ROUTES": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-BILL-HEAL-ROUTES.json",
+      "sha256": "3fdc172dfac7470935b6276accebdd06b6e4535c8982c42ca8f34e8a4d0fc05f"
+    },
+    "SILPH-TURN-REVIEW": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-SILPH-TURN-REVIEW.json",
+      "sha256": "1deed8c26969952f651459203a12d8359708f455e264206af342f99ed19f0845"
+    },
+    "ROUTE15-ATTACKS": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-ROUTE15-ATTACKS.json",
+      "sha256": "cf16f54e64494b240f4d73cb9eb6d133f78b71376c6c6f8ae5214302b3a20470"
+    },
+    "SILPH-MANSION-AVAILABILITY": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-SILPH-MANSION-AVAILABILITY.json",
+      "sha256": "29b74a5ac5a55d6f32e64d3ec6dd69ad308fd9cbd77ac2482f8819dfed2ef92d"
+    },
+    "TWO-TURN-FINISH-SCREEN": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-TWO-TURN-FINISH-SCREEN.json",
+      "sha256": "89597c201ec8367279414566aeec70f6c3dbf447a5e3012b8bcab881ee699a58"
+    },
+    "BRUNO-RESERVE-REVIEW": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-BRUNO-RESERVE-REVIEW.json",
+      "sha256": "f70c7e7fa1d4cf915a71b8219dd309aa903d8dbad6de42dada462457c503bc91"
+    },
+    "DRAGONAIR-HEAL-READBACK": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-DRAGONAIR-HEAL-READBACK.json",
+      "sha256": "45782eb71e9fdd71326e0d819345c78152412e373f6bb4ee79819c9244cc89fe"
+    },
+    "TOWER-COST": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-TOWER-COST.json",
+      "sha256": "5f37271561b20a9cce7f1fbeaa29b434708b03a6d25d98c63b339b336ac7fe26"
+    },
+    "PAID-PAIR-THROUGH-HALL": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-PAID-PAIR-THROUGH-HALL.json",
+      "sha256": "648e604860047a34862458e7579914636d8b05a7766a23e6e0428947aa0f1418"
+    },
+    "ROUTE22-DOUBLE-LOSS": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec12-sub12-comparisons/SIGNED-ROUTE22-DOUBLE-LOSS.json",
+      "sha256": "430e6c873dbf1200cea700a46d7ee6cd56c576e793ef8742bfaceec8992a6d38"
+    },
+    "earlier_fuji": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-paid-tower-four-elixir-to-fuji-r2-paired-publication/SIGNED-ACTUAL-FUJI-ELIXIR-R2-RECONCILIATION.json",
+      "sha256": "8ad1bd054316d517aee2d26c3d05d2555b728536dcdedb9b84357f7eb4cbec2a"
+    }
+  },
+  "prior": {
+    "path": "private-reports/2026-11-05/pokemon-red-current-handoff-november-5/four_run_review_20261119/STARTER-R4-R1-CLOCK-REVIEW-20261212.json",
+    "sha256": "622ddcfc4639b55f5c0833dd6bc8201833331b7ba2907c10e20998b7e7d4d00b"
+  },
+  "fits": 0,
+  "registration_delta": 0,
+  "transfer_credit": 0,
+  "paid_rankable_as_fresh": false,
+  "private_record_sha256": "2fd8f455ab508ec43f653f6662d109ae072e162ed4f89a4083bc5b6b7fe8fbc5"
+}
