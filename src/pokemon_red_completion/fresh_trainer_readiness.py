@@ -14,7 +14,7 @@ from .red_live_option_menu import RedLiveOptionChoice, RedLiveOptionSelectionMod
 from .trainer_coverage_readiness import LeadMove, RecoveryQuote, project_type_coverage
 
 
-CASE = "fresh-dec13-primary-starter-under12-direct-final-r36"
+CASE = "fresh-dec13-primary-starter-under12-sabrina-mansion-r37"
 POLICY_ID = "fresh-native-trainer-readiness-v1"
 RECEIPT = "trainer-readiness-private.json"
 RESULT = "trainer-readiness-restoration.json"

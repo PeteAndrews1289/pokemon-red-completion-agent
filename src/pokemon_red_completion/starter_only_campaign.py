@@ -636,7 +636,7 @@ def recover_forced_helper(error):
         active.record("starter-workshop-assigned",active.workshop.public_dict())
     from .starter_route22_mansion_workshop import observe_verified_route22_recovery
 
-    active.route22_mansion_workshop = observe_verified_route22_recovery(active, faint, result)
+    active.route22_mansion_workshop = observe_verified_route22_recovery(active, faint, result, origin_hash=before_reset)
     from .starter_only_pending_lobby_reset import stage_lobby_reset
     pending_reset = stage_lobby_reset(active, faint, result, after_reset)
     if pending_reset is not None:
