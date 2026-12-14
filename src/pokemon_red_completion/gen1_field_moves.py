@@ -229,8 +229,13 @@ def strength_menu_indices(raw: RawGameState) -> tuple[int, int]:
     return _field_move_menu_indices(raw, STRENGTH_MOVE_ID, "Strength")
 
 
-def fly_menu_indices(raw: RawGameState) -> tuple[int, int]:
+def fly_menu_indices(raw: RawGameState, *, allow_fainted=False) -> tuple[int, int]:
     """Select an observed living Fly holder, independent of species or party slot."""
+    if allow_fainted:
+        try:
+            return _field_move_menu_indices(raw, FLY_MOVE_ID, "Fly")
+        except Gen1FieldMoveError:
+            return _field_move_menu_indices(raw, FLY_MOVE_ID, "Fly", require_living=False)
     return _field_move_menu_indices(raw, FLY_MOVE_ID, "Fly")
 
 
@@ -267,6 +272,7 @@ class Gen1FieldMovePort:
     cut_receipts: list[Gen1CutReceipt] = field(default_factory=list, init=False)
     strength_receipts: list[Gen1StrengthReceipt] = field(default_factory=list, init=False)
     fly_receipts: list[Gen1FlyReceipt] = field(default_factory=list, init=False)
+    allow_fainted_fly: bool = False
 
     def execute(self, action: MacroAction) -> object:
         if action.kind is not MacroActionKind.FIELD_MOVE:
@@ -343,7 +349,8 @@ class Gen1FieldMovePort:
             or before.event_flags is None
         ):
             raise Gen1FieldMoveError("Fly lacks complete protected party/resource observation")
-        party_index, submenu_row = fly_menu_indices(before)
+        party_index, submenu_row = (fly_menu_indices(before, allow_fainted=True)
+                                    if self.allow_fainted_fly else fly_menu_indices(before))
 
         def protected(*, departure: bool) -> None:
             after = self.reader.read()

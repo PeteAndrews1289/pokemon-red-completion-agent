@@ -312,22 +312,13 @@ def story_travel_binding(
         selected_route = replace(cash_route or route, destination_map=destination, destination_at=terminal_at)
         if isinstance(selected_route, RedVermilionGroundTransition) and selected_route.allow_field_faint_dialogue:
             selected_route = replace(selected_route, stop_on_native_field_faint=True)
-        trip_reader = runtime.reader
-        witness = None
-        if (isinstance(selected_route, RedVermilionGroundTransition)
-                and selected_route.allow_field_faint_dialogue
-                and any((status & 8) and hp > 0 for status, hp in zip(raw.party_status or (), raw.party_hp or ()))):
-            from .red_story_field_recovery import FieldTripReader
-            witness = FieldTripReader(runtime.reader, raw)
-            trip_reader = witness
         try:
-            selected_route(actions, trip_reader, runtime.emulator)
+            selected_route(actions, runtime.reader, runtime.emulator)
         except SettledNativeFieldRecovery as recovery:
             from .red_story_field_recovery import certify_story_field_recovery
             field_recovery = certify_story_field_recovery(
                 recovery, raw, runtime.reader.read(), state,
                 runtime.emulator.save_state_bytes(), objective_id,
-                lobby=witness.lobby if witness is not None else None,
             )
         if field_recovery is not None:
             if not _field_ready(runtime):
@@ -391,7 +382,7 @@ def story_travel_binding(
             return GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED)
         return GoalVerification.succeeded()
 
-    return ExecutableGoalBinding(
+    original_binding = ExecutableGoalBinding(
         "pokemon.red:story-travel:"
         + canonical_sha256(
             dict(
@@ -422,3 +413,115 @@ def story_travel_binding(
                                   if not completes_objective else None),
         story_route_quote=route_quote,
     )
+
+    if (objective_id != 'obtain_cut' or raw.map_id != 95 or not raw.party_hp or not raw.party_hp[0]
+            or runtime.reader.read_ss_anne_rival_script() != 4 or not raw.party_moves
+            or raw.party_moves[0][0] != 33 or 34 in raw.party_moves[0] or 0 in raw.party_moves[0]
+            or not raw.bag_items or len(raw.bag_items) >= 20 or dict(raw.bag_items).get(208)):
+        return original_binding
+    from .red_battle_practice_cartridge import RedPracticeCartridge
+    from .red_field_item import red_field_items, field_item_is_available
+    if 34 not in RedPracticeCartridge(route.rom).species(raw.party_species_ids[0]).tmhm_moves:
+        return original_binding
+    pickups = red_field_items(route.rom,208)
+    if len(pickups)!=1 or not field_item_is_available(route.rom,runtime.reader,pickups[0]):
+        return original_binding
+    inner = inner_report = final_report = None
+
+    def try_cabin():
+        nonlocal inner, inner_report, final_report
+        if inner is not None or runtime.emulator.save_state_bytes() != state:
+            raise ValueError('Cabin trial source changed')
+        start_actions, start_frames = actions.actions_executed, runtime.emulator.frame_count
+        _cabin_detour(runtime,actions,route)
+        inner = story_travel_binding(runtime,actions,objective_id=objective_id,route=route,
+            intermediate_map=intermediate_map,stop_at_map_boundary=stop_at_map_boundary,
+            frontier=frontier,destination_at=destination_at,route_destination_at=route_destination_at,
+            certify_cash_approach=certify_cash_approach,allow_surf=allow_surf)
+        if inner is None:
+            raise ValueError('Cannot rebind the corridor after the verified return')
+        inner_report = inner.execute()
+        evidence = dict(inner_report.evidence, source_sha256=sha256(state).hexdigest(),
+                        trainer_battles=1, machine_item=208, learned_move=34,
+                        support='paid_cabin_trainer_pickup_lesson_and_travel')
+        final_report = GoalExecutionReport(actions.actions_executed-start_actions,
+                                          runtime.emulator.frame_count-start_frames,evidence)
+        return final_report
+
+    def verify_cabin(report):
+        if (report is not final_report or inner is None or inner_report is None
+                or tuple(runtime.reader.read().party_moves[0])!=(34,*raw.party_moves[0][1:])):
+            return GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED)
+        return inner.verify(inner_report)
+
+    return replace(original_binding, binding_ref=original_binding.binding_ref+'-paid-tm08-pilot',
+                   execute=try_cabin,verify=verify_cabin,maximum_cash_debit=raw.player_money)
+
+def _cabin_detour(runtime, actions, route):
+    from pathlib import Path
+    import json
+    import os
+    from .red_trainer_sight_engagement import _context, discover_sight_approaches, engage_trainer_sight
+    from .red_player_field_item import field_item_resupply_binding, settle_story_interaction
+    from .red_machine_teaching import plan_machine_lesson, execute_machine_lesson
+
+    reader, emulator, rom = runtime.reader, runtime.emulator, route.rom
+    field, _, _, _, _, _ = _context(rom, reader)
+    initial = reader.read()
+    phase = 'ship corridor'
+    log = Path(os.environ['POKEMON_STUDY_CASE'])/'body-slam-events.jsonl'
+
+    def record(label, **facts):
+        raw = reader.read()
+        row = dict(label=label, frame=emulator.frame_count, actions=actions.actions_executed,
+                   map=raw.map_id, at=[raw.player_y,raw.player_x], wallet=raw.player_money,
+                   lead_moves=list(raw.party_moves[0]), hp=list(raw.party_hp),
+                   tm08=dict(raw.bag_items).get(208,0),
+                   state_sha256=sha256(emulator.save_state_bytes()).hexdigest(), **facts)
+        with log.open('a') as stream:
+            stream.write(json.dumps(row,sort_keys=True)+'\n')
+    try:
+        record('depart')
+        phase = 'walk to cabin'
+        replace(field,destination_map=102,destination_at=(12,10))(actions,reader,emulator)
+        phase = 'engage cabin trainer'
+        approaches = [a for a in discover_sight_approaches(rom,reader)
+                      if a.trainer.sprite_index==3 and a.trainer.trainer_class==201
+                      and a.trainer.trainer_set==8 and a.prefix_steps==0]
+        if len(approaches)!=1:
+            raise ValueError('Cabin trainer has no unique live approach')
+        fight = engage_trainer_sight(emulator,reader,actions,rom=rom,approach=approaches[0])
+        record('trainer engaged',identity=fight['trainer_identity'])
+        phase = 'native learned battle'
+        battle = _cabin_battler(runtime,actions)
+        if battle is None:
+            raise ValueError('Configured player has no ordinary trainer binding here')
+        result = battle.execute()
+        verdict = battle.verify(result)
+        if verdict.status.value!='succeeded' or reader.read().battle_state!=0:
+            raise ValueError('Cabin trainer has no verified win: '+str(verdict.status))
+        record('trainer settled')
+        phase = 'field pickup'
+        pickup = field_item_resupply_binding(runtime,actions,route=field,item_id=208,require_complete_quote=True)
+        if pickup is None:
+            raise ValueError('No complete TM08 pickup quote after the trainer')
+        reward = pickup.execute()
+        if pickup.verify(reward).status.value!='succeeded' or dict(reader.read().bag_items).get(208)!=1:
+            raise ValueError('TM08 pickup unverified')
+        record('TM08 collected')
+        phase = 'machine lesson'
+        lesson = plan_machine_lesson(rom,reader,item_id=208,party_slot=1,replace_slot=1)
+        execute_machine_lesson(emulator,actions,reader,lesson,rom=rom)
+        if tuple(reader.read().party_moves[0])!=(34,*initial.party_moves[0][1:]):
+            raise ValueError('Body Slam lesson unverified')
+        record('Body Slam learned')
+        phase = 'return to corridor'
+        replace(field,destination_map=initial.map_id,destination_at=(initial.player_y,initial.player_x))(actions,reader,emulator)
+        settle_story_interaction(runtime,actions)
+        returned = reader.read()
+        if (returned.map_id,returned.player_y,returned.player_x)!=(initial.map_id,initial.player_y,initial.player_x):
+            raise ValueError('Missing original corridor position')
+        record('returned to corridor')
+    except Exception as exc:
+        record('stopped',phase=phase,error=repr(exc))
+        raise

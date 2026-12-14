@@ -92,20 +92,6 @@ def silph_continuation_contract(rom, raw, phase, *, rival_starter=None):
     )
 
 
-def direct_silph_rival_field(raw):
-    """Recognize the settled Card Key doorway and an eligible lead."""
-    return (
-        raw.map_id == MapId.SILPH_CO_3F
-        and (raw.player_x, raw.player_y) == (18, 8)
-        and bool(raw.party_hp and raw.party_hp[0] > 0)
-        and raw.party_status is not None
-        and not any(status & 0x08 for status in raw.party_status)
-        and raw.event_flags is not None
-        and event_flag_is_set(raw.event_flags, Event.SILPH_CO_3_UNLOCKED_DOOR_2)
-        and dict(raw.bag_items or ()).get(int(ItemId.CARD_KEY)) == 1
-    )
-
-
 def _approach(phase, actions, reader, emulator, timing, rom=None):
     """Reuse qualified chapter route/healing support without invoking its combat."""
     raw = reader.read()
@@ -140,10 +126,6 @@ def _approach(phase, actions, reader, emulator, timing, rom=None):
         # elevator menu, scripted rival approach and battle settlement timing.
         transit = replace(timing, movement_frames=min(64, timing.movement_frames))
         route._return_center_to_seventh(actions, reader, emulator, timing, transit_timing=transit)
-        route._move(actions, reader, route._directions("ULL"), timing)
-    elif phase == "rival-direct":
-        route._move(actions, reader, (*route.THIRD_FLOOR_TO_7F, "down"), timing)
-        route._require(reader.read(), MapId.SILPH_CO_7F, (5, 3), "direct Silph rival warp")
         route._move(actions, reader, route._directions("ULL"), timing)
     elif phase == "rival":
         route._move(actions, reader, route.THIRD_FLOOR_TO_7F, timing)
@@ -195,7 +177,6 @@ def run_learned_silph_continuation(
     record,
     rival_from_center=False,
     recovered_from_center=False,
-    direct_rival=False,
     opening_item_support=False,
     ordinary_game_economy=False,
     timing=route.DEFAULT_SILPH_TIMING,
@@ -217,11 +198,6 @@ def run_learned_silph_continuation(
         recovered_from_center and phase not in {"third", "eleventh", "giovanni"}
     ):
         raise ValueError("recovered Center entry applies only to third, eleventh or Giovanni")
-    if type(direct_rival) is not bool or (
-        direct_rival
-        and (phase != "rival" or rival_from_center or not direct_silph_rival_field(before))
-    ):
-        raise ValueError("direct Silph rival requires the settled Card Key doorway")
     if type(opening_item_support) is not bool or (opening_item_support and not rival_from_center):
         raise ValueError("opening item support requires explicit recovered rival entry")
     if opening_item_support and any(
@@ -262,12 +238,7 @@ def run_learned_silph_continuation(
     owned = frozenset(reader.read_pokedex_state().owned_species)
     actions = CountingExecutor(executor)
     record("story-contract", asdict(contract))
-    approach_phase = phase
-    if direct_rival:
-        approach_phase = "rival-direct"
-        record("direct-rival-entry", dict(party_hp=list(before.party_hp), party_pp=before.party_pp))
-    elif rival_from_center:
-        approach_phase = "rival-center"
+    approach_phase = "rival-center" if rival_from_center else phase
     if recovered_from_center:
         if phase in {"third", "eleventh"}:
             approach_phase = phase + "-center"
@@ -280,7 +251,7 @@ def run_learned_silph_continuation(
     for key in ("player_money", "bag_items", "party_species_ids", "party_moves", "badge_bits"):
         if getattr(entry, key) != getattr(before, key):
             raise RuntimeError("Silph support changed protected resources")
-    if (direct_rival or phase in {"third", "giovanni"}) and (entry.party_hp, entry.party_pp) != (
+    if phase in {"third", "giovanni"} and (entry.party_hp, entry.party_pp) != (
         before.party_hp,
         before.party_pp,
     ):
@@ -358,7 +329,7 @@ def run_learned_silph_continuation(
         "actions": actions.actions_executed,
         "model_goal_queries": 0,
         "support": ["navigation", "door interaction"]
-        if recovered_from_center or direct_rival
+        if recovered_from_center
         else ["navigation", "door interaction", "free Center healing"],
         **({"recovered_from_center": True} if recovered_from_center else {}),
     }

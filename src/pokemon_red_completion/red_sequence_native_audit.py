@@ -192,6 +192,8 @@ class NativeSequenceTraceAudit:
     source_ancestry_verified: bool = False
     safety_and_executor_authority_verified: bool = False
     recorded_selector_and_binding_replayed: int = 0
+    declared_paid_choices_verified: int = 0
+    learned_restore_choices_verified: int = 0
 
 
 def actor_admission_seconds(plan, limits, work_order=None):
@@ -547,6 +549,34 @@ def audit_native_sequence_trace(
                 expected_context.document()
             ):
                 raise ValueError("sequence scoring history differs from completed prefix")
+        if decision.get("mode") == "declared_paid_option":
+            from .paid_field_elixir_challenge import verify_executed
+            original = verify_executed(step, intent, decision, _read(step / "execution-started.json"))
+            if recorded_story_continuation(step, actor_plan, intent, original):
+                raise ValueError("declared diagnostic expected the ordinary learned proposal")
+            original_mode = replay_recorded_sequence_choice(model, intent, original,
+                seed=execution.seed, ordinal=ordinal, sequence_policy=sequence_policy, branch_recovery=branch_recovery)
+            if original_mode != "model_greedy":
+                raise ValueError("original unexecuted proposal could not be independently replayed")
+            modes.append("declared_paid_option")
+            offset += count
+            continue
+        if decision.get("mode") == "learned_restore_policy":
+            from .learned_restore_runtime import verify_executed
+            if plan["source"]["partition"] != "development":
+                raise ValueError("fitted recovery choice requires DEVELOPMENT")
+            original = verify_executed(step, intent, decision, _read(step / "execution-started.json"))
+            if recorded_story_continuation(step, actor_plan, intent, original):
+                raise ValueError("fitted recovery expected the ordinary learned proposal")
+            original_mode = replay_recorded_sequence_choice(
+                model, intent, original, seed=execution.seed, ordinal=ordinal,
+                sequence_policy=sequence_policy, branch_recovery=branch_recovery,
+            )
+            if original_mode != "model_greedy":
+                raise ValueError("fitted recovery incumbent could not be independently replayed")
+            modes.append("learned_restore_policy")
+            offset += count
+            continue
         story_support = recorded_story_continuation(step, actor_plan, intent, decision)
         if story_support:
             _require_story_support_opt_in(step, plan)
@@ -587,4 +617,6 @@ def audit_native_sequence_trace(
         frame,
         canonical_sha256(traces),
         recorded_selector_and_binding_replayed=authority_replays,
+        declared_paid_choices_verified=modes.count("declared_paid_option"),
+        learned_restore_choices_verified=modes.count("learned_restore_policy"),
     )

@@ -16,7 +16,6 @@ rows only; unknown channels stay unknown and cannot carry utility.
 
 import math
 import random
-from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field, replace
 
 import numpy as np
@@ -154,34 +153,15 @@ class StoryBranchSegment:
         return dict(schema="pokemon.red.story-branch-segment.v1", **asdict(self))
 
 
-def _settled_story_battle_loss(outcome):
-    if (
-        outcome.get("ordinary_setback") is not True
-        or outcome.get("safe_terminal") is not True
-        or outcome.get("verification") != "failed"
-    ):
-        return False
-    evidence = outcome.get("evidence") or {}
-    battle = evidence.get("battle") or {}
-    phase = evidence.get("phase") or {}
-    return (
-        evidence.get("status") == "lost"
-        or (isinstance(battle, Mapping) and battle.get("outcome") == "lost")
-        or (isinstance(phase, Mapping) and phase.get("status") == "lost")
-    )
-
-
 def segment_after_outcome(segment, selected_binding, outcome):
-    """Reopen selection after a completed, defeated, or exhausted commitment."""
+    """Close the segment when its objective completes or its units are spent."""
     if segment is None:
         return None
     after = set((outcome.get("after") or {}).get("completed_objectives") or ())
     if segment.objective_ref in after:
         return None
     if selected_binding.kind is GoalKind.ADVANCE_STORY and selected_binding.story_objective_ref == segment.objective_ref:
-        if _settled_story_battle_loss(outcome) or segment.remaining <= 1:
-            return None
-        return replace(segment, remaining=segment.remaining - 1)
+        return None if segment.remaining <= 1 else replace(segment, remaining=segment.remaining - 1)
     return segment
 
 
@@ -195,8 +175,7 @@ def tracker_after_outcome(tracker, selected_binding, outcome):
     return tracker.after(
         kind=selected_binding.kind, objective_ref=selected_binding.story_objective_ref,
         actions=max(0, int(counters.get("actions") or 0)), frames=max(0, int(counters.get("frames") or 0)),
-        cash_debits=max(0, spent), cash_credits=max(0, -spent),
-        losses=int(_settled_story_battle_loss(outcome)), quest_gains=len(after - before))
+        cash_debits=max(0, spent), cash_credits=max(0, -spent), quest_gains=len(after - before))
 
 
 READINESS_BRANCH_WIDTH = 14
@@ -579,3 +558,100 @@ def story_branch_window_targets(steps, *, objective_ref, start_quote, horizon=4)
         for value, scale in zip(raw, STORY_BRANCH_TARGET_SCALES, strict=True)
     )
     return raw, targets, complete, terminal
+
+
+@dataclass(frozen=True)
+class EarnedStoryHandoff:
+    """Private continuity from an executed story move, with one effective heal allowed."""
+
+    objective: str
+    positions: tuple
+    reviews: int = 0
+    source: str | None = None
+    probability: float = 0.0
+    seed: int = 0
+    explored: bool = False
+    healed: bool = False
+
+    def __post_init__(self):
+        if (type(self.objective) is not str or not 0 < len(self.objective) <= 160
+                or type(self.positions) is not tuple or not 1 <= len(self.positions) <= 128
+                or any(type(pos) is not tuple or len(pos) != 3
+                       or any(type(v) is not int or not 0 <= v <= 255 for v in pos) for pos in self.positions)
+                or len(set(self.positions)) != len(self.positions)
+                or type(self.reviews) is not int or not 0 <= self.reviews <= 3
+                or type(self.probability) is not float or not 0 <= self.probability <= 1
+                or type(self.seed) is not int or self.seed < 0
+                or type(self.explored) is not bool or type(self.healed) is not bool
+                or (self.source is None and (self.probability != 0 or self.seed or self.explored or self.healed))
+                or (self.source is not None and (type(self.source) is not str or len(self.source) != 64
+                    or any(ch not in "0123456789abcdef" for ch in self.source)
+                    or not self.probability))):
+            raise ValueError("invalid earned story handoff")
+
+    def document(self):
+        return dict(objective=self.objective, positions=[list(p) for p in self.positions],
+                    reviews=self.reviews, source=self.source, probability=self.probability,
+                    seed=self.seed, explored=self.explored, healed=self.healed)
+
+    @classmethod
+    def from_document(cls, doc):
+        if type(doc) is not dict or set(doc) != set(cls.__dataclass_fields__) or type(doc["positions"]) is not list:
+            raise ValueError("invalid earned story handoff fields")
+        if any(type(p) is not list for p in doc["positions"]):
+            raise ValueError("invalid earned story positions")
+        return cls(**dict(doc, positions=tuple(tuple(p) for p in doc["positions"])))
+
+    def cleared(self):
+        return replace(self, source=None, probability=0.0, seed=0, explored=False, healed=False)
+
+    def next_segment(self, before, ordinary):
+        if (self.source != before or self.reviews >= 3 or ordinary is None
+                or ordinary.selected_candidate_index != ordinary.parent.selected_candidate_index
+                or ordinary.parent.options.binding(ordinary.selected_candidate_index).story_objective_ref == self.objective):
+            return None
+        if not any(ordinary.parent.scores[i] is not None and
+                   ordinary.parent.options.binding(i).story_objective_ref == self.objective for i in ordinary.story_indices):
+            return None
+        return StoryBranchSegment(self.objective, 1, 1, self.probability, self.explored, self.seed)
+
+
+def earned_story_after_outcome(previous, choice, outcome, seed):
+    evidence = outcome.get("evidence") or {}
+    success = outcome["verification"] == "succeeded" and not outcome["ordinary_setback"] and outcome["safe_terminal"]
+    kind = outcome["selected_kind"]
+    after = outcome["after"]
+    old = outcome["before"]["diagnostics"]
+    new = after["diagnostics"]
+    if kind == "restore_team" and previous is not None and previous.source == outcome["before_state_sha256"]:
+        if (success and not previous.healed and previous.objective not in after["completed_objectives"]
+                and (evidence.get("restoration") or {}).get("whole_party_restore") is True
+                and any(old.get(k) != new.get(k) for k in ("party_hp", "party_status", "party_pp_current"))):
+            return replace(previous, source=outcome["terminal_state_sha256"], healed=True)
+    objective = evidence.get("objective")
+    if kind != "advance_story" or not isinstance(objective, str):
+        return previous.cleared() if previous is not None else None
+    keys = ("map_id", "player_x", "player_y")
+    begin, end = (tuple(view[k] for k in keys) for view in (old, new))
+    if previous is None or previous.objective != objective:
+        previous = EarnedStoryHandoff(objective, (begin,))
+    state = previous.cleared()
+    if end in state.positions:
+        return state
+    if len(state.positions) == 128:
+        return replace(state, reviews=3)
+    state = replace(state, positions=(*state.positions, end))
+    if not success or begin == end or objective in after["completed_objectives"]:
+        return state
+    decision = choice.public_dict()
+    probs = decision.get("probabilities") or ()
+    if (decision.get("teacher_labels") != 0 or not probs or not hasattr(choice.options, "menu")
+            or len(probs) != len(choice.options.menu.candidates)
+            or choice.selected_binding.story_objective_ref != objective):
+        return state
+    probability = sum(probs[i] for i in choice.options.menu.available_indices
+                      if choice.options.binding(i).story_objective_ref == objective)
+    if not 0 < probability <= 1.00000001:
+        return state
+    # The branch does no uniform branch-level exploration when this mechanism is enabled.
+    return replace(state, source=outcome["terminal_state_sha256"], probability=min(1.0, float(probability)), seed=seed)

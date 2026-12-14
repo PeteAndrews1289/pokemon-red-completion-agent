@@ -10,13 +10,8 @@ from .player_option_challenge import OptionChallenge
 from .red_goal_skills import _raw_party_fully_restored
 from .red_player_field_goals import _field_ready
 from .red_player_lesson import capture_player_lesson_snapshot
-from .red_party_pp import decode_red_party_pp
 from .red_player_story_travel import story_travel_binding
-from .red_silph_continuation import (
-    direct_silph_rival_field,
-    run_learned_silph_continuation,
-    silph_continuation_contract,
-)
+from .red_silph_continuation import run_learned_silph_continuation, silph_continuation_contract
 from .red_silph_learned_phase import (
     run_learned_silph_card_key_phase,
     silph_card_key_battle_contract,
@@ -179,122 +174,6 @@ def silph_card_key_story_option(
     )
 
 
-# South 5F panel. The verified cartridge associates block (6, 3) with this event.
-_SILPH_5F_SOUTH_DOOR = 0x729
-_CARD_KEY_PICKUP = (int(MapId.SILPH_CO_5F), 16, 20)
-_SOUTH_PANEL = (int(MapId.SILPH_CO_5F), 13, 8)
-_THIRD_PANEL = (int(MapId.SILPH_CO_3F), 8, 18)
-_SOUTH_PASSAGE_WARPS = {
-    (int(MapId.SILPH_CO_5F), 15, 9): (int(MapId.SILPH_CO_9F), 15, 17),
-    (int(MapId.SILPH_CO_9F), 15, 17): (int(MapId.SILPH_CO_5F), 15, 9),
-    (int(MapId.SILPH_CO_5F), 15, 3): (int(MapId.SILPH_CO_3F), 15, 3),
-}
-
-
-def _silph_position(raw):
-    return int(raw.map_id), raw.player_y, raw.player_x
-
-
-def _card_key_passage_available(raw):
-    return (
-        _silph_position(raw) == _CARD_KEY_PICKUP
-        and raw.party_status is not None
-        and not any(status & 0x08 for status in raw.party_status)
-        and event_flag_is_set(raw.event_flags, EventFlag.BEAT_SILPH_CO_5F_TRAINER_0)
-        and not event_flag_is_set(raw.event_flags, _SILPH_5F_SOUTH_DOOR)
-        and not event_flag_is_set(raw.event_flags, EventFlag.SILPH_CO_3_UNLOCKED_DOOR_2)
-        and not event_flag_is_set(raw.event_flags, EventFlag.BEAT_SILPH_CO_3F_TRAINER_0)
-    )
-
-
-def _card_key_passage_binding(runtime, actions, before, lesson):
-    from dataclasses import replace
-
-    from . import silph
-
-    raw = before.raw
-    source = runtime.emulator.save_state_bytes()
-    ready_ticks = 19_440
-    timing = replace(silph.DEFAULT_SILPH_TIMING, movement_frames=120)
-    doors = (_SILPH_5F_SOUTH_DOOR, int(EventFlag.SILPH_CO_3_UNLOCKED_DOOR_2))
-    expected_events = bytearray(raw.event_flags)
-    for door in doors:
-        byte, bit = divmod(door, 8)
-        expected_events[byte] |= 1 << bit
-    protected = (
-        "party_species_ids", "party_levels", "party_moves", "party_hp",
-        "party_max_hp", "party_pp", "party_status", "bag_items", "player_money", "badge_bits",
-    )
-    terminal = None
-
-    def require(expected):
-        if _silph_position(runtime.reader.read()) != expected or not _field_ready(runtime):
-            raise silph.SilphChapterError(f"Card Key passage did not settle at {expected}")
-
-    def walk(start, directions):
-        offsets = {"U": (-1, 0), "D": (1, 0), "R": (0, 1), "L": (0, -1)}
-        at = start
-        for letter, direction in zip(directions, silph._directions(directions), strict=True):
-            m, y, x = at
-            dy, dx = offsets[letter]
-            destination = (m, y + dy, x + dx)
-            at = _SOUTH_PASSAGE_WARPS.get(destination, destination)
-            silph._move(actions, runtime.reader, (direction,), timing)
-            require(at)
-
-    def unlock(stance, block, event):
-        require(stance)
-        if runtime.reader.read_current_map_blocks().at(*block) != 95:
-            raise silph.SilphChapterError("Card Key panel was not closed")
-        silph._move(actions, runtime.reader, ("left",), timing)
-        require(stance)
-        silph._interact(actions, timing.dialogue_frames)
-        silph._confirm_many(actions, 4, timing.dialogue_frames)
-        require(stance)
-        if (runtime.reader.read_current_map_blocks().at(*block) != 14
-                or not event_flag_is_set(runtime.reader.read().event_flags, event)):
-            raise silph.SilphChapterError("Cartridge did not open the Card Key panel")
-
-    def execute():
-        nonlocal terminal
-        if terminal is not None or runtime.emulator.save_state_bytes() != source or not _field_ready(runtime):
-            raise ValueError("Silph Card Key passage is stale or consumed")
-        a, f = actions.actions_executed, runtime.emulator.frame_count
-        walk(_CARD_KEY_PICKUP, "LLLLLLLLLLLUDUUUL")
-        unlock(_SOUTH_PANEL, (6, 3), doors[0])
-        walk(_SOUTH_PANEL, "LLDDDLLLUURRRRRRRRRRRRRRRUUUUUU")
-        unlock(_THIRD_PANEL, (4, 8), doors[1])
-        terminal = runtime.emulator.save_state_bytes()
-        return GoalExecutionReport(
-            actions.actions_executed - a, runtime.emulator.frame_count - f,
-            dict(support="native_card_key_passage", objective="liberate_silph",
-                 opened_doors=list(doors), skipped_third_floor_trainer=True),
-        )
-
-    def verify(_):
-        if terminal is None or runtime.emulator.save_state_bytes() != terminal or not _field_ready(runtime):
-            return GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED)
-        after, snapshot = capture_player_lesson_snapshot(runtime)
-        result = after.raw
-        if (
-            _silph_position(result) == _THIRD_PANEL
-            and result.event_flags == bytes(expected_events)
-            and all(getattr(result, key) == getattr(raw, key) for key in protected)
-            and snapshot["completed_objectives"] == lesson["completed_objectives"]
-        ):
-            return GoalVerification.succeeded()
-        return GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED)
-
-    return (
-        ExecutableGoalBinding(
-            "pokemon.red:silph-card-key-passage:" + sha256(source).hexdigest(),
-            GoalKind.ADVANCE_STORY, min(1.0, ready_ticks / 90_000), 0.05,
-            execute, verify, story_objective_ref="liberate_silph",
-        ),
-        OptionChallenge(False, False, 0.0, 0.0, 0.0),
-    )
-
-
 _CONTINUATION_EVENTS = (
     ("third", EventFlag.BEAT_SILPH_CO_3F_TRAINER_0, EventFlag.BEAT_SILPH_CO_5F_TRAINER_0),
     ("rival", EventFlag.BEAT_SILPH_CO_RIVAL, EventFlag.SILPH_CO_3_UNLOCKED_DOOR_2),
@@ -315,31 +194,10 @@ def silph_continuation_phase(raw):
         (
             name
             for name, defeated, prerequisite in _CONTINUATION_EVENTS
-            if (name != "third" or not event_flag_is_set(raw.event_flags, EventFlag.SILPH_CO_3_UNLOCKED_DOOR_2))
-            and not event_flag_is_set(raw.event_flags, int(defeated))
+            if not event_flag_is_set(raw.event_flags, int(defeated))
             and event_flag_is_set(raw.event_flags, int(prerequisite))
         ),
         None,
-    )
-
-
-
-def _at_silph_boss_approach(raw):
-    """Admit the ordinary settled field after the 11F Rocket."""
-    if (
-        raw.map_id != MapId.SILPH_CO_11F
-        or (raw.player_x, raw.player_y) != (3, 12)
-        or not raw.party_hp
-        or raw.party_hp[0] <= 0
-        or raw.party_status is None
-        or any(status & 0x08 for status in raw.party_status)
-        or not raw.party_moves
-        or not raw.party_pp
-    ):
-        return False
-    return any(
-        slot.current_pp > 0
-        for slot in decode_red_party_pp(raw.party_moves[0], raw.party_pp[0]).moves
     )
 
 
@@ -354,8 +212,6 @@ def silph_continuation_story_option(
     battler_for_contract=None,
     continuous_travel=False,
     allow_surf=False,
-    allow_direct_rival=False,
-    allow_card_key_passage=False,
     record=None,
 ):
     """Offer a native-prerequisite encounter, not a supplied chapter scheduler.
@@ -366,7 +222,7 @@ def silph_continuation_story_option(
     """
     if battler_for_contract is not None and not callable(battler_for_contract):
         raise TypeError("Silph battler resolver must be callable")
-    if any(type(flag) is not bool for flag in (continuous_travel, allow_surf, allow_direct_rival, allow_card_key_passage)):
+    if type(continuous_travel) is not bool or type(allow_surf) is not bool:
         raise TypeError("Silph travel flags must be boolean")
     if allow_surf and getattr(route, "allow_surf", False) is not True:
         raise ValueError("Silph travel requires a Surf-enabled native executor")
@@ -384,8 +240,6 @@ def silph_continuation_story_option(
         or dict(raw.bag_items).get(int(ItemId.CARD_KEY)) != 1
     ):
         return None
-    if allow_card_key_passage and _card_key_passage_available(raw):
-        return _card_key_passage_binding(runtime, actions, before, lesson)
     phase = silph_continuation_phase(raw)
     if phase is None:
         return None
@@ -396,14 +250,11 @@ def silph_continuation_story_option(
         return None
     # Match the real recovered-entry prerequisite before offering travel,
     # not only after returning to the Center's exact admission tile.
-    direct_rival = allow_direct_rival and phase == "rival" and direct_silph_rival_field(raw)
-    direct_giovanni = phase == "giovanni" and _at_silph_boss_approach(raw)
-    direct_encounter = direct_rival or direct_giovanni
-    if not direct_encounter and not _raw_party_fully_restored(raw):
+    if not _raw_party_fully_restored(raw):
         return None
     center = raw.map_id == int(MapId.SAFFRON_POKECENTER)
     at_entry = center and (raw.player_y, raw.player_x) == (3, 3)
-    if not at_entry and not direct_encounter:
+    if not at_entry:
         binding = story_travel_binding(
             runtime,
             actions,
@@ -426,6 +277,8 @@ def silph_continuation_story_option(
                 allow_surf=allow_surf,
             )
         return None if binding is None else (binding, OptionChallenge(False, False, 0.0, 0.0, 0.0))
+    if not _raw_party_fully_restored(raw):
+        return None
     contract = silph_continuation_contract(
         route.rom,
         raw,
@@ -458,6 +311,30 @@ def silph_continuation_story_option(
         actor.require_story_contract(contract)
         used = True
         a, f = actions.actions_executed, runtime.emulator.frame_count
+        opening = None
+        if phase == "rival":
+            from .red_capture_lead import RedCaptureLeadPlan
+            from .red_capture_preparation import prepare_observed_lead
+            from .red_trainer_party import trainer_matchup_candidates
+
+            roster = runtime.adapter.observe().party
+            opponent = party.party[0]
+            options = trainer_matchup_candidates(
+                roster, opponent_species=opponent.internal_species, opponent_level=opponent.level,
+                minimum_hp_ratio=0.5, maximum_level_deficit=5, allow_status=False,
+            )
+            selected = options[0].party_slot if options else 1
+            before_swap = runtime.emulator.frame_count
+            if selected != 1:
+                prepare_observed_lead(
+                    runtime, actions, RedCaptureLeadPlan(selected - 1, roster),
+                    label="Silph opening matchup",
+                )
+            opening = dict(previous_level=roster.members[0].level,
+                           selected_level=roster.members[selected - 1].level,
+                           original_party_slot=selected, candidate_count=len(options),
+                           frames=runtime.emulator.frame_count - before_swap,
+                           selection_authority="existing_cartridge_matchup_preparation")
         result = dict(
             run_learned_silph_continuation(
                 runtime.emulator,
@@ -467,12 +344,13 @@ def silph_continuation_story_option(
                 phase=phase,
                 controller=controller,
                 record=record or (lambda *args: None),
-                rival_from_center=phase == "rival" and not direct_rival,
-                recovered_from_center=phase != "rival" and not direct_giovanni,
-                direct_rival=direct_rival,
+                rival_from_center=phase == "rival",
+                recovered_from_center=phase != "rival",
                 ordinary_game_economy=True,
             )
         )
+        if opening is not None:
+            result["opening_preparation"] = opening
         result.update(
             support=["navigation", "door interaction"],
             embedded_restoration=False,
@@ -535,7 +413,7 @@ def silph_continuation_story_option(
 
     return (
         ExecutableGoalBinding(
-            "pokemon.red:silph-" + ("rival-direct" if direct_rival else phase) + ":" + sha256(source).hexdigest(),
+            "pokemon.red:silph-" + phase + ":" + sha256(source).hexdigest(),
             GoalKind.ADVANCE_STORY,
             0.2,
             0.15,

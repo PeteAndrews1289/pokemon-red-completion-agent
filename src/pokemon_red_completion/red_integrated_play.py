@@ -561,13 +561,12 @@ def settled_evolution_partial(binding, report):
 
 
 def _settled_partial_preparation(binding, before, terminal, report):
-    """Admit a verified incomplete dose after independent boundary checks.
+    """Admit one verified productive dose, never a global budget exception.
 
-    Both receipt types preserve the charged failure and leave the next action
-    to the player. An empty encounter requires exact party and cash equality.
+    The native binding independently validates the entire report and boundary.
+    Here the receipt must also match actual terminal identity, target/XP facts,
+    exact dose allowance and the existing outer cost/custody checks.
     """
-    from .red_player_preparation_binding import EMPTY_PREPARATION_SCHEMA, empty_preparation_encounter
-
     evidence = report.evidence
     member = binding.binding_ref.startswith("pokemon.red:member-preparation:")
     routed_shape = any(key in evidence for key in ("mechanic", "support", "preparation"))
@@ -590,10 +589,8 @@ def _settled_partial_preparation(binding, before, terminal, report):
     partial = evidence.get("bounded_partial_preparation")
     if not isinstance(partial, Mapping):
         return False
-    schema = partial.get("schema")
-    empty_return = schema == EMPTY_PREPARATION_SCHEMA
     if (
-        schema not in ("pokemon.red.preparation-partial.v1", EMPTY_PREPARATION_SCHEMA)
+        partial.get("schema") != "pokemon.red.preparation-partial.v1"
         or partial.get("terminal_sha256") != terminal.sha256
         or partial.get("target_reached") is not False
         or partial.get("fully_restored") is not True
@@ -617,8 +614,7 @@ def _settled_partial_preparation(binding, before, terminal, report):
             < partial["target_level"]
             <= 100
         )
-        or not 0 <= partial["initial_xp"] <= partial["terminal_xp"]
-        or (not empty_return and partial["initial_xp"] == partial["terminal_xp"])
+        or not 0 <= partial["initial_xp"] < partial["terminal_xp"]
         or not 1 <= partial["encounters"] == partial["encounter_allowance"] <= 128
         or not isinstance(partial.get("trainee_ref"), str)
     ):
@@ -639,28 +635,6 @@ def _settled_partial_preparation(binding, before, terminal, report):
             return False
         members.append(match[0])
     old, new = members
-    if empty_return:
-        party = before.facts["player_lesson"]["party"]
-        bags = []
-        for snapshot in (before, terminal):
-            bag = snapshot.facts.get("bag_items")
-            diagnostics = snapshot.facts.get("diagnostics")
-            if bag is None and isinstance(diagnostics, Mapping):
-                bag = diagnostics.get("bag_items")
-            bags.append(bag)
-        return (
-            empty_preparation_encounter(evidence)
-            and partial["encounter_allowance"] == 1
-            and "restoration" not in partial
-            and partial["initial_level"] == partial["terminal_level"] == new.get("level")
-            and partial["initial_xp"] == partial["terminal_xp"] == new.get("experience")
-            and tuple(party) == tuple(terminal.facts["player_lesson"]["party"])
-            and isinstance(bags[0], (tuple, list))
-            and bags[0] == bags[1]
-            and before.facts["cash"] == terminal.facts["cash"]
-            and before.facts["owned_species"] == terminal.facts["owned_species"]
-            and before.facts["completed_objectives"] == terminal.facts["completed_objectives"]
-        )
     return (
         type(old.get("experience")) is int
         and type(old.get("level")) is int
@@ -1600,7 +1574,6 @@ def _settled_league_funding_loss(binding, terminal, report):
 
 def _settled_story_field_recovery(binding, before, terminal, report):
     from .red_routed_recovery import settled_route_field_recovery_evidence
-    from .red_story_field_recovery import settled_trip_event_flags
     e = report.evidence
     cert = e.get("native_story_field_recovery")
     return (
@@ -1627,6 +1600,6 @@ def _settled_story_field_recovery(binding, before, terminal, report):
         and bool(before.facts["retained_party_continuation"].get("individuals"))
         and before.facts.get("retained_party_continuation") == terminal.facts.get("retained_party_continuation")
         and before.facts.get("completed_objectives") == terminal.facts.get("completed_objectives")
-        and settled_trip_event_flags(before, terminal, e)
+        and before.facts.get("movement_event_flags") == terminal.facts.get("movement_event_flags")
         and before.facts.get("player_lesson", {}).get("bag_items") == terminal.facts.get("player_lesson", {}).get("bag_items")
     )

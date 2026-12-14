@@ -166,7 +166,6 @@ class StrengthExecutionTiming:
     settle_frames: int = 120
     max_step_attempts: int = 4
     max_readiness_waits: int = 12
-    walk_poll_frames: int | None = None
 
     def __post_init__(self) -> None:
         for name, value in (
@@ -176,11 +175,6 @@ class StrengthExecutionTiming:
         ):
             if type(value) is not int or value <= 0:  # noqa: E721
                 raise ValueError(f"{name} must be a positive integer")
-        if self.walk_poll_frames is not None and (
-            type(self.walk_poll_frames) is not int
-            or not 0 < self.walk_poll_frames <= self.settle_frames
-        ):
-            raise ValueError("walk polling must fit the native settlement budget")
 
 
 DEFAULT_STRENGTH_EXECUTION_TIMING = StrengthExecutionTiming()
@@ -395,9 +389,8 @@ class Gen1StrengthExecutor:
         protected: tuple[object, ...],
     ) -> None:
         for _ in range(self.timing.max_step_attempts):
-            self.actions.execute(MacroAction(MacroActionKind.MOVE, step.direction.value))
-            self._inputs += 1
-            current = self._settle_walk(map_id, step.result, protected)
+            self._pulse_direction(step.direction)
+            current = self._checked_state(map_id, protected)
             if current == step.result:
                 return
             if current != step.source:
@@ -505,31 +498,13 @@ class Gen1StrengthExecutor:
             )
         )
 
-    def _settle_walk(
-        self,
-        map_id: int,
-        expected: StrengthState,
-        protected: tuple[object, ...],
-    ) -> StrengthState:
-        remaining = self.timing.settle_frames
-        poll = self.timing.walk_poll_frames
-        while poll is not None and remaining:
-            raw = self.reader.read()
-            if raw.battle_state != 0 or raw.map_id != map_id:
-                break
-            if (
-                (raw.player_y, raw.player_x) == expected.player_at
-                and self.reader.read_input_readiness().ready
-            ):
-                return self._checked_state(map_id, protected)
-            frames = min(poll, remaining)
-            self.actions.execute(MacroAction(MacroActionKind.WAIT, repeat=frames))
-            self._waits += 1
-            remaining -= frames
-        if remaining:
-            self.actions.execute(MacroAction(MacroActionKind.WAIT, repeat=remaining))
-            self._waits += 1
-        return self._checked_state(map_id, protected)
+    def _pulse_direction(self, direction: Direction) -> None:
+        self.actions.execute(MacroAction(MacroActionKind.MOVE, direction.value))
+        self._inputs += 1
+        self.actions.execute(
+            MacroAction(MacroActionKind.WAIT, repeat=self.timing.settle_frames)
+        )
+        self._waits += 1
 
     def _wait_ready(
         self,

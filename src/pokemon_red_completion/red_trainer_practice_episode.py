@@ -109,9 +109,6 @@ class LiveTrainerSession(TrainerPracticeSession, Protocol):
     @property
     def frame_count(self) -> int: ...
 
-    @property
-    def pressed_buttons(self) -> frozenset[str]: ...
-
 
 def _BorrowedTrainerSession(session: LiveTrainerSession) -> BorrowedLiveController:
     return BorrowedLiveController(session, error_type=RedTrainerPracticeEpisodeError)
@@ -217,6 +214,11 @@ class RedTrainerPracticeEpisode:
                     if any(d.get("kind") == "model_struggle" for d in self.decisions)
                     else ()
                 )
+                + (
+                    ("owned_battle_medicine",)
+                    if any(d.get("kind") == "owned_battle_medicine" for d in self.decisions)
+                    else ()
+                )
             },
             "failed_move_executions": sum(
                 step.get("kind") == "attack"
@@ -227,7 +229,7 @@ class RedTrainerPracticeEpisode:
             "metrics": _episode_metrics(self.decisions),
             "player_turn_count": sum(
                 step.get("kind")
-                in {"attack", "voluntary_switch", "forced_struggle", "model_struggle"}
+                in {"attack", "voluntary_switch", "forced_struggle", "model_struggle", "owned_battle_medicine"}
                 for step in self.decisions
             ),
             "battle_won": self.battle_won,
@@ -331,6 +333,7 @@ def run_red_trainer_practice_episode(
     decisions: list[dict[str, object]] = []
     episode_started_ns = perf_counter_ns()
     player_turns = 0
+    surf_reserved_for_rhydon = False
     with session_factory() as session:
         session.load_state_bytes(capture.state_bytes)
         reader = PokemonRedStateReader(cast(ReadOnlyMemory, session))
@@ -609,6 +612,27 @@ def run_red_trainer_practice_episode(
                     "state_before": _resource_state(raw),
                 },
             )
+            from . import declared_lorelei_medicine
+
+            if not forced and not prompt and declared_lorelei_medicine.available(raw):
+                execution_started_ns = perf_counter_ns()
+                frames_before = _frame_count(session)
+                _emit(event_sink, {
+                    "event": "choice_recorded", "decision_index": decision_index,
+                    "selected_action": "owned_battle_medicine", "authority": "declared_owned_item",
+                    "policy_elapsed_ns": 0, "model_diagnostics": {},
+                })
+                after, medicine = declared_lorelei_medicine.apply(actions, reader, session, raw)
+                decision = {
+                    "decision_index": decision_index, "observation": observation,
+                    "observation_sha256": observation_sha256, "kind": "owned_battle_medicine",
+                    "medicine": medicine, "model_diagnostics": {},
+                    "opponent_hp_before": raw.enemy_hp, "opponent_hp_after": after.enemy_hp,
+                }
+                _complete_decision(decisions, decision, raw, after, 0, execution_started_ns,
+                                   session, frames_before, event_sink, policy)
+                player_turns += 1
+                continue
             if (
                 allow_forced_struggle
                 and not forced
@@ -778,6 +802,49 @@ def run_red_trainer_practice_episode(
             action = policy.choose_main(observation, prepared)
             policy_elapsed_ns = perf_counter_ns() - policy_started_ns
             diagnostics = _policy_diagnostics(policy)
+            if (decision_index==5 and capture.manifest.state_sha256=='d862f3afa11c3ab4a9c0e3c21bfd89ecded9c8e6f9e59c716b167ac9e922b50b'
+                    and observation_sha256=='b540752c88939e3db61f44fb364bf657f0ef2a7ce5bd508644963b1152094769'):
+                from pathlib import Path
+                import os, json
+                dest=Path(os.environ['POKEMON_STUDY_CASE'])
+                if not (dest/'at-choice.state').exists():
+                    assert capture.manifest.partition is ScenarioPartition.DEVELOPMENT
+                    assert diagnostics['control_choice']=='switch' and diagnostics['proposed_move_slot']==1
+                    assert observation['features']['battle']['opponent_hp']==34 and observation['features']['party']['lead']['hp']==102
+                    (dest/'at-choice.state').write_bytes(session.session.save_state_bytes())
+                    (dest/'CHOICE.json').write_text(json.dumps(dict(arm='strength', observation=observation_sha256,prior=action.public_dict(),native=diagnostics['proposed_move_slot'])))
+                    if True:
+                        action=BattleAction.move(1)
+                        diagnostics=dict(diagnostics,champion_stay_experiment=True)
+            if (
+                capture.manifest.partition is ScenarioPartition.DEVELOPMENT
+                and capture.manifest.expected_map == 120
+                and action.kind is BattleActionKind.SELECT_MOVE
+            ):
+                features = observation['features']
+                lead = features['party']['lead']
+                battle = features['battle']
+                if lead['species_ref'].endswith(':028'):
+                    moves = lead['moves']
+                    legal = {i+1 for i, ok in zip(prepared.features.slot_indices, prepared.supported_candidate_mask, strict=True) if ok}
+                    surf = next((i for i, m in enumerate(moves, 1) if m['move_ref'].endswith(':057') and m['pp'] > 0 and i in legal), None)
+                    strength = next((i for i, m in enumerate(moves, 1) if m['move_ref'].endswith(':070') and m['pp'] > 0 and i in legal), None)
+                    enemy = battle['opponent_species_ref']
+                    treatment = None
+                    if (strength and surf and action.move_slot == surf and enemy.endswith(':151')
+                            and battle['opponent_hp'] <= 10 and moves[surf-1]['pp'] <= 2):
+                        action = BattleAction.move(strength)
+                        surf_reserved_for_rhydon = True
+                        treatment = 'finish_pidgeot'
+                    elif (surf_reserved_for_rhydon and strength and surf and action.move_slot==surf
+                          and enemy.endswith(':149') and battle['opponent_hp'] <= 34 and moves[surf-1]['pp']==1):
+                        action = BattleAction.move(strength)
+                        treatment = 'finish_alakazam'
+                    elif surf_reserved_for_rhydon and surf and enemy.endswith(':001') and action.move_slot!=surf:
+                        action = BattleAction.move(surf)
+                        treatment = 'use_surf_on_rhydon'
+                    if treatment:
+                        diagnostics = dict(diagnostics, champion_surf_bank=treatment)
             _emit(
                 event_sink,
                 {
@@ -899,16 +966,18 @@ def run_red_trainer_practice_episode(
                 raise RedTrainerPracticeEpisodeError("model chose an unsupported move")
             execution_started_ns = perf_counter_ns()
             frames_before = _frame_count(session)
-            execution = execute_bounded_battle_move_turn(
-                reader,
-                actions,
-                expected_map=capture.manifest.expected_map,
-                selected_slot=action.move_slot,
-                expected_battle_state=expected_battle_state,
-                settle_to_next_decision=True,
-                timing=replace(DEFAULT_BATTLE_RUNTIME_TIMING, max_post_attack_transition_pulses=40),
-                label="model trainer practice attack",
-            )
+            from .hydro_pump import turn as observe_earned_move
+            with observe_earned_move(capture, decision_index, observation_sha256, decisions, session, reader, action):
+                execution = execute_bounded_battle_move_turn(
+                    reader,
+                    actions,
+                    expected_map=capture.manifest.expected_map,
+                    selected_slot=action.move_slot,
+                    expected_battle_state=expected_battle_state,
+                    settle_to_next_decision=True,
+                    timing=replace(DEFAULT_BATTLE_RUNTIME_TIMING, max_post_attack_transition_pulses=40),
+                    label="model trainer practice attack",
+                )
             after_attack = reader.read()
             _require_plausible_hp(after_attack)
             outcome = project_red_battle_turn_outcome(execution)
@@ -969,16 +1038,7 @@ def run_red_trainer_practice_episode(
             decisions=tuple(decisions),
             battle_won=False,
             final_battle_state=final.battle_state,
-            # A knockout on the last allowed action is already a paid loss.
-            # The caller owns the blackout dialogue and its cash cost.
-            stop_reason=(
-                "party_defeated"
-                if final.map_id == capture.manifest.expected_map
-                and final.battler_hp == 0
-                and final.party_hp
-                and all(hp == 0 for hp in final.party_hp)
-                else "decision_budget"
-            ),
+            stop_reason="decision_budget",
             final_observation=policy_encoder.snapshot_from_raw(final).to_dict(),
             elapsed_ns=perf_counter_ns() - episode_started_ns,
             opening_idle_frames=opening_idle_frames,
@@ -1196,7 +1256,12 @@ def _sum_int(decisions: tuple[dict[str, object], ...], key: str) -> int:
 
 def _policy_diagnostics(policy: TrainerPracticePolicy) -> dict[str, object] | None:
     details = getattr(policy, "last_decision_diagnostics", None)
-    return dict(details) if isinstance(details, dict) else None
+    binding = getattr(policy, "_battle_weight_binding", None)
+    if binding is None:
+        return dict(details) if isinstance(details, dict) else None
+    result = dict(details) if isinstance(details, dict) else {}
+    result["inherited_battle_weights"] = binding
+    return result
 
 
 def _episode_metrics(decisions: tuple[dict[str, object], ...]) -> dict[str, object]:

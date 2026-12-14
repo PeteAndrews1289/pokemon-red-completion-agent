@@ -232,13 +232,8 @@ def prepare_red_battle_scenario(
         sole = usable[0]
         # Teleport legally spends a turn in a trainer battle even when its
         # field or wild effect cannot occur. Preserve that turn on the cartridge.
-        if (
-            allow_status_moves
-            and catalog.move_effect(pokemon_red_move_ref(moves[sole])) == "FOCUS_ENERGY_EFFECT"
-        ) or (
-            moves[sole] == TELEPORT_MOVE_ID
-            and (allow_status_moves or allow_stranded_accuracy_move)
-        ):
+        if ((allow_status_moves and catalog.move_effect(pokemon_red_move_ref(moves[sole])) == "FOCUS_ENERGY_EFFECT")
+                or (allow_stranded_accuracy_move and moves[sole] == TELEPORT_MOVE_ID)):
             for i, (slot, legal) in enumerate(zip(projected.slot_indices, projected.legal_mask, strict=True)):
                 if slot == sole and legal:
                     supported_values[i], reasons[i] = True, None

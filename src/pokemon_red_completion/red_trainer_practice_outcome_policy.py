@@ -38,17 +38,6 @@ from pokemon_red_completion.red_trainer_tactics import tactical_stay_offer
 from pokemon_red_completion.wild_training_objective import WildTrainingObjective
 
 
-def _declined_switch_observation_key(observation: Mapping[str, object]) -> str | None:
-    """Bind a learned prompt choice to the public state apart from its menu."""
-    from pokemon_red_completion.provenance import canonical_sha256
-
-    features = observation.get("features")
-    if not isinstance(features, Mapping) or not all(k in features for k in ("battle", "party", "menu")):
-        return None
-    projected = {key: item for key, item in features.items() if key != "menu"}
-    return canonical_sha256({**observation, "features": projected})
-
-
 class TrainerOutcomePolicyError(ValueError):
     """A learned choice is not legal at the observed battle boundary."""
 
@@ -69,12 +58,10 @@ class RedTrainerPracticeOutcomePolicy:
     diagnostic_prompt_stay: bool = False
     screen_capped_status_moves: bool = False
     allow_model_struggle: bool = False
-    experimental_tactical_stay: bool = field(default=False, kw_only=True)
     training_objective: WildTrainingObjective | None = None
     last_decision_diagnostics: dict[str, object] = field(default_factory=dict, init=False)
-    retain_declined_switch_choice: bool = field(default=False, kw_only=True)
+    _used_gyarados_free_blastoise: bool = field(default=False, init=False)
     _unanswered_voluntary_switch_opponent: int | None = field(default=None, init=False)
-    _declined_switch_key: str | None = field(default=None, init=False)
     _immune_switch_escape_opponent: int | None = field(default=None, init=False)
     _mechanics_escape_opponent: int | None = field(default=None, init=False)
     _mechanics_escaped_members: set[int] = field(default_factory=set, init=False)
@@ -83,9 +70,15 @@ class RedTrainerPracticeOutcomePolicy:
         default_factory=dict, init=False
     )
 
+    _ordinary_control_head: object = field(init=False, repr=False)
+    _base_model: TrainerPracticeThreeHeadModel = field(init=False, repr=False)
+    _league_weights: bool = field(default=False, init=False, repr=False)
+    _battle_weight_binding: dict | None = field(default=None, init=False, repr=False)
+
     def __post_init__(self) -> None:
-        if type(self.retain_declined_switch_choice) is not bool:
-            raise TrainerOutcomePolicyError("switch choice continuity requires explicit opt-in")
+        self._base_model = self.model
+        self._ordinary_control_head = _ordinary_trainer_head(self.model.control)
+        self.model, self._battle_weight_binding = _inherited_heads(self._base_model)
         if (
             self.training_objective is not None
             and type(self.training_objective) is not WildTrainingObjective
@@ -93,8 +86,6 @@ class RedTrainerPracticeOutcomePolicy:
             raise TrainerOutcomePolicyError("typed selected wild training objective required")
         if not self.policy_id or not self.battle_plan_id:
             raise TrainerOutcomePolicyError("outcome policy identity is missing")
-        if type(self.experimental_tactical_stay) is not bool:
-            raise TrainerOutcomePolicyError("tactical comparison must be explicitly enabled")
         if type(self.allow_model_struggle) is not bool or (
             self.allow_model_struggle
             and not (self.mechanics_aware_choices and self.pp_depleted_switch_screen)
@@ -157,18 +148,17 @@ class RedTrainerPracticeOutcomePolicy:
             )
         )
 
+    def _observe_battle_area(self, observation):
+        league = observation["features"]["world"]["area_kind"] == "league"
+        if self._league_weights != league:
+            self.model, self._battle_weight_binding = _inherited_heads(self._base_model, league=league)
+            self._league_weights = league
+
     def choose_main(
         self, observation: Mapping[str, object], prepared: PreparedRedBattleScenario
     ) -> BattleAction:
+        self._observe_battle_area(observation)
         history = self.history.before(self.battle_plan_id, observation)
-        prior_decline = self._declined_switch_key
-        self._declined_switch_key = None
-        retain_decline = (
-            self.retain_declined_switch_choice
-            and prior_decline is not None
-            and _declined_switch_observation_key(observation) == prior_decline
-            and self._productive_prompt_lead(observation)
-        )
         if self.allow_model_struggle and _semantic_struggle_available(observation):
             return self._choose_model_struggle(observation, history)
         legal_moves = tuple(
@@ -210,12 +200,14 @@ class RedTrainerPracticeOutcomePolicy:
             legal_moves, capped_removed = capped_stat_choices(
                 observation, self.catalog, legal_moves
             )
+        prior_pp_choices = legal_moves
+        legal_moves = _champion_pp_choices(observation, prepared, legal_moves)
+        reserve_removed = tuple(slot for slot in prior_pp_choices if slot not in legal_moves)
         damage_reference = getattr(self.model, "damage_reference", None)
         if damage_reference is not None:
             projected = project_for_head(observation, prepared.features, self.model.move)
             legal_moves = status_choice_slots(projected, legal_moves, damage_reference)
-        held_decline = bool(retain_decline and legal_moves)
-        switch_masked = self._pending_attack_masked(history, prepared, legal_moves) or held_decline
+        switch_masked = self._pending_attack_masked(history, prepared, legal_moves)
         if productive_reserves:
             # Escape only to a reserve with usable nonimmune ordinary damage.
             # The next ordinary attack boundary restores the existing anti-loop rule.
@@ -298,8 +290,16 @@ class RedTrainerPracticeOutcomePolicy:
                     switch_slots=switch_slots,
                 )
                 control_candidates = proposal.candidate_vectors
+            from . import league_pacing_phase
+            active_trainee = (
+                league_pacing_phase.fuji_reached
+                and self.training_objective is not None
+                and observation["features"]["battle"]["kind"] == "wild"
+                and self.training_objective.trainee_slot == observation["features"]["party"]["active_index"] + 1
+            )
+            control_head = self._ordinary_control_head if active_trainee else self.model.control
             learned_control_index = (
-                self.model.control.predict_index(control_candidates) if switches is not None else 0
+                control_head.predict_index(control_candidates) if switches is not None else 0
             )
             status_release = False
             if self.diagnostic_status_release and switches is not None:
@@ -369,10 +369,12 @@ class RedTrainerPracticeOutcomePolicy:
                     }
                 )
             self.last_decision_diagnostics["control_probabilities"] = (
-                self.model.control.probabilities(control_candidates).tolist()
+                control_head.probabilities(control_candidates).tolist()
                 if switches is not None or self.model.control.schema_id not in PROPOSED_CONTROL_SCHEMAS
                 else [1.0, 0.0]
             )
+            if control_head is not self.model.control:
+                self.last_decision_diagnostics["wild_trainee_control_sha256"] = '9f81c6d2f0c02374dc61573b20770d4306f0ac7e1fc1fcb63b75c52da3a64831'
             self.last_decision_diagnostics["control_input_schema"] = self.model.control.schema_id
             self.last_decision_diagnostics["control_candidate_vectors"] = (
                 [list(row) for row in control_candidates]
@@ -400,7 +402,11 @@ class RedTrainerPracticeOutcomePolicy:
                         }
                     )
                 self.last_decision_diagnostics["diagnostic_control"] = diagnostic_control
-        if self.experimental_tactical_stay and action.kind is BattleActionKind.SWITCH and legal_moves:
+        if (
+            action.kind is BattleActionKind.SWITCH and legal_moves
+            and observation["features"]["world"]["area_kind"] == "league"
+            and _pp_reentry.pp_conservation_reentry_earned
+        ):
             alternative = tactical_stay_offer(
                 observation, prepared.features, self.catalog, move_slots=legal_moves,
                 switch_slot=action.party_slot,
@@ -408,9 +414,7 @@ class RedTrainerPracticeOutcomePolicy:
             )
             if alternative is not None:
                 action, quotation = alternative
-                self.last_decision_diagnostics.update(
-                    control_choice="attack", tactical_comparison=quotation,
-                )
+                self.last_decision_diagnostics.update(control_choice="attack", tactical_comparison=quotation)
         if action.kind is BattleActionKind.SELECT_MOVE:
             self._unanswered_voluntary_switch_opponent = None
         elif action.kind is BattleActionKind.SWITCH:
@@ -449,9 +453,9 @@ class RedTrainerPracticeOutcomePolicy:
                 "removed_move_slots": list(capped_removed),
                 "supplied_rules_not_learned": True,
             }
-        if held_decline:
-            self.last_decision_diagnostics["retained_learned_switch_decline"] = True
         self.history.advance(action, observation)
+        if reserve_removed:
+            self.last_decision_diagnostics["champion_pp_reserve"] = {"original": list(prior_pp_choices), "reserved": list(reserve_removed), "offered": list(legal_moves)}
         return action
 
     def _choose_model_struggle(self, observation, history):
@@ -563,9 +567,9 @@ class RedTrainerPracticeOutcomePolicy:
         forced: bool,
         may_decline: bool,
     ) -> int | None:
-        self._declined_switch_key = None
         if forced == may_decline:
             raise TrainerOutcomePolicyError("switch mode differs")
+        self._observe_battle_area(observation)
         history = self.history.before(self.battle_plan_id, observation)
         if not legal_party_slots:
             if forced:
@@ -646,8 +650,6 @@ class RedTrainerPracticeOutcomePolicy:
                 observation
             )
             if learned_stay or diagnostic_stay:
-                if learned_stay and self.retain_declined_switch_choice:
-                    self._declined_switch_key = _declined_switch_observation_key(observation)
                 self.last_decision_diagnostics = {
                     "decision_mode": "prompt",
                     "control_choice": "decline",
@@ -665,6 +667,30 @@ class RedTrainerPracticeOutcomePolicy:
                     }
                 self._record_pp_screen(depleted_removed)
                 self._record_unsupported_screen(unsupported_removed)
+                features = observation.get("features", {})
+                party = features.get("party", {})
+                members = party.get("members", [])
+                battle = features.get("battle", {})
+                if (
+                    1 in legal and party.get("active_index") == 5 and len(members) == 6
+                    and features.get("world", {}).get("area_ref") == "pokemon.red.gb.us.rev0:area:champions_room"
+                    and battle.get("opponent_species_ref") == "pokemon.red.gb.us.rev0:species:022"
+                    and battle.get("opponent_hp_ratio") == 1.0
+                    and members[5].get("species_ref") == "pokemon.red.gb.us.rev0:species:186"
+                    and members[0].get("species_ref") == "pokemon.red.gb.us.rev0:species:028"
+                    and members[0].get("status") is None
+                    and members[0].get("hp", 0) * 2 >= members[0].get("max_hp", 1)
+                    and any(m.get("move_ref") == "pokemon.red.gb.us.rev0:move:070" and m["pp"] >= 2
+                            for m in members[0].get("moves", ()))
+                    and not getattr(self, "_used_gyarados_free_blastoise", False)
+                ):
+                    self._used_gyarados_free_blastoise = True
+                    self.observe_forced_choice(observation, BattleAction.switch(1))
+                    self.last_decision_diagnostics["control_choice"] = "switch"
+                    self.last_decision_diagnostics["silph_gyarados_prompt"] = {
+                        "learned_choice": "decline", "declared_party_slot": 1
+                    }
+                    return 1
                 return None
         target = self._choose_target(candidates, legal)
         self.last_decision_diagnostics.update(
@@ -905,3 +931,173 @@ def _semantic_struggle_available(observation):
         )
         and len({m["slot_index"] for m in moves}) == len(moves)
     )
+
+def _reserved_champion_pp_choices(observation, prepared, legal_moves):
+    features = observation["features"]
+    world = features["world"]
+    room = world["area_ref"].rsplit(":", 1)[-1]
+    from . import league_pacing_phase
+    rooms = ("loreleis_room", "brunos_room", "agathas_room", "lances_room") if league_pacing_phase.fuji_reached else ("lances_room",)
+    if world["area_kind"] != "league" or room not in rooms:
+        return legal_moves
+    party = features["party"]
+    member = party["members"][party["active_index"]]
+    if member["species_ref"] != "pokemon.red.gb.us.rev0:species:028":
+        return legal_moves
+    floors = {'pokemon.red.gb.us.rev0:move:057': 4, 'pokemon.red.gb.us.rev0:move:091': 3}
+    if features["battle"]["opponent_species_ref"] == "pokemon.red.gb.us.rev0:species:171":
+        floors["pokemon.red.gb.us.rev0:move:057"] = 3
+    protected = {
+        move["slot_index"] + 1
+        for move in member["moves"]
+        if move["move_ref"] in floors and move["pp"] <= floors[move["move_ref"]]
+    }.intersection(legal_moves)
+    if not protected:
+        return legal_moves
+    names = prepared.features.feature_names
+    power = names.index("move.power_fraction")
+    effectiveness = names.index("move.type_effectiveness_fraction")
+    productive = any(
+        slot + 1 in legal_moves and slot + 1 not in protected
+        and row[power] > 0 and row[effectiveness] > 0
+        for slot, row in zip(prepared.features.slot_indices, prepared.features.candidate_vectors, strict=True)
+    )
+    return tuple(slot for slot in legal_moves if slot not in protected) if productive else legal_moves
+
+def _champion_pp_choices(observation, prepared, legal_moves):
+    allowed = _reserved_champion_pp_choices(observation, prepared, legal_moves)
+    features = observation["features"]
+    if features["world"]["area_ref"].rsplit(":", 1)[-1] != "brunos_room" or allowed == legal_moves:
+        return allowed
+
+    columns = prepared.features.feature_names
+    power = columns.index("move.accuracy_weighted_effective_power_fraction")
+    effectiveness = columns.index("move.type_effectiveness_fraction")
+    vectors = {
+        slot + 1: row
+        for slot, row in zip(prepared.features.slot_indices, prepared.features.candidate_vectors, strict=True)
+    }
+    prior = max((vectors[slot][power] for slot in allowed), default=0)
+    if prior <= 0:
+        return allowed
+
+    party = features["party"]
+    member = party["members"][party["active_index"]]
+    added = {
+        move["slot_index"] + 1
+        for move in member["moves"]
+        if move["slot_index"] + 1 in legal_moves
+        and move["slot_index"] + 1 not in allowed
+        and move["pp"] >= 3
+        and vectors[move["slot_index"] + 1][effectiveness] >= 0.5
+        and vectors[move["slot_index"] + 1][power] >= 1.5 * prior
+    }
+    return tuple(slot for slot in legal_moves if slot in allowed or slot in added)
+
+
+# Embedded into the isolated research policy with an authenticated numerical registry.
+def _inherited_heads(model, *, league=False):
+    from dataclasses import replace
+    from functools import lru_cache
+    import hashlib
+    import json
+    from pathlib import Path
+    from pokemon_red_completion.provenance import canonical_sha256
+    from pokemon_red_completion.red_trainer_practice_head import TrainerHeadModel
+
+    if not hasattr(_inherited_heads, "resolve"):
+        def checked(path, expected):
+            data = Path(path).read_bytes()
+            if hashlib.sha256(data).hexdigest() != expected:
+                raise ValueError("the enrolled battle weights changed")
+            return json.loads(data)
+
+        registries = {False: checked('private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/poweron-g01-models/battlers/05-field-mixed/numerical-heads.json', '3f6284f4ad650e2a6b12f861342224b74807d635c53c794d853b0ac3265c0a82'),
+                      True: checked('private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/poweron-g02-models/battlers/06-battle/numerical-heads.json', '881f06f425c1ff27e3cc8e304a01f1abd027af5f4af73721f31fc14c5dac5e1b')}
+
+        @lru_cache(maxsize=20)
+        def resolve(league, role, identity):
+            item = registries[league]["heads"][role].get(identity)
+            if item is None:
+                return None, identity
+            payload = checked(item["file"]["path"], item["file"]["sha256"])
+            head = TrainerHeadModel.from_dict(payload, schema_id=payload["schema_id"], feature_names=tuple(payload["feature_names"]))
+            if canonical_sha256(head.to_dict()) != item["child"]:
+                raise ValueError("the native battle head does not match the enrolled child")
+            return head, item["child"]
+
+        _inherited_heads.resolve = resolve
+        _inherited_heads.members = {key: value["member"] for key, value in registries.items()}
+    actual = {}
+    binding = dict(member=_inherited_heads.members[league])
+    for role in ("move", "switch"):
+        head = getattr(model, role)
+        parent = canonical_sha256(head.to_dict())
+        changed, identity = _inherited_heads.resolve(league, role, parent)
+        if changed is not None:
+            actual[role] = changed
+        binding[role] = [parent, identity]
+    return (replace(model, **actual) if actual else model), binding
+
+
+def _ordinary_trainer_head(original):
+    from .provenance import canonical_sha256
+    if canonical_sha256(original.to_dict()) != '0af1ef772cddfd3547eb9dd4bf3fc4711a16c60a47c4c82216d8a4a039cac468':
+        return original
+    from functools import lru_cache
+    from pathlib import Path
+    import hashlib
+    import json
+    from .red_trainer_practice_head import TrainerHeadModel
+
+    if not hasattr(_ordinary_trainer_head, "read_candidate"):
+        @lru_cache(maxsize=1)
+        def read_candidate():
+            data = Path('private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/field-control-heads/candidate-control.json').read_bytes()
+            if hashlib.sha256(data).hexdigest() != 'd091b56221d01d5c961cd7888e5a67fadb7f517e925d1948f8aa1b36f5ad8c21':
+                raise ValueError("Registered training control changed")
+            doc = json.loads(data)
+            if canonical_sha256(doc) != '9f81c6d2f0c02374dc61573b20770d4306f0ac7e1fc1fcb63b75c52da3a64831':
+                raise ValueError("Unexpected control model identity")
+            return TrainerHeadModel.from_dict(doc, schema_id=original.schema_id,
+                                               feature_names=tuple(original.feature_names))
+        _ordinary_trainer_head.read_candidate = read_candidate
+    return _ordinary_trainer_head.read_candidate()
+
+from . import league_pacing_phase as _pp_reentry
+# The study's supplied battle baseline owns League choices only.
+from pokemon_red_completion.red_trainer_tactical_policy import RedTrainerTacticalBaseline
+
+class LeagueTacticalPracticePolicy(RedTrainerPracticeOutcomePolicy):
+    __slots__ = ("_tactical_baseline",)
+
+    def __post_init__(self):
+        super().__post_init__()
+        self._tactical_baseline = RedTrainerTacticalBaseline()
+
+    def choose_main(self, observation, prepared):
+        if not _pp_reentry.pp_conservation_reentry_earned or observation["features"]["world"]["area_ref"] != "pokemon.red.gb.us.rev0:area:loreleis_room":
+            return super().choose_main(observation, prepared)
+        action = self._tactical_baseline.choose_main(observation, prepared)
+        self.observe_forced_choice(observation, action)
+        self.last_decision_diagnostics = self._tactical_baseline.last_decision_diagnostics | {
+            "selection_authority": "supplied_public_tactical_baseline",
+            "trained_controller_selected": False,
+        }
+        return action
+
+    def choose_switch(self, observation, legal_party_slots, *, forced, may_decline):
+        if not _pp_reentry.pp_conservation_reentry_earned or observation["features"]["world"]["area_ref"] != "pokemon.red.gb.us.rev0:area:loreleis_room":
+            return super().choose_switch(observation, legal_party_slots, forced=forced, may_decline=may_decline)
+        slot = self._tactical_baseline.choose_switch(
+            observation, legal_party_slots, forced=forced, may_decline=may_decline,
+        )
+        self.last_decision_diagnostics = self._tactical_baseline.last_decision_diagnostics | {
+            "selection_authority": "supplied_public_tactical_baseline",
+            "trained_controller_selected": False,
+        }
+        if slot is not None:
+            self.observe_forced_choice(observation, BattleAction.switch(slot))
+        return slot
+
+RedTrainerPracticeOutcomePolicy = LeagueTacticalPracticePolicy

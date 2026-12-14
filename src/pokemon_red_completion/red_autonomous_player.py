@@ -485,6 +485,7 @@ def run_autonomous_options(
     story_kind_commitment: bool = False,
     respect_combat_preparation_choice: bool = False,
     story_kind_commitment_carrier=None,
+    learned_restore_observer=None,
 ) -> dict[str, object]:
     """Run up to N learned goals without a teacher action or resetting state.
 
@@ -838,6 +839,9 @@ def run_autonomous_options(
         story_branch_segment_lengths if story_branch_segment_lengths is not None
         else (STORY_MILESTONE_UNITS, STORY_MILESTONE_UNITS) if story_milestone_commitment else None
     )
+    earned_story_enabled = (timed_hall_of_fame_finish and story_milestone_commitment
+                           and story_branch_head is None and story_branch_exploration == 0
+                           and segment_lengths_in_use is not None)
     story_tracker = StoryBranchTracker()
     story_segment = None
     kind_commitment = (
@@ -1147,6 +1151,7 @@ def run_autonomous_options(
                 if continuous_player
                 else select_red_live_option(model, options, seed=decision_seed)
             )
+        earned_review = False
         deterministic_story_branch = False
         if (
             story_branch_enabled
@@ -1165,6 +1170,23 @@ def run_autonomous_options(
             if story_decision is not None:
                 if segment_lengths_in_use is not None:
                     story_segment = story_decision.segment
+                if earned_story_enabled and memory.earned_story is not None:
+                    prior = memory.earned_story
+                    earned = prior.next_segment(before.sha256, story_decision)
+                    if earned is not None:
+                        proposed = refine_story_branch(
+                            choice, head=None, tracker=story_tracker, exploration_probability=0.0,
+                            seed=decision_seed, segment=earned, segment_lengths=(1, 1))
+                        candidate = options.menu.candidates[proposed.selected_candidate_index]
+                        if (proposed.deterministic_continuation and candidate.movement_revisit is not True
+                                and choice.scores[proposed.selected_candidate_index] is not None):
+                            _record(step / "earned-story-handoff.json", dict(
+                                schema="pokemon.red.earned-story-handoff.v1", before=before.sha256,
+                                prior=prior.document(), ordinary=story_decision.document(),
+                                final_sha256=proposed.sha256, reviewed_index=proposed.selected_candidate_index,
+                                reason="verified motion of the prior model-selected objective"))
+                            story_decision = proposed
+                            earned_review = True
                 _record(step / "story-branch-private.json", dict(
                     story_decision.document(),
                     parent_choice=choice.public_dict(),
@@ -1210,6 +1232,18 @@ def run_autonomous_options(
                 source_state_sha256=before.sha256,
             )
             _record(step / "preparation-combat-private.json", witness.document())
+        from .paid_field_elixir_challenge import choose as declared_paid_choice
+        choice = declared_paid_choice(step, choice, _record)
+        from .learned_restore_runtime import choose as learned_restore_choice
+        choice = learned_restore_choice(
+            step, choice, before, learned_restore_observer, _record,
+            enabled=(
+                continuous_player and timed_hall_of_fame_finish
+                and source_context.get("partition") == "development"
+                and not deterministic_story_branch
+                and not (kind_receipt and kind_receipt.get("overridden") is True)
+            ),
+        )
         _record(step / "decision.json", choice.public_dict())
         selection_seconds = monotonic() - selection_started
         diagnostic_started = monotonic()
@@ -1274,6 +1308,8 @@ def run_autonomous_options(
                 RedLiveOptionSelectionMode.MODEL_EXPLORATION,
                 RedLiveOptionSelectionMode.MODEL_GREEDY,
                 RedLiveOptionSelectionMode.EQUIVALENT_EXPLORATION,
+                RedLiveOptionSelectionMode.DECLARED_PAID_OPTION,
+                RedLiveOptionSelectionMode.LEARNED_RESTORE_POLICY,
             }
             and not deterministic_storage
             and not deterministic_support
@@ -1455,6 +1491,8 @@ def run_autonomous_options(
                 "support_role": (
                     options.support_role
                     if isinstance(options, RedPlayerSupport)
+                    else "declared_paid_option"
+                    if choice.mode is RedLiveOptionSelectionMode.DECLARED_PAID_OPTION
                     else "deterministic_storage_safety"
                     if deterministic_storage
                     else "deterministic_player_safety"
@@ -1507,6 +1545,13 @@ def run_autonomous_options(
             outcome["elapsed_seconds"] = monotonic() - execution_started
             _record(step / "outcome.json", outcome)
             outcomes.append(outcome)
+            if earned_story_enabled:
+                from dataclasses import replace as replace_story
+                from .red_story_branch_value import earned_story_after_outcome
+                prior_story = memory.earned_story
+                if earned_review:
+                    prior_story = replace_story(prior_story, reviews=prior_story.reviews + 1)
+                memory.record_earned_story(earned_story_after_outcome(prior_story, choice, outcome, decision_seed))
             if timed_hall_of_fame_finish:
                 evidence = outcome.get("evidence") or {}
                 arrived = (outcome["selected_kind"] == "advance_story"
@@ -1518,7 +1563,7 @@ def run_autonomous_options(
                 from .collection_training_cost import measured_training_cost
 
                 context = collection_contexts[selected.binding_ref]
-                observation = measured_training_cost(outcome, context["transition"], context=context)
+                observation = measured_training_cost(outcome, context["transition"])
                 if observation is not None:
                     memory.record_collection_training_cost(context["key"], observation)
                     _record(step / "collection-cost-after.json", dict(
@@ -1665,6 +1710,9 @@ def run_autonomous_options(
         "successful_decisions": sum(row["verification"] == "succeeded" for row in outcomes),
         "teacher_actions": 0,
         "model_decisions": sum(row["learning_eligible"] is True for row in outcomes),
+        **({"restore_model_decisions": sum(
+                row["choice"].get("mode") == "learned_restore_policy" for row in outcomes
+            )} if any(row["choice"].get("mode") == "learned_restore_policy" for row in outcomes) else {}),
         "support_decisions": sum(row["support_role"] is not None for row in outcomes),
         "model_sha256": policy_sha256,
         "integrated_play": integrated_play,

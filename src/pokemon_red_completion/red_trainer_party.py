@@ -229,7 +229,6 @@ class RedTrainerPartyPlan:
     allow_uncovered_later: bool = False
 
     forced_struggle_entry: bool = False
-    underleveled_opening: bool = False
 
     @property
     def lead(self) -> RedCaptureLeadPlan:
@@ -249,7 +248,6 @@ class RedTrainerPartyPlan:
             allow_status=self.allow_status,
             allow_uncovered_later=self.allow_uncovered_later,
             allow_forced_struggle_entry=self.forced_struggle_entry,
-            allow_underleveled_opening=self.underleveled_opening,
         ):
             raise RedTrainerPartyError("trainer party, roster or preparation plan changed")
 
@@ -267,7 +265,6 @@ class RedTrainerPartyPlan:
             "victory_predicted": False,
             "battle_execution_qualified": False,
             "training_examples": 0,
-            **({"underleveled_opening": True} if self.underleveled_opening else {}),
             **({"uncovered_roster_positions": [i for i, candidates in enumerate(self.matchups, 1) if not candidates]}
                if self.allow_uncovered_later else {}),
             **(
@@ -289,7 +286,6 @@ def plan_trainer_party(
     allow_status: bool = False,
     allow_uncovered_later: bool = False,
     allow_forced_struggle_entry: bool = False,
-    allow_underleveled_opening: bool = False,
 ) -> RedTrainerPartyPlan:
     """Require at least one observed matchup per quoted opponent, then plan the lead.
 
@@ -317,22 +313,6 @@ def plan_trainer_party(
         )
         for member in quote.party
     )
-    if type(allow_underleveled_opening) is not bool or (
-        allow_underleveled_opening and not (allow_uncovered_later and allow_fainted_reserves)
-    ):
-        raise RedTrainerPartyError("underleveled opening requires partial coverage and fainted reserves")
-    underleveled_opening = False
-    if (allow_underleveled_opening and not matchups[0] and party.fainted_count):
-        opening = quote.party[0]
-        candidates = trainer_matchup_candidates(
-            party, opponent_species=opening.internal_species, opponent_level=opening.level,
-            minimum_hp_ratio=minimum_hp_ratio, maximum_level_deficit=100, allow_status=allow_status,
-        )
-        if candidates:
-            # Keep a real damaging move and every other screen. The locked
-            # party may legally fight despite the reserve's level disadvantage.
-            matchups = (candidates, *matchups[1:])
-            underleveled_opening = True
     uncovered = tuple(index + 1 for index, candidates in enumerate(matchups) if not candidates)
     if type(allow_uncovered_later) is not bool:
         raise RedTrainerPartyError("uncovered-later-matchup allowance must be boolean")
@@ -359,7 +339,6 @@ def plan_trainer_party(
         allow_status,
         allow_uncovered_later,
         forced_struggle,
-        underleveled_opening,
     )
 
 

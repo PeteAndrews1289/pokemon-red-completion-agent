@@ -40,10 +40,7 @@ def _stock(runtime):
 
 def _walk(runtime, actions, world, destination_map, at, *, venue_return=False, allow_cut=False):
     from .red_native_boxed_evolution import native_evolution_pc_replanner
-    from .red_routed_recovery import (
-        SettledNativeWildRecovery, guarded_collection_route_handler,
-        settled_route_wild_recovery_evidence,
-    )
+    from .red_routed_recovery import guarded_collection_route_handler
     from .route_executor import ReplanRequest
     from .route_plan import RoutePlanningError
 
@@ -75,15 +72,12 @@ def _walk(runtime, actions, world, destination_map, at, *, venue_return=False, a
     if not supported(plan):
         raise ValueError("party-loan return requires supported walking-only transport")
     prepare_center_departure(actions, runtime.reader)
-    named_loan = venue_return and runtime.adapter.party_guard.field_carrier is None
     handler = (
         guarded_collection_route_handler(
             actions,
             runtime.reader,
             route_name="temporary PC loan venue return",
             maximum_scripted_dialogues=4,
-            allow_wild_faints=named_loan,
-            emulator=runtime.emulator if named_loan else None,
         )
         if venue_return
         else None
@@ -104,38 +98,14 @@ def _walk(runtime, actions, world, destination_map, at, *, venue_return=False, a
         from .gen1_field_moves import Gen1FieldMovePort
         route_actions = Gen1FieldMovePort(actions, runtime.reader, runtime.emulator,
             cut_block_swaps={swap.before: swap.after for swap in world.rules.cut_block_swaps})
-    try:
-        report = execute_route(
-            plan,
-            route_actions,
-            traversal,
-            limits=_ROUTE_LIMITS,
-            interruption_handler=handler,
-            replanner=replan,
-        )
-    except SettledNativeWildRecovery as interruption:
-        evidence = interruption.evidence
-        raw = runtime.reader.read()
-        if (
-            not named_loan or not settled_route_wild_recovery_evidence(evidence)
-            or sha256(runtime.emulator.save_state_bytes()).hexdigest() != evidence["terminal_sha256"]
-            or list(raw.party_hp or ()) != evidence["party_hp"]
-            or raw.battle_state != 0 or not runtime.reader.read_input_readiness().ready
-            or sum(hp > 0 for hp in raw.party_hp) >= len(handler.post_prep_living_slots)
-        ):
-            raise
-        # Every re-entry consumes a real new faint. All HP, PP and prior costs stand.
-        # Replan the original PC return from the released field with its real survivors.
-        runtime.adapter.party_guard.verify()
-        record = getattr(actions, "record_diagnostic_event", None)
-        if callable(record):
-            record("pc_loan_venue_return_wild_faint", dict(evidence))
-        if allow_cut:
-            from .red_training_ground_route import record_verified_field_cuts
-            record_verified_field_cuts(actions, route_actions)
-        return handler.verified_trainer_income + _walk(
-            runtime, actions, world, destination_map, at, venue_return=True, allow_cut=allow_cut
-        )
+    report = execute_route(
+        plan,
+        route_actions,
+        traversal,
+        limits=_ROUTE_LIMITS,
+        interruption_handler=handler,
+        replanner=replan,
+    )
     terminal = traversal.observe()
     if (
         not report.passed

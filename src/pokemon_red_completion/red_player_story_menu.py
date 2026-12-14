@@ -279,6 +279,45 @@ class NativeStoryBranchInventory:
     def _enumerate(self, runtime, actions, observation):
         self._observed = None
         state = runtime.emulator.save_state_bytes()
+        from .champion_lead_restore import offer_champion_lead_restore
+        champion_restore = offer_champion_lead_restore(runtime, actions, observation)
+        if champion_restore is not None:
+            blocked = tuple(
+                GoalOpportunity("champion-lead-restore:" + kind.value, kind, GoalAvailability.UNAVAILABLE,
+                                unavailable_reason=GoalUnavailableReason.TEMPORARILY_BLOCKED)
+                for kind in GoalKind if kind is not champion_restore.kind
+            )
+            ordinary = GoalBindingSet((champion_restore.opportunity,) + blocked, (champion_restore,))
+            if runtime.emulator.save_state_bytes() != state:
+                raise ValueError("Offering a Champion lead recovery changed the cartridge")
+            self._observed = (runtime, state, ordinary, (), {}, {})
+            return ordinary
+        from .agatha_owned_restore_study import offer_agatha_lead_restore
+        offered = offer_agatha_lead_restore(runtime, actions, observation, state)
+        if offered is not None:
+            blocked = tuple(
+                GoalOpportunity("agatha-lead-restore-study:" + kind.value, kind, GoalAvailability.UNAVAILABLE,
+                                unavailable_reason=GoalUnavailableReason.TEMPORARILY_BLOCKED)
+                for kind in GoalKind if kind is not offered.kind
+            )
+            ordinary = GoalBindingSet((offered.opportunity,) + blocked, (offered,))
+            if runtime.emulator.save_state_bytes() != state:
+                raise ValueError("Offering the Agatha recovery changed the cartridge")
+            self._observed = (runtime, state, ordinary, (), {}, {})
+            return ordinary
+        from .champion_owned_elixir_study import offer_champion_elixir
+        offered = offer_champion_elixir(runtime, actions, observation, state)
+        if offered is not None:
+            blocked = tuple(
+                GoalOpportunity("champion-elixir-study:" + kind.value, kind, GoalAvailability.UNAVAILABLE,
+                                unavailable_reason=GoalUnavailableReason.TEMPORARILY_BLOCKED)
+                for kind in GoalKind if kind is not offered.kind
+            )
+            ordinary = GoalBindingSet((offered.opportunity,) + blocked, (offered,))
+            if runtime.emulator.save_state_bytes() != state:
+                raise ValueError("Offering the Champion Elixir changed the cartridge")
+            self._observed = (runtime, state, ordinary, (), {}, {})
+            return ordinary
         base = self.enumerate_base(runtime, actions, observation)
         if self.enumerate_league_healing is not None and not any(
             b.kind is GoalKind.RECOVER_CONTROL for b in base.bindings
@@ -490,6 +529,60 @@ class NativeStoryBranchInventory:
             if not isinstance(self.safe_stop_suppression, SafeStopSuppression):
                 raise TypeError("safe-stop hold must be the typed runner suppression")
             ordinary, extra = self.safe_stop_suppression.apply(ordinary, extra)
+        from .observation import MapId, EventFlag, event_flag_is_set
+        raw = observation.raw
+        hp, caps, levels = raw.party_hp, raw.party_max_hp, raw.party_levels
+        if (raw.map_id == MapId.LANCES_ROOM and raw.battle_state == 0 and hp and caps and levels
+                and 0 < 2 * hp[0] <= caps[0] and levels[0] >= max(levels[1:], default=levels[0]) + 10
+                and raw.event_flags is not None and event_flag_is_set(raw.event_flags, EventFlag.BEAT_LANCES_ROOM_TRAINER)
+                and not event_flag_is_set(raw.event_flags, EventFlag.BEAT_CHAMPION_RIVAL)
+                and dict(raw.bag_items or ()).get(16, 0) == 1):
+            from .observation import ItemId
+            from .red_faint_recovery import RedFaintAwareFieldRestoreGoalProvider
+            provider = RedFaintAwareFieldRestoreGoalProvider(
+                actions, runtime.reader, runtime.emulator, runtime.adapter,
+                allowed_items=frozenset({ItemId.FULL_RESTORE}),
+                eligible_party_indices=frozenset({0}), prioritize_status_cure=True,
+            )
+            offered = provider.offer(observation).binding
+            if offered is None:
+                raise ValueError('Eligible Champion restore was not offered')
+            remedy = replace(offered, binding_ref='pokemon.red:recovery:reserved-champion-full-restore')
+            mask = GoalOpportunity('recovery:projection-mask', GoalKind.EXPLORE,
+                                   GoalAvailability.UNAVAILABLE, unavailable_reason=GoalUnavailableReason.NO_LEGAL_TARGET)
+            question = GoalBindingSet((remedy.opportunity, mask), (remedy,)).question(observation.situation)
+            features = project_living_dex_goal_candidate(question, 0, feature_version=5, binding_ref=remedy.binding_ref)
+            extra = extra + (supplemental_live_option(remedy, features),)
+        if not any(b.kind is GoalKind.RECOVER_CONTROL for b in ordinary.bindings):
+            from pathlib import Path
+            from .champion_capacity_strength import offer_capacity_strength
+
+            lesson = offer_capacity_strength(
+                runtime, actions, observation, state,
+                rom_path=Path('private-workspace/windows-seven-goal-implementation-20261017/battle-pp-readiness-20261116-2147/observed-components-package-v145/data/red-isolated-player-package-20261009-v1/frozen-v8/data/storage-migration/roms/PokemonRoms/Pokemon Red.gb'), rom_sha256='5ca7ba01642a3b27b0cc0b5349b52792795b62d3ed977e98a09390659af96b7b',
+            )
+            if lesson is not None:
+                if runtime.emulator.save_state_bytes() != state:
+                    raise ValueError("Offering the Champion capacity lesson changed the cartridge")
+                ordinary = GoalBindingSet(
+                    tuple(o for o in ordinary.opportunities if o.availability is not GoalAvailability.AVAILABLE
+                          and o.kind is not lesson.kind)
+                    + (lesson.opportunity,), (lesson,),
+                )
+                extra = ()
+                machine_rows = ()
+        if not ordinary.bindings and not extra:
+            from .champion_depleted_machine import offer_champion_strength
+
+            recovery = offer_champion_strength(runtime, actions, observation, state)
+            if recovery is not None:
+                if runtime.emulator.save_state_bytes() != state:
+                    raise ValueError("Offering the Champion machine changed the cartridge")
+                ordinary = GoalBindingSet(
+                    tuple(o for o in ordinary.opportunities if o.kind is not recovery.kind)
+                    + (recovery.opportunity,),
+                    (recovery,),
+                )
         self._observed = (
             runtime,
             state,

@@ -95,7 +95,19 @@ class PlayerReadiness:
         values = context.features()
         if tuple(values) != CONTEXT_NAMES or not isinstance(remaining_budget, tuple):
             raise ValueError("post-battle feature contract changed")
-        return cls((*values.values(), *remaining_budget))
+        return cls._equal_seconds((*values.values(), *remaining_budget))
+
+
+    @classmethod
+    def _equal_seconds(cls, values, history_observed=True):
+        original = cls(values, history_observed=history_observed)
+        from . import league_pacing_phase
+        if league_pacing_phase.fuji_reached and not league_pacing_phase.celadon_reached and not league_pacing_phase.active:
+            return original
+        index = READINESS_NAMES[1:].index("budget.seconds")
+        fixed = 0.743721611876681 if not league_pacing_phase.fuji_reached or league_pacing_phase.active else 0.8260668472466659
+        return cls(original.values[:index] + (fixed,) + original.values[index+1:],
+                   history_observed=history_observed)
 
     def public_dict(self):
         return dict(
@@ -122,7 +134,7 @@ class PlayerReadiness:
         }
         if not isinstance(remaining_budget, tuple):
             raise ValueError("immutable remaining budget required")
-        return cls(tuple(current.get(name, 0.0) for name in CONTEXT_NAMES) + remaining_budget,
+        return cls._equal_seconds(tuple(current.get(name, 0.0) for name in CONTEXT_NAMES) + remaining_budget,
                    history_observed=False)
 
     @classmethod

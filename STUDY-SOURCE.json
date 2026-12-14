@@ -1,0 +1,435 @@
+{
+  "attack": null,
+  "case": "fresh-dec07-primary-bruno-champion-hp-and-pp",
+  "control": null,
+  "files": {
+    "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
+      "original_sha256": "4c55d0f6e9e95196c216a1f7b3065bc1ede2879aa5850ec9244a2838fdb9efea",
+      "public_sha256": "4c55d0f6e9e95196c216a1f7b3065bc1ede2879aa5850ec9244a2838fdb9efea"
+    },
+    "docs/releases/starter-league-2026-12-14/drivers/fresh_driver.py": {
+      "original_sha256": "101236b4a1fc67f478a8fbbe1168434aee42d584c090d82843753595da5a6f1b",
+      "public_sha256": "101236b4a1fc67f478a8fbbe1168434aee42d584c090d82843753595da5a6f1b"
+    },
+    "docs/releases/starter-league-2026-12-14/drivers/instrumented_driver.py": {
+      "original_sha256": "3aef68db82161fad9a87855c703b3129e1cf6c37da8be8d3880139df5b5462a1",
+      "public_sha256": "3aef68db82161fad9a87855c703b3129e1cf6c37da8be8d3880139df5b5462a1"
+    },
+    "runtime_helpers/red_earned_run_completion_20261005.py": {
+      "original_sha256": "3c80cc61a8b2fa3eb2385a94e5fd9e7266d791b1816bc7891ea23842a21a95c2",
+      "public_sha256": "3c80cc61a8b2fa3eb2385a94e5fd9e7266d791b1816bc7891ea23842a21a95c2"
+    },
+    "runtime_helpers/red_mixed_bird_collection_20261009.py": {
+      "original_sha256": "5faf22714dbd5123974b822e36598c5e93b5877100ee999424f4837622679255",
+      "public_sha256": "5faf22714dbd5123974b822e36598c5e93b5877100ee999424f4837622679255"
+    },
+    "runtime_helpers/red_whole_player_inventory_20261006.py": {
+      "original_sha256": "8cc6d34b57d0378f1658eb5c4ea5e2eebdc462e8aa38b28e5c74ce50685079fe",
+      "public_sha256": "8cc6d34b57d0378f1658eb5c4ea5e2eebdc462e8aa38b28e5c74ce50685079fe"
+    },
+    "src/pokemon_red_completion/_ordinary_cold_pp_machine.py": {
+      "original_sha256": "24b8ff17be73a525a8e8de664b51891aa1a9a4a16bcdfa60d3dcb4d0011b894f",
+      "public_sha256": "ead0843a6702ca33d25ad03f1bb244c52e49c676291f0c2b6394402d1e5151d0"
+    },
+    "src/pokemon_red_completion/agatha_owned_restore_study.py": {
+      "original_sha256": "3e0eb4a970b1c384cd4360db0d25e4d0d659e3c37c44c3c2bb90e7c646cd7e96",
+      "public_sha256": "3e0eb4a970b1c384cd4360db0d25e4d0d659e3c37c44c3c2bb90e7c646cd7e96"
+    },
+    "src/pokemon_red_completion/battle_recovery.py": {
+      "original_sha256": "2139b4ffba058547883b29254cfefc451331c64b1a585b5fc64598acf329bba4",
+      "public_sha256": "2139b4ffba058547883b29254cfefc451331c64b1a585b5fc64598acf329bba4"
+    },
+    "src/pokemon_red_completion/battle_runtime.py": {
+      "original_sha256": "d383b8f54a553ed8a643fc2dd0a100668c89b658e535b558bcc0cdd0a8854d3d",
+      "public_sha256": "d383b8f54a553ed8a643fc2dd0a100668c89b658e535b558bcc0cdd0a8854d3d"
+    },
+    "src/pokemon_red_completion/champion_capacity_strength.py": {
+      "original_sha256": "dde3ab5487a03d29235b067c3c52027e5c726684bde55290abfb4a090258119a",
+      "public_sha256": "dde3ab5487a03d29235b067c3c52027e5c726684bde55290abfb4a090258119a"
+    },
+    "src/pokemon_red_completion/champion_depleted_machine.py": {
+      "original_sha256": "93f6f85ff739778b7b480ae8bf6c5922250195f6b8741173d869f0083896b541",
+      "public_sha256": "0fb864d0c93de0e7177f46303ec7ad5f21da5c15267d598508930a3c7b1c16fa"
+    },
+    "src/pokemon_red_completion/champion_lead_restore.py": {
+      "original_sha256": "80a23d616f143246a817607ef77b24ea71c852429212d630ff82e38ef53f20d9",
+      "public_sha256": "80a23d616f143246a817607ef77b24ea71c852429212d630ff82e38ef53f20d9"
+    },
+    "src/pokemon_red_completion/champion_owned_elixir_study.py": {
+      "original_sha256": "b380b94b6c20ea09a1df2e317cbe2106f1c778dfe9ae92f8baf692a373c95632",
+      "public_sha256": "53a299bb1d1f2e0e7606eb86b9f7f4fe1978523f24749159146028a88fee0960"
+    },
+    "src/pokemon_red_completion/collection_training_cost.py": {
+      "original_sha256": "e117c8225c3ba578d06bb012b926619011b4f9cf4e1d4228590fc161a4aafc9b",
+      "public_sha256": "e117c8225c3ba578d06bb012b926619011b4f9cf4e1d4228590fc161a4aafc9b"
+    },
+    "src/pokemon_red_completion/declared_lorelei_medicine.py": {
+      "original_sha256": "b51a15fb21fc3cd44d3d4a91927f1839982fe880a2683d1d360609d19c96c406",
+      "public_sha256": "b51a15fb21fc3cd44d3d4a91927f1839982fe880a2683d1d360609d19c96c406"
+    },
+    "src/pokemon_red_completion/emulator.py": {
+      "original_sha256": "4532ef6d2e13726e68655542c01a15910db685097eb8ec302c6256812aff7af8",
+      "public_sha256": "4532ef6d2e13726e68655542c01a15910db685097eb8ec302c6256812aff7af8"
+    },
+    "src/pokemon_red_completion/fuchsia.py": {
+      "original_sha256": "91cdd1b797ba4d092600470818aabe90560930e9c4bafd6f1e62d14e7c3391c1",
+      "public_sha256": "91cdd1b797ba4d092600470818aabe90560930e9c4bafd6f1e62d14e7c3391c1"
+    },
+    "src/pokemon_red_completion/gen1_field_moves.py": {
+      "original_sha256": "16d7dbf9520e693867041d034e19aa4bf95de525534dac61b383e34483b0d574",
+      "public_sha256": "16d7dbf9520e693867041d034e19aa4bf95de525534dac61b383e34483b0d574"
+    },
+    "src/pokemon_red_completion/gen1_route_runtime.py": {
+      "original_sha256": "0b84c126b0479e8dbea943e8d795de531515f429764f5c2fc0ca7c7af78b8fc4",
+      "public_sha256": "0b84c126b0479e8dbea943e8d795de531515f429764f5c2fc0ca7c7af78b8fc4"
+    },
+    "src/pokemon_red_completion/gen1_strength.py": {
+      "original_sha256": "67e0e340ff3a75ce2ee682d914e6019e68d39707f7ae0738f254719d849c0dd0",
+      "public_sha256": "67e0e340ff3a75ce2ee682d914e6019e68d39707f7ae0738f254719d849c0dd0"
+    },
+    "src/pokemon_red_completion/global_router.py": {
+      "original_sha256": "6a198d85a597c10a18986657ee4c04702570e14b330d98d6d64dc5476ada86ec",
+      "public_sha256": "6a198d85a597c10a18986657ee4c04702570e14b330d98d6d64dc5476ada86ec"
+    },
+    "src/pokemon_red_completion/goal_manager_runtime.py": {
+      "original_sha256": "54a785320d58e37462a3a02a954c084b1a4bb5a06edab8fd9e62125926b3af16",
+      "public_sha256": "54a785320d58e37462a3a02a954c084b1a4bb5a06edab8fd9e62125926b3af16"
+    },
+    "src/pokemon_red_completion/goal_search_memory.py": {
+      "original_sha256": "bfe2cac242bfdffc769106d05906f5cfaafc86f6c55089edc004ecfc39b322d1",
+      "public_sha256": "bfe2cac242bfdffc769106d05906f5cfaafc86f6c55089edc004ecfc39b322d1"
+    },
+    "src/pokemon_red_completion/hydro_pump.py": {
+      "original_sha256": "8f3b77dfe9c4acb5c0d931a5adb07d6419223b039eb1db59395aba425c237c01",
+      "public_sha256": "8f3b77dfe9c4acb5c0d931a5adb07d6419223b039eb1db59395aba425c237c01"
+    },
+    "src/pokemon_red_completion/league_pacing_phase.py": {
+      "original_sha256": "d792bbb0e27983b9d70d71c3790b768b8e9ae4d73e83553f9b8d1e36b67b1a03",
+      "public_sha256": "d792bbb0e27983b9d70d71c3790b768b8e9ae4d73e83553f9b8d1e36b67b1a03"
+    },
+    "src/pokemon_red_completion/learned_restore_runtime.py": {
+      "original_sha256": "6b9c55eaa7abf4a8a5e44bffe7e53efe97e39a4ed313d747aa98c62e903a22d5",
+      "public_sha256": "6b9c55eaa7abf4a8a5e44bffe7e53efe97e39a4ed313d747aa98c62e903a22d5"
+    },
+    "src/pokemon_red_completion/observation.py": {
+      "original_sha256": "d413b7fee689c7f605d9f65047167406fd7342132f665d2b88cd0543b442a0ed",
+      "public_sha256": "d413b7fee689c7f605d9f65047167406fd7342132f665d2b88cd0543b442a0ed"
+    },
+    "src/pokemon_red_completion/paid_field_elixir_challenge.py": {
+      "original_sha256": "bbc0b8294eab7a45aab6c16d991b52945e314f3419fddf2c5aab2a79bb3d2ab0",
+      "public_sha256": "ad9e2fa96090d879c253cfadc8ee9d7e3b4ba7a4fa6dc7818aa6332d7ef04c95"
+    },
+    "src/pokemon_red_completion/player_challenge_readiness.py": {
+      "original_sha256": "ac2aaa1ce93699d4d7860b326b1185b1b3c746850797c3484f94cf265697cd36",
+      "public_sha256": "ac2aaa1ce93699d4d7860b326b1185b1b3c746850797c3484f94cf265697cd36"
+    },
+    "src/pokemon_red_completion/player_health_adjusted_restore_policy.py": {
+      "original_sha256": "37fe6612dde64675f020d702bdec26210ac5b4298160b1045436e175ba5b9630",
+      "public_sha256": "37fe6612dde64675f020d702bdec26210ac5b4298160b1045436e175ba5b9630"
+    },
+    "src/pokemon_red_completion/player_readiness.py": {
+      "original_sha256": "4fe9faa15953276e4c8e22c4a28ca646f76aa1bba589bbce6c78a50f5e91379b",
+      "public_sha256": "4fe9faa15953276e4c8e22c4a28ca646f76aa1bba589bbce6c78a50f5e91379b"
+    },
+    "src/pokemon_red_completion/player_restore_policy.py": {
+      "original_sha256": "7c6e81bb375503ffd63a64c006429b969c35a2f2c24280a8f4cdd3ab6376d5ef",
+      "public_sha256": "7c6e81bb375503ffd63a64c006429b969c35a2f2c24280a8f4cdd3ab6376d5ef"
+    },
+    "src/pokemon_red_completion/player_sequence_collector.py": {
+      "original_sha256": "f7f9ebf6bec8f5d50a42867936ea3c79e1df579b752680c6f3f5e7bcef7faed9",
+      "public_sha256": "f7f9ebf6bec8f5d50a42867936ea3c79e1df579b752680c6f3f5e7bcef7faed9"
+    },
+    "src/pokemon_red_completion/red_autonomous_fishing.py": {
+      "original_sha256": "a62db091b6484fd426e57399d9fff763232f43fa0b6d5e7de5537e92bb317909",
+      "public_sha256": "a62db091b6484fd426e57399d9fff763232f43fa0b6d5e7de5537e92bb317909"
+    },
+    "src/pokemon_red_completion/red_autonomous_player.py": {
+      "original_sha256": "ba839c30a85d2ddddb278756852f347adb7fc506e067325892cdfe94121a08e7",
+      "public_sha256": "ba839c30a85d2ddddb278756852f347adb7fc506e067325892cdfe94121a08e7"
+    },
+    "src/pokemon_red_completion/red_battle_scenario.py": {
+      "original_sha256": "da3719f0f5115139e73250f851b789cb147a529d4ca9fa4f0cccafcb4b7a1c9b",
+      "public_sha256": "da3719f0f5115139e73250f851b789cb147a529d4ca9fa4f0cccafcb4b7a1c9b"
+    },
+    "src/pokemon_red_completion/red_capture_preparation.py": {
+      "original_sha256": "68f1a309f9307a02ded775638277dec46f3fce9d33311c9765f7e18c0d9f9b08",
+      "public_sha256": "68f1a309f9307a02ded775638277dec46f3fce9d33311c9765f7e18c0d9f9b08"
+    },
+    "src/pokemon_red_completion/red_capture_status_runtime.py": {
+      "original_sha256": "94752be34a5987740c50daf0445977e708250224515499e4b98156b360b1a693",
+      "public_sha256": "94752be34a5987740c50daf0445977e708250224515499e4b98156b360b1a693"
+    },
+    "src/pokemon_red_completion/red_capture_switch_handoff.py": {
+      "original_sha256": "f76aef960234ca75ad0b613e4c731797662e8d3e05934ef8d7724f60ba245c82",
+      "public_sha256": "f76aef960234ca75ad0b613e4c731797662e8d3e05934ef8d7724f60ba245c82"
+    },
+    "src/pokemon_red_completion/red_champion_story.py": {
+      "original_sha256": "010f9e94f6255d55a00b30ad63f36d76b72017d3913239b34b35af1fe187ab63",
+      "public_sha256": "010f9e94f6255d55a00b30ad63f36d76b72017d3913239b34b35af1fe187ab63"
+    },
+    "src/pokemon_red_completion/red_collection_campaign_scope.py": {
+      "original_sha256": "5faa5e08a4bb0b4133e2fda5c73af7893f50a8c93c2dc7ab25d739fa76bacb87",
+      "public_sha256": "5faa5e08a4bb0b4133e2fda5c73af7893f50a8c93c2dc7ab25d739fa76bacb87"
+    },
+    "src/pokemon_red_completion/red_faint_recovery.py": {
+      "original_sha256": "338269b92852d32cdab595963c14d25ff49c8d6477e467b101f5924f6ec9abe8",
+      "public_sha256": "338269b92852d32cdab595963c14d25ff49c8d6477e467b101f5924f6ec9abe8"
+    },
+    "src/pokemon_red_completion/red_fishing_survey_history.py": {
+      "original_sha256": "2ca1150af334df18df2d28f3c38618877348040fabae632abff5313079fc145f",
+      "public_sha256": "2ca1150af334df18df2d28f3c38618877348040fabae632abff5313079fc145f"
+    },
+    "src/pokemon_red_completion/red_forced_struggle.py": {
+      "original_sha256": "e7bda49fb623e9d543b21c793299ee86a59b8b804ce5193171475d65c7af8298",
+      "public_sha256": "e7bda49fb623e9d543b21c793299ee86a59b8b804ce5193171475d65c7af8298"
+    },
+    "src/pokemon_red_completion/red_game_corner_goals.py": {
+      "original_sha256": "1f3e55a89b0fd91f609204c1c024b86d59337ae969915d28ef26cec0d59078b0",
+      "public_sha256": "1f3e55a89b0fd91f609204c1c024b86d59337ae969915d28ef26cec0d59078b0"
+    },
+    "src/pokemon_red_completion/red_integrated_play.py": {
+      "original_sha256": "87903fa21f6a889b75fb1bd91951b856ca8b8d2711328c0ad649909ae38a8fac",
+      "public_sha256": "87903fa21f6a889b75fb1bd91951b856ca8b8d2711328c0ad649909ae38a8fac"
+    },
+    "src/pokemon_red_completion/red_league_funding.py": {
+      "original_sha256": "132f5c8850ef66d05537c5e26a755b5dbe31475df6fa49feb7081dba60363dde",
+      "public_sha256": "132f5c8850ef66d05537c5e26a755b5dbe31475df6fa49feb7081dba60363dde"
+    },
+    "src/pokemon_red_completion/red_league_funding_execution.py": {
+      "original_sha256": "ceddd3467c6ae907c273b68e96d50af98c128c685639cca699ec8e2feea6941b",
+      "public_sha256": "ceddd3467c6ae907c273b68e96d50af98c128c685639cca699ec8e2feea6941b"
+    },
+    "src/pokemon_red_completion/red_level_evolution_options.py": {
+      "original_sha256": "a3fbcdc6e873e2521d471c75a3c30e7d3e62df4df66b6b9291ab340eae24dab0",
+      "public_sha256": "a3fbcdc6e873e2521d471c75a3c30e7d3e62df4df66b6b9291ab340eae24dab0"
+    },
+    "src/pokemon_red_completion/red_live_fishing.py": {
+      "original_sha256": "d3bb553e1cb6821d0a453c9e6b2dbfe0cbfabcf38b7a9426701cec455925003c",
+      "public_sha256": "d3bb553e1cb6821d0a453c9e6b2dbfe0cbfabcf38b7a9426701cec455925003c"
+    },
+    "src/pokemon_red_completion/red_live_option_menu.py": {
+      "original_sha256": "976369e399485b193b0f13fbfd25e25436c4331eb2d4132da8ba78c3f43777c0",
+      "public_sha256": "976369e399485b193b0f13fbfd25e25436c4331eb2d4132da8ba78c3f43777c0"
+    },
+    "src/pokemon_red_completion/red_lorelei_story.py": {
+      "original_sha256": "09c04932e54ad8e0354f5dc9a75aebf3ef2393c431943c6cf317fdf1fce0c39a",
+      "public_sha256": "09c04932e54ad8e0354f5dc9a75aebf3ef2393c431943c6cf317fdf1fce0c39a"
+    },
+    "src/pokemon_red_completion/red_milestone_splits.py": {
+      "original_sha256": "4d85de7fc82440d01363fb86b84e2536c6b3fe94913927dcf7e6d0837e847c8f",
+      "public_sha256": "4d85de7fc82440d01363fb86b84e2536c6b3fe94913927dcf7e6d0837e847c8f"
+    },
+    "src/pokemon_red_completion/red_native_boxed_evolution.py": {
+      "original_sha256": "52a031eba8231a223b5961023152be63e155854d59d3cc1ef5b311f8a7059250",
+      "public_sha256": "52a031eba8231a223b5961023152be63e155854d59d3cc1ef5b311f8a7059250"
+    },
+    "src/pokemon_red_completion/red_native_player.py": {
+      "original_sha256": "e836d1fa5163faea5dfc9bac5850fad1bf09d6edeab4191eb42459ce16504b36",
+      "public_sha256": "e836d1fa5163faea5dfc9bac5850fad1bf09d6edeab4191eb42459ce16504b36"
+    },
+    "src/pokemon_red_completion/red_one_off_capture.py": {
+      "original_sha256": "7bbab6149a4721b0bd256534762419c2d174081b2c53e3aae12037ec10402733",
+      "public_sha256": "7bbab6149a4721b0bd256534762419c2d174081b2c53e3aae12037ec10402733"
+    },
+    "src/pokemon_red_completion/red_player_collection_options.py": {
+      "original_sha256": "e6f32dcd5caf67a2f3cb74139148e8216b269d6846aeb2f0a4df0ca656cbaa9a",
+      "public_sha256": "e6f32dcd5caf67a2f3cb74139148e8216b269d6846aeb2f0a4df0ca656cbaa9a"
+    },
+    "src/pokemon_red_completion/red_player_configuration.py": {
+      "original_sha256": "d0d6f1f56d2c05caf155745754c048fe1d550f047b5252e0dc4bf95b8519de18",
+      "public_sha256": "d0d6f1f56d2c05caf155745754c048fe1d550f047b5252e0dc4bf95b8519de18"
+    },
+    "src/pokemon_red_completion/red_player_engaged_story.py": {
+      "original_sha256": "c301f42fc85831cffda4889d8a22efa0f45c59fd5f69c2c027c2f755e1ac2844",
+      "public_sha256": "c301f42fc85831cffda4889d8a22efa0f45c59fd5f69c2c027c2f755e1ac2844"
+    },
+    "src/pokemon_red_completion/red_player_field_goals.py": {
+      "original_sha256": "645af4bbb9085683f7f0cdb7651380ea2a38c0013424cc52f33dc7f0bced63a2",
+      "public_sha256": "645af4bbb9085683f7f0cdb7651380ea2a38c0013424cc52f33dc7f0bced63a2"
+    },
+    "src/pokemon_red_completion/red_player_forced_motion.py": {
+      "original_sha256": "d8f1ba8a5a81f1da60883643efcf3b63c1be7be619d7767256bcdff769338d6f",
+      "public_sha256": "d8f1ba8a5a81f1da60883643efcf3b63c1be7be619d7767256bcdff769338d6f"
+    },
+    "src/pokemon_red_completion/red_player_gym_quiz.py": {
+      "original_sha256": "c39873f14d13b95ec6e6e3eb416cd49a08e4189b72ded4c5b3ad74ff3ac12c68",
+      "public_sha256": "c39873f14d13b95ec6e6e3eb416cd49a08e4189b72ded4c5b3ad74ff3ac12c68"
+    },
+    "src/pokemon_red_completion/red_player_league_options.py": {
+      "original_sha256": "b6e165d5c701fffbf4559c91a4a08535e2304fa47c799a325a2578c36673da57",
+      "public_sha256": "b6e165d5c701fffbf4559c91a4a08535e2304fa47c799a325a2578c36673da57"
+    },
+    "src/pokemon_red_completion/red_player_member_preparation.py": {
+      "original_sha256": "a854aba963d63236ec7b06e973ed6e7393f3e6cf52e75e8e5c90994d42c12df9",
+      "public_sha256": "a854aba963d63236ec7b06e973ed6e7393f3e6cf52e75e8e5c90994d42c12df9"
+    },
+    "src/pokemon_red_completion/red_player_party_guard.py": {
+      "original_sha256": "e1ef1db9e3d9203377e8d4bf8aee924335f702a2a1d1c674dabcf60dcf362d2c",
+      "public_sha256": "e1ef1db9e3d9203377e8d4bf8aee924335f702a2a1d1c674dabcf60dcf362d2c"
+    },
+    "src/pokemon_red_completion/red_player_party_loan.py": {
+      "original_sha256": "437047777f67ab6637e170f40c2462f24e9852001c3cb08e0b176e025fcc1c9a",
+      "public_sha256": "437047777f67ab6637e170f40c2462f24e9852001c3cb08e0b176e025fcc1c9a"
+    },
+    "src/pokemon_red_completion/red_player_preparation_binding.py": {
+      "original_sha256": "6d7355a6e917452eb2b09e5fbaa5a15f9fcf4ecb24e253497a5cf80fd6e260a9",
+      "public_sha256": "6d7355a6e917452eb2b09e5fbaa5a15f9fcf4ecb24e253497a5cf80fd6e260a9"
+    },
+    "src/pokemon_red_completion/red_player_silph.py": {
+      "original_sha256": "7a9fee4dd00093186bc4a23cb230c1fbc2fb5a5321f082b39bd1ded13015e93f",
+      "public_sha256": "7a9fee4dd00093186bc4a23cb230c1fbc2fb5a5321f082b39bd1ded13015e93f"
+    },
+    "src/pokemon_red_completion/red_player_static_approach.py": {
+      "original_sha256": "dfb93e242d48254877ac09ceec026031cac26ed0df50534bf3c7b764e4bc348c",
+      "public_sha256": "dfb93e242d48254877ac09ceec026031cac26ed0df50534bf3c7b764e4bc348c"
+    },
+    "src/pokemon_red_completion/red_player_story_menu.py": {
+      "original_sha256": "35c51910a79b4e7b2cafdcbd5558e44a9c1e7d3661425e9813a45545dc32dd0e",
+      "public_sha256": "597c24872446b0ee77db7889d2953a68c80b12c2a512860f36e1a6d272580999"
+    },
+    "src/pokemon_red_completion/red_player_story_travel.py": {
+      "original_sha256": "337aaaac9681ad43dc870ca2e602b3e37e25737a28d3965044c9e8addf6416eb",
+      "public_sha256": "337aaaac9681ad43dc870ca2e602b3e37e25737a28d3965044c9e8addf6416eb"
+    },
+    "src/pokemon_red_completion/red_player_tower.py": {
+      "original_sha256": "5a634a0b524cf55e2438ac745b8f3eb6c57d7418097e8da8ecb984e8b74a6dff",
+      "public_sha256": "5a634a0b524cf55e2438ac745b8f3eb6c57d7418097e8da8ecb984e8b74a6dff"
+    },
+    "src/pokemon_red_completion/red_player_victory_road.py": {
+      "original_sha256": "0a08777da113cbfaa1e4b81dbca3b3ff725c7cbb0a79e3e3787376be2b84866e",
+      "public_sha256": "0a08777da113cbfaa1e4b81dbca3b3ff725c7cbb0a79e3e3787376be2b84866e"
+    },
+    "src/pokemon_red_completion/red_post_battle_strategy.py": {
+      "original_sha256": "be67b7f4bbf16cef368fa383db580afb0ed4fbb89851a514f01d841a040a511c",
+      "public_sha256": "be67b7f4bbf16cef368fa383db580afb0ed4fbb89851a514f01d841a040a511c"
+    },
+    "src/pokemon_red_completion/red_regional_acquisition.py": {
+      "original_sha256": "4807b7dce27a4adb4b5e1e95badb6e14444e1fe63ae982919c2ab0b637871186",
+      "public_sha256": "4807b7dce27a4adb4b5e1e95badb6e14444e1fe63ae982919c2ab0b637871186"
+    },
+    "src/pokemon_red_completion/red_routed_static_capture.py": {
+      "original_sha256": "f3ff76000ca0751dc5b98b1cee901c21be085ddf0399a821639d7902dc7428e4",
+      "public_sha256": "f3ff76000ca0751dc5b98b1cee901c21be085ddf0399a821639d7902dc7428e4"
+    },
+    "src/pokemon_red_completion/red_routed_trainer_funding.py": {
+      "original_sha256": "5d07d1e9e1c10bf5c00dbc24bbd22d4a30c8d2a19645ee1030026a9ba952cc96",
+      "public_sha256": "5d07d1e9e1c10bf5c00dbc24bbd22d4a30c8d2a19645ee1030026a9ba952cc96"
+    },
+    "src/pokemon_red_completion/red_sequence_native_audit.py": {
+      "original_sha256": "8e4ece057dd29cfcbcf9a3a62c68c0abf726cdc05b4d52540f84c36349e7663f",
+      "public_sha256": "8e4ece057dd29cfcbcf9a3a62c68c0abf726cdc05b4d52540f84c36349e7663f"
+    },
+    "src/pokemon_red_completion/red_sequence_receipts.py": {
+      "original_sha256": "7adf68613ea022e074cd0fff24dbf6646f1049164de3b072e839dc2632f4e3aa",
+      "public_sha256": "7adf68613ea022e074cd0fff24dbf6646f1049164de3b072e839dc2632f4e3aa"
+    },
+    "src/pokemon_red_completion/red_silph_continuation.py": {
+      "original_sha256": "bfea493b3a3a01a3a7ba6eeba52f0f4f32de40723905695fb7d40f1198cbb31e",
+      "public_sha256": "bfea493b3a3a01a3a7ba6eeba52f0f4f32de40723905695fb7d40f1198cbb31e"
+    },
+    "src/pokemon_red_completion/red_story_battle.py": {
+      "original_sha256": "0b346d6e50ced169a2e263e6ee6187279bf0ffefbeefe28d53ee54127f2ed7a7",
+      "public_sha256": "0b346d6e50ced169a2e263e6ee6187279bf0ffefbeefe28d53ee54127f2ed7a7"
+    },
+    "src/pokemon_red_completion/red_story_branch_value.py": {
+      "original_sha256": "b0c66776511a497e0ff279a87ce12058def43e74ccec9e04cd57b61761ea07d5",
+      "public_sha256": "b0c66776511a497e0ff279a87ce12058def43e74ccec9e04cd57b61761ea07d5"
+    },
+    "src/pokemon_red_completion/red_story_field_recovery.py": {
+      "original_sha256": "b83818c7fbb9ccd0ea027b6f0c2279237cdcb78501bf261f52ce02e1fc6ab453",
+      "public_sha256": "b83818c7fbb9ccd0ea027b6f0c2279237cdcb78501bf261f52ce02e1fc6ab453"
+    },
+    "src/pokemon_red_completion/red_strength_dialogue_recovery.py": {
+      "original_sha256": "4b34ea288a33e793c39026f5fb6571577d3bff4d7b1a9ad36210660983ed3c24",
+      "public_sha256": "4b34ea288a33e793c39026f5fb6571577d3bff4d7b1a9ad36210660983ed3c24"
+    },
+    "src/pokemon_red_completion/red_survey_faint_settlement.py": {
+      "original_sha256": "3b3d55db87ec825f99a509442167ed0be98e0aee71722cc800b8a7ae06f3fd1e",
+      "public_sha256": "3b3d55db87ec825f99a509442167ed0be98e0aee71722cc800b8a7ae06f3fd1e"
+    },
+    "src/pokemon_red_completion/red_team_training.py": {
+      "original_sha256": "6d40b73e72c1b6213b3f26e3f4ff3a7ea712efe2d3075f0a4b362a1e89c42772",
+      "public_sha256": "6d40b73e72c1b6213b3f26e3f4ff3a7ea712efe2d3075f0a4b362a1e89c42772"
+    },
+    "src/pokemon_red_completion/red_trade_dependency_options.py": {
+      "original_sha256": "765269f83b3ba93e948fc21cfa9fefe10ec5200006c95b4eb143bfd4d1604f70",
+      "public_sha256": "765269f83b3ba93e948fc21cfa9fefe10ec5200006c95b4eb143bfd4d1604f70"
+    },
+    "src/pokemon_red_completion/red_trainer_battle_lifecycle.py": {
+      "original_sha256": "404419b6fe2e196116a3e5457efb535762e69d9a436c3cb16bd5c80fe78b27f5",
+      "public_sha256": "404419b6fe2e196116a3e5457efb535762e69d9a436c3cb16bd5c80fe78b27f5"
+    },
+    "src/pokemon_red_completion/red_trainer_evolution.py": {
+      "original_sha256": "c8a3eb45f6f03ee35aec11e4369e149af57392815fdd9084889c0e11893b5eeb",
+      "public_sha256": "c8a3eb45f6f03ee35aec11e4369e149af57392815fdd9084889c0e11893b5eeb"
+    },
+    "src/pokemon_red_completion/red_trainer_funding_battle.py": {
+      "original_sha256": "2938e57c6cdac00d590021813455f76ba8b522e9ef790b37a0de083d47e01fe4",
+      "public_sha256": "2938e57c6cdac00d590021813455f76ba8b522e9ef790b37a0de083d47e01fe4"
+    },
+    "src/pokemon_red_completion/red_trainer_healing.py": {
+      "original_sha256": "ddde6b9f43bf129a6c4aafdf510b69fec969204723540ee18dd8ea3086a7456f",
+      "public_sha256": "ddde6b9f43bf129a6c4aafdf510b69fec969204723540ee18dd8ea3086a7456f"
+    },
+    "src/pokemon_red_completion/red_trainer_party.py": {
+      "original_sha256": "001e7f440aaa9f95e247ea7052f5d8850252b09d8db4af38ee37732e316d1eeb",
+      "public_sha256": "001e7f440aaa9f95e247ea7052f5d8850252b09d8db4af38ee37732e316d1eeb"
+    },
+    "src/pokemon_red_completion/red_trainer_practice_episode.py": {
+      "original_sha256": "66e68c3d0937eca7e5241638f34886abedd79488e26c1c8080f4de6aff7b5f77",
+      "public_sha256": "66e68c3d0937eca7e5241638f34886abedd79488e26c1c8080f4de6aff7b5f77"
+    },
+    "src/pokemon_red_completion/red_trainer_practice_outcome_policy.py": {
+      "original_sha256": "9158e8b1f637785d317c1cb6e8c9d214774892908edcff53fe8f2cda14063dc6",
+      "public_sha256": "06b5d314be784801fa8d8840eeb762beaa50c2bdaf36099a24564859dad105a5"
+    },
+    "src/pokemon_red_completion/red_trainer_story.py": {
+      "original_sha256": "12c11c3389e1ce20d1ea404b4db18f761328ec96cfdfb5d1e60a93b9e3f2d37d",
+      "public_sha256": "12c11c3389e1ce20d1ea404b4db18f761328ec96cfdfb5d1e60a93b9e3f2d37d"
+    },
+    "src/pokemon_red_completion/red_trainer_tactical_policy.py": {
+      "original_sha256": "7e65ae2319d016b14087f8bb5f0ee67531e7aff16027df8b4e5d67666e94b90e",
+      "public_sha256": "7e65ae2319d016b14087f8bb5f0ee67531e7aff16027df8b4e5d67666e94b90e"
+    },
+    "src/pokemon_red_completion/red_trainer_tactics.py": {
+      "original_sha256": "9efe4acb973ac04e2c3454724ecb72c93130adaecadbead5e514ced25d004c0c",
+      "public_sha256": "9efe4acb973ac04e2c3454724ecb72c93130adaecadbead5e514ced25d004c0c"
+    },
+    "src/pokemon_red_completion/red_training_ground_route.py": {
+      "original_sha256": "2596b8ddc4610f65868ce794fb585ef5f717a6b98459b7ff0a7f73aa1e9c76a6",
+      "public_sha256": "2596b8ddc4610f65868ce794fb585ef5f717a6b98459b7ff0a7f73aa1e9c76a6"
+    },
+    "src/pokemon_red_completion/route_1_wild.py": {
+      "original_sha256": "9a5b7dc3a8616df44a0a790e1df655bbcdd2450d22bf0ab7f88eeab82a391c41",
+      "public_sha256": "9a5b7dc3a8616df44a0a790e1df655bbcdd2450d22bf0ab7f88eeab82a391c41"
+    },
+    "src/pokemon_red_completion/route_plan.py": {
+      "original_sha256": "1705efe4096eee653bc5fd66d108f52c6a9a6c4addfa4801b46fe2336514582c",
+      "public_sha256": "1705efe4096eee653bc5fd66d108f52c6a9a6c4addfa4801b46fe2336514582c"
+    },
+    "src/pokemon_red_completion/routed_semantic_goal.py": {
+      "original_sha256": "9783ccd007ef9e8671768396d6283fca4858dbdd4dcd7a4a36fbcfa70c587c08",
+      "public_sha256": "9783ccd007ef9e8671768396d6283fca4858dbdd4dcd7a4a36fbcfa70c587c08"
+    },
+    "src/pokemon_red_completion/silph.py": {
+      "original_sha256": "44c833126f82c39a7da13d92280d1b1f29a685e62c455ef6a8b951b64258b180",
+      "public_sha256": "44c833126f82c39a7da13d92280d1b1f29a685e62c455ef6a8b951b64258b180"
+    },
+    "src/pokemon_red_completion/strategic_navigation_scenario_runtime.py": {
+      "original_sha256": "3a0de068efae534095f8e68d18e624f264307df62e53e4fb399db736e647d78f",
+      "public_sha256": "3a0de068efae534095f8e68d18e624f264307df62e53e4fb399db736e647d78f"
+    },
+    "src/pokemon_red_completion/surge.py": {
+      "original_sha256": "088f9ae0a2f764c6408f2261ab39adbd5226e57f67f3d1bb28bf54dd6a647e49",
+      "public_sha256": "088f9ae0a2f764c6408f2261ab39adbd5226e57f67f3d1bb28bf54dd6a647e49"
+    },
+    "src/pokemon_red_completion/wild_party_flee.py": {
+      "original_sha256": "fafb5bb3eab44bfd16b25ef6f3c3a633d1837fcf25261b4c67ef1caccd63cc74",
+      "public_sha256": "fafb5bb3eab44bfd16b25ef6f3c3a633d1837fcf25261b4c67ef1caccd63cc74"
+    }
+  },
+  "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
+  "plan_present": true,
+  "recipe": "b31638b74afb4a4e345edfe1b5adc56ba65ac25b60181bd07ceb7006312bf308",
+  "snapshot": "Earlier 01"
+}

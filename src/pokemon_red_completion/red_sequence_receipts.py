@@ -475,7 +475,20 @@ def _project_rows(
         if decision.get("menu_sha256") != execution.get("menu_sha256"):
             raise ValueError("sequence selected menu differs")
         mode = decision.get("mode")
-        story_support = recorded_story_continuation(folder, plan, intent, decision)
+        if mode == "declared_paid_option":
+            from .paid_field_elixir_challenge import verify_executed
+            verify_executed(folder, intent, decision, execution)
+            if row.get("support_role") != mode:
+                raise ValueError("declared paid intervention mislabeled")
+            story_support = False
+        elif mode == "learned_restore_policy":
+            from .learned_restore_runtime import verify_executed
+            verify_executed(folder, intent, decision, execution)
+            if row.get("support_role") is not None:
+                raise ValueError("fitted recovery choice mislabeled as support")
+            story_support = False
+        else:
+            story_support = recorded_story_continuation(folder, plan, intent, decision)
         if menu.get("schema") == "pokemon.red.player-support.v1":
             expected_decision = {**menu, "menu_sha256": canonical_sha256(menu)}
             if decision != expected_decision or row.get("support_role") != menu.get("support_role"):
@@ -494,7 +507,7 @@ def _project_rows(
             if type(selected_index) is not int or selected_index not in decoded.available_indices:
                 raise ValueError("sequence selected unavailable candidate")
             index = selected_index
-            if mode not in {"model_exploration", "model_greedy", "equivalent_exploration", "deterministic_safety"}:
+            if mode not in {"model_exploration", "model_greedy", "equivalent_exploration", "deterministic_safety", "declared_paid_option", "learned_restore_policy"}:
                 raise ValueError("sequence unknown choice authority")
             if mode == "model_greedy" and plan.get("greedy_selection") is not True:
                 from .player_sequence_policy import SequencePolicy

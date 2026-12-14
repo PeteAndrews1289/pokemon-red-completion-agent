@@ -682,17 +682,15 @@ def engaged_story_binding(
 
     party_guard = getattr(runtime.adapter, "party_guard", None)
     retained_origin = None
-    source = runtime.emulator.save_state_bytes()
-    if type(party_guard) is RedPlayerPartyGuard:
-        refs = party_guard.reader.preparation_specimen_refs()
-        ordinary = party_guard.retained_ordinary_origin
-        if ordinary is not None and ordinary.matches(contract, runtime.reader, refs, source):
-            retained_origin = ordinary.party
-        elif ordinary is None and refs == party_guard.refs and contract.objective_id in _LEAGUE_CONTEXTS:
-            retained_origin = party_guard.retained_story_origin
+    if (type(party_guard) is RedPlayerPartyGuard
+            and party_guard.refs == party_guard.reader.preparation_specimen_refs()
+            and (contract.objective_id in _LEAGUE_CONTEXTS or
+                 (contract.map_id == MapId.CELADON_GYM and contract.trainer_identity == (237,37,1)))):
+        retained_origin = party_guard.retained_story_origin
     controller = FrozenStoryBattleController(
         actor, (contract,), evolution_rom=rom, retained_evolution_origin=retained_origin,
     )
+    source = runtime.emulator.save_state_bytes()
     used, terminal, result = False, None, None
 
     def execute():

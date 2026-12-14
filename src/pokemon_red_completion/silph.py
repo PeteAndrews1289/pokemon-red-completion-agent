@@ -2200,10 +2200,6 @@ class _HealingTargetFaintedBeforeItem(SilphChapterError):
     """The selected lead fainted before a recovery item was consumed."""
 
 
-class _HealingTargetFaintedAfterItem(SilphChapterError):
-    """The active target fainted after one recovery item was consumed."""
-
-
 def _run_until(
     reader: PokemonRedStateReader,
     actions: CountingExecutor,
@@ -2317,9 +2313,7 @@ def _run_rival_with_potions(
                 timing,
                 party_index=target,
             )
-        except (_HealingTargetFaintedBeforeItem, _HealingTargetFaintedAfterItem) as faint:
-            if isinstance(faint, _HealingTargetFaintedAfterItem):
-                recovery += 1
+        except _HealingTargetFaintedBeforeItem:
             current = reader.read()
             current_menu = reader.read_battle_menu_state(current)
             switched_to_healthy_reserve = (
@@ -2663,7 +2657,6 @@ def _battle_healing_item(
     else:
         raise SilphChapterError(f"Could not select party member {party_index + 1}.")
     _pulse(actions, MacroActionKind.CONFIRM, timing, frames=timing.battle_item_frames)
-    active_target = item is not ItemId.REVIVE and raw.active_party_index == party_index
     for _ in range(BATTLE_ITEM_SETTLE_PULSES):
         current = reader.read()
         after = _bag(emulator).get(item, 0)
@@ -2671,11 +2664,6 @@ def _battle_healing_item(
             current.battle_state == 2
             and reader.read_battle_menu_state(current).phase is BattleMenuPhase.MAIN
         ):
-            break
-        if active_target and _battle_healing_item_spent_active_knockout(
-            current, before, after, party_index
-        ):
-            # Stop advancing dialogue. The caller owns replacement settlement.
             break
         if _battle_healing_item_verified_terminal_exit(current, before, after):
             # An opponent can faint from recoil on the item turn. In that
@@ -2693,11 +2681,7 @@ def _battle_healing_item(
         # is rejected even though the semantic target has been reached.
         current = reader.read()
         phase = reader.read_battle_menu_state(current).phase
-        after = _bag(emulator).get(item, 0)
-        spent_knockout = active_target and _battle_healing_item_spent_active_knockout(
-            current, before, after, party_index
-        )
-        if (current.battle_state != 2 or phase is not BattleMenuPhase.MAIN) and not spent_knockout:
+        if current.battle_state != 2 or phase is not BattleMenuPhase.MAIN:
             raise SilphChapterError(
                 f"{label} did not return to the MAIN battle menu: "
                 f"battle_state={current.battle_state}, phase={phase.value}, "
@@ -2705,12 +2689,6 @@ def _battle_healing_item(
                 f"quantity={_bag(emulator).get(item, 0)}."
             )
     after = _bag(emulator).get(item, 0)
-    if active_target and _battle_healing_item_spent_active_knockout(
-        current, before, after, party_index
-    ):
-        raise _HealingTargetFaintedAfterItem(
-            f"{label} active target {party_index + 1} fainted after one dose was consumed."
-        )
     if before - after == 1:
         if item is ItemId.REVIVE and _battle_healing_item_target_hp(current, party_index) == 0:
             raise SilphChapterError(f"{label} was consumed without reviving its target.")
@@ -2762,24 +2740,6 @@ def _battle_healing_item(
         f"target={party_index + 1}, hp={_battle_healing_item_target_hp(current, party_index)}/"
         f"{_battle_healing_item_target_max_hp(current, party_index)}, "
         f"phase={current_menu.phase.value}."
-    )
-
-
-def _battle_healing_item_spent_active_knockout(
-    raw: RawGameState,
-    quantity_before: int,
-    quantity_after: int,
-    party_index: int,
-) -> bool:
-    """Recognize an active KO with a spent dose and a living replacement."""
-    return (
-        raw.battle_state == 2
-        and raw.active_party_index == party_index
-        and raw.battler_hp == 0
-        and raw.party_hp is not None
-        and _battle_healing_item_target_hp(raw, party_index) == 0
-        and any(hp > 0 for hp in raw.party_hp)
-        and quantity_before - quantity_after == 1
     )
 
 
@@ -3001,10 +2961,13 @@ def _move(
     directions: Iterable[str],
     timing: SilphTiming,
 ) -> RawGameState:
+    from . import league_pacing_phase
+
+    wait = min(120, timing.movement_frames) if league_pacing_phase.fuji_reached else timing.movement_frames
     state = reader.read()
     for direction in directions:
         actions.execute(MacroAction(MacroActionKind.MOVE, direction))
-        actions.execute(MacroAction(MacroActionKind.WAIT, repeat=timing.movement_frames))
+        actions.execute(MacroAction(MacroActionKind.WAIT, repeat=wait))
         state = reader.read()
         if state.battle_state:
             break

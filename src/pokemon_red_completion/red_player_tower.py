@@ -540,10 +540,6 @@ def fuji_binding(runtime, actions, *, route):
             else GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED)
         )
 
-    healthy_lead = bool(
-        raw.party_hp and raw.party_max_hp and raw.party_status
-        and raw.party_hp[0] == raw.party_max_hp[0] > 0 and raw.party_status[0] == 0
-    )
     return ExecutableGoalBinding(
         "pokemon.red:fuji:" + sha256(source).hexdigest(),
         GoalKind.ADVANCE_STORY,
@@ -551,7 +547,6 @@ def fuji_binding(runtime, actions, *, route):
         0.02,
         execute,
         verify,
-        can_defer_team_recovery=healthy_lead,
     )
 
 

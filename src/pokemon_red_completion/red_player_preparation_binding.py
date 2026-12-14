@@ -143,41 +143,6 @@ def menu_preparation_route_quotes(route):
     return lru_cache(maxsize=128)(partial(observed_preparation_route, route))
 
 
-def preparation_route_from_home(world, start, home_route, corridor, *, menu_route_quote):
-    """Quote the venue leg from the route's projected nurse arrival."""
-    from .red_living_dex_provider_plan import red_living_dex_route_terminal_snapshot
-
-    home = red_living_dex_route_terminal_snapshot(world, start, home_route)
-    return menu_route_quote(home, corridor.map_id, goal_at=corridor.origin_at)
-
-
-def _party_training_progress(by_specimen):
-    """Compare the earned identity, species, level and experience through a nurse visit."""
-    return {
-        ref: (member.species_id, member.level, member.experience)
-        for ref, member in by_specimen.items()
-    }
-
-
-EMPTY_PREPARATION_SCHEMA = "pokemon.red.preparation-empty-encounter.v1"
-
-
-def empty_preparation_encounter(evidence):
-    """Identify one bounded nonwinning encounter that changed no training resources."""
-    exact_counts = {
-        "encounters": 1, "battles": 0, "nonwinning_exits": 1,
-        "xp_gained": 0, "purchases": 0, "sales": 0,
-    }
-    return (
-        evidence.get("status") == "no_progress"
-        and evidence.get("stop_reason") == "encounter_limit"
-        and evidence.get("learned_preparation") is False
-        and evidence.get("health_limited_return") is False
-        and all(type(evidence.get(key)) is int and evidence[key] == count
-                for key, count in exact_counts.items())
-    )
-
-
 def preparation_binding(
     runtime,
     actions,
@@ -191,7 +156,6 @@ def preparation_binding(
     maximum_battles=3,
     maximum_recoveries=0,
     repeat_health_limited_zero_progress=False,
-    reconsider_unproductive_retreat=False,
     minimum_ready_members=None,
     prepare_transport_escort=False,
     include_indigo_lobby=False,
@@ -205,8 +169,6 @@ def preparation_binding(
     Opt-in recovery retains each incomplete dose and its original target/budget.
     A separate opt-in permits verified zero-XP health retreats only within the
     plan's original consecutive no-progress limit; no encounter budget is reset.
-    Reconsideration returns a first verified empty retreat to the field model
-    before automatic healing can restart the course.
     Default callers still leave restoration to the next goal.
     An explicit completed-target endpoint includes one final metered nurse
     restoration after earned target attainment. A separate explicit opt-in restores
@@ -222,8 +184,6 @@ def preparation_binding(
         raise ValueError("preparation recovery allowance must be0..127")
     if type(repeat_health_limited_zero_progress) is not bool:
         raise ValueError("zero-progress health recovery must be explicit boolean")
-    if type(reconsider_unproductive_retreat) is not bool:
-        raise ValueError("preparation reconsideration must be an explicit boolean")
     no_progress_limit = None
     if repeat_health_limited_zero_progress:
         no_progress_limit = getattr(getattr(plan, "budget", None), "max_no_progress", None)
@@ -292,9 +252,6 @@ def preparation_binding(
     partial_report_digest = None
     completed_report_digest = None
     completed_state_sha256 = None
-    original_roster = {m.specimen_ref: m.observation for m in members}
-    verified_target_progress = None
-    verified_target_proof = None
     before_actions, before_frames = actions.actions_executed, runtime.emulator.frame_count
     before_objectives = runtime.adapter.graph.completed_ids(runtime.adapter.observe().game_state)
 
@@ -303,19 +260,15 @@ def preparation_binding(
             old, new, level_evolution_edges(route.rom)
         )
 
-    def retained_boundary(previous, *, from_original=False):
+    def retained_boundary(previous):
         after = runtime.reader.read()
         current = observe_preparation_members(runtime.emulator, plan)
         old = {m.specimen_ref: m.observation for m in previous}
         new = {m.specimen_ref: m.observation for m in current}
-        previous_doses_verified = (
-            from_original and verified_target_progress is not None
-            and _party_training_progress(new) == verified_target_progress
-        )
         valid = (
             old.keys() == new.keys()
             and all(
-                (same_or_earned(old[k], new[k]) or previous_doses_verified)
+                same_or_earned(old[k], new[k])
                 and new[k].level >= old[k].level
                 and new[k].experience >= old[k].experience
                 for k in old
@@ -336,7 +289,6 @@ def preparation_binding(
     def execute():
         nonlocal used, loss, recoverable_return, bounded_progress_return, partial_report_digest
         nonlocal completed_report_digest, completed_state_sha256
-        nonlocal verified_target_progress, verified_target_proof
         if (
             used
             or runtime.reader.read() != raw
@@ -421,29 +373,14 @@ def preparation_binding(
             if not valid or type(spent) is not int or not 0 <= spent <= remaining:
                 raise ValueError("preparation dose boundary or battle accounting differs")
             remaining -= spent
-            # The last encounter can exhaust the whole course without giving
-            # the trainee XP in this dose. The endpoint verifier checks the
-            # cumulative trainee XP before admitting an incomplete return.
+            # A final retained dose can consume the shared encounter allowance
+            # before reaching its level target. Treat its independently verified
+            # earned XP like the existing single-dose bounded return, not an
+            # unknown outcome. This never converts the incomplete target to a win.
             bounded_progress_return = (
-                remaining == 0
-                and spent > 0
-                and (
-                    result.get("stop_reason") == "encounter_limit"
-                    or (
-                        bool(doses)
-                        and result.get("status") == "no_progress"
-                        and result.get("stop_reason") == "trainee_received_no_xp"
-                        and new[trainee.specimen_ref].experience
-                        == old[trainee.specimen_ref].experience
-                    )
-                )
+                result.get("stop_reason") == "encounter_limit" and remaining == 0 and spent > 0
             )
             reached = new[trainee.specimen_ref].level >= target
-            if reached and dose > 0 and any(
-                not same_or_earned(original_roster[k], new[k]) for k in new
-            ):
-                # Each dose and intervening nurse visit has passed its own native checks.
-                verified_target_progress = _party_training_progress(new)
             earned_xp = new[trainee.specimen_ref].experience > old[trainee.specimen_ref].experience
             consecutive_no_progress = 0 if earned_xp else consecutive_no_progress + 1
             retry_zero_progress = (
@@ -477,30 +414,6 @@ def preparation_binding(
             # Persist the unfinished dose before any healing or further input.
             record("retained-dose", dose_result)
             doses.append(dose_result)
-            if (
-                reconsider_unproductive_retreat
-                and dose == 0
-                and retry_zero_progress
-                and not earned_xp
-                and not reached
-                and 0 < spent
-                and 0 < remaining
-                and result.get("stop_reason") == "trainee_received_no_xp"
-                and not _raw_party_fully_restored(runtime.reader.read())
-            ):
-                result = dict(
-                    result,
-                    model_reconsideration=dict(
-                        terminal_sha256=dose_result["terminal_sha256"],
-                        completed_doses=1,
-                        trainee_xp_gained=0,
-                        remaining_encounters=remaining,
-                        nurse_visits_after_return=0,
-                        target_reached=False,
-                        reason="eligible_health_retreat_without_trainee_xp",
-                    ),
-                )
-                break
             if (
                 reached
                 or dose == maximum_recoveries
@@ -603,7 +516,7 @@ def preparation_binding(
                     ),
                 )
         if loss is None:
-            valid, current = retained_boundary(members, from_original=True)
+            valid, current = retained_boundary(members)
             if valid:
                 old = {m.specimen_ref: m.observation for m in members}
                 new = {m.specimen_ref: m.observation for m in current}
@@ -617,7 +530,7 @@ def preparation_binding(
                     trainee_xp_gained_across_doses=trainee_xp,
                 )
         if loss is None and restore_completed_target:
-            valid, current = retained_boundary(members, from_original=True)
+            valid, current = retained_boundary(members)
             old = {m.specimen_ref: m.observation for m in members}
             before_heal = {m.specimen_ref: m.observation for m in current}
             ref = trainee.specimen_ref
@@ -695,7 +608,7 @@ def preparation_binding(
                 completed_report_digest = canonical_sha256(result)
                 record("completed-target-ready-endpoint", result["completed_target_endpoint"])
         if loss is None and bounded_progress_return:
-            valid, current = retained_boundary(members, from_original=True)
+            valid, current = retained_boundary(members)
             old = {m.specimen_ref: m.observation for m in members}
             new = {m.specimen_ref: m.observation for m in current}
             ref = trainee.specimen_ref
@@ -765,21 +678,13 @@ def preparation_binding(
                         frames=restored.frames_executed,
                         evidence=dict(restored.evidence),
                     )
-            empty_return = (
-                restore_exhausted_partial
-                and maximum_battles == 1
-                and maximum_recoveries == 0
-                and valid
-                and new == old
-                and empty_preparation_encounter(result)
-            )
-            # A safe empty encounter is a distinct failed dose and adds no nursing.
-            if (eligible or empty_return) and _raw_party_fully_restored(runtime.reader.read()):
+            # A fully healed final nonwinning encounter may already be ready.
+            # Both paths remain failed doses requiring a fresh model choice.
+            if eligible and _raw_party_fully_restored(runtime.reader.read()):
                 result = dict(
                     result,
                     bounded_partial_preparation=dict(
-                        schema=(EMPTY_PREPARATION_SCHEMA if empty_return
-                                else "pokemon.red.preparation-partial.v1"),
+                        schema="pokemon.red.preparation-partial.v1",
                         trainee_ref=ref,
                         target_level=target,
                         initial_level=old[ref].level,
@@ -804,11 +709,6 @@ def preparation_binding(
                     ),
                 )
                 partial_report_digest = canonical_sha256(result)
-        if verified_target_progress is not None:
-            verified_target_proof = (
-                sha256(runtime.emulator.save_state_bytes()).hexdigest(),
-                canonical_sha256(result),
-            )
         return GoalExecutionReport(
             actions.actions_executed - before_actions,
             runtime.emulator.frame_count - before_frames,
@@ -820,19 +720,8 @@ def preparation_binding(
         current = observe_preparation_members(runtime.emulator, plan)
         old = {m.specimen_ref: m.observation for m in members}
         new = {m.specimen_ref: m.observation for m in current}
-        verified_completed_doses = (
-            verified_target_proof is not None
-            and loss is None
-            and _party_training_progress(new) == verified_target_progress
-            and report.actions_executed == actions.actions_executed - before_actions
-            and report.frames_executed == runtime.emulator.frame_count - before_frames
-            and verified_target_proof == (
-                sha256(runtime.emulator.save_state_bytes()).hexdigest(),
-                canonical_sha256(dict(report.evidence)),
-            )
-        )
         preserved = old.keys() == new.keys() and all(
-            (same_or_earned(old[k], new[k]) or verified_completed_doses)
+            same_or_earned(old[k], new[k])
             and new[k].experience >= old[k].experience
             and new[k].level >= old[k].level
             for k in old
@@ -892,14 +781,7 @@ def preparation_binding(
                 and sha256(runtime.emulator.save_state_bytes()).hexdigest()
                 == report.evidence["bounded_partial_preparation"]["terminal_sha256"]
                 and new[ref].level < target
-                and (
-                    new[ref].experience > old[ref].experience
-                    or (
-                        report.evidence["bounded_partial_preparation"]["schema"]
-                        == EMPTY_PREPARATION_SCHEMA
-                        and new == old
-                    )
-                )
+                and new[ref].experience > old[ref].experience
                 and _raw_party_fully_restored(after.raw)
             ):
                 return GoalVerification.failed(GoalFailureReason.EXECUTION_BUDGET_EXHAUSTED)
@@ -923,10 +805,6 @@ def preparation_binding(
                     else {}
                 ),
                 **(
-                    {"reconsider_unproductive_retreat": True}
-                    if reconsider_unproductive_retreat else {}
-                ),
-                **(
                     {"minimum_ready_members": minimum_ready_members}
                     if minimum_ready_members is not None
                     else {}
@@ -943,3 +821,4 @@ def preparation_binding(
         execute,
         verify,
     )
+

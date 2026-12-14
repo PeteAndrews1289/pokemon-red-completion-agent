@@ -142,10 +142,6 @@ from pokemon_red_completion.red_player_field_goals import (
     routed_restoration_binding,
 )
 from pokemon_red_completion.red_player_field_item import field_item_resupply_binding
-from pokemon_red_completion.red_player_preparation_binding import (
-    menu_preparation_route_quotes,
-    preparation_route_from_home,
-)
 from pokemon_red_completion.red_player_fly import fly_dependency_options
 from pokemon_red_completion.red_player_forced_motion import (
     interrupted_motion_binding,
@@ -2141,8 +2137,6 @@ def assembly(
     continuation_loan_refs=frozenset(),
     quote_capture_route_work=False,
     include_level_workload=False,
-    regional_coverage=False,
-    observe_collection_cost=False,
     include_capture_invocation=False,
     include_matchup_observation=False,
     include_preparation_party_context=False,
@@ -3878,12 +3872,6 @@ def assembly(
             # current-map objects/sight and defeated native events remain live.
             route.route_world.local_graphs,
         )
-        venue_route = replace(route, route_world=quote_world)
-        menu_route_quote = (
-            menu_preparation_route_quotes(venue_route)
-            if ordinary_preparation_venue_policy is not None
-            else None
-        )
         for source_id in sources:
             map_id = int(map_id_for_wild_source(source_id))
             try:
@@ -3894,6 +3882,7 @@ def assembly(
                     excluded=route.route_world.object_blockers.get(map_id, frozenset()),
                     cartridge=rom,
                 )
+                travel = quote_world.plan_feasible_to_map(start, map_id, goal_at=corridor.origin_at)
                 levels = tuple(level for level, _ in tables[map_id])
                 if include_early_preparation and not preparation_venue_within_party_band(
                     levels, raw.party_levels
@@ -3925,25 +3914,13 @@ def assembly(
                         c.MapId.ROUTE_21: c.MapId.VIRIDIAN_POKECENTER,
                     }[map_id]
                 )
-                if menu_route_quote is None:
-                    # Preserve the direct quote used by the legacy selector.
-                    travel = quote_world.plan_feasible_to_map(start, map_id, goal_at=corridor.origin_at)
-                    quote_world.plan_feasible_to_map(start, venue_home, goal_at=(3, 3))
-                    travel_cost = travel.cost
-                else:
-                    # The learned venue binding travels through its declared nurse.
-                    home_route = menu_route_quote(start, venue_home, goal_at=(3, 3))
-                    if home_route is None:
-                        continue
-                    outbound = preparation_route_from_home(
-                        quote_world, start, home_route, corridor, menu_route_quote=menu_route_quote
-                    )
-                    if outbound is None:
-                        continue
-                    travel_cost = home_route.cost + outbound.cost
+                # Quote the actual approach to this service, not a fictional
+                # source teleported into the grass. Its future return is still
+                # independently verified by the existing preparation executor.
+                quote_world.plan_feasible_to_map(start, venue_home, goal_at=(3, 3))
                 venues.append(
                     (
-                        preparation_venue_rank(levels, travel_cost),
+                        preparation_venue_rank(levels, travel.cost),
                         map_id,
                         corridor,
                         source_id,
@@ -3975,13 +3952,13 @@ def assembly(
             rows = learned_member_preparation_options(rt, actions, plan=holder['plan'],
                 opponent_levels=opponent_levels,
                 forecast_ref='actual-cartridge-frontier' if preview is not None else 'observed-native-story-loss' if lost is not None else 'quoted-renewable-income-opposition',
-                route=venue_route, venues=typed_venues,
+                route=replace(route, route_world=quote_world), venues=typed_venues,
                 battler_for_map=preparation_actor, venue_policy=ordinary_preparation_venue_policy,
                 maximum_level_gains=(1, 3), reference_mode='strongest',
                 allow_above_reference=lost is not None, observed_defeat=lost,
                 record=record, hideout_timing=HideoutTiming(),
                 maximum_battles=preparation_battles, maximum_recoveries=preparation_recoveries,
-                repeat_health_limited_zero_progress=preparation_recoveries > 0, prepare_transport_escort=True,
+                repeat_health_limited_zero_progress=True, prepare_transport_escort=True,
                 restore_exhausted_partial=True)
             holder['preparation_inventory'] = dict(opponent_levels=opponent_levels,
                 options=len(rows), automatic_training=False, venue_selection_learned=len(venues) > 1,
@@ -4023,7 +4000,7 @@ def assembly(
                     # normal nurse trips stay metered within this selected dose.
                     maximum_battles=preparation_battles,
                     maximum_recoveries=preparation_recoveries,
-                    repeat_health_limited_zero_progress=preparation_recoveries > 0,
+                    repeat_health_limited_zero_progress=True,
                     prepare_transport_escort=True,
                     # One metered final nurse return closes an exhausted partial
                     # dose truthfully; the target stays failed and needs a new choice.
@@ -4045,7 +4022,7 @@ def assembly(
             maximum_battles_per_selected_dose=preparation_battles,
             maximum_recoveries_per_dose=preparation_recoveries,
             final_partial_restoration="metered_support_after_exhausted_productive_dose",
-            repeat_health_limited_zero_progress=preparation_recoveries > 0,
+            repeat_health_limited_zero_progress=True,
             preparation_battler_sha256=selected_battler.model_sha256,
             max_no_progress=holder["plan"].budget.max_no_progress,
         )
@@ -4269,8 +4246,6 @@ def assembly(
                 world=geometry,
                 quote_capture_route_work=quote_capture_route_work,
                 **({"include_level_workload": True} if include_level_workload else {}),
-                **({"regional_coverage": True} if regional_coverage else {}),
-                **({"observe_collection_cost": True} if observe_collection_cost else {}),
                 **({"include_capture_invocation": True} if include_capture_invocation else {}),
                 prefer_highest_evolution_venue=True,
                 maximum_evolution_quanta=512 if earned_eight_badges else 64,
@@ -4299,7 +4274,7 @@ def assembly(
                 unsupported_remote_capture_maps=frozenset({int(c.MapId.POKEMON_MANSION_B1F)}),
             )
         progression = holder.get("progression_capture_option")
-        options = (
+        return (
             rows
             + postgame_acquisition_options(
                 rt,
@@ -4312,26 +4287,6 @@ def assembly(
                 carrier_route=route, carrier_preparation=holder["plan"],
             )
             + (() if progression is None else (progression,))
-        )
-        if options or not earned_eight_badges or "enter_hall_of_fame" not in rt.adapter.graph.completed_ids(observed.game_state):
-            return options
-        # The ordinary fossil provider quotes only the local laboratory route.
-        # Its existing outdoor Fly adapter can quote an already held fossil.
-        from pokemon_red_completion.gen1_field_moves import Gen1FieldMoveError, fly_menu_indices
-        from pokemon_red_completion.red_fossil_acquisition import LOCAL_CINNABAR_MAPS
-        from red_remaining_acquisitions_20261004 import held_fossil_bindings
-
-        actual = rt.adapter.observe()
-        map_id = actual.raw.map_id
-        if map_id in LOCAL_CINNABAR_MAPS or not 0 <= map_id <= int(c.MapId.ROUTE_25) or map_id == 0x0B:
-            return options
-        try:
-            fly_menu_indices(actual.raw)
-        except Gen1FieldMoveError:
-            return options
-        return tuple(
-            progression_capture_supplement(binding, observed.situation, opens_passage=False)
-            for binding in held_fossil_bindings(rt, actual, actions, geometry)
         )
 
     def field_dependencies(rt, actions, observed):

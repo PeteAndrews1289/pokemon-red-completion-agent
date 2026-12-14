@@ -7,12 +7,11 @@ Historical field-healing profiles and all-party-blackout handling are unchanged.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from .actions import MacroActionKind
 from .executor import CountingExecutor
 from .field_recovery import EmulatorState, recovery_item_hp
-from .gen1_trainer_parties import TrainerPartyQuote
 from .goal_manager import GoalFailureReason, GoalKind, GoalUnavailableReason
 from .goal_manager_runtime import ExecutableGoalBinding, GoalExecutionReport, GoalVerification
 from .lavender import (
@@ -74,6 +73,24 @@ class FieldRecoveryChoice:
     item: ItemId
     expected_hp: int
     expected_status: int
+
+
+def reserve_last_league_restore(raw, bag, item, party_index):
+    """Keep the final full heal for a significantly stronger lead in the League."""
+    from .observation import MapId
+
+    rooms = (MapId.LORELEIS_ROOM, MapId.BRUNOS_ROOM, MapId.AGATHAS_ROOM, MapId.LANCES_ROOM)
+    if raw.map_id not in rooms or item != ItemId.FULL_RESTORE or bag.get(int(item)) != 1:
+        return False
+    hp, maximum, levels, status = raw.party_hp, raw.party_max_hp, raw.party_levels, raw.party_status
+    if party_index == 0 or not hp or not levels or not maximum or not status:
+        return False
+    return (
+        hp[0] == maximum[0]
+        and levels[0] >= max(levels[1:], default=levels[0]) + 10
+        and status[party_index] == 0
+        and hp[party_index] * 3 >= maximum[party_index]
+    )
 
 
 def plan_faint_aware_recovery(
@@ -192,6 +209,8 @@ def plan_faint_aware_recovery(
             )
         )
         for item in items:
+            if reserve_last_league_restore(raw, bag, item, i):
+                continue
             if not bag.get(int(item), 0):
                 continue
             after_hp = recovery_item_hp(item, hp[i], maximum[i])
@@ -256,54 +275,6 @@ def verify_field_recovery(
         raise RedFaintRecoveryError("field recovery item effect or preservation differs")
 
 
-def coverage_restoring_revive(
-    raw: RawGameState, quote: TrainerPartyQuote
-) -> FieldRecoveryChoice | None:
-    """Find a unique owned Revive that makes the known whole roster coverable."""
-    from .party import StatusCondition
-    from .red_party import PartyReadError, party_observation_from_raw
-    from .red_trainer_party import RedTrainerPartyError, plan_trainer_party
-
-    revive = frozenset({ItemId.REVIVE})
-    if (
-        raw.battle_state != 0
-        or not any(raw.party_hp or ())
-        or not dict(raw.bag_items or ()).get(int(ItemId.REVIVE))
-    ):
-        return None
-    try:
-        party = party_observation_from_raw(raw)
-    except PartyReadError:
-        return None
-
-    def covers(candidate):
-        try:
-            plan_trainer_party(
-                candidate, quote, minimum_hp_ratio=0.0, allow_fainted_reserves=True,
-                maximum_level_deficit=5, allow_status=True,
-            )
-        except RedTrainerPartyError:
-            return False
-        return True
-
-    if covers(party):
-        return None
-    qualifying = []
-    for index, member in enumerate(party.members):
-        if member.hp:
-            continue
-        choice = plan_faint_aware_recovery(
-            raw, eligible_party_indices=frozenset({index}), allowed_items=revive
-        )
-        if choice is None:
-            continue
-        revived = replace(member, hp=choice.expected_hp, status=StatusCondition.HEALTHY)
-        projected = replace(party, members=party.members[:index] + (revived,) + party.members[index + 1:])
-        if covers(projected):
-            qualifying.append(choice)
-    return qualifying[0] if len(qualifying) == 1 else None
-
-
 @dataclass(slots=True)
 class RedFaintAwareFieldRestoreGoalProvider:
     actions: CountingExecutor
@@ -314,7 +285,6 @@ class RedFaintAwareFieldRestoreGoalProvider:
     allowed_items: frozenset[ItemId] | None = None
     eligible_party_indices: frozenset[int] | None = None
     prioritize_status_cure: bool = False
-    revive_for_trainer: TrainerPartyQuote | None = None
 
     def offer(self, observation: RedGoalObservation) -> RedGoalBindingOffer:
         if (
@@ -326,18 +296,6 @@ class RedFaintAwareFieldRestoreGoalProvider:
                 self.kind, GoalUnavailableReason.TEMPORARILY_BLOCKED
             )
         try:
-            if (
-                self.revive_for_trainer is not None
-                and self.eligible_party_indices is None
-                and self.allowed_items is None
-            ):
-                preferred = coverage_restoring_revive(observation.raw, self.revive_for_trainer)
-                if preferred is not None:
-                    return replace(
-                        self, revive_for_trainer=None,
-                        eligible_party_indices=frozenset({preferred.party_index}),
-                        allowed_items=frozenset({preferred.item}),
-                    ).offer(observation)
             choice = plan_faint_aware_recovery(
                 observation.raw,
                 allowed_items=self.allowed_items,
@@ -499,24 +457,6 @@ def _close_observed_recovery_start(actions, reader, timing):
     return True
 
 
-def _retained_item_bag_visible(reader) -> bool:
-    read_cursor = getattr(reader, "read_menu_cursor_state", None)
-    read_rows = getattr(reader, "read_screen_text_rows", None)
-    if not callable(read_cursor) or not callable(read_rows):
-        return False
-    rows = read_rows()
-    if len(rows) != 18 or rows[10].strip() != "CANCEL" or rows[14].strip() != "EXIT":
-        return False
-    cursor = read_cursor()
-    if (
-        (cursor.top_x, cursor.top_y) != (5, 4)
-        or not 0 <= cursor.selected_visible_index <= cursor.maximum_visible_index <= 2
-    ):
-        return False
-    selected_y = cursor.top_y + 2 * cursor.selected_visible_index
-    return rows[selected_y][cursor.top_x:cursor.top_x + 1] == ">"
-
-
 def retained_field_item_menu(runtime, actions, parent):
     from hashlib import sha256
     import json
@@ -526,17 +466,12 @@ def retained_field_item_menu(runtime, actions, parent):
     from .red_player_field_goals import _field_ready
 
     reader = getattr(runtime, "reader", None)
+    if not getattr(reader, "read_overworld_start_menu_visible", lambda: False)():
+        return None
     emulator = runtime.emulator
-    if emulator.pressed_buttons:
+    cursor=reader.read_menu_cursor_state()
+    if cursor.selected_visible_index != field_bag_row(cursor) or emulator.pressed_buttons:
         return None
-    start_visible = getattr(reader, "read_overworld_start_menu_visible", lambda: False)()
-    bag_visible = not start_visible and _retained_item_bag_visible(reader)
-    if not start_visible and not bag_visible:
-        return None
-    if start_visible:
-        cursor = reader.read_menu_cursor_state()
-        if cursor.selected_visible_index != field_bag_row(cursor):
-            return None
     parent=Path(parent)
     if not (parent/'RESULT.json').is_file():
         return None
@@ -544,7 +479,7 @@ def retained_field_item_menu(runtime, actions, parent):
     source=emulator.save_state_bytes()
     state=sha256(source).hexdigest()
     ctx=(parent/'CONTEXT.json').read_bytes()
-    if (not result.get('released') or not result.get('paired_context_authenticated') or (not bag_visible and result.get('field_ready') is not False)
+    if (not result.get('released') or not result.get('paired_context_authenticated') or result.get('field_ready') is not False
             or (parent/'terminal.state').read_bytes()!=source or result.get('state_sha256')!=state
             or result.get('context_sha256')!=sha256(ctx).hexdigest() or json.loads(ctx)['state_sha256']!=state):
         return None
@@ -552,25 +487,12 @@ def retained_field_item_menu(runtime, actions, parent):
     if not outcomes:
         return None
     outcome=outcomes[-1]
-    chain = outcome.get("error_chain") or ()
-    if outcome.get("terminal_state_sha256") != state or outcome.get("failure_phase") != "execution":
-        return None
-    if bag_visible:
-        if (
-            not outcome.get("safe_terminal")
-            or outcome.get("selected_kind") != "advance_story"
-            or len(chain) != 2
-            or chain[0].get("error_type") != "RouteExecutionError"
-            or chain[0].get("reason_code") != "planner_no_route"
-            or chain[1].get("error") != "the observed party cannot use Cut"
-        ):
-            return None
-    elif (
-        len(chain) != 2 or chain[0].get("error_type") != "RedLeagueFundingExecutionError"
-        or chain[1].get("error_type") != "RedFaintRecoveryError"
-        or chain[1].get("error") != "field recovery controls did not settle"
-        or outcome.get("selected_kind") != "resupply"
-    ):
+    chain=outcome.get('error_chain') or ()
+    if (len(chain)!=2 or chain[0].get('error_type')!='RedLeagueFundingExecutionError'
+            or chain[1].get('error_type')!='RedFaintRecoveryError'
+            or chain[1].get('error')!='field recovery controls did not settle'
+            or outcome.get('selected_kind')!='resupply' or outcome.get('failure_phase')!='execution'
+            or outcome.get('terminal_state_sha256')!=state):
         return None
     raw=reader.read()
     baseline=outcome['after']['diagnostics']
@@ -585,21 +507,12 @@ def retained_field_item_menu(runtime, actions, parent):
         if terminal is not None or emulator.save_state_bytes()!=source:
             raise RedFaintRecoveryError('held recovery ITEM cursor changed')
         a,f=actions.actions_executed,emulator.frame_count
-        timing = DEFAULT_LAVENDER_TIMING
-        if bag_visible:
-            from dataclasses import replace
-
-            if not _retained_item_bag_visible(reader):
-                raise RedFaintRecoveryError("retained Bag is no longer visible")
-            timing = replace(timing, wait_frames=60)
-            _pulse(actions, MacroActionKind.CANCEL, frames=timing.wait_frames)
-        if not _close_observed_recovery_start(actions, reader, timing):
+        if not _close_observed_recovery_start(actions,reader,DEFAULT_LAVENDER_TIMING):
             raise RedFaintRecoveryError('held recovery START is no longer rendered')
         after=reader.read()
         protected=('map_id','player_y','player_x','party_species_ids','party_hp','party_max_hp','party_levels',
                    'party_status','party_moves','party_pp','bag_items','player_money','badge_bits','event_flags','battle_state')
-        if (not _field_ready(runtime) or (bag_visible and _retained_item_bag_visible(reader))
-                or any(getattr(after,k)!=getattr(raw,k) for k in protected)
+        if (not _field_ready(runtime) or any(getattr(after,k)!=getattr(raw,k) for k in protected)
                 or reader.read_pokedex_state().owned_species!=dex):
             raise RedFaintRecoveryError('closing recovery START changed protected state')
         terminal=emulator.save_state_bytes()

@@ -59,7 +59,7 @@ if TYPE_CHECKING:
 from .player_option_challenge import OptionChallenge
 from .player_option_level_workload import OptionLevelWorkload
 from .player_option_preparation import OptionPreparation
-from .player_readiness import CONTEXT_NAMES, PlayerReadiness
+from .player_readiness import PlayerReadiness
 from .player_sequence_policy import SequenceChoiceContext, SequencePolicy
 
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -116,6 +116,8 @@ class RedLiveOptionSelectionMode(StrEnum):
 
     DETERMINISTIC_SAFETY = "deterministic_safety"
     FORCED_SINGLETON_SUPPORT = "forced_singleton_support"
+    DECLARED_PAID_OPTION = "declared_paid_option"
+    LEARNED_RESTORE_POLICY = "learned_restore_policy"
     MODEL_EXPLORATION = "model_exploration"
     MODEL_GREEDY = "model_greedy"
     EQUIVALENT_EXPLORATION = "equivalent_exploration"
@@ -419,6 +421,7 @@ class RedLiveOptionChoice:
     form_balanced_exploration: bool = False
 
     timed_return_receipt_sha256: str | None = None
+    restore_policy_sha256: str | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.options, RedLiveOptionSet):
@@ -501,8 +504,28 @@ class RedLiveOptionChoice:
             or _SHA256.fullmatch(self.model_sha256) is None
         ):
             raise RedLiveOptionMenuError("live mixed-family choice differs")
+        learned_restore = self.mode is RedLiveOptionSelectionMode.LEARNED_RESTORE_POLICY
+        if learned_restore != (self.restore_policy_sha256 is not None):
+            raise RedLiveOptionMenuError("fitted restore mode requires its model identity")
+        if learned_restore and (
+            _SHA256.fullmatch(self.restore_policy_sha256) is None
+            or self.sequence_policy is not None or self.consequence_head_sha256 is not None
+            or self.branch_recovery is not None or self.timed_return_receipt_sha256 is not None
+            or self.scores[self.selected_candidate_index] != 1.0
+            or sum(score == 0.0 for score in self.scores) != 1
+            or sum(score is not None for score in self.scores) != 2
+            or self.probabilities != tuple(float(i == self.selected_candidate_index) for i in range(count))
+        ):
+            raise RedLiveOptionMenuError("fitted restore choice authority differs")
         if self.probabilities[self.selected_candidate_index] <= 0.0:
             raise RedLiveOptionMenuError("selected live option has zero probability")
+        if self.mode is RedLiveOptionSelectionMode.DECLARED_PAID_OPTION:
+            if (self.selected_candidate_index not in self.options.menu.available_indices
+                    or any(score is not None for score in self.scores)
+                    or self.probabilities != tuple(float(i == self.selected_candidate_index) for i in range(len(self.scores)))
+                    or self.sequence_policy is not None or self.consequence_head_sha256 is not None
+                    or self.branch_recovery is not None or self.timed_return_receipt_sha256 is not None):
+                raise RedLiveOptionMenuError("declared paid intervention retained model authority")
         if self.mode is RedLiveOptionSelectionMode.DETERMINISTIC_SAFETY and (
             any(value is not None for value in self.scores)
             or sum(value > 0.0 for value in self.probabilities) != 1
@@ -659,6 +682,17 @@ class RedLiveOptionChoice:
         if self.branch_recovery is not None:
             result["policy_id"] = "red-live-branch-recovery-v1"
             result["branch_recovery"] = self.branch_recovery.document()
+        if self.mode is RedLiveOptionSelectionMode.DECLARED_PAID_OPTION:
+            from .paid_field_elixir_challenge import MODE, POLICY
+            result.pop("resource_authority", None)
+            result.update(policy_id=POLICY, selection_authority=MODE, training_admission=False)
+        if self.mode is RedLiveOptionSelectionMode.LEARNED_RESTORE_POLICY:
+            from .learned_restore_runtime import MODE, POLICY_ID
+            result.pop("resource_authority", None)
+            result.update(
+                policy_id=POLICY_ID, selection_authority=MODE,
+                restore_policy_sha256=self.restore_policy_sha256, training_admission=False,
+            )
         return result
 
 
@@ -934,59 +968,6 @@ def build_red_live_option_set(
     )
 
 
-def scores_with_optional_route_effort(
-    options: RedLiveOptionSet,
-    scores: tuple[float | None, ...],
-) -> tuple[float | None, ...]:
-    """Price an optional acquisition against the least effort of a legal story goal."""
-    candidates = options.menu.candidates
-    available = options.menu.available_indices
-    reference = min(
-        (candidates[index].features.execution_effort for index in available
-         if candidates[index].features.kind is LivingDexOptionKind.UNLOCK_ACCESS
-         and candidates[index].features.dependency_unlock_gain == 1.0
-         and candidates[index].features.execution_effort > 0.0),
-        default=None,
-    )
-    if reference is None:
-        return scores
-
-    adjusted = list(scores)
-    for index in available:
-        score = scores[index]
-        features = candidates[index].features
-        if (score is not None and features.kind is LivingDexOptionKind.ACQUIRE
-                and features.dependency_unlock_gain == 0.0
-                and features.execution_effort > reference):
-            adjusted[index] = score + math.log(reference / features.execution_effort)
-    return tuple(adjusted)
-
-
-def scores_with_story_retry_cost(
-    options: RedLiveOptionSet,
-    scores: tuple[float | None, ...],
-    sequence_context: SequenceChoiceContext | None,
-) -> tuple[float | None, ...]:
-    """Charge the objective's observed losses while a recent blackout is relevant."""
-    if sequence_context is None:
-        return scores
-
-    lost = CONTEXT_NAMES.index("recent.lost")
-    fainted = CONTEXT_NAMES.index("recent.fainted_fraction")
-    adjusted = list(scores)
-    for index in options.menu.available_indices:
-        candidate = options.menu.candidates[index]
-        readiness = candidate.readiness
-        progress = sequence_context.histories[index]
-        score = scores[index]
-        if (score is not None and candidate.features.kind is LivingDexOptionKind.UNLOCK_ACCESS
-                and readiness is not None and readiness.history_observed
-                and readiness.values[lost] == readiness.values[fainted] == 1.0
-                and progress.reported_losses > 0 and progress.observed_quest_gains == 0):
-            adjusted[index] = score - math.log1p(progress.reported_losses)
-    return tuple(adjusted)
-
-
 def select_red_live_option(
     model: LivingDexOptionValueModel,
     options: RedLiveOptionSet,
@@ -1001,8 +982,6 @@ def select_red_live_option(
     sequence_policy: SequencePolicy | None = None,
     sequence_context: SequenceChoiceContext | None = None,
     form_balanced_exploration: bool = False,
-    price_optional_routes: bool = False,
-    price_story_retries: bool = False,
 ) -> RedLiveOptionChoice:
     """Select one private binding without executing it or creating a teacher label.
 
@@ -1012,10 +991,6 @@ def select_red_live_option(
     by many same-kind variants. Propensities stay exact and recorded; scores,
     model, utility and the greedy production path are unchanged.
     """
-    if type(price_optional_routes) is not bool:
-        raise RedLiveOptionMenuError("optional route effort authority must be boolean")
-    if type(price_story_retries) is not bool:
-        raise RedLiveOptionMenuError("story retry cost authority must be boolean")
     if type(form_balanced_exploration) is not bool or (
         form_balanced_exploration
         and (not kind_balanced_exploration or greedy_selection or sequence_policy is not None)
@@ -1110,10 +1085,14 @@ def select_red_live_option(
         raw_scores = sequence_policy.scores(model, options.menu, sequence_context)
     if len(raw_scores) != len(options.bindings):
         raise RedLiveOptionMenuError("mixed live model score width differs")
-    if price_optional_routes:
-        raw_scores = scores_with_optional_route_effort(options, tuple(raw_scores))
-    if price_story_retries:
-        raw_scores = scores_with_story_retry_cost(options, tuple(raw_scores), sequence_context)
+    from . import league_pacing_phase
+    if league_pacing_phase.fuji_reached:
+        raw_scores = tuple(
+            score + 5.0 * candidate.features.dependency_unlock_gain
+            if score is not None and candidate.features.kind is LivingDexOptionKind.ACQUIRE
+            else score
+            for candidate, score in zip(options.menu.candidates, raw_scores, strict=True)
+        )
     available = options.menu.available_indices
     concrete: list[float] = []
     for index in available:
@@ -1321,22 +1300,26 @@ def _red_live_option_safety_choice(
         if options.original_bindings.bindings
         else None
     )
+    for index, binding in enumerate(options.bindings):
+        if binding.binding_ref == 'pokemon.red:recovery:reserved-champion-full-restore':
+            # This declared resource-management experiment uses the existing field-item executor.
+            # Its action is supplied, and the serialized binding identifies it.
+            count = len(options.bindings)
+            return RedLiveOptionChoice(
+                options, index, RedLiveOptionSelectionMode.DETERMINISTIC_SAFETY,
+                (None,) * count, tuple(float(i == index) for i in range(count)),
+                seed, model_sha256, sequence_policy, sequence_context,
+            )
     safety_question = question
     if question is not None:
-        local_interaction_available = any(
-            options.bindings[index].can_defer_team_recovery
-            and options.menu.candidates[index].challenge is not None
-            and not options.menu.candidates[index].challenge.combat_required
-            for index in options.menu.available_indices
-        )
-        health_override_exclusions = {
-            binding.binding_ref
-            for binding in options.original_bindings.bindings
-            if binding.kind is GoalKind.RESTORE_TEAM
-            and (local_interaction_available or not binding.health_safety_recovery)
+        pp_only = {
+            b.binding_ref
+            for b in options.original_bindings.bindings
+            if not b.health_safety_recovery
         }
-        if health_override_exclusions:
-            # Limit the deterministic health choice. The model receives the full menu.
+        if pp_only:
+            # Mask only the health-safety override's inventory. The model still
+            # receives the identical actual PP option, feature vector and stock.
             safety_question = replace(
                 question,
                 opportunities=tuple(
@@ -1348,7 +1331,7 @@ def _red_live_option_safety_choice(
                         estimated_risk=None,
                         resource_quote=None,
                     )
-                    if o.binding_ref in health_override_exclusions
+                    if o.binding_ref in pp_only
                     else o
                     for o in question.opportunities
                 ),

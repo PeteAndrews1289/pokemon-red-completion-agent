@@ -240,8 +240,8 @@ def _execute_struggle_turn(
     if menu.phase is not BattleMenuPhase.MAIN or reader.trainer_switch_prompt_visible(initial):
         raise BattleRuntimeError("forced Struggle requires an unambiguous MAIN boundary")
     measured = _MeasuredTurnExecutor(executor)
-    # Sleep, freeze and a continuing trap can advance without selecting a
-    # move. The previous selected-move byte does not identify that turn.
+    # Red skips move selection entirely during sleep/freeze or an enemy's
+    # ongoing trapping turn. An old selected-move byte is not fresh evidence.
     status = initial.battler_status or 0
     suppression = (
         "sleep"
@@ -250,8 +250,6 @@ def _execute_struggle_turn(
         if status & 32
         else "trapping"
         if initial.enemy_using_trapping_move
-        else "player_trapping"
-        if initial.player_using_trapping_move is True
         else None
     )
     token = _ACTIVE_BATTLE_STATE.set(2)
@@ -288,14 +286,6 @@ def _execute_struggle_turn(
             menu = _validated_menu(reader.read_battle_menu_state(raw), label=label)
             departed |= menu.phase is not BattleMenuPhase.MAIN
             selected |= reader.read_player_struggle_selected()
-            if (
-                suppression is None
-                and not selected
-                and raw.player_using_trapping_move is True
-                and raw.active_party_index == initial.active_party_index
-                and raw.battler_pp == initial.battler_pp
-            ):
-                suppression = "player_trapping"
             if menu.phase is BattleMenuPhase.MOVE:
                 raise BattleRuntimeError("forced Struggle unexpectedly opened move selection")
             if departed and (selected or suppression is not None):

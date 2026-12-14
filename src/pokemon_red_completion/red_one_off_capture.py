@@ -324,7 +324,23 @@ def run_one_off_capture(
             before_moves = moves_reader()
             marker = ((len(status_preparer.opponent_recoveries), len(status_preparer.throw_preparations))
                       if status_preparer is not None else None)
-            if not before_throw():
+            from .battle_recovery import ProtectedRecoveryError
+            try:
+                prepared = before_throw()
+            except ProtectedRecoveryError as error:
+                if str(error) != "capture protected catcher target fainted during the switch.":
+                    raise
+                fainted = reader.read()
+                live_boundary(allow_fainted=True)
+                protected_inventory(throw - 1)
+                active = fainted.active_party_index
+                if (type(active) is not int or not fainted.party_hp or not 0 <= active < len(fainted.party_hp)
+                    or fainted.party_hp[active] != 0 or fainted.battler_hp != 0
+                    or not any(fainted.party_hp) or before_preparation.party_species_ids != fainted.party_species_ids
+                    or before_preparation.party_levels != fainted.party_levels):
+                    raise
+                raise OneOffCapturePaused("one-off catcher fainted on entry; paid encounter retained") from error
+            if not prepared:
                 raise OneOffCapturePaused("preparation ended encounter; inspect retained state")
             live_boundary()
             protected_inventory(throw - 1)

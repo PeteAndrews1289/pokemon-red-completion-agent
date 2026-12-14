@@ -538,7 +538,10 @@ def _rival_fly_approach_option(
     ):
         return None
     try:
-        fly_menu_indices(raw)
+        if town == int(MapId.VIRIDIAN_CITY) and destination == int(MapId.ROUTE_22):
+            fly_menu_indices(raw, allow_fainted=True)
+        else:
+            fly_menu_indices(raw)
     except Gen1FieldMoveError:
         return None
     if town not in runtime.reader.read_fly_destinations():
@@ -594,6 +597,8 @@ def _rival_fly_approach_option(
             actions, maximum_actions_per_decision=256, maximum_episode_actions=256,
         )
         port = Gen1FieldMovePort(limited, runtime.reader, runtime.emulator)
+        if town == int(MapId.VIRIDIAN_CITY) and destination == int(MapId.ROUTE_22):
+            port.allow_fainted_fly = True
         receipt = port.execute(MacroAction(
             MacroActionKind.FIELD_MOVE,
             "fly:" + RED_FLY_TOWN_NAMES[town].lower().replace(" ", "_"),
@@ -787,7 +792,29 @@ def _route_option(
     )
 
 
+def _strength_upgrade_power(move):
+    from .red_battle_catalog import RED_BATTLE_CATALOG, pokemon_red_move_ref
+
+    if not move:
+        return None
+    previous = RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(move))
+    strength = RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(70))
+    if (
+        previous.type_name == strength.type_name
+        and previous.category == strength.category
+        and not previous.effect_flags
+        and 0 < previous.power < strength.power
+        and previous.accuracy <= strength.accuracy
+        and previous.priority <= strength.priority
+    ):
+        return previous.power
+    return None
+
 def _strength_lesson(runtime, rom):
+    from .red_battle_catalog import RED_BATTLE_CATALOG, pokemon_red_move_ref
+    from .red_player_owned_machines import direct_attack_capacity
+
+    strength_pp = RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(70)).max_pp
     raw = runtime.reader.read()
     if not dict(raw.bag_items).get(int(ItemId.HM04_STRENGTH)):
         return None
@@ -810,17 +837,51 @@ def _strength_lesson(runtime, rom):
             if 0 in moves
             else [i for i, move in enumerate(moves, 1) if move not in {15, 19, 57, 70, 148}]
         )
+        if not slots:
+            continue
+        upgrades = [_strength_upgrade_power(moves[index - 1]) for index in slots]
+        upgrades = [power for power in upgrades if power is not None]
+        empty = 0 in moves
+        holder_rank = (0 if empty or upgrades else 1, -level, 0 if empty else 1,
+                       min(upgrades, default=0), slot)
         for move_slot in slots:
-            candidates.append((0 if 0 in moves else 1, -level, slot, move_slot))
+            projected_moves = list(moves)
+            projected_pp = list(raw.party_pp[slot - 1])
+            projected_moves[move_slot - 1] = 70
+            projected_pp[move_slot - 1] = strength_pp
+            capacity = direct_attack_capacity(species, tuple(projected_moves), tuple(projected_pp))
+            candidates.append((holder_rank, -capacity, move_slot))
     if not candidates:
         return None
-    _, _, slot, move_slot = min(candidates)
+    holder_rank, _, move_slot = min(candidates)
+    slot = holder_rank[-1]
     return plan_machine_lesson(
         rom,
         runtime.reader,
         item_id=int(ItemId.HM04_STRENGTH),
         party_slot=slot,
         replace_slot=move_slot,
+    )
+
+
+def _teach_strength_option(runtime, actions, route, lesson, record, objective_ref):
+    def teach():
+        execute_machine_lesson(runtime.emulator, actions, runtime.reader, lesson, rom=route.rom)
+        return dict(
+            lesson=asdict(lesson),
+            learned_recipient_selection=False,
+            supplied_selection="compatible living holder ranked by level for an empty slot or same-type attack upgrade; select the replacement with greatest remaining direct attack capacity",
+        )
+
+    return _mechanics_option(
+        runtime,
+        actions,
+        phase="teach-strength",
+        operation=teach,
+        valid=lambda r: 70 in r.party_moves[lesson.party_slot - 1],
+        record=record,
+        objective_ref=objective_ref,
+        story_unit=OptionStoryUnit("interaction", True),
     )
 
 
@@ -850,6 +911,13 @@ def victory_road_story_option(
     ):
         return None
     verify_rom_bytes(route.rom)
+    before_route_rival = raw.map_id == int(MapId.ROUTE_22) and not event_flag_is_set(raw.event_flags, 1318)
+    if (before_route_rival or raw.map_id in CAVE_MAPS) and not strength_capabilities(raw):
+        lesson = _strength_lesson(runtime, route.rom)
+        if lesson is not None:
+            return _teach_strength_option(runtime, actions, route, lesson, record, objective_ref)
+        if raw.map_id in CAVE_MAPS:
+            return None
     if not event_flag_is_set(raw.event_flags, 1318):
         if raw.map_id == int(MapId.ROUTE_22):
             binding = route22_rival_binding(runtime, actions, route=route, battler=battler)
@@ -928,29 +996,6 @@ def victory_road_story_option(
             record=record,
             objective_ref=objective_ref,
             story_unit=OptionStoryUnit("movement", True),
-        )
-    if raw.map_id in CAVE_MAPS and not strength_capabilities(raw):
-        lesson = _strength_lesson(runtime, route.rom)
-        if lesson is None:
-            return None
-
-        def teach():
-            execute_machine_lesson(runtime.emulator, actions, runtime.reader, lesson, rom=route.rom)
-            return dict(
-                lesson=asdict(lesson),
-                learned_recipient_selection=False,
-                supplied_selection="compatible living holder;prefer empty slot",
-            )
-
-        return _mechanics_option(
-            runtime,
-            actions,
-            phase="teach-strength",
-            operation=teach,
-            valid=lambda r: 70 in r.party_moves[lesson.party_slot - 1],
-            record=record,
-            objective_ref=objective_ref,
-            story_unit=OptionStoryUnit("interaction", True),
         )
     if raw.map_id in CAVE_MAPS:
         # Preparation can return on the exit side of a floor whose transient

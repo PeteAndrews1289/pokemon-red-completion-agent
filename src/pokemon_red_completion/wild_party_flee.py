@@ -13,7 +13,6 @@ from .observation import (
     event_flag_is_set,
 )
 from .route_1_wild import Route1WildFleeEvidence
-from .route_executor import interrupted_route_step
 
 
 def purified_zone_escape_event(before, raw, *, allow_healing=False):
@@ -319,6 +318,22 @@ def validate_flee_party(
             raise ValueError("escape protected state changed")
 
 
+
+def _escape_replacement(raw):
+    living = [slot for slot, hp in enumerate(raw.party_hp) if hp > 0]
+    from . import league_pacing_phase
+    if not league_pacing_phase.fuji_reached:
+        return living[0]
+    stats = getattr(raw, "party_stats", None)
+    status = getattr(raw, "party_status", None)
+    if stats is None or status is None or len(stats) != len(raw.party_hp) or len(status) != len(stats):
+        return living[0]
+    healthy = [slot for slot in living if status[slot] == 0]
+    if not healthy or any(len(stats[slot]) != 4 or type(stats[slot][2]) is not int or stats[slot][2] < 1 for slot in healthy):
+        return living[0]
+    return max(healthy, key=lambda slot: stats[slot][2])
+
+
 def flee_with_fainted_lead(
     executor,
     reader,
@@ -375,30 +390,12 @@ def flee_with_fainted_lead(
     forced_switch_slots = []
     exit_witness = None
 
-    encounter_at = (encounter.player_y, encounter.player_x)
-    step = interrupted_route_step()
-    entered_issued_tile = (
-        step is not None
-        and step.can_discover_blocker
-        and step.action_kind is MacroActionKind.MOVE
-        and step.expected_map == expected_map_id
-        and step.expected_at == encounter_at
-    )
-
     def check(raw):
         nonlocal exit_witness
-        at = (raw.player_y, raw.player_x)
-        relocated_after_run = (
-            entered_issued_tile
-            and raw.battle_state == 0
-            and raw.battle_result == 2
-            and attempts > 0
-            and sum(abs(a - b) for a, b in zip(at, encounter_at, strict=True)) == 1
-        )
         if (
             raw.map_id != expected_map_id
             or raw.battle_state not in (0, 1)
-            or (at != encounter_at and not relocated_after_run)
+            or (raw.player_y, raw.player_x) != (encounter.player_y, encounter.player_x)
         ):
             raise error_type(f"{route_name} escape boundary changed")
         try:
@@ -577,16 +574,6 @@ def flee_with_fainted_lead(
                 record = getattr(executor, "record_diagnostic_event", None)
                 if callable(record):
                     record("native_wild_roar_exit", evidence.public_dict())
-            if (raw.player_y, raw.player_x) != encounter_at:
-                record = getattr(executor, "record_diagnostic_event", None)
-                if callable(record):
-                    record("native_wild_escape_replan_landing", {
-                        "map": expected_map_id,
-                        "source": encounter_at,
-                        "landing": (raw.player_y, raw.player_x),
-                        "verified_native_run": True,
-                        "protected_resources_verified": True,
-                    })
             note_observed_battle_exit()
             return evidence
         if allow_opponent_ko_exit and raw.enemy_hp == 0:
@@ -606,7 +593,7 @@ def flee_with_fainted_lead(
             from .battle_recovery import _forced_party_menu_ready, switch_active_battler
 
             if _forced_party_menu_ready(emulator, raw.party_count):
-                target = next(i for i, hp in enumerate(raw.party_hp) if hp > 0)
+                target = _escape_replacement(raw)
                 switch_active_battler(
                     executor,
                     reader,

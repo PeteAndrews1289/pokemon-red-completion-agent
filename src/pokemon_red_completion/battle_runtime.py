@@ -16,8 +16,6 @@ from enum import StrEnum
 from typing import Protocol
 
 from pokemon_red_completion.actions import MacroAction, MacroActionKind
-from pokemon_red_completion.red_battle_dialogue_settlement import settle_trainer_dialogue
-from pokemon_red_completion.red_battle_menu_settlement import settle_observed_menu
 from pokemon_red_completion.battle_actions import BattleBoostStat
 from pokemon_red_completion.battle_runtime_diagnostics import (
     BattleRuntimeDiagnostic,
@@ -431,9 +429,10 @@ class BattleRuntimeTimeoutError(BattleRuntimeError):
 class BattleRuntimeTiming:
     """Frame waits and finite retry budgets for one adaptive trainer battle."""
 
-    dialogue_wait_frames: int = 180
-    menu_wait_frames: int = 120
-    attack_wait_frames: int = 180
+    # None denotes an inherited default. Explicit caller timings keep their value.
+    dialogue_wait_frames: int | None = None
+    menu_wait_frames: int | None = None
+    attack_wait_frames: int | None = None
     completion_wait_frames: int = 1
     max_runtime_pulses: int = 360
     max_main_navigation_pulses: int = 4
@@ -446,22 +445,23 @@ class BattleRuntimeTiming:
     max_sleep_reapplications: int = 2
     max_sleep_turns_per_decision: int = 21
     required_ready_reads: int = 2
-    observe_ready_dialogue: bool = False
-    observe_ready_menus: bool = False
+
+    def __getattribute__(self, name):
+        value = object.__getattribute__(self, name)
+        if value is None and name in _PHASE_WAITS:
+            from . import league_pacing_phase
+            return _PHASE_WAITS[name][int(not league_pacing_phase.fuji_reached or league_pacing_phase.active)]
+        return value
 
     def __post_init__(self) -> None:
-        if type(self.observe_ready_menus) is not bool:
-            raise ValueError("observe_ready_menus must be boolean")
-        if type(self.observe_ready_dialogue) is not bool:
-            raise ValueError("observe_ready_dialogue must be boolean")
         for name in self.__dataclass_fields__:
-            if name in {"observe_ready_dialogue", "observe_ready_menus"}:
-                continue
             value = getattr(self, name)
             if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
                 raise ValueError(f"{name} must be a positive integer")
 
 
+_PHASE_WAITS = {"dialogue_wait_frames": (180, 90), "menu_wait_frames": (120, 30),
+                "attack_wait_frames": (180, 90)}
 DEFAULT_BATTLE_RUNTIME_TIMING = BattleRuntimeTiming()
 
 
@@ -889,7 +889,12 @@ def settle_trainer_double_knockout(
     ):
         raise BattleRuntimeError("trainer double KO lacks a defeated roster and living reserve")
     opponent_index, roster_count = raw.enemy_party_position, len(roster)
-    for pulse in range(timing.max_post_attack_transition_pulses + 1):
+    normal_limit = timing.max_post_attack_transition_pulses
+    evolution_is_visible = getattr(reader, "read_native_evolution_caption", None)
+    # Ordinary terminal text keeps the original bound. A recognized evolution
+    # proves a native scene still in progress after the committed last KO.
+    continuing_evolution = False
+    for pulse in range(normal_limit + 101):
         raw = reader.read()
         observed_roster = roster_reader()
         if raw.map_id != expected_map:
@@ -921,20 +926,68 @@ def settle_trainer_double_knockout(
             or (not pending and any(type(hp) is not int or hp != 0 for hp in observed_roster))
         ):
             raise BattleRuntimeError("trainer double KO changed its terminal boundary")
-        if pulse == timing.max_post_attack_transition_pulses:
+        if pulse == normal_limit:
+            if not callable(evolution_is_visible) or not evolution_is_visible():
+                break
+            continuing_evolution = True
+        if pulse == normal_limit + 100:
             break
-        if _preserve_moves_at_learning_prompt(reader, executor, raw, timing=timing):
-            continue
-        # The replacement question can paginate before its native cursor
-        # appears. Advance that text without approving a move overwrite.
-        screen = getattr(reader, "read_screen_text_rows", None)
-        if callable(screen) and tuple(row.strip() for row in screen() if row.strip()) == (
-            "Delete an older", "move to make room"
-        ):
-            _pulse(executor, MacroAction(MacroActionKind.CANCEL), timing.dialogue_wait_frames)
-            continue
-        _pulse(executor, MacroAction(MacroActionKind.CONFIRM), timing.attack_wait_frames)
+        if continuing_evolution:
+            if not any(raw.party_hp or ()) or reader.read_battle_menu_state(raw).phase is not BattleMenuPhase.UNKNOWN:
+                raise BattleRuntimeError("trainer double KO evolution changed the observed menu or living reserve")
+            if reader.read_bottom_dialogue_box_visible():
+                _pulse(executor, MacroAction(MacroActionKind.CONFIRM), 16)
+            else:
+                _wait(executor, 16)
+        else:
+            _pulse(executor, MacroAction(MacroActionKind.CONFIRM), timing.attack_wait_frames)
     raise BattleRuntimeError("trainer double KO exceeded its terminal dialogue bound")
+
+
+def _automatic_trapping_spend_after_enemy_switch(initial, current, *, slot):
+    """Observe a cartridge-owned trapping continuation against a newly sent trainer Pokémon."""
+    if (initial.battle_state != _TRAINER_BATTLE_STATE or current.battle_state != _TRAINER_BATTLE_STATE
+            or initial.player_using_trapping_move is not True
+            or type(initial.active_party_index) is not int or initial.active_party_index != current.active_party_index
+            or initial.party_species_ids != current.party_species_ids or initial.battler_moves != current.battler_moves):
+        return False
+    old, new = initial.enemy_party_position, current.enemy_party_position
+    roster = current.enemy_party_hp
+    if (type(old) is not int or type(new) is not int or old == new or not isinstance(roster, tuple)
+            or not (0 <= old < len(roster) and 0 <= new < len(roster)) or not roster[old]
+            or not initial.enemy_hp or not current.enemy_hp):
+        return False
+    moves = initial.battler_moves
+    if not moves or not 1 <= slot <= len(moves):
+        return False
+    from .red_battle_catalog import RED_BATTLE_CATALOG, pokemon_red_move_ref
+    trapping = [index for index, move in enumerate(moves, 1) if move
+                and RED_BATTLE_CATALOG.move_effect(pokemon_red_move_ref(move)) == "TRAPPING_EFFECT"]
+    return trapping == [slot]
+
+
+def _automatic_trapping_spent_slot(before, after):
+    """Resolve the cartridge's ongoing trap independently of the unsubmitted menu proposal."""
+    old, new = before.battler_pp, after.battler_pp
+    if not old or not new or len(old) != len(new):
+        return None
+    changed = [i for i, (a, b) in enumerate(zip(old, new, strict=True)) if a != b]
+    if len(changed) != 1:
+        return None
+    i = changed[0]
+    if old[i] - new[i] != 1 or old[i] & 0xC0 != new[i] & 0xC0:
+        return None
+    if not _automatic_trapping_spend_after_enemy_switch(before, after, slot=i + 1):
+        return None
+    old_party, new_party = before.party_pp, after.party_pp
+    if not old_party or not new_party or len(old_party) != len(new_party):
+        return None
+    active = before.active_party_index
+    if not 0 <= active < len(old_party) or old_party[active] != old or new_party[active] != new:
+        return None
+    if any(a != b for k, (a, b) in enumerate(zip(old_party, new_party, strict=True)) if k != active):
+        return None
+    return i + 1
 
 
 def _await_next_battle_decision(
@@ -956,13 +1009,15 @@ def _await_next_battle_decision(
         raise BattleRuntimeError(f"{label} lacks explicit selected-move settlement authority.")
 
     allocation_witness = None
+    automatic_trapping_slot = None
 
     def verify_settlement_pp(raw: RawGameState) -> None:
-        nonlocal move_executed, allocation_witness
+        nonlocal move_executed, allocation_witness, automatic_trapping_slot
         if any(_automatic_level_up_move_allocation(initial_raw, raw, index) for index in range(4)):
             allocation_witness = raw
-        if move_executed and raw.battle_state != 0:
-            _verify_selected_turn_pp(initial_raw, raw, slot=slot, label=label, automatic_allocation_witness=allocation_witness)
+        if (move_executed or automatic_trapping_slot is not None) and raw.battle_state != 0:
+            physical_slot = slot if move_executed else automatic_trapping_slot
+            _verify_selected_turn_pp(initial_raw, raw, slot=physical_slot, label=label, automatic_allocation_witness=allocation_witness)
         elif raw.battle_state == expected_battle_state:
             if _original_battler_pp_vector(initial_raw, raw, label=label) == initial_raw.battler_pp:
                 return
@@ -985,6 +1040,10 @@ def _await_next_battle_decision(
                 # after promotion to reject any second or other-slot spend.
                 _verify_selected_turn_pp(initial_raw, raw, slot=slot, label=label, automatic_allocation_witness=allocation_witness)
                 move_executed = True
+            elif not allow_delayed_selected_spend and (spent_slot := _automatic_trapping_spent_slot(initial_raw, raw)) is not None:
+                _verify_selected_turn_pp(initial_raw, raw, slot=spent_slot, label=label)
+                automatic_trapping_slot = spent_slot
+                trace_phase("automatic_trapping_spend_after_enemy_switch")
             else:
                 raise BattleRuntimeError(f"{label} changed PP while settling an unspent turn.")
 
@@ -1093,7 +1152,7 @@ def _await_next_battle_decision(
                 if raw.enemy_hp == 0 and (expected_battle_state == 1 or trainer_finished)
                 else MacroActionKind.CANCEL
             )
-            _pulse_for_dialogue(reader, executor, MacroAction(action_kind), timing, before=raw)
+            _pulse(executor, MacroAction(action_kind), timing.attack_wait_frames)
         elif menu.phase is BattleMenuPhase.MOVE:
             raise BattleRuntimeError(f"{label} reached a second move selection before settlement.")
         else:
@@ -1396,6 +1455,10 @@ def _preserve_moves_at_learning_prompt(
     prompt = detector(raw) if callable(detector) else None
     if prompt is None:
         return False
+    from .hydro_pump import on_prompt as maybe_accept_earned_move
+
+    if maybe_accept_earned_move(reader, raw, prompt, executor, timing, _pulse):
+        return True
     action = move_learning_preservation_action(prompt)
     trace_phase("preserve_moves_at_learning_prompt")
     _pulse(executor, action, timing.dialogue_wait_frames)
@@ -1735,9 +1798,10 @@ def _execute_policy_turn(
         }.get(command)
         if direction is None:
             raise BattleRuntimeError(f"{label} exposed an invalid main battle-menu command.")
-        _pulse_for_menu(
-            reader, executor, MacroAction(MacroActionKind.MOVE, direction), timing,
-            before=raw, expected=BattleMenuPhase.MAIN, previous=menu,
+        _pulse(
+            executor,
+            MacroAction(MacroActionKind.MOVE, direction),
+            timing.menu_wait_frames,
         )
         raw = reader.read()
         _require_active_trainer_state(raw, expected_map=expected_map, label=label)
@@ -1748,9 +1812,10 @@ def _execute_policy_turn(
     if menu.selected_main_command != _FIGHT_COMMAND:
         raise BattleRuntimeError(f"{label} could not navigate to FIGHT inside its bound.")
 
-    _pulse_for_menu(
-        reader, executor, MacroAction(MacroActionKind.CONFIRM), timing,
-        before=raw, expected=BattleMenuPhase.MOVE, previous=menu,
+    _pulse(
+        executor,
+        MacroAction(MacroActionKind.CONFIRM),
+        timing.menu_wait_frames,
     )
     trace_phase("await_move_menu")
     move_menu: BattleMenuState | None = None
@@ -1899,9 +1964,10 @@ def _execute_policy_turn(
         if selected_slot is None:
             raise BattleRuntimeError(f"{label} exposed an invalid move-menu cursor.")
         direction = "down" if selected_slot < slot else "up"
-        _pulse_for_menu(
-            reader, executor, MacroAction(MacroActionKind.MOVE, direction), timing,
-            before=raw, expected=BattleMenuPhase.MOVE, previous=menu,
+        _pulse(
+            executor,
+            MacroAction(MacroActionKind.MOVE, direction),
+            timing.menu_wait_frames,
         )
         raw = reader.read()
         _require_active_trainer_state(raw, expected_map=expected_map, label=label)
@@ -1997,7 +2063,10 @@ def _confirm_attack_with_pp_gate(
         timing.attack_wait_frames,
     )
 
-    for pulse in range(timing.max_pp_confirmation_pulses + 1):
+    # Poll faster while preserving the previous bounded acknowledgement window.
+    pulse_limit = max(timing.max_pp_confirmation_pulses,
+                      (timing.max_pp_confirmation_pulses * 180 + timing.attack_wait_frames - 1) // timing.attack_wait_frames)
+    for pulse in range(pulse_limit + 1):
         raw = reader.read()
         _require_present_turn_state(
             raw,
@@ -2043,7 +2112,7 @@ def _confirm_attack_with_pp_gate(
             raise BattleRuntimeError(f"{label} move slot {slot} changed PP by an invalid amount.")
         # The last permitted input can be the one that spends PP. Verify its
         # result before timing out, without issuing another confirmation.
-        if pulse == timing.max_pp_confirmation_pulses:
+        if pulse == pulse_limit:
             # A suppressed move can return to the command menu on the very
             # last allowed pulse. An unchanged full PP vector and a fresh MAIN
             # confirmation are the same proof accepted on earlier pulses.
@@ -2563,11 +2632,14 @@ def _await_selected_turn_effect(
             # enter an unowned FIGHT menu after this PP-proven turn. B advances
             # live-opponent text without selecting FIGHT; terminal KO retains
             # A so post-battle evolution cannot be cancelled here.
-            action = MacroAction(
-                MacroActionKind.CANCEL if preserve_next_decision and (raw.enemy_hp or 0) > 0
-                else MacroActionKind.CONFIRM
+            _pulse(
+                executor,
+                MacroAction(
+                    MacroActionKind.CANCEL if preserve_next_decision and (raw.enemy_hp or 0) > 0
+                    else MacroActionKind.CONFIRM
+                ),
+                timing.attack_wait_frames,
             )
-            _pulse_for_dialogue(reader, executor, action, timing, before=raw)
         elif menu.phase is BattleMenuPhase.MAIN:
             # A stale MAIN signature can appear immediately after PP is spent.
             # B cannot select FIGHT and therefore cannot spend a second PP.
@@ -2586,6 +2658,9 @@ def _await_selected_turn_effect(
             allow_player_faint=allow_player_faint,
         )
     raise BattleRuntimeError(f"{label} never exposed the selected turn's semantic effect.")
+
+
+_NATIVE_LEVEL_EVOLUTION_EDGES = ((3, 167, 16), (5, 35, 20), (6, 141, 30), (9, 154, 32), (13, 136, 38), (15, 168, 16), (17, 145, 28), (18, 1, 42), (24, 155, 30), (25, 147, 25), (36, 150, 18), (37, 8, 37), (47, 128, 33), (48, 129, 26), (55, 143, 35), (57, 117, 28), (58, 120, 34), (59, 118, 26), (65, 119, 31), (70, 116, 31), (71, 110, 25), (77, 144, 28), (78, 138, 28), (88, 89, 30), (89, 66, 55), (90, 91, 40), (92, 93, 32), (96, 97, 22), (98, 99, 40), (106, 41, 28), (107, 130, 22), (108, 45, 22), (109, 46, 24), (112, 113, 7), (113, 114, 10), (123, 124, 7), (124, 125, 10), (133, 22, 20), (148, 38, 16), (150, 151, 36), (153, 9, 16), (157, 158, 33), (163, 164, 40), (165, 166, 20), (169, 39, 25), (173, 54, 30), (176, 178, 16), (177, 179, 16), (178, 180, 36), (179, 28, 36), (185, 186, 21), (188, 189, 21))
 
 
 def _automatic_level_up_move_allocation(
@@ -2609,7 +2684,6 @@ def _automatic_level_up_move_allocation(
         initial.active_party_index is None
         or current.active_party_index != initial.active_party_index
         or initial.active_party_species_id is None
-        or current.active_party_species_id != initial.active_party_species_id
         or initial.battler_level is None
         or current.battler_level is None
         or current.battler_level <= initial.battler_level
@@ -2638,6 +2712,31 @@ def _automatic_level_up_move_allocation(
         or any(move == 0 for move in after[:index])
     ):
         return False
+    old_species = initial.active_party_species_id
+    new_species = current.active_party_species_id
+    if new_species != old_species:
+        party_index = initial.active_party_index
+        before_species = initial.party_species_ids
+        after_species = current.party_species_ids
+        levels = current.party_levels
+        moves = current.party_moves
+        pp = current.party_pp
+        if not (
+            current.battle_state == 2 and current.enemy_hp == 0
+            and type(party_index) is int and party_index >= 0
+            and before_species is not None and after_species is not None
+            and levels is not None and moves is not None and pp is not None
+            and party_index < min(len(before_species), len(after_species), len(levels), len(moves), len(pp))
+            and before_species[party_index] == old_species
+            and after_species[party_index] in (old_species, new_species)
+            and levels[party_index] == current.battler_level
+            and moves[party_index] == after and pp[party_index] == new_pp
+            and any(
+                origin == old_species and evolved == new_species and current.battler_level >= minimum_level
+                for origin, evolved, minimum_level in _NATIVE_LEVEL_EVOLUTION_EDGES
+            )
+        ):
+            return False
     try:
         move = PokemonRedBattleCatalog().resolve_move(
             f"pokemon.red.gb.us.rev0:move:{after[index]:03d}"
@@ -2704,7 +2803,12 @@ def _verify_selected_turn_pp(
     if before is None or after is None or len(before) != len(after):
         raise BattleRuntimeError(f"{label} lacks a complete selected-turn PP vector.")
     replaced = _selected_move_identity_replaced(initial, current, slot=slot)
+    from .hydro_pump import learned_allocation
+
+    new_hydro_pump = learned_allocation(after, current, slot)
     for index, (old, new) in enumerate(zip(before, after, strict=True)):
+        if index == 1 and new_hydro_pump:
+            continue
         if index == slot - 1 and replaced:
             continue
         if index != slot - 1 and (
@@ -2926,50 +3030,6 @@ def _require_present_turn_state(
     expected_battle_state = _ACTIVE_BATTLE_STATE.get()
     if raw.battle_state not in {0, expected_battle_state}:
         raise BattleRuntimeError(f"{label} exposed unsupported battle state {raw.battle_state!r}.")
-
-
-def _pulse_for_menu(
-    reader: BattleStateReader,
-    executor: BattleActionExecutor,
-    action: MacroAction,
-    timing: BattleRuntimeTiming,
-    *,
-    before: RawGameState,
-    expected: BattleMenuPhase,
-    previous: BattleMenuState,
-) -> None:
-    if not timing.observe_ready_menus or before.battle_state != _TRAINER_BATTLE_STATE:
-        _pulse(executor, action, timing.menu_wait_frames)
-        return
-    trace_action(action, completed=False)
-    executor.execute(action)
-    trace_action(action, completed=True)
-    settle_observed_menu(
-        reader, lambda frames: _wait(executor, frames), timing.menu_wait_frames,
-        before=before, phase=expected, previous=previous,
-    )
-
-
-def _pulse_for_dialogue(
-    reader: BattleStateReader,
-    executor: BattleActionExecutor,
-    action: MacroAction,
-    timing: BattleRuntimeTiming,
-    *,
-    before: RawGameState,
-) -> None:
-    read_page = getattr(reader, "read_dialogue_continue_page", None)
-    if not timing.observe_ready_dialogue or before.battle_state != _TRAINER_BATTLE_STATE or not callable(read_page):
-        _pulse(executor, action, timing.attack_wait_frames)
-        return
-    previous = read_page()
-    trace_action(action, completed=False)
-    executor.execute(action)
-    trace_action(action, completed=True)
-    settle_trainer_dialogue(
-        reader, lambda frames: _wait(executor, frames), timing.attack_wait_frames,
-        before=before, previous_page=previous,
-    )
 
 
 def _pulse(

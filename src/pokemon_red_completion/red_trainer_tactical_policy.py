@@ -80,3 +80,4 @@ class RedTrainerTacticalBaseline:
             raise ValueError("tactical baseline received an unbound replacement prompt")
         self.last_decision_diagnostics = {"control_rule": "decline_optional"}
         return None
+

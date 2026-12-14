@@ -37,12 +37,7 @@ from .red_goal_skills import (
 from .red_party_preparation import observe_preparation_members, preparation_trainee
 from .red_player_cash_exposure import certified_cash_safe_transition
 from .red_player_lesson import capture_player_lesson_snapshot
-from .red_player_preparation_binding import (
-    observed_preparation_route,
-    preparation_binding,
-    preparation_estimated_effort,
-    preparation_route_from_home,
-)
+from .red_player_preparation_binding import preparation_binding, preparation_estimated_effort, observed_preparation_route
 from .red_training_ground_route import ground_route_capability_projector
 from .route import COMPLETION_QUEST
 from .route_executor import RouteExecutionError, RouteExecutionFailureReason
@@ -628,9 +623,11 @@ def routed_preparation_binding(
         return preparation_binding(runtime, actions, route=route, menu_route_quote=menu_route_quote, **kwargs)
     # Quote the same child venue leg from a typed geometric terminal. This is
     # not a destination observation or an executable child bound before arrival.
-    child_travel = preparation_route_from_home(
-        route.route_world, start, travel, kwargs["corridor"], menu_route_quote=menu_route_quote
-    )
+    from .red_living_dex_provider_plan import red_living_dex_route_terminal_snapshot
+
+    home = red_living_dex_route_terminal_snapshot(route.route_world, start, travel)
+    corridor = kwargs["corridor"]
+    child_travel = menu_route_quote(home, corridor.map_id, goal_at=corridor.origin_at)
     if child_travel is None:
         return None
     effort = preparation_estimated_effort(child_travel.cost, battles, approach_cost=travel.cost)

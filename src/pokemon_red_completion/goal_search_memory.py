@@ -84,6 +84,18 @@ class GoalSearchMemory:
 
     _collection_training: dict[str, CollectionTrainingCost] = field(default_factory=dict, init=False, repr=False)
 
+    _earned_story: object = field(default=None, init=False, repr=False)
+
+    @property
+    def earned_story(self):
+        return self._earned_story
+
+    def record_earned_story(self, progress):
+        from .red_story_branch_value import EarnedStoryHandoff
+        if progress is not None and type(progress) is not EarnedStoryHandoff:
+            raise ValueError("invalid earned story state")
+        self._earned_story = progress
+
     _battle_arrival: str | None = field(default=None, init=False, repr=False)
     _battle_deferrals: dict[str, tuple[int, int]] = field(default_factory=dict, init=False, repr=False)
 
@@ -195,7 +207,8 @@ class GoalSearchMemory:
     def private_dict(self) -> dict[str, object]:
         return {"schema": SEARCH_MEMORY_SCHEMA, "entries": {
             key: self._entries[key].public_dict() for key in sorted(self._entries)
-        }, **({"battle_arrival": self._battle_arrival} if self._battle_arrival else {}),
+        }, **({"earned_story": self._earned_story.document()} if self._earned_story else {}),
+            **({"battle_arrival": self._battle_arrival} if self._battle_arrival else {}),
             **({"battle_deferrals": {k:list(v) for k,v in sorted(self._battle_deferrals.items())}} if self._battle_deferrals else {}),
             **({"reviewed_league_lead": True} if self._reviewed_league_lead else {}),
             **({"movement_visits": sorted(self._movement_visits)} if self._movement_visits else {}),
@@ -241,7 +254,7 @@ class GoalSearchMemory:
 
     @classmethod
     def from_private_dict(cls, value: object) -> GoalSearchMemory:
-        if not isinstance(value, Mapping) or not {"schema", "entries"} <= set(value) <= {"schema", "entries", "movement_visits", "movement_returns", "costly_search_failures", "collection_training", "reviewed_league_lead", "battle_arrival", "battle_deferrals"} or (
+        if not isinstance(value, Mapping) or not {"schema", "entries"} <= set(value) <= {"schema", "entries", "movement_visits", "movement_returns", "costly_search_failures", "collection_training", "reviewed_league_lead", "battle_arrival", "battle_deferrals", "earned_story"} or (
             value["schema"] != SEARCH_MEMORY_SCHEMA
         ):
             raise ValueError("search memory schema differs")
@@ -249,6 +262,9 @@ class GoalSearchMemory:
         if not isinstance(entries, Mapping) or len(entries) > _MAX_ENTRIES:
             raise ValueError("search memory entries differ")
         result = cls()
+        if "earned_story" in value:
+            from .red_story_branch_value import EarnedStoryHandoff
+            result.record_earned_story(EarnedStoryHandoff.from_document(value["earned_story"]))
         if "battle_arrival" in value:
             result.record_battle_arrival(value["battle_arrival"])
         reviews=value.get("battle_deferrals", {})

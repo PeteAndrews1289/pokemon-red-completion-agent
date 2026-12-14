@@ -19,27 +19,6 @@ from .red_learned_trainer import (
 from .red_trainer_battle_lifecycle import continue_learned_trainer_battle
 
 
-def _sleep_turn_during_introduction(before, after):
-    # Gen I may advance a sleeping lead's first turn before showing a command
-    # menu. The native sleep counter and the sole damaged party slot must agree.
-    slot = after.active_party_index
-    if (before.battle_state != 2 or after.battle_state != 2 or before.map_id != after.map_id
-            or type(slot) is not int or before.active_party_index != slot
-            or before.party_count != after.party_count or before.party_levels != after.party_levels
-            or before.party_max_hp != after.party_max_hp or before.party_status is None
-            or after.party_status is None or before.party_hp is None or after.party_hp is None
-            or not all(len(v) == before.party_count for v in (
-                before.party_status, after.party_status, before.party_hp, after.party_hp))
-            or not 0 <= slot < before.party_count):
-        return False
-    old_status, new_status = before.party_status[slot], after.party_status[slot]
-    return (1 <= old_status <= 7 and new_status == old_status - 1
-            and 0 < after.party_hp[slot] < before.party_hp[slot]
-            and all(before.party_status[i] == after.party_status[i]
-                    and before.party_hp[i] == after.party_hp[i]
-                    for i in range(before.party_count) if i != slot))
-
-
 @dataclass(frozen=True)
 class StoryTrainerContract:
     objective_id: str
@@ -248,9 +227,6 @@ class FrozenStoryBattleController:
             "event_flags",
         ):
             if getattr(before, key) != getattr(after, key):
-                if (key == "party_hp" and _sleep_turn_during_introduction(before, after)
-                        and reader.read_active_trainer_identity() == contract.trainer_identity):
-                    continue
                 raise ValueError("story introduction changed protected resources")
         result = continue_learned_trainer_battle(
             self.battler,

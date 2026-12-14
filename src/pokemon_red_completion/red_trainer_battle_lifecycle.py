@@ -208,7 +208,9 @@ def continue_learned_trainer_battle(
         rewarded_bag = dict(initial.bag_items or ())
         for item, count in victory_items:
             rewarded_bag[item] = rewarded_bag.get(item, 0) + count
-        inventory_ok = raw.bag_items == initial.bag_items or (
+        from .declared_lorelei_medicine import qualified_bag
+
+        inventory_ok = qualified_bag(initial.bag_items, raw.bag_items) or raw.bag_items == initial.bag_items or (
             rewards_allowed and dict(raw.bag_items or ()) == rewarded_bag
         )
         badge_ok = raw.badge_bits == initial.badge_bits or (
@@ -281,22 +283,7 @@ def continue_learned_trainer_battle(
     )
     won = won or field_win_candidate
     preserve(raw, victory=won)
-    # The final allowed decision may also be the turn the last party member faints.
-    # Keep the budget receipt; the normal loss settlement still verifies the blackout.
-    spent_last_turn_on_loss = (
-        story_authority
-        and not episode.battle_won
-        and episode.stop_reason == "decision_budget"
-        and raw.battle_state == 2
-        and raw.battle_result == 1
-        and raw.party_hp is not None
-        and not any(raw.party_hp)
-        and raw.enemy_hp is not None
-        and raw.enemy_hp > 0
-        and episode.final_battle_state == 2
-        and len(episode.decisions) == remaining_decisions
-    )
-    lost = not episode.battle_won and (episode.stop_reason == "party_defeated" or spent_last_turn_on_loss)
+    lost = not episode.battle_won and episode.stop_reason == "party_defeated"
     if lost and any(raw.party_hp or ()):
         raise TrainerBattleLifecycleError("loss lacks an observed defeated party")
     if not won and not lost:

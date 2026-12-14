@@ -9,18 +9,10 @@ import hashlib
 import json
 import re
 from collections import Counter
-from dataclasses import dataclass
 
 from .battle_actions import BattleAction
 from .battle_opposition import observed_opponent_position
-from .party import PartyObservation
 from .post_battle_strategy import BattleAftermath, BattleResult, _integer
-from .red_battle_catalog import (
-    RED_BATTLE_CATALOG,
-    RedBattleCatalogError,
-    pokemon_red_move_ref,
-    pokemon_red_species_ref,
-)
 
 
 def _party(state, size):
@@ -186,11 +178,6 @@ def red_battle_aftermath(payload: bytes, *, expected_sha256: str) -> BattleAfter
     a cartridge roster. Species, map, move and snapshot identities never enter
     the returned semantic context. No winner labels for preparation are created.
     """
-    _, aftermath = _authenticated_episode(payload, expected_sha256)
-    return aftermath
-
-
-def _authenticated_episode(payload, expected_sha256):
     if (
         not isinstance(payload, bytes)
         or len(payload) > 64 * 1024 * 1024
@@ -200,102 +187,9 @@ def _authenticated_episode(payload, expected_sha256):
     ):
         raise ValueError("battle episode authentication failed")
     try:
-        episode = json.loads(payload)
-        return episode, _project(episode)
+        return _project(json.loads(payload))
     except (KeyError, TypeError, IndexError, AttributeError) as error:
         raise ValueError("incomplete battle episode evidence") from error
-
-
-@dataclass(frozen=True, slots=True)
-class ObservedDamagePpDemand:
-    """Prior executed attacks and the current stock for the same moves."""
-
-    prior_pp_used: int
-    prior_moves_used: int
-    missing_pp_for_prior_use: int
-    moves_below_prior_use: int
-
-
-def _recorded_loadout(member):
-    return (
-        member["species_ref"],
-        tuple(sorted((move["slot_index"], move["move_ref"]) for move in member["moves"])),
-    )
-
-
-def _current_loadout(member):
-    return (
-        pokemon_red_species_ref(member.species_id),
-        tuple(
-            (slot, pokemon_red_move_ref(move.move_id))
-            for slot, move in enumerate(member.moves)
-            if move.is_known
-        ),
-    )
-
-
-def observed_rematch_damage_pp(
-    payload: bytes, *, expected_sha256: str, party: PartyObservation
-) -> ObservedDamagePpDemand | None:
-    """Describe the stock needed to repeat paid attacks on an authenticated trainer.
-
-    The calling scope must bind the evidence to a rematch on that trainer.
-    The result measures previously observed PP consumption.
-    """
-    if not isinstance(party, PartyObservation):
-        raise TypeError("rematch PP observation needs the current party")
-    episode, _ = _authenticated_episode(payload, expected_sha256)
-    decisions = episode["decisions"]
-    features = decisions[0]["observation"]["features"]
-    members = features["party"].get("members")
-    if features["battle"]["kind"] != "trainer" or not members:
-        return None
-    current = sorted(party.members, key=lambda member: member.slot)
-    try:
-        original = tuple(_recorded_loadout(member) for member in members)
-        if len({species for species, _ in original}) != len(original):
-            return None
-        if original != tuple(_current_loadout(member) for member in current):
-            return None
-
-        uses = Counter()
-        for row in decisions:
-            if row["kind"] != "attack":
-                continue
-            actor = row["observation"]["features"]["party"]
-            member_index = actor["active_index"]
-            if _recorded_loadout(actor["lead"]) != original[member_index]:
-                return None
-            if type(row.get("move_slot")) is not int:
-                return None
-            move_index = row["move_slot"] - 1
-            if not 0 <= move_index < len(current[member_index].moves):
-                return None
-            move = current[member_index].moves[move_index]
-            if not move.is_known:
-                return None
-            mechanics = RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(move.move_id))
-            left = row["state_before"]["party_pp"][member_index][move_index]
-            right = row["state_after"]["party_pp"][member_index][move_index]
-            debit = left - right
-            if debit not in {0, 1} or row["outcome"].get("pp_spent", debit) != debit:
-                return None
-            if debit and mechanics.category != "status":
-                uses[member_index, move_index] += debit
-    except (AttributeError, IndexError, KeyError, TypeError, RedBattleCatalogError):
-        return None
-    if not uses:
-        return None
-    shortages = [
-        max(0, used - current[member].moves[move].current_pp)
-        for (member, move), used in uses.items()
-    ]
-    return ObservedDamagePpDemand(
-        prior_pp_used=sum(uses.values()),
-        prior_moves_used=len(uses),
-        missing_pp_for_prior_use=sum(shortages),
-        moves_below_prior_use=sum(shortage > 0 for shortage in shortages),
-    )
 
 
 def _project(episode):
@@ -331,6 +225,7 @@ def _project(episode):
             "switch_prompt",
             "forced_struggle",
             "model_struggle",
+            "owned_battle_medicine",
         }:
             raise ValueError("unsupported battle decision")
         actions[kind] += 1
@@ -422,6 +317,25 @@ def _project(episode):
                 raise ValueError("forced Struggle mechanical evidence required")
         elif kind == "model_struggle":
             _model_struggle_evidence(row, before, slot, wild=wild, roster_faints=roster_faints)
+        elif kind == "owned_battle_medicine":
+            medicine = row.get("medicine")
+            active_before, active_after = row["state_before"], row["state_after"]
+            if (
+                wild or not isinstance(medicine, dict) or actions[kind] > 1
+                or medicine.get("item_id") != 16 or medicine.get("count") != 1
+                or medicine.get("party_slot") != slot + 1
+                or medicine.get("supplied_native_action") is not True or medicine.get("fit_allowed") is not False
+                or row.get("model_diagnostics") != {} or row.get("policy_elapsed_ns") != 0
+                or medicine.get("hp_before") != before[0][slot]
+                or medicine.get("hp_after_enemy_turn") != after[0][slot]
+                or medicine.get("status_before") != active_before["active_status"]
+                or medicine.get("status_after") != active_after["active_status"]
+                or medicine.get("opponent_hp_before") != active_before["opponent_hp"]
+                or medicine.get("opponent_hp_after") != active_after["opponent_hp"]
+                or active_before["active_party_slot"] != active_after["active_party_slot"]
+                or before[3] != after[3] or roster_faints != 0 or outcome is not None
+            ):
+                raise ValueError("declared owned medicine evidence differs")
         elif outcome is not None and type(outcome["opponent_fainted"]) is not bool:
             raise ValueError("opponent faint evidence required")
         defeated += (
@@ -449,6 +363,7 @@ def _project(episode):
         "switch_prompt",
         "forced_struggle",
         "model_struggle",
+        "owned_battle_medicine",
     }
     if (
         not isinstance(declared_counts, dict)
@@ -512,8 +427,16 @@ def _project(episode):
     # per-turn roster proof. A native exit, complete terminal roster and the
     # same observed living last foe becoming zero HP prove exactly one faint.
     # Preserve the original attack metrics; never fill unseen levels or foes.
+    prior_roster=decisions[-2].get("referee_opponent_roster_hp_after") if len(decisions)>1 else None
+    prompt_faint=False
+    if battle_kind=="trainer" and last["kind"]=="switch_prompt" and isinstance(prior_roster,list) and len(prior_roster)==count:
+        pos=observed_opponent_position(last)
+        prompt_faint=(decisions[-2]["state_after"]["opponent_party_position"]==pos
+                      and sum(hp>0 for hp in prior_roster)==1
+                      and prior_roster[pos]==last["state_before"]["opponent_hp"]>0
+                      and last["state_after"]["opponent_party_position"] is None)
     legacy_switch_faint = (
-        last["kind"] == "voluntary_switch"
+        (last["kind"] == "voluntary_switch" or prompt_faint)
         and last.get("outcome") is None
         and previous_roster is None
         and type(last["state_before"]["opponent_hp"]) is int

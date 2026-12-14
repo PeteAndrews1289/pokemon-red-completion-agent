@@ -786,6 +786,11 @@ def retained_capture_binding(rt, actions, *, parent, output):
             from pokemon_red_completion.red_one_off_capture import OneOffCapturePaused
             from pokemon_red_completion.red_capture_status_runtime import (
                 CaptureStatusDrift, RedCaptureStatusError)
+            # The retained wild target can already have permanent paralysis from
+            # the original encounter. Check the same cartridge bit as the
+            # initial capture actor before asking another catcher to switch in.
+            if target.species_number == 143 and rt.reader.read_enemy_capture_status() == 0x40:
+                return True
             try:
                 ready = prepare()
             except RedCaptureStatusError as error:

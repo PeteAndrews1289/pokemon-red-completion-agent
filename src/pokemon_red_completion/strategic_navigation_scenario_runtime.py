@@ -19,7 +19,6 @@ from pokemon_red_completion.gen1_story_routing import (
     apply_gen1_cinnabar_gym_requirement,
     apply_gen1_league_reverse_exit_requirements,
     apply_gen1_pewter_exit_requirement,
-    apply_gen1_tower_marowak_requirement,
     apply_gen1_seafoam_current_requirements,
     apply_gen1_story_requirements,
     gen1_story_static_object_blockers,
@@ -325,7 +324,6 @@ class StrategicScenarioRouteWorld:
             )[map_id]
         graph = apply_gen1_cinnabar_gym_requirement({map_id: graph})[map_id]
         graph = apply_gen1_pewter_exit_requirement({map_id: graph})[map_id]
-        graph = apply_gen1_tower_marowak_requirement({map_id: graph})[map_id]
         graph = apply_gen1_seafoam_current_requirements({map_id: graph})[map_id]
         graph = apply_gen1_league_reverse_exit_requirements({map_id: graph})[map_id]
         from .gen1_seafoam import apply_seafoam_hole_guards

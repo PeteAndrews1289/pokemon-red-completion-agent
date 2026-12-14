@@ -1670,16 +1670,19 @@ def _restore_capture_catcher(
     emulator: EmulatorState,
     raw: RawGameState,
     timing: FuchsiaTiming,
+    *,
+    item_id: int = ItemId.SUPER_POTION,
+    expected_battle_state: int = 1,
 ) -> None:
     """Spend one planned potion while preserving every party member."""
 
     target = raw.active_party_index
     if target is None:
         raise FuchsiaChapterError("Snorlax recovery lost the active catcher slot.")
-    before_items = _bag(emulator).get(ItemId.SUPER_POTION, 0)
+    before_items = _bag(emulator).get(item_id, 0)
     if before_items <= 0:
         raise FuchsiaChapterError(
-            "Snorlax recovery exhausted its Super Potion reserve: "
+            "Snorlax recovery exhausted its planned medicine reserve: "
             f"hp={raw.battler_hp!r}, max_hp={raw.battler_max_hp!r}."
         )
     for pulse_index in range(24):
@@ -1697,7 +1700,7 @@ def _restore_capture_catcher(
     else:
         raise FuchsiaChapterError("Snorlax recovery could not select ITEM.")
     _pulse(actions, MacroActionKind.CONFIRM, frames=timing.wait_frames)
-    _select_battle_bag_item(actions, emulator, ItemId.SUPER_POTION)
+    _select_battle_bag_item(actions, emulator, item_id)
     _pulse(actions, MacroActionKind.CONFIRM, frames=timing.wait_frames)
     for _ in range(12):
         cursor = emulator.read_u8(RamAddress.CURRENT_MENU_ITEM)
@@ -1715,14 +1718,14 @@ def _restore_capture_catcher(
     for pulse_index in range(32):
         settled = reader.read()
         if (
-            settled.battle_state == 1
+            settled.battle_state == expected_battle_state
             and settled.active_party_index == target
             and (settled.battler_hp or 0) > 0
             and reader.read_battle_menu_state(settled).phase is BattleMenuPhase.MAIN
         ):
-            if _bag(emulator).get(ItemId.SUPER_POTION, 0) != before_items - 1:
+            if _bag(emulator).get(item_id, 0) != before_items - 1:
                 raise FuchsiaChapterError(
-                    "Snorlax recovery did not consume exactly one Super Potion."
+                    "Snorlax recovery did not consume exactly one planned medicine."
                 )
             return
         _pulse(

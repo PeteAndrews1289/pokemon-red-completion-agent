@@ -309,6 +309,16 @@ def league_medicine_reserve_binding(
                         0 if item == int(ItemId.REVIVE) else 1) if missing_coverage else (
                     -1 if item == int(ItemId.FULL_HEAL) else
                     0 if item == int(ItemId.FULL_RESTORE) else 1)
+                # The trial prices one heal ahead of first revival coverage
+                # only when the party already earned an Elixir and cannot afford both lots.
+                stock = dict(raw.bag_items)
+                if (
+                    not runtime.reader.read_league_challenge_started()
+                    and 3000 <= raw.player_money < 4500 and stock.get(ItemId.ELIXIR, 0) == 1
+                    and not stock.get(ItemId.FULL_RESTORE, 0) and not stock.get(ItemId.REVIVE, 0)
+                    and item == int(ItemId.FULL_RESTORE) and quantity == 1
+                ):
+                    role = -2
                 first_single = missing_coverage and dict(raw.bag_items).get(item, 0) == 0
                 lot = quantity if first_single else -quantity
                 offers.append((first, role, lot, binding))
@@ -572,6 +582,16 @@ resource legality. A verified ordinary loss is a failed goal, never a victory.
         previous = owner.last_completion if train_owner else None
         calls_before = owner.battler.calls if train_owner else None
         aftermath = None
+        from . import declared_lorelei_medicine, league_pacing_phase
+
+        item_scope = target.objective_id == "defeat_lorelei" and not league_pacing_phase.active
+        if item_scope:
+            declared_lorelei_medicine.begin(before.bag_items)
+        if record is not None and target.objective_id == "defeat_lorelei":
+            record("declared_lorelei_medicine_scope", {
+                "armed": item_scope, "rematch_label": rematch,
+                "first_lorelei_earned": league_pacing_phase.active,
+            })
         try:
             report = skill.execute()
             evidence = dict(status="won", report=asdict(report))
@@ -580,7 +600,9 @@ resource legality. A verified ordinary loss is a failed goal, never a victory.
             if (result is None or result.outcome != "lost" or not result.field_ready
                 or not _field_ready(runtime)
                 or event_flag_is_set(after.event_flags, int(target.event))
-                or after.badge_bits != before.badge_bits or after.bag_items != before.bag_items
+                or after.badge_bits != before.badge_bits
+                or (after.bag_items != before.bag_items
+                    and not declared_lorelei_medicine.qualified_bag(before.bag_items, after.bag_items))
                 or after.player_money != before.player_money // 2):
                 raise
             if history is None:
@@ -589,8 +611,14 @@ resource legality. A verified ordinary loss is a failed goal, never a victory.
                 ) from None
             aftermath = history()
             lost = True
+            if target.objective_id == "defeat_lance":
+                league_pacing_phase.pp_conservation_reentry_earned = True
             evidence = dict(status="lost", native_loss_verified=True,
                             outcome=result.public_dict(), teacher_fallback=False)
+        finally:
+            credited_medicine = declared_lorelei_medicine.end() if item_scope else None
+        if credited_medicine is not None:
+            evidence["declared_battle_medicine"] = credited_medicine
         if train_owner:
             if not lost:
                 aftermath = history()
@@ -616,10 +644,13 @@ resource legality. A verified ordinary loss is a failed goal, never a victory.
             return GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED)
         if lost:
             return GoalVerification.failed(GoalFailureReason.RECOVERY_REQUIRED)
-        return (GoalVerification.succeeded()
-                if event_flag_is_set(runtime.reader.read().event_flags, int(target.event))
-                and (not champion or runtime.reader.read().map_id == MapId.HALL_OF_FAME)
-                else GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED))
+        if (not event_flag_is_set(runtime.reader.read().event_flags, int(target.event))
+                or (champion and runtime.reader.read().map_id != MapId.HALL_OF_FAME)):
+            return GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED)
+        if target.objective_id == "defeat_lorelei":
+            from . import league_pacing_phase
+            league_pacing_phase.active = True
+        return GoalVerification.succeeded()
 
     binding = ExecutableGoalBinding(
         "league-model-choice:"+sha256(origin).hexdigest(), GoalKind.ADVANCE_STORY,
