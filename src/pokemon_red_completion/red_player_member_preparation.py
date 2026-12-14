@@ -321,6 +321,23 @@ def _ordinary_learned_member_preparation_options(
             available.append(venue)
         if not siblings:
             continue
+        viridian_safety = {}
+        if prefer_highest_encounter_level:
+            from .starter_only_campaign import _ACTIVE
+
+            enrolled = _ACTIVE.get()
+            if enrolled is not None:
+                from .starter_viridian_precourse_safety import (
+                    exclude_unfunded_forest, viridian_return_quotes,
+                )
+
+                quoted = viridian_return_quotes(
+                    runtime, route, available, starter_ref=enrolled.workshop.starter_ref,
+                    trainee_ref=specimen_ref,
+                )
+                if quoted:
+                    siblings, available, review = exclude_unfunded_forest(siblings, available, quoted)
+                    viridian_safety = {"viridian_poison_preflight": review}
         level_evidence = {}
         if level_totals is not None:
             missing = {venue.corridor.map_id for venue in available} - level_totals.keys()
@@ -357,7 +374,7 @@ def _ordinary_learned_member_preparation_options(
             venues=[dict(source=v.source_id, map_id=v.corridor.map_id, home=v.home_map) for v in available],
             member_target=intent.targets, target_xp=descriptor.remaining_xp,
             nominal_or_expected_xp_promised=False, evolution_qualification_transferred=False,
-            optimizer_admission=False, **level_evidence,
+            optimizer_admission=False, **level_evidence, **viridian_safety,
             **({"task_contract": venue_policy.task_contract} if fixed_ready else {})))
         result.append((siblings[selected], descriptor))
     if (runtime.emulator.save_state_bytes() != source or runtime.emulator.frame_count != before_frames

@@ -853,6 +853,13 @@ class NativePlayerSession:
 
     def snapshot(self):
         state = self.controller.save_state_bytes()
+        from .starter_only_campaign import claim_scoped_lobby_reset
+
+        # The retained adapter runs its chunk guard during the first observation.
+        # Authenticate the exact reset before that verified anchor can be read.
+        reset_rebase = claim_scoped_lobby_reset(
+            self.runtime, state, getattr(self, "_decision_party_guard", None)
+        )
         observation, lesson = capture_player_lesson_snapshot(self.runtime)
         raw = observation.raw
         counts = Counter(m.species_ref for m in observation.collection_observation.specimens)
@@ -909,9 +916,6 @@ class NativePlayerSession:
                         interruption=route.interruption,
                         mode=route.mode,
                     )
-            from .starter_only_campaign import claim_scoped_lobby_reset
-
-            reset_rebase = claim_scoped_lobby_reset(self.runtime, state, self._decision_party_guard)
             if reset_rebase or getattr(self, "_decision_party_guard_pending", True):
                 self._decision_party_guard = replace(
                     guard,

@@ -1,6 +1,6 @@
 {
   "attack": null,
-  "case": "fresh-dec11-primary-starter-fast-safe-preparation",
+  "case": "fresh-dec11-primary-starter-safe-venue-and-lobby",
   "control": null,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
@@ -256,8 +256,8 @@
       "public_sha256": "52a031eba8231a223b5961023152be63e155854d59d3cc1ef5b311f8a7059250"
     },
     "src/pokemon_red_completion/red_native_player.py": {
-      "original_sha256": "499e4ceba19c9fed86f442917eb74a458d3c79634ef2dc5e3298b8f406adb794",
-      "public_sha256": "499e4ceba19c9fed86f442917eb74a458d3c79634ef2dc5e3298b8f406adb794"
+      "original_sha256": "81628a4535c50019fb9a307e653cf01e569f2a870f7923a73c151c3e132c1d47",
+      "public_sha256": "81628a4535c50019fb9a307e653cf01e569f2a870f7923a73c151c3e132c1d47"
     },
     "src/pokemon_red_completion/red_one_off_capture.py": {
       "original_sha256": "7bbab6149a4721b0bd256534762419c2d174081b2c53e3aae12037ec10402733",
@@ -300,8 +300,8 @@
       "public_sha256": "b6e165d5c701fffbf4559c91a4a08535e2304fa47c799a325a2578c36673da57"
     },
     "src/pokemon_red_completion/red_player_member_preparation.py": {
-      "original_sha256": "210a35fe9a3f6af8fe34915145303533b4f100fda404239a4708a5a899d6af55",
-      "public_sha256": "210a35fe9a3f6af8fe34915145303533b4f100fda404239a4708a5a899d6af55"
+      "original_sha256": "dd86812e6c8b04cefc456333097caea7b6f09fbc82306223f90c60a6511cc333",
+      "public_sha256": "dd86812e6c8b04cefc456333097caea7b6f09fbc82306223f90c60a6511cc333"
     },
     "src/pokemon_red_completion/red_player_party_guard.py": {
       "original_sha256": "e1ef1db9e3d9203377e8d4bf8aee924335f702a2a1d1c674dabcf60dcf362d2c",
@@ -452,8 +452,8 @@
       "public_sha256": "2596b8ddc4610f65868ce794fb585ef5f717a6b98459b7ff0a7f73aa1e9c76a6"
     },
     "src/pokemon_red_completion/red_wild_preparation.py": {
-      "original_sha256": "412b5e5f20477d8f9472386ab83c6df242cf6d8664bf0f2be3ab9dd607093e95",
-      "public_sha256": "412b5e5f20477d8f9472386ab83c6df242cf6d8664bf0f2be3ab9dd607093e95"
+      "original_sha256": "49c84826601f3e74ef9407af89e2084b249c9620cd3f44d69de8dbe93c2c4fce",
+      "public_sha256": "49c84826601f3e74ef9407af89e2084b249c9620cd3f44d69de8dbe93c2c4fce"
     },
     "src/pokemon_red_completion/route_1_wild.py": {
       "original_sha256": "9a5b7dc3a8616df44a0a790e1df655bbcdd2450d22bf0ab7f88eeab82a391c41",
@@ -480,8 +480,8 @@
       "public_sha256": "1e0b0850c67cd163336efee54a92968e9c57ba607e77b76d863f76557af1d4ad"
     },
     "src/pokemon_red_completion/starter_only_campaign.py": {
-      "original_sha256": "647189c29eda81a4b2e797d4a63796b76dfd53a2ed6086bcac7afd0cc1750a49",
-      "public_sha256": "647189c29eda81a4b2e797d4a63796b76dfd53a2ed6086bcac7afd0cc1750a49"
+      "original_sha256": "c90f00c2515a6404c90c72e077e8c5244782d1a718e8e2b18c2efebb60ffbd59",
+      "public_sha256": "c90f00c2515a6404c90c72e077e8c5244782d1a718e8e2b18c2efebb60ffbd59"
     },
     "src/pokemon_red_completion/starter_only_indigo_lobby_save.py": {
       "original_sha256": "3c92f937be5bab75137f4bc56813a29aa5ddaf9101786cbaca207393a7c082cd",
@@ -492,8 +492,8 @@
       "public_sha256": "ff46154fb09d68fc9141c36009db63269b2d88b983af3254e0f6fcbe1c8ac1f5"
     },
     "src/pokemon_red_completion/starter_only_pending_lobby_reset.py": {
-      "original_sha256": "7aa7d2a39203585105c387c612f1ab9d166847aa974c50ccc82aa6a0a6719993",
-      "public_sha256": "7aa7d2a39203585105c387c612f1ab9d166847aa974c50ccc82aa6a0a6719993"
+      "original_sha256": "cdfa0b4c655ae0e82705e63efa6e761cbbc069c94a3b353605098d599f18cf44",
+      "public_sha256": "cdfa0b4c655ae0e82705e63efa6e761cbbc069c94a3b353605098d599f18cf44"
     },
     "src/pokemon_red_completion/starter_only_runtime.py": {
       "original_sha256": "96c9c3824a9a0f5ae1c01615a05148cbc6ccbbcaa790f831aa17b42accc66ad6",
@@ -516,8 +516,12 @@
       "public_sha256": "64469c83eec692050801f4e061bdb86c2e79ebfc4e72a1eff14be5b017d3a3ab"
     },
     "src/pokemon_red_completion/starter_viridian_poison_return.py": {
-      "original_sha256": "f4e268de531c70a210ec4ff9f4e620b137ae3f2cac634a35b4f0493355ab3c0e",
-      "public_sha256": "f4e268de531c70a210ec4ff9f4e620b137ae3f2cac634a35b4f0493355ab3c0e"
+      "original_sha256": "f6db9a57c98164632ea99861f9af71cee5122bb6a40d68c5adae243f9ac578d2",
+      "public_sha256": "f6db9a57c98164632ea99861f9af71cee5122bb6a40d68c5adae243f9ac578d2"
+    },
+    "src/pokemon_red_completion/starter_viridian_precourse_safety.py": {
+      "original_sha256": "428ed4b0b121c01fc5af21cf711a561c4898fac0e804889a7b1390ac2866db7c",
+      "public_sha256": "428ed4b0b121c01fc5af21cf711a561c4898fac0e804889a7b1390ac2866db7c"
     },
     "src/pokemon_red_completion/starter_viridian_precourse_stock.py": {
       "original_sha256": "bc97487fa6ef72d911f52d930c845096ce91b63dffe1c8765b85df5053807083",
@@ -538,6 +542,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "59839b7f286f2474ca35944ccf265f1ed9e5d938017d18757018656a5140d2e2",
-  "snapshot": "Earlier 16"
+  "recipe": "abaa3bc4bc94b7a509b9e12778b513acbddaa028a2f1ec92542322508ea38393",
+  "snapshot": "Earlier 17"
 }

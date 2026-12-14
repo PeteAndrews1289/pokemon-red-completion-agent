@@ -138,7 +138,7 @@ def quote_precourse_antidote(route, reader, emulator):
 
 def guard_viridian_return(
     *, route, reader, emulator, adapter, actions, record, plan, trainee_ref,
-    home, destination, transaction_sink,
+    home, destination, transaction_sink, continue_unfunded_native_return=False,
 ):
     """Allow an ordinary return, use one exact owned cure, or stop before walking."""
     raw = reader.read()
@@ -158,6 +158,9 @@ def guard_viridian_return(
     try:
         path = _quote_path(route, reader, emulator, raw, home, destination)
     except RoutePlanningError as error:
+        if continue_unfunded_native_return:
+            record("viridian-poison-return-unprotected", {"reason": "no_verified_return_quote"})
+            return
         raise UnsafeViridianPoisonReturn("no authenticated ready Viridian return quote") from error
     tick_cap = planned_poison_ticks(len(path.steps))
     if raw.party_hp[0] > tick_cap:
@@ -172,11 +175,13 @@ def guard_viridian_return(
     choice = plan_faint_aware_recovery(
         raw, allowed_items=_ANTIDOTE_ONLY, eligible_party_indices=_LEAD_ONLY
     )
-    if choice is None:
-        record("viridian-poison-return-withheld", quote)
-        raise UnsafeViridianPoisonReturn("planned Viridian return may exhaust HP with no Antidote")
-    if transaction_sink:
-        raise UnsafeViridianPoisonReturn("single Antidote allowance already used on this appointment")
+    if choice is None or transaction_sink:
+        reason = "no_owned_antidote" if choice is None else "single_cure_already_used"
+        if continue_unfunded_native_return:
+            record("viridian-poison-return-unprotected", dict(quote, reason=reason))
+            return
+        record("viridian-poison-return-withheld", dict(quote, reason=reason))
+        raise UnsafeViridianPoisonReturn("planned Viridian return may exhaust HP with no Antidote allowance")
     observation = adapter.observe()
     if observation.raw != raw:
         raise UnsafeViridianPoisonReturn("Viridian cure native origin changed")
@@ -185,6 +190,9 @@ def guard_viridian_return(
         allowed_items=_ANTIDOTE_ONLY, eligible_party_indices=_LEAD_ONLY,
     ).offer(observation)
     if offer.binding is None:
+        if continue_unfunded_native_return:
+            record("viridian-poison-return-unprotected", dict(quote, reason="no_legal_antidote_binding"))
+            return
         raise UnsafeViridianPoisonReturn("no legal owned Viridian Antidote binding")
     before_sha = sha256(emulator.save_state_bytes()).hexdigest()
     record("viridian-poison-return-cure-intent", dict(

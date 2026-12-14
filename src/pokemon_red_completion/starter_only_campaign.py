@@ -78,7 +78,12 @@ def preparation_options(provider,runtime,actions,*,record,**kwargs):
                 chosen=detail["venues"][detail["selected_index"]]
                 from .observation import MapId
 
-                if (chosen["map_id"], chosen["home"]) == (MapId.VIRIDIAN_FOREST, MapId.VIRIDIAN_POKECENTER):
+                short_choice = (
+                    chosen["source"] in detail.get("viridian_poison_preflight", {}).get("eligible_shorter_sources", ())
+                    and bool(detail["viridian_poison_preflight"]["withheld_unfunded_sources"])
+                )
+                if ((chosen["map_id"], chosen["home"]) == (MapId.VIRIDIAN_FOREST, MapId.VIRIDIAN_POKECENTER)
+                        or short_choice):
                     viridian_refs.add(binding)
         if event.startswith("starter-workshop-"):
             active.record(event,detail)

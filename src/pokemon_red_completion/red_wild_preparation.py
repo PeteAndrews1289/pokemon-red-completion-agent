@@ -753,6 +753,7 @@ def execute_wild_preparation(
                 route=route, reader=reader, emulator=emulator, adapter=adapter,
                 actions=actions, record=record, plan=plan, trainee_ref=trainee.specimen_ref,
                 home=home, destination=destination, transaction_sink=poison_return_transactions,
+                continue_unfunded_native_return=True,
             )
             if len(poison_return_transactions) > previous_transactions:
                 expected_return_bag = poison_return_transactions[-1].accept_debit(

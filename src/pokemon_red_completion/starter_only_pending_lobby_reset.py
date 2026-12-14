@@ -1,6 +1,6 @@
 """Admit one exact in-process League-to-Indigo native reset boundary."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 
 from .observation import MapId
@@ -76,6 +76,14 @@ def claim_lobby_reset(active, runtime, state, decision_guard):
     pending = active.pending_lobby_reset
     recovery = active.recovery
     anchor = recovery.last_save
+    from .red_player_party_guard import RedPlayerPartyGuard, RetainedPartyGoalStateAdapter
+
+    adapter = runtime.adapter
+    chunk_guard = adapter.party_guard if isinstance(adapter, RetainedPartyGoalStateAdapter) else None
+    if not isinstance(decision_guard, RedPlayerPartyGuard) or not isinstance(
+        chunk_guard, RedPlayerPartyGuard
+    ):
+        raise ValueError("pending native lobby reset requires both retained party guards")
     if (
         anchor is None or anchor.digest != pending.anchor_sha256
         or canonical_sha256(anchor.snapshot) != pending.snapshot_sha256
@@ -117,6 +125,35 @@ def claim_lobby_reset(active, runtime, state, decision_guard):
         ):
             raise ValueError("pending native lobby reset lost its mandatory workshop target")
     rebase = old.experience > pending.starter_experience or old.level > pending.starter_level
+    chunk_before = chunk_guard.before.members
+    present = chunk_guard.reader.read()
+    if (
+        not chunk_guard.refs or not set(chunk_guard.refs) <= set(pending.refs)
+        or chunk_guard.refs[0] != pending.refs[0]
+        or chunk_guard.field_carrier is not None
+        or tuple(chunk_guard.reader.preparation_specimen_refs()) != pending.refs
+        or present.members[0].species_id != chunk_before[0].species_id
+        or present.members[0].experience != pending.starter_experience
+        or present.members[0].level != pending.starter_level
+        or type(chunk_before[0].experience) is not int
+        or chunk_before[0].experience > old.experience or chunk_before[0].level > old.level
+    ):
+        raise ValueError("pending native lobby reset conflicts with the chunk starter custody")
+    chunk_rebase = (
+        chunk_before[0].experience > pending.starter_experience
+        or chunk_before[0].level > pending.starter_level
+    )
+    if chunk_rebase:
+        # Only the enrolled starter can roll back. Existing helper baselines,
+        # guards, storage reservations, and ROM evolution edges remain in force.
+        replacement = replace(
+            chunk_guard,
+            before=replace(chunk_guard.before, members=(present.members[0], *chunk_before[1:])),
+        )
+        replacement.verify()
+        adapter.party_guard = replacement
+    else:
+        chunk_guard.verify()
     active.pending_lobby_reset = None
     active.record("starter-lobby-reset-party-evidence", {
         "anchor_sha256": pending.anchor_sha256,
@@ -129,5 +166,8 @@ def claim_lobby_reset(active, runtime, state, decision_guard):
         "required_level": target.level if target is not None else None,
         "paid_ticks": pending.paid_ticks,
         "per_decision_guard_rebased": rebase,
+        "chunk_guard_rebased": chunk_rebase,
+        "prior_chunk_starter_level": chunk_before[0].level,
+        "prior_chunk_starter_experience": chunk_before[0].experience,
     })
-    return rebase
+    return rebase or chunk_rebase
