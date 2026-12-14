@@ -171,7 +171,7 @@ def _disabled_struggle_evidence(row, before, after, slot):
     return selected or suppressed
 
 
-def red_battle_aftermath(payload: bytes, *, expected_sha256: str) -> BattleAftermath:
+def red_battle_aftermath(payload: bytes, *, expected_sha256: str, fitted_receipt_directory=None) -> BattleAftermath:
     """Project observable evidence only; unknown outcomes stay unresolved.
 
     Supports the retained V4 trainer log. Unseen opponents are never filled from
@@ -187,12 +187,12 @@ def red_battle_aftermath(payload: bytes, *, expected_sha256: str) -> BattleAfter
     ):
         raise ValueError("battle episode authentication failed")
     try:
-        return _project(json.loads(payload))
-    except (KeyError, TypeError, IndexError, AttributeError) as error:
+        return _project(json.loads(payload), fitted_receipt_directory=fitted_receipt_directory)
+    except (KeyError, TypeError, IndexError, AttributeError, OSError) as error:
         raise ValueError("incomplete battle episode evidence") from error
 
 
-def _project(episode):
+def _project(episode, *, fitted_receipt_directory=None):
     if episode["schema"] != "pokemon.red.trainer-practice-model-episode.v4":
         raise ValueError("unsupported battle episode schema")
     decisions = episode["decisions"]
@@ -320,7 +320,14 @@ def _project(episode):
         elif kind == "owned_battle_medicine":
             medicine = row.get("medicine")
             active_before, active_after = row["state_before"], row["state_after"]
-            if (
+            if isinstance(medicine, dict) and medicine.get("native_use_supplied") is False:
+                from .lance_fitted_history_receipt import validate_fitted_lance_medicine
+
+                validate_fitted_lance_medicine(
+                    episode, row, directory=fitted_receipt_directory, slot=slot,
+                    roster_faints=roster_faints, uses=actions[kind],
+                )
+            elif (
                 wild or not isinstance(medicine, dict) or actions[kind] > 1
                 or medicine.get("item_id") != 16 or medicine.get("count") != 1
                 or medicine.get("party_slot") != slot + 1

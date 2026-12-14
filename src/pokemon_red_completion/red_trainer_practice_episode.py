@@ -880,6 +880,33 @@ def run_red_trainer_practice_episode(
             )
             if not isinstance(action, BattleAction):
                 raise RedTrainerPracticeEpisodeError("model returned no semantic battle action")
+            if action.kind is BattleActionKind.SELECT_MOVE:
+                from . import fresh_final_dragonite_port
+
+                offered = fresh_final_dragonite_port.offer(
+                    capture, decision_index, decisions, observation_sha256, action, prepared, raw,
+                    reader, session, _resource_state(raw), observation, event_sink,
+                )
+                if offered is not None:
+                    frames_before = _frame_count(session)
+                    execution_started_ns = perf_counter_ns()
+                    _emit(event_sink, {
+                        "event": "owned_recovery_choice", "decision_index": decision_index,
+                        "selected_action": "owned_battle_medicine",
+                        "authority": "frozen_train_healing_model",
+                        "declared_opportunity": True,
+                    })
+                    after, medicine = fresh_final_dragonite_port.apply(actions, reader, session, raw, offered)
+                    decision = {
+                        "decision_index": decision_index, "observation": observation,
+                        "observation_sha256": observation_sha256, "kind": "owned_battle_medicine",
+                        "medicine": medicine, "model_diagnostics": diagnostics,
+                        "opponent_hp_before": raw.enemy_hp, "opponent_hp_after": after.enemy_hp,
+                    }
+                    _complete_decision(decisions, decision, raw, after, policy_elapsed_ns, execution_started_ns,
+                                       session, frames_before, event_sink, policy)
+                    player_turns += 1
+                    continue
             if action.kind is BattleActionKind.STRUGGLE:
                 if (
                     not allow_forced_struggle

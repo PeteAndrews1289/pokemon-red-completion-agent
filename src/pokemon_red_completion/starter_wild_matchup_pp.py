@@ -38,3 +38,18 @@ def eligible_for_coverage_refill(attacks, opponent_types):
     result = lowest_usable_attack_pp(attacks, opponent_types)
     return result is not None and result[0] < 5 <= result[1]
 
+
+
+def eligible_for_neutral_coverage_refill(attacks, opponent_types):
+    """Keep funded neutral or stronger hits against each viable encounter type."""
+    ordinary = []
+    for move in attacks:
+        mechanics = RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(move.move_id))
+        if mechanics.power > 0 and move.max_pp is not None:
+            ordinary.append((move, mechanics.type_name))
+    for opponent in opponent_types:
+        neutral = [move for move, attack_type in ordinary
+                   if RED_BATTLE_CATALOG.type_effectiveness(attack_type, opponent) >= 1.0]
+        if sum(move.current_pp for move in neutral) < 5 <= sum(move.max_pp for move in neutral):
+            return True
+    return False

@@ -239,6 +239,11 @@ class RedTrainerPracticeOutcomePolicy:
             legal_moves, finishing_quotes = finishing_move_admission(
                 observation, prepared, self.catalog, legal_moves, ordinary_moves
             )
+        from .starter_silph_gyarados import favor_silph_gyarados_attack
+
+        legal_moves, silph_gyarados_admission = favor_silph_gyarados_attack(
+            observation, prepared, self.catalog, mechanically_available, legal_moves,
+        )
         switch_masked = self._pending_attack_masked(history, prepared, legal_moves)
         if productive_reserves:
             # Escape only to a reserve with usable nonimmune ordinary damage.
@@ -522,6 +527,8 @@ class RedTrainerPracticeOutcomePolicy:
                 **matchup_release, "final_action": action.public_dict(),
             }
         self.history.advance(action, observation)
+        if silph_gyarados_admission is not None:
+            self.last_decision_diagnostics["starter_silph_gyarados_admission"] = silph_gyarados_admission
         if finishing_quotes:
             self.last_decision_diagnostics["starter_finishing_admission"] = list(finishing_quotes)
         if boosted_special is not None:

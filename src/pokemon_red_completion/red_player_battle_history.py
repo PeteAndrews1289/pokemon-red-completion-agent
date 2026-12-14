@@ -437,7 +437,9 @@ class NativeBattlerHistory:
             )
             if ordinal <= len(self.receipts) and receipt != self.receipts[ordinal - 1]:
                 raise ValueError("previously observed battle was modified")
-            latest = red_battle_aftermath(payload, expected_sha256=sha256(payload).hexdigest())
+            latest = red_battle_aftermath(
+                payload, expected_sha256=sha256(payload).hexdigest(), fitted_receipt_directory=directory,
+            )
             receipts.append(receipt)
             outcomes.append(latest)
         self.receipts = tuple(receipts)

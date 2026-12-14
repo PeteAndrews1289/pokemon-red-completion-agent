@@ -582,9 +582,10 @@ resource legality. A verified ordinary loss is a failed goal, never a victory.
         previous = owner.last_completion if train_owner else None
         calls_before = owner.battler.calls if train_owner else None
         aftermath = None
-        from . import declared_lorelei_medicine, league_pacing_phase
+        from . import declared_lorelei_medicine, fresh_final_dragonite_port, league_pacing_phase
 
-        item_scope = target.objective_id == "defeat_lorelei" and not league_pacing_phase.active
+        lance_scope = fresh_final_dragonite_port.begin(target.objective_id, runtime, before)
+        item_scope = False
         if item_scope:
             declared_lorelei_medicine.begin(before.bag_items)
         if record is not None and target.objective_id == "defeat_lorelei":
@@ -602,7 +603,8 @@ resource legality. A verified ordinary loss is a failed goal, never a victory.
                 or event_flag_is_set(after.event_flags, int(target.event))
                 or after.badge_bits != before.badge_bits
                 or (after.bag_items != before.bag_items
-                    and not declared_lorelei_medicine.qualified_bag(before.bag_items, after.bag_items))
+                    and not declared_lorelei_medicine.qualified_bag(before.bag_items, after.bag_items)
+                    and not fresh_final_dragonite_port.qualified_bag(before.bag_items, after.bag_items))
                 or after.player_money != before.player_money // 2):
                 raise
             if history is None:
@@ -617,6 +619,9 @@ resource legality. A verified ordinary loss is a failed goal, never a victory.
                             outcome=result.public_dict(), teacher_fallback=False)
         finally:
             credited_medicine = declared_lorelei_medicine.end() if item_scope else None
+            fitted_medicine = fresh_final_dragonite_port.end() if lance_scope else None
+        if fitted_medicine is not None:
+            evidence["fitted_lance_medicine"] = fitted_medicine
         if credited_medicine is not None:
             evidence["declared_battle_medicine"] = credited_medicine
         if train_owner:

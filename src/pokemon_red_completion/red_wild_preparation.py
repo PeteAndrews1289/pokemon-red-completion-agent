@@ -540,7 +540,9 @@ def execute_wild_preparation(
                 recovery_at=destination,
             )
         from .starter_only_runtime import starter_ref
-        from .starter_wild_matchup_pp import eligible_for_coverage_refill, grass_encounter_types
+        from .starter_wild_matchup_pp import (
+            eligible_for_coverage_refill, eligible_for_neutral_coverage_refill, grass_encounter_types,
+        )
 
         coverage_types = (
             grass_encounter_types(rom, corridor.map_id)
@@ -549,11 +551,14 @@ def execute_wild_preparation(
         )
         for battle_index in range(maximum_battles):
             live_members = observe_preparation_members(emulator, plan)
-            if coverage_types and eligible_for_coverage_refill(
-                wild_training_attack_moves(live_members[0].observation), coverage_types,
-            ):
-                stop_reason = "trainee_attack_pp_low"
-                break
+            if coverage_types:
+                current_attacks = wild_training_attack_moves(live_members[0].observation)
+                depleted = eligible_for_coverage_refill(current_attacks, coverage_types)
+                if corridor.map_id == int(MapId.VICTORY_ROAD_3F):
+                    depleted |= eligible_for_neutral_coverage_refill(current_attacks, coverage_types)
+                if depleted:
+                    stop_reason = "trainee_attack_pp_low"
+                    break
             if maximum_battles > 1 or allow_health_retreat or continue_after_nonwinning_exit:
                 reason = wild_training_return_reason(
                     live_members,
