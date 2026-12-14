@@ -1,4 +1,4 @@
-# Earlier 19 · dec11 primary starter measured silph and safari
+# Earlier 20 · dec11 primary starter preserve coverage
 
 Launch plan on file. This retrospective source snapshot shows the experimental overrides for one development candidate. Its position in the archive gives the order of review. The previous commit may describe a different control.
 

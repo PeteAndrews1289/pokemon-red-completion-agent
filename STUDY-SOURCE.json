@@ -1,6 +1,6 @@
 {
   "attack": null,
-  "case": "fresh-dec11-primary-starter-measured-silph-and-safari",
+  "case": "fresh-dec11-primary-starter-preserve-coverage",
   "control": null,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
@@ -24,8 +24,8 @@
       "public_sha256": "5faf22714dbd5123974b822e36598c5e93b5877100ee999424f4837622679255"
     },
     "runtime_helpers/red_whole_player_inventory_20261006.py": {
-      "original_sha256": "ab3a407dbce0025792bd094809f91edd4e371e57f97307dc6bc0b4c86e426aae",
-      "public_sha256": "ab3a407dbce0025792bd094809f91edd4e371e57f97307dc6bc0b4c86e426aae"
+      "original_sha256": "4c9436007265b19cdc1da7348619ea767058da86c0b609e701633972c3c0c0b4",
+      "public_sha256": "4c9436007265b19cdc1da7348619ea767058da86c0b609e701633972c3c0c0b4"
     },
     "src/pokemon_red_completion/_ordinary_cold_pp_machine.py": {
       "original_sha256": "24b8ff17be73a525a8e8de664b51891aa1a9a4a16bcdfa60d3dcb4d0011b894f",
@@ -320,8 +320,8 @@
       "public_sha256": "29f01d91c0de3b91ca862b2cd43b144e8646145b9fd795ae02ffe1c76325acbf"
     },
     "src/pokemon_red_completion/red_player_safari_rewards.py": {
-      "original_sha256": "ef8870038fbb5de174664d4213729e76b2c05545ab702ede1fbde55a39d2eaf2",
-      "public_sha256": "ef8870038fbb5de174664d4213729e76b2c05545ab702ede1fbde55a39d2eaf2"
+      "original_sha256": "a7d7cb2abe7cacef39f796f618b399fabaedf4bfbaf1c48ad85f0197067a5dbe",
+      "public_sha256": "a7d7cb2abe7cacef39f796f618b399fabaedf4bfbaf1c48ad85f0197067a5dbe"
     },
     "src/pokemon_red_completion/red_player_silph.py": {
       "original_sha256": "5246747f56d20767de151ef746eb38837b9899c71612b8d8b9ff2a352aa1f367",
@@ -495,6 +495,10 @@
       "original_sha256": "1e0b0850c67cd163336efee54a92968e9c57ba607e77b76d863f76557af1d4ad",
       "public_sha256": "1e0b0850c67cd163336efee54a92968e9c57ba607e77b76d863f76557af1d4ad"
     },
+    "src/pokemon_red_completion/starter_machine_move_preservation.py": {
+      "original_sha256": "506246b72e24b916878579ff8da8d5d85abba830445ea8ce3744f1305d4791a5",
+      "public_sha256": "506246b72e24b916878579ff8da8d5d85abba830445ea8ce3744f1305d4791a5"
+    },
     "src/pokemon_red_completion/starter_only_campaign.py": {
       "original_sha256": "c90f00c2515a6404c90c72e077e8c5244782d1a718e8e2b18c2efebb60ffbd59",
       "public_sha256": "c90f00c2515a6404c90c72e077e8c5244782d1a718e8e2b18c2efebb60ffbd59"
@@ -504,8 +508,8 @@
       "public_sha256": "3c92f937be5bab75137f4bc56813a29aa5ddaf9101786cbaca207393a7c082cd"
     },
     "src/pokemon_red_completion/starter_only_native_save.py": {
-      "original_sha256": "ff46154fb09d68fc9141c36009db63269b2d88b983af3254e0f6fcbe1c8ac1f5",
-      "public_sha256": "ff46154fb09d68fc9141c36009db63269b2d88b983af3254e0f6fcbe1c8ac1f5"
+      "original_sha256": "050c23c196d90ec7a7649622f4ec28dff3694a9923ff24aef376d229a753603d",
+      "public_sha256": "050c23c196d90ec7a7649622f4ec28dff3694a9923ff24aef376d229a753603d"
     },
     "src/pokemon_red_completion/starter_only_pending_lobby_reset.py": {
       "original_sha256": "cdfa0b4c655ae0e82705e63efa6e761cbbc069c94a3b353605098d599f18cf44",
@@ -562,6 +566,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "e4ec50b55fc7f4a7d103991976d584c4444f7492c8a44431c4fa41587807423e",
-  "snapshot": "Earlier 19"
+  "recipe": "9ace7dc08e0988c5d8e883666bb193b79ebf4524e15b9bc900ab5195f91f4824",
+  "snapshot": "Earlier 20"
 }

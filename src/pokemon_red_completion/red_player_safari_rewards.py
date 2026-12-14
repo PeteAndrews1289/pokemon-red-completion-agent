@@ -247,7 +247,8 @@ def safari_reward_admission_funding_budget(
 
 
 def safari_rewards_binding(
-    runtime, actions, *, route, party_slot, replace_slot, record, complete_center_approach=False
+    runtime, actions, *, route, party_slot, replace_slot, record, complete_center_approach=False,
+    replacement_projection=None,
 ):
     """One resumable mechanics option; never captures or changes the chosen party."""
     if type(complete_center_approach) is not bool:
@@ -373,6 +374,10 @@ def safari_rewards_binding(
             lesson = plan_machine_lesson(
                 route.rom, reader, item_id=surf, party_slot=party_slot, replace_slot=replace_slot
             )
+            if replacement_projection is not None:
+                from .starter_machine_move_preservation import verify_starter_machine_lesson
+
+                verify_starter_machine_lesson(runtime, lesson, replacement_projection)
             execute_machine_lesson(em, actions, reader, lesson, rom=route.rom)
             retain(
                 "surf_lesson",
@@ -381,6 +386,10 @@ def safari_rewards_binding(
                     "replace_slot": replace_slot,
                     "move": 57,
                     "learned_selection": False,
+                    **({"replacement_selection": replacement_projection.selected.reason,
+                        "preserved_field_and_unique_slots": [p.slot for p in replacement_projection.preserved],
+                        "eligible_replacement_slots": [p.slot for p in replacement_projection.eligible]}
+                       if replacement_projection is not None else {}),
                 },
             )
         if reader.read().map_id == MapId.SAFARI_ZONE_SECRET_HOUSE:
@@ -650,6 +659,7 @@ def safari_reward_story_option(
     replace_slot=None,
     record=None,
     complete_center_approach=False,
+    replacement_projection=None,
 ):
     """Offer an earned HM or its actual approach without choosing story order.
 
@@ -689,6 +699,7 @@ def safari_reward_story_option(
             replace_slot=replace_slot,
             record=record,
             complete_center_approach=complete_center_approach,
+            replacement_projection=replacement_projection,
         )
         if binding is None and (
             raw.map_id in OBJECTIVE_MAPS
