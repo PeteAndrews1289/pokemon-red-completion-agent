@@ -14,7 +14,7 @@ from .red_live_option_menu import RedLiveOptionChoice, RedLiveOptionSelectionMod
 from .trainer_coverage_readiness import LeadMove, RecoveryQuote, project_type_coverage
 
 
-CASE = "fresh-dec11-primary-starter-status-final-dragonite-r2"
+CASE = "fresh-dec11-primary-starter-status-dragonite-koga-pp-r3"
 POLICY_ID = "fresh-native-trainer-readiness-v1"
 RECEIPT = "trainer-readiness-private.json"
 RESULT = "trainer-readiness-restoration.json"
@@ -234,6 +234,7 @@ _PRIOR_VERIFY = verify_executed
 _STATUS_SCHEMA = "pokemon.red.native-status-rank-use.v1"
 _STATUS_SCOPE = "fresh_verified_celadon_koga_status"
 _STATUS_OBJECTIVES = {"defeat_erika", "defeat_koga"}
+_KOGA_LEADER_PP_SCOPE = "fresh_verified_koga_leader_pp"
 
 
 def _status_scope(case):
@@ -252,8 +253,25 @@ def _status_scope(case):
     return scope
 
 
-def _status_marker(case, objective):
-    return case / "native-status-rank-uses" / (canonical_sha256(objective) + ".json")
+def _status_marker(case, objective, late_koga_pp=False):
+    key = "defeat_koga_healthy_depleted_dig" if late_koga_pp else objective
+    return case / "native-status-rank-uses" / (canonical_sha256(key) + ".json")
+
+
+def _koga_leader_pp_scope(case, status_scope):
+    ref = _read(case / "PLAN.json").get(_KOGA_LEADER_PP_SCOPE)
+    if ref is None:
+        return False
+    payload = Path(ref["path"]).read_bytes()
+    if sha256(payload).hexdigest() != ref["sha256"]:
+        raise ValueError("The physically measured Koga lead scope differs")
+    document = json.loads(payload)
+    checksum = document.pop("record_sha256")
+    if (canonical_sha256(document) != checksum or document["case"] != case.name
+            or document["schema"] != "pokemon.red.fresh-koga-leader-healthy-pp-scope.v1"
+            or document["rank_debit"] != status_scope["risk_debit"] or document["training_admission"] is not False):
+        raise ValueError("Genuine Koga lead comparison scope changed")
+    return True
 
 
 def _status_assessment(step, intent, before, proof, parent):
@@ -281,6 +299,7 @@ def _status_assessment(step, intent, before, proof, parent):
     roster = proof["quote"]
     before_values = intent["menu"]["menu"]["candidates"][battle_index]["readiness"]
     recent = dict(zip(before_values["names"], before_values["values"], strict=True))
+    late_koga_pp = False
     if objective == "defeat_erika":
         qualifies = (
             (roster["opponent_id"], roster["trainer_set"]) == (218, 2)
@@ -290,17 +309,25 @@ def _status_assessment(step, intent, before, proof, parent):
         )
     else:
         pp = dict(zip(lead["moves"], lead["pp"], strict=True))
-        qualifies = (
+        exact_koga = (
             (roster["opponent_id"], roster["trainer_set"]) == (238, 1)
             and [(m["internal_species"], m["level"]) for m in roster["party"]]
             == [(55, 37), (136, 39), (55, 37), (143, 43)]
-            and lead["status"] & 8 != 0 and 0 < lead["hp"] * 3 <= lead["max_hp"] * 2
+        )
+        qualifies = (
+            exact_koga and lead["status"] & 8 != 0 and 0 < lead["hp"] * 3 <= lead["max_hp"] * 2
             and pp.get(91) == 0 and pp.get(34) in (0, 1, 2, 3)
         )
-    if not qualifies:
+        late_koga_pp = (
+            exact_koga and proof["contract"]["map_id"] == 157 and lead["status"] == 0
+            and lead["max_hp"] * 3 <= lead["hp"] * 4
+            and pp.get(91) == 0 and pp.get(34) in (1, 2, 3, 4)
+            and dict(zip(lead["moves"], lead["max_pp"], strict=True)).get(91, 0) >= 10
+        )
+    if not (qualifies or late_koga_pp):
         return None
     scope = _status_scope(step.parents[4])
-    if scope is None:
+    if scope is None or late_koga_pp and not _koga_leader_pp_scope(step.parents[4], scope):
         return None
     debit = scope["risk_debit"]
     normal = list(parent["scores"])
@@ -311,6 +338,8 @@ def _status_assessment(step, intent, before, proof, parent):
     trial[battle_index] -= debit
     if trial[battle_index] >= trial[restore_index]:
         return None
+    if late_koga_pp:
+        result = result | dict(physically_qualified_koga_leader_pp=True)
     return result | dict(ordinary_parent_scores=normal, status_risk_adjusted_scores=trial,
                          sole_combat_debit=debit, ranking_candidates=[restore_index, battle_index],
                          existing_story_commitment=None if branch is None else branch["segment"],
@@ -328,7 +357,7 @@ def choose(step, choice, before, record, *, deterministic):
     case = step.parents[4]
     proof = observed[1].get(choice.selected_binding.binding_ref)
     objective = choice.selected_binding.story_objective_ref
-    if objective not in _STATUS_OBJECTIVES or proof is None or _status_marker(case, objective).exists():
+    if objective not in _STATUS_OBJECTIVES or proof is None:
         return _PRIOR_CHOOSE(step, choice, before, record, deterministic=deterministic)
     path = step / "intent.json"
     intent = _read(path)
@@ -337,6 +366,9 @@ def choose(step, choice, before, record, *, deterministic):
         return _PRIOR_CHOOSE(step, choice, before, record, deterministic=deterministic)
     result = _status_assessment(step, intent, before, proof, parent)
     if result is None:
+        return _PRIOR_CHOOSE(step, choice, before, record, deterministic=deterministic)
+    marker = _status_marker(case, objective, result.get("physically_qualified_koga_leader_pp", False))
+    if marker.exists():
         return _PRIOR_CHOOSE(step, choice, before, record, deterministic=deterministic)
     clear_native_measurements()
     index = result["restore_index"]
@@ -351,7 +383,6 @@ def choose(step, choice, before, record, *, deterministic):
                    original_branch_sha256=_digest(branch) if branch.exists() else None,
                    assessment=result, declared_choice=replacement.public_dict())
     record(step / RECEIPT, receipt)
-    marker = _status_marker(case, objective)
     marker.parent.mkdir(exist_ok=True)
     record(marker, dict(step=step.relative_to(case).as_posix(), receipt_sha256=_digest(step / RECEIPT)))
     return replacement
@@ -380,7 +411,7 @@ def verify_executed(step, intent, decision, execution):
     if (root.name != CASE or before_doc["state_sha256"] != native or doc["original_state"] != native
             or intent["state_sha256"] != native or _read(step / "intent.json") != intent
             or doc["intent_sha256"] != _digest(step / "intent.json") or doc["original_branch_sha256"] != branch_sha
-            or _read(_status_marker(root, result["objective"])) != dict(
+            or _read(_status_marker(root, result["objective"], result.get("physically_qualified_koga_leader_pp", False))) != dict(
                 step=step.relative_to(root).as_posix(), receipt_sha256=_digest(step / RECEIPT))
             or doc["declared_choice"] != decision or decision != expected
             or execution != dict(

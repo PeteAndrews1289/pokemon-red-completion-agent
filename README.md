@@ -1,4 +1,4 @@
-# Earlier 38 · dec11 primary starter status final dragonite
+# Earlier 39 · dec11 primary starter status dragonite koga pp
 
 Launch plan on file. This retrospective source snapshot shows the experimental overrides for one development candidate. Its position in the archive gives the order of review. The previous commit may describe a different control.
 

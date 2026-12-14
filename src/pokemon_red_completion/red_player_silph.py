@@ -10,6 +10,7 @@ from .player_option_challenge import OptionChallenge
 from .red_goal_skills import _raw_party_fully_restored
 from .red_player_field_goals import _field_ready
 from .red_player_lesson import capture_player_lesson_snapshot
+from .red_party_pp import decode_red_party_pp
 from .red_player_story_travel import story_travel_binding
 from .red_silph_continuation import run_learned_silph_continuation, silph_continuation_contract
 from .red_silph_learned_phase import (
@@ -203,6 +204,26 @@ def silph_continuation_phase(raw):
     )
 
 
+
+def _at_silph_boss_approach(raw):
+    """Admit the ordinary settled field after the 11F Rocket."""
+    if (
+        raw.map_id != MapId.SILPH_CO_11F
+        or (raw.player_x, raw.player_y) != (3, 12)
+        or not raw.party_hp
+        or raw.party_hp[0] <= 0
+        or raw.party_status is None
+        or any(status & 0x08 for status in raw.party_status)
+        or not raw.party_moves
+        or not raw.party_pp
+    ):
+        return False
+    return any(
+        slot.current_pp > 0
+        for slot in decode_red_party_pp(raw.party_moves[0], raw.party_pp[0]).moves
+    )
+
+
 def silph_continuation_story_option(
     runtime,
     actions,
@@ -252,11 +273,12 @@ def silph_continuation_story_option(
         return None
     # Match the real recovered-entry prerequisite before offering travel,
     # not only after returning to the Center's exact admission tile.
-    if not _raw_party_fully_restored(raw):
+    direct_giovanni = phase == "giovanni" and _at_silph_boss_approach(raw)
+    if not direct_giovanni and not _raw_party_fully_restored(raw):
         return None
     center = raw.map_id == int(MapId.SAFFRON_POKECENTER)
     at_entry = center and (raw.player_y, raw.player_x) == (3, 3)
-    if not at_entry:
+    if not at_entry and not direct_giovanni:
         binding = story_travel_binding(
             runtime,
             actions,
@@ -279,7 +301,7 @@ def silph_continuation_story_option(
                 allow_surf=allow_surf,
             )
         return None if binding is None else (binding, OptionChallenge(False, False, 0.0, 0.0, 0.0))
-    if not _raw_party_fully_restored(raw):
+    if not direct_giovanni and not _raw_party_fully_restored(raw):
         return None
     contract = silph_continuation_contract(
         route.rom,
@@ -347,7 +369,7 @@ def silph_continuation_story_option(
                 controller=controller,
                 record=record or (lambda *args: None),
                 rival_from_center=phase == "rival",
-                recovered_from_center=phase != "rival",
+                recovered_from_center=phase != "rival" and not direct_giovanni,
                 ordinary_game_economy=True,
             )
         )
