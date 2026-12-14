@@ -54,3 +54,43 @@ def prefer_progress(active,options,before):
     active.record("starter-high-health-bill-advance",dict(**quote,binding=story.binding_ref,
                   available=["advance_story","restore_team"],optional_nurse_deferred=True))
     return answer
+
+FOCUS_MAP=235
+
+# This development arm quotes an already available native option once.
+_base_progress=prefer_progress
+def prefer_progress(active, options, before):
+    if active.workshop.target is not None or isinstance(options,RedPlayerSupport):
+        return options
+    raw=active.runtime.reader.read()
+    if raw.map_id!=FOCUS_MAP:
+        return _base_progress(active,options,before)
+    facts=before.facts
+    token=("evening",FOCUS_MAP)
+    if (token in active.bill_progress_quotes or not facts.get("input_ready") or not facts.get("buttons_released")
+            or raw.battle_state!=0 or raw.party_status[0]!=0 or not raw.first_party_hp
+            or raw.first_party_max_hp<=0 or raw.party_levels[0]<45
+            or facts["combat_specimen_refs"][0]!=active.workshop.starter_ref):
+        return options
+    pairs=[(options.menu.candidates[i],options.binding(i)) for i in options.menu.available_indices]
+    from .red_player_silph import _at_silph_boss_approach
+    if not _at_silph_boss_approach(raw) or "liberate_silph" in facts['completed_objectives']:
+        return options
+    if raw.first_party_hp*10<raw.first_party_max_hp*9 or raw.badge_bits!=31:
+        return options
+    pp=decode_red_party_pp(raw.party_moves[0],raw.party_pp[0]).moves
+    if (not any(m.move_id==57 and m.current_pp>=10 for m in pp)
+            or not any(m.move_id==91 and m.current_pp>=5 for m in pp)):
+        return options
+    local=[(r,b)for r,b in pairs if b.kind==GoalKind.ADVANCE_STORY and b.binding_ref.startswith("pokemon.red:silph-giovanni:")]
+    if len(local)!=1 or not any(b.binding_ref.startswith("pokemon.red:story-travel:") for _,b in pairs):
+        return options
+    row,selected=local[0]
+    if row.readiness is None:return options
+    support=StarterWorkshop._singleton(options,selected,row.readiness)
+    active.bill_progress_quotes.add(token)
+    active.record("evening-ready-comparison",dict(map=int(raw.map_id),starter_hp=raw.first_party_hp,level=raw.party_levels[0],
+       pp=[q.current_pp for q in pp],choice=selected.kind.value,binding=selected.binding_ref,
+       original_available=[b.binding_ref for _,b in pairs],supplied=True,learned=False))
+    return support
+
