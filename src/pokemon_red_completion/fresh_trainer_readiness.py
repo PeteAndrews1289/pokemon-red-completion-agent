@@ -14,7 +14,7 @@ from .red_live_option_menu import RedLiveOptionChoice, RedLiveOptionSelectionMod
 from .trainer_coverage_readiness import LeadMove, RecoveryQuote, project_type_coverage
 
 
-CASE = "fresh-dec12-primary-starter-under12-oddish-r2"
+CASE = "fresh-dec12-primary-starter-under12-restore-oddish-r3"
 POLICY_ID = "fresh-native-trainer-readiness-v1"
 RECEIPT = "trainer-readiness-private.json"
 RESULT = "trainer-readiness-restoration.json"
@@ -46,7 +46,48 @@ def _marker(root, objective):
     return root / "trainer-readiness-uses" / (canonical_sha256(objective) + ".json")
 
 
-def _native_eligibility(intent, before, proof, battle_index):
+
+def _erika_leader_shortfall(case, intent, battle, native, lead, measured):
+    """Authenticate a one-time, nearby Center price for the intact Erika commitment."""
+    if case is None or measured["eligible"] or not measured["legal_competitive_restore"]:
+        return False
+    diag = lead["diagnostics"]
+    hp, maximum, level = (diag[key][0] for key in ("party_hp", "party_max_hp", "party_levels"))
+    if (diag["map_id"] != 134 or not 34 <= level <= 37 or diag["party_status"][0] != 0
+            or not 0 < hp * 5 <= maximum * 4 or not measured["shared_pool_shortfall"]):
+        return False
+    if (native["opponent_id"], native["trainer_set"]) != (237, 1) or [
+            (m["internal_species"], m["level"]) for m in native["party"]] != [(190, 29), (30, 24), (187, 29)]:
+        return False
+    quotes = {group["roster_members"]: group for group in measured["groups"]
+              if set(group["defense_types"]) == {"grass", "poison"}}
+    pressured = quotes.get(2)
+    if pressured is None or pressured["incoming_type_margin"] < 2 or not pressured["preferred_slots"]:
+        return False
+    slots = pressured["preferred_slots"]
+    if ([diag["party_moves"][0][slot-1] for slot in slots] != [91]
+            or not 1 <= pressured["pp"] <= 4 or pressured["max_pp"] < 10):
+        return False
+    if battle.estimated_effort > 0.05 or battle.estimated_risk > 0.25:
+        return False
+    plan = _read(case / "PLAN.json")
+    ref = plan.get("fresh_erika_readiness")
+    if not isinstance(ref, dict):
+        return False
+    payload = Path(ref["path"]).read_bytes()
+    if sha256(payload).hexdigest() != ref["sha256"]:
+        raise ValueError("The paid Erika restoration scope digest differs")
+    scope = json.loads(payload)
+    claim = scope.pop("record_sha256")
+    if (scope["schema"] != "pokemon.red.fresh-preloss-erika-leader-readiness-scope.v1"
+            or scope["fresh_case"] != case.name or scope["training_admission"] is not False
+            or scope["paid_closure"]["sha256"] != "b57423b443e27e89d42447a668cc64672b745fcbbadbdfe85d7fac010f8eba21"
+            or canonical_sha256(scope) != claim):
+        raise ValueError("The authenticated preloss Erika restoration scope differs")
+    return True
+
+
+def _native_eligibility(intent, before, proof, battle_index, *, case=None):
     facts = before.facts
     if not (before.safe and facts["input_ready"] and facts["buttons_released"] and facts["battle_state"] == 0):
         return None
@@ -115,6 +156,9 @@ def _native_eligibility(intent, before, proof, battle_index):
     coverage = project_type_coverage(slots, roster, RED_BATTLE_CATALOG)
     result = readiness(RED_BATTLE_CATALOG, coverage, species, hp, max_hp, status, restore, battle["policy"],
                        field_ready=True, lead_verified=True, roster_known=True)
+    if objective == "defeat_erika" and _erika_leader_shortfall(case, intent, restore, quoted, facts, result):
+        result = result | dict(eligible=True, signal="settled_erika_leader_type_and_refillable_dig_shortfall",
+                               reason="qualified_preleader_existing_native_center")
     return dict(objective=objective, restore_index=index, restore_binding=restore.binding_ref,
                 readiness=result, lead=dict(hp=hp, max_hp=max_hp, status=status, moves=moves, pp=pp, max_pp=max_pp))
 
@@ -144,7 +188,7 @@ def choose(step, choice, before, record, *, deterministic):
     if choice.options.public_dict() != intent["menu"]:
         return choice
     try:
-        result = _native_eligibility(intent, before, proof, choice.selected_candidate_index)
+        result = _native_eligibility(intent, before, proof, choice.selected_candidate_index, case=step.parents[4])
         if not result or not result["readiness"]["eligible"] or not _branch_verified(step, intent, committed):
             return choice
     except (TypeError, ValueError, KeyError, IndexError, OSError):
@@ -177,7 +221,7 @@ def verify_executed(step, intent, decision, execution):
     state = _digest(step/"before.state")
     before = SimpleNamespace(sha256=state, safe=before_doc["safe"], facts=before_doc["facts"])
     committed = doc["committed"]
-    result = _native_eligibility(intent, before, doc["matchup"], committed["selected_candidate_index"])
+    result = _native_eligibility(intent, before, doc["matchup"], committed["selected_candidate_index"], case=step.parents[4])
     branch = _read(step/"story-branch-private.json")
     available = [i for i, c in enumerate(intent["menu"]["menu"]["candidates"]) if c["availability"] == "available"]
     width = len(intent["menu"]["menu"]["candidates"])
@@ -235,6 +279,7 @@ _STATUS_SCHEMA = "pokemon.red.native-status-rank-use.v1"
 _STATUS_SCOPE = "fresh_verified_celadon_koga_status"
 _STATUS_OBJECTIVES = {"defeat_erika", "defeat_koga"}
 _KOGA_LEADER_PP_SCOPE = "fresh_verified_koga_leader_pp"
+_KOGA_HEALTHY_LOW_HP_PP_SCOPE = "fresh_koga_healthy_low_hp_pp"
 
 
 def _status_scope(case):
@@ -274,6 +319,31 @@ def _koga_leader_pp_scope(case, status_scope):
     return True
 
 
+def _koga_healthy_low_hp_pp_scope(case, status_scope):
+    """Require an explicit experimental scope for the unmeasured Koga HP range."""
+    ref = _read(case / "PLAN.json").get(_KOGA_HEALTHY_LOW_HP_PP_SCOPE)
+    if ref is None:
+        return False
+    payload = Path(ref["path"]).read_bytes()
+    if sha256(payload).hexdigest() != ref["sha256"]:
+        raise ValueError("The prospective Koga readiness scope digest differs")
+    scope = json.loads(payload)
+    checksum = scope.pop("record_sha256")
+    if (canonical_sha256(scope) != checksum or scope["case"] != case.name
+            or scope["schema"] != "pokemon.red.fresh-koga-healthy-low-hp-dig-scope.v1"
+            or scope["rank_debit"] != status_scope["risk_debit"]
+            or scope["native_loss_readback"]["sha256"] != "9a2e8f6fdfe2383b6d95ef30dee740e0ccf74452c5a31cec8798b6a975cecdef"
+            or scope["training_admission"] is not False):
+        raise ValueError("The prospective Koga readiness scope changed")
+    return True
+
+
+def _koga_pp_restore(result):
+    return result.get("physically_qualified_koga_leader_pp", False) or result.get(
+        "prospective_koga_healthy_low_hp_pp", False
+    )
+
+
 def _status_assessment(step, intent, before, proof, parent):
     """Consider a lawful existing Center only against the currently selected native fight."""
     battle_index = parent["selected_candidate_index"]
@@ -300,6 +370,7 @@ def _status_assessment(step, intent, before, proof, parent):
     before_values = intent["menu"]["menu"]["candidates"][battle_index]["readiness"]
     recent = dict(zip(before_values["names"], before_values["values"], strict=True))
     late_koga_pp = False
+    healthy_low_hp_pp = False
     if objective == "defeat_erika":
         qualifies = (
             (roster["opponent_id"], roster["trainer_set"]) == (218, 2)
@@ -324,10 +395,21 @@ def _status_assessment(step, intent, before, proof, parent):
             and pp.get(91) == 0 and pp.get(34) in (1, 2, 3, 4)
             and dict(zip(lead["moves"], lead["max_pp"], strict=True)).get(91, 0) >= 10
         )
-    if not (qualifies or late_koga_pp):
+        healthy_low_hp_pp = (
+            exact_koga and proof["contract"]["map_id"] == 157 and lead["status"] == 0
+            and 0 < lead["hp"] * 4 < lead["max_hp"] * 3
+            and pp.get(91) == 0 and pp.get(34) in (0, 1, 2, 3)
+            and dict(zip(lead["moves"], lead["max_pp"], strict=True)).get(91, 0) >= 10
+        )
+    if not (qualifies or late_koga_pp or healthy_low_hp_pp):
         return None
-    scope = _status_scope(step.parents[4])
-    if scope is None or late_koga_pp and not _koga_leader_pp_scope(step.parents[4], scope):
+    case = step.parents[4]
+    scope = _status_scope(case)
+    if scope is None:
+        return None
+    if (late_koga_pp or healthy_low_hp_pp) and not _koga_leader_pp_scope(case, scope):
+        return None
+    if healthy_low_hp_pp and not _koga_healthy_low_hp_pp_scope(case, scope):
         return None
     debit = scope["risk_debit"]
     normal = list(parent["scores"])
@@ -340,6 +422,8 @@ def _status_assessment(step, intent, before, proof, parent):
         return None
     if late_koga_pp:
         result = result | dict(physically_qualified_koga_leader_pp=True)
+    if healthy_low_hp_pp:
+        result = result | dict(prospective_koga_healthy_low_hp_pp=True)
     return result | dict(ordinary_parent_scores=normal, status_risk_adjusted_scores=trial,
                          sole_combat_debit=debit, ranking_candidates=[restore_index, battle_index],
                          existing_story_commitment=None if branch is None else branch["segment"],
@@ -367,7 +451,7 @@ def choose(step, choice, before, record, *, deterministic):
     result = _status_assessment(step, intent, before, proof, parent)
     if result is None:
         return _PRIOR_CHOOSE(step, choice, before, record, deterministic=deterministic)
-    marker = _status_marker(case, objective, result.get("physically_qualified_koga_leader_pp", False))
+    marker = _status_marker(case, objective, _koga_pp_restore(result))
     if marker.exists():
         return _PRIOR_CHOOSE(step, choice, before, record, deterministic=deterministic)
     clear_native_measurements()
@@ -411,7 +495,7 @@ def verify_executed(step, intent, decision, execution):
     if (root.name != CASE or before_doc["state_sha256"] != native or doc["original_state"] != native
             or intent["state_sha256"] != native or _read(step / "intent.json") != intent
             or doc["intent_sha256"] != _digest(step / "intent.json") or doc["original_branch_sha256"] != branch_sha
-            or _read(_status_marker(root, result["objective"], result.get("physically_qualified_koga_leader_pp", False))) != dict(
+            or _read(_status_marker(root, result["objective"], _koga_pp_restore(result))) != dict(
                 step=step.relative_to(root).as_posix(), receipt_sha256=_digest(step / RECEIPT))
             or doc["declared_choice"] != decision or decision != expected
             or execution != dict(
