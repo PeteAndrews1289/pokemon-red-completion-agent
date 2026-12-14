@@ -104,61 +104,64 @@ def prefer_progress(active, options, before):
     return support
 
 
-# Disclosed development comparison. No case identity, model scores or recorded outcomes.
-_route_original = prefer_progress
+# Development-only supply filter. Preserve the selector over the remaining ordinary and supplementary offers.
+from dataclasses import replace as _reprice
+from .red_live_option_menu import RedLiveOptionSet as _LiveChoices
+_local_original = prefer_progress
 
-def prefer_progress(active, options, before):
-    if active.workshop.target is not None or isinstance(options, RedPlayerSupport):
-        return options
-    raw = active.runtime.reader.read()
-    gate = raw.map_id == int(MapId.VIRIDIAN_FOREST_SOUTH_GATE)
-    if raw.map_id != int(MapId.ROUTE_2) and not gate:
-        return _route_original(active, options, before)
-    route_key = ("route2-funded-progress", int(MapId.ROUTE_2))
-    if gate and route_key not in active.bill_progress_quotes:
-        return options
-    key = ("paid-progress-south-gate", int(raw.map_id)) if gate else route_key
-    facts = before.facts
-    seen = set(facts.get("completed_objectives", ()))
-    if (key in active.bill_progress_quotes or raw.badge_bits or raw.battle_state
-            or not facts.get("input_ready") or not facts.get("buttons_released")
-            or raw.party_count != 1 or raw.first_party_status or raw.first_party_hp <= 0
-            or raw.first_party_hp != raw.first_party_max_hp
-            or "receive_pokedex" not in seen or "reach_pewter" in seen
-            or list(facts.get("combat_specimen_refs", ())) != [active.workshop.starter_ref]):
-        return options
-    attacks = set()
-    for paid in decode_red_party_pp(raw.party_moves[0], raw.party_pp[0]).moves:
-        if not paid.move_id:
+def _local_shortlist(options):
+    if not isinstance(options, _LiveChoices) or len(options.menu.available_indices)<3:
+        return None
+    travels=[]
+    for index in options.menu.available_indices:
+        row=options.menu.candidates[index]
+        binding=options.binding(index)
+        if (binding.kind != GoalKind.ADVANCE_STORY or not binding.binding_ref.startswith("pokemon.red:story-travel:")
+                or row.movement_revisit is not False or row.story_unit is None
+                or row.story_unit.mode != "movement" or not row.story_unit.requires_further_selected_unit
+                or binding.estimated_effort != row.features.execution_effort):
             continue
-        move = RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(paid.move_id))
-        if move.power < 2 or "self_destruct" in move.effect_flags:
-            continue
-        if not paid.current_pp or paid.current_pp != paid.maximum_pp:
-            return options
-        attacks.add(move.category)
-    if not {"physical", "special"}.issubset(attacks):
-        return options
-    pairs = [(options.menu.candidates[i], options.binding(i)) for i in options.menu.available_indices]
-    travel = [(row,b) for row,b in pairs if b.kind == GoalKind.ADVANCE_STORY
-              and b.binding_ref.startswith("pokemon.red:story-travel:")]
-    train = [b for row,b in pairs if b.kind == GoalKind.DEVELOP_TEAM
-             and b.binding_ref.startswith("pokemon.red:member-preparation:")]
-    if not train or len(travel) != 1 or len(train) + 1 != len(pairs):
-        return options
-    row, go = travel[0]
-    # Carry only a fully funded movement choice through the adjacent gate.
-    # Never take a battle or replace a medical, recovery or shopping option.
-    if gate and (row.challenge is None or row.challenge.combat_required
-                 or row.story_unit is None or row.story_unit.mode != "movement"
-                 or go.binding_ref not in options.ordinary_binding_refs):
-        return options
-    if row.readiness is None or not all(0 < go.estimated_effort < b.estimated_effort
-            and 0 <= go.estimated_risk <= b.estimated_risk for b in train):
-        return options
-    answer = StarterWorkshop._singleton(options, go, row.readiness)
+        travels.append((binding.estimated_effort,index))
+    if len(travels)!=2:
+        return None
+    (low,i),(high,j)=sorted(travels)
+    if not (0 < low < high and options.binding(i).binding_ref in options.ordinary_binding_refs
+            and options.binding(j).binding_ref not in options.ordinary_binding_refs):
+        return None
+    # Compare canonical public inputs without relying on private destination identifiers.
+    public=options.menu.policy_dict()['candidates']
+    def apart_from_effort(v):
+        f=v['features']
+        values=list(f['values'])
+        values[f['feature_names'].index('execution_effort')]=0.0
+        return {**v,'features':{**f,'values':values}}
+    if apart_from_effort(public[i]) != apart_from_effort(public[j]):
+        return None
+    # Keep the ordinary menu intact and leave the alternative legal action to the model.
+    kept=tuple(x for x in range(len(options.bindings)) if x!=j)
+    shorter=_reprice(options, bindings=tuple(options.bindings[x]for x in kept),
+                    menu=_reprice(options.menu,candidates=tuple(options.menu.candidates[x]for x in kept)))
+    if len(shorter.menu.available_indices)<2:
+        return None
+    return shorter,low,high,j
+
+def prefer_progress(active,options,before):
+    answer=_local_original(active,options,before)
+    if ("reach_fuchsia" not in before.facts["completed_objectives"] or answer is not options or active.workshop.target is not None or not isinstance(options,_LiveChoices)
+            or not before.facts.get('input_ready') or not before.facts.get('buttons_released')):
+        return answer
+    raw=active.runtime.reader.read()
+    key=('healthy-local-travel',int(raw.map_id))
+    if (key in active.bill_progress_quotes or raw.battle_state or raw.first_party_status
+            or not raw.first_party_hp or raw.first_party_hp!=raw.first_party_max_hp
+            or before.facts['combat_specimen_refs'][0]!=active.workshop.starter_ref):
+        return answer
+    quoted=_local_shortlist(options)
+    if quoted is None:
+        return answer
+    shortlist,local,extra,j=quoted
     active.bill_progress_quotes.add(key)
-    active.record("funded-south-gate-travel" if gate else "route2-funded-travel", dict(level=raw.first_party_level,
-        choice=go.kind.value, offered=[b.binding_ref for _, b in pairs],
-        binding=go.binding_ref, supplied=True, learned=False))
-    return answer
+    active.record('healthy-local-travel',dict(map=int(raw.map_id),short_effort=local,
+                   deferred_effort=extra,deferred=options.binding(j).binding_ref,
+                   retained=[b.binding_ref for b in shortlist.bindings],supplied=True,learned=False))
+    return shortlist
