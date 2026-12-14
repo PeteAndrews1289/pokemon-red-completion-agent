@@ -663,7 +663,44 @@ class StrategicScenarioRouteWorld:
             raise TypeError("scenario relocation goal must be a non-negative map ID")
         return self._plan_candidate(start, goal_map, goal_at=goal_at)
 
-    def plan_feasible_to_map(
+    def plan_feasible_to_map(self, start: TraversalSnapshot, goal_map: int, *,
+                              goal_at: tuple[int, int] | None = None) -> RoutePlan:
+        try:
+            return self._ordinary_feasible_plan(start, goal_map, goal_at=goal_at)
+        except RoutePlanningError as original:
+            # The bounded native planner can route either side of the sea
+            # crossing but misses the combined land and water corridor.
+            from .starter_route22_mansion_workshop import target_at_opening, CINNABAR, VIRIDIAN, AT
+            scope = target_at_opening()
+            if (scope is None or scope.home in (VIRIDIAN, CINNABAR) or goal_at != AT
+                    or {start.map_id,goal_map} != {scope.home,CINNABAR} or start.at != AT):
+                raise
+            from .red_living_dex_provider_plan import red_living_dex_route_terminal_snapshot
+            from .global_router import MacroPath
+            from .observation import MapId
+            pivot = int(MapId.VIRIDIAN_CITY)
+            prefix = self._ordinary_feasible_plan(start,pivot)
+            if prefix.terminal_approach is not None:
+                raise
+            crossing = red_living_dex_route_terminal_snapshot(self,start,prefix)
+            suffix = self._ordinary_feasible_plan(crossing,goal_map,goal_at=goal_at)
+            if (goal_map in prefix.macro_path.maps or start.map_id in suffix.macro_path.maps
+                    or prefix.terminal_map != pivot or suffix.terminal_map != goal_map
+                    or suffix.terminal_at != goal_at or suffix.start_at != prefix.terminal_at
+                    or suffix.start_mode != prefix.terminal_mode):
+                raise
+            combined = RoutePlan(
+                MacroPath(prefix.macro_path.maps + suffix.macro_path.maps[1:],
+                          prefix.macro_path.edges + suffix.macro_path.edges),
+                prefix.start_at, prefix.start_mode, prefix.segments + suffix.segments,
+                suffix.terminal_approach, suffix.terminal_at, suffix.terminal_mode,
+            )
+            terminal = red_living_dex_route_terminal_snapshot(self,start,combined)
+            if (terminal.map_id,terminal.at) != (goal_map,goal_at) or combined.cost != prefix.cost+suffix.cost:
+                raise original
+            return combined
+
+    def _ordinary_feasible_plan(
         self, start: TraversalSnapshot, goal_map: int, *,
         goal_at: tuple[int, int] | None = None,
     ) -> RoutePlan:

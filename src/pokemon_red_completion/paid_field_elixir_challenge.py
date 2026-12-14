@@ -116,3 +116,69 @@ def verify_executed(step, intent, decision, execution):
     if decision.get("policy_id") == POLICY_ID:
         return verify_trainer_readiness(step, intent, decision, execution)
     return _PREVIOUS_DECLARED_VERIFY(step, intent, decision, execution)
+
+
+# Isolated, charged development comparison. Preserve the proposal for replay.
+TOWER_POLICY = "starter-native-local-tower-elixir-v1"
+TOWER_CASE = "fresh-dec12-primary-starter-under12-tower-pc-r8"
+TOWER_RECORD = "early-tower-elixir.json"
+_stock_choose, _stock_verify = choose, verify_executed
+
+def _tower_quote(step, intent, proposal):
+    if step.parents[4].name != TOWER_CASE or proposal.get("mode") != "model_greedy":
+        return None
+    state = intent["state_sha256"]
+    ref = f"pokemon.red:field-resupply:{state}:82"
+    peers = intent.get("private_selection_authority",{}).get("live_bindings",[])
+    quoted = [(i, b["policy"]) for i,b in enumerate(peers) if b.get("binding_ref")==ref]
+    if len(quoted)!=1:
+        return None
+    idx,row=quoted[0]
+    if row["kind"]!="resupply" or row["availability"]!="available" or row["estimated_effort"]>0.005:
+        return None
+    if idx==proposal["selected_candidate_index"] or intent["menu"]["menu"]["candidates"][idx]["availability"]!="available":
+        return None
+    before=read(step/"before.json")
+    d=before["facts"]["diagnostics"]
+    if (not before["safe"] or state!=before["state_sha256"] or d["map_id"]!=145
+            or d["badge_bits"]==255 or len(d["bag_items"])>=19 or {82,73}.intersection(dict(d["bag_items"]))
+            or "rescue_fuji" in before["facts"]["completed_objectives"]):
+        return None
+    return dict(policy=TOWER_POLICY, binding=ref, index=idx, native_before=state, effort=row["estimated_effort"],
+                proposal=proposal["selected_candidate_index"], menu=proposal["menu_sha256"], learned=False)
+
+def choose(step, choice, record):
+    from .red_live_option_menu import RedLiveOptionChoice,RedLiveOptionSelectionMode
+    if (isinstance(choice, RedLiveOptionChoice) and choice.mode is RedLiveOptionSelectionMode.MODEL_GREEDY
+            and choice.selected_binding.kind.value=="advance_story" and step.parents[4].name==TOWER_CASE):
+        proposal=choice.public_dict()
+        q=_tower_quote(step,read(step/"intent.json"),proposal)
+        if q:
+            i=q["index"]
+            if i not in choice.options.menu.available_indices or choice.options.binding(i).binding_ref!=q["binding"]:
+                raise ValueError("The current field binding changed")
+            pick=RedLiveOptionChoice(choice.options,i,RedLiveOptionSelectionMode.DECLARED_PAID_OPTION,
+                 (None,)*len(choice.scores),tuple(float(j==i) for j in range(len(choice.scores))),choice.seed,choice.model_sha256)
+            record(step/"unexecuted-model-proposal.json",proposal)
+            record(step/TOWER_RECORD,q)
+            return pick
+    return _stock_choose(step,choice,record)
+
+def verify_executed(step,intent,decision,execution):
+    if decision.get("policy_id")!=TOWER_POLICY:
+        return _stock_verify(step,intent,decision,execution)
+    original=read(step/"unexecuted-model-proposal.json")
+    q=_tower_quote(step,intent,original)
+    if not q or q!=read(step/TOWER_RECORD):
+        raise ValueError("Local supply quote changed")
+    expect=dict(original)
+    expect.pop("sequence",None)
+    expect.pop("resource_authority",None)
+    width=len(intent["menu"]["menu"]["candidates"])
+    i=q["index"]
+    expect.update(mode=MODE,policy_id=TOWER_POLICY,selected_candidate_index=i,selected_option_kind="resupply",
+                  probabilities=[float(j==i) for j in range(width)],scores=[None]*width,selection_authority=MODE,training_admission=False)
+    if decision!=expect or execution!=dict(state_sha256=q["native_before"],menu_sha256=q["menu"],
+                                          selected_binding_ref=q["binding"],selected_kind="resupply"):
+        raise ValueError("Unverified early pickup")
+    return original

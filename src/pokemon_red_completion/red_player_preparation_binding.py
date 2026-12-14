@@ -622,7 +622,7 @@ def preparation_binding(
                         terminal_sha256=completed_state_sha256,
                         restoration=restoration,
                         model_queries=0,
-                        **({"matched_viridian_return": course_return} if course_return is not None else {}),
+                        **({("matched_viridian_return" if course_return["endpoint"][0] == int(MapId.VIRIDIAN_POKECENTER) else "matched_center_return"): course_return} if course_return is not None else {}),
                     ),
                 )
                 completed_report_digest = canonical_sha256(result)

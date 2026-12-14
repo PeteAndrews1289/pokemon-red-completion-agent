@@ -1,4 +1,4 @@
-"""Offer Mansion during a real Route22 workshop, and return to the original Viridian field."""
+"""Include a reachable Mansion during earned recovery, with an authenticated return Center."""
 from dataclasses import dataclass, replace
 from hashlib import sha256
 
@@ -26,13 +26,14 @@ class NativeRoute22Workshop:
     required_level: int
     first_saved_experience: int
     specimen_refs: tuple[str, ...]
+    home: int = VIRIDIAN
 
 
 def observe_verified_route22_recovery(session, faint, reset):
-    """Mark this native +3 obligation only after the real Route22 reset succeeds."""
+    """Bind a +3 obligation to the verified reset and genuine home nurse."""
     target = session.workshop.target
     if (
-        not reset.get("verified") or faint.map_id != int(MapId.ROUTE_22)
+        not reset.get("verified")
         or faint.battle_state != 2 or faint.battle_result != 1
         or faint.active_party_index != 0 or faint.first_party_hp != 0
         or target is None or target.aftermath is not None
@@ -42,12 +43,26 @@ def observe_verified_route22_recovery(session, faint, reset):
         or target.level != min(100, faint.first_party_level + 3)
     ):
         return None
+    if faint.map_id == int(MapId.ROUTE_22):
+        home = VIRIDIAN
+    else:
+        saved = session.runtime.reader.read()
+        centers = {int(x) for x in MapId if x.name.endswith("_POKECENTER")}
+        # Non-rival recovery must originate at a real nurse after earning Surf.
+        if (
+            saved.map_id not in centers or (saved.player_y, saved.player_x) != AT
+            or saved.battle_state != 0 or saved.badge_bits & 16 != 16
+            or not _raw_party_fully_restored(saved)
+        ):
+            return None
+        home = saved.map_id
     refs = PokemonRedPartyReader(session.runtime.emulator).preparation_specimen_refs()
     if not refs or refs[0] != target.specimen_ref or refs.count(target.specimen_ref) != 1:
         return None
     proof = NativeRoute22Workshop(target.source_sha256, target.specimen_ref, faint.first_party_level,
-                                  target.level, target.starting_experience, refs)
-    session.record("route22-native-faint-workshop-qualified", dict(
+                                  target.level, target.starting_experience, refs, home)
+    session.record("route22-native-faint-workshop-qualified" if faint.map_id == int(MapId.ROUTE_22)
+                   else "native-center-faint-workshop-qualified", dict(home_map=home,
         reset_anchor=proof.source_sha256, starter_ref=proof.starter_ref,
         raw_faint_level=proof.faint_level, absolute_owed_level=proof.required_level))
     return proof
@@ -67,10 +82,12 @@ def target_at_opening():
 
 def offer_mansion(runtime, raw, field, completed):
     scope = target_at_opening()
-    if scope is None or raw.map_id not in (VIRIDIAN, CINNABAR) or (raw.player_y, raw.player_x) != AT:
+    if scope is None or raw.map_id not in (scope.home, CINNABAR) or (raw.player_y, raw.player_x) != AT:
         return False
     return (
-        "reach_cinnabar" in completed and raw.badge_bits == 255 and raw.battle_state == 0
+        raw.badge_bits & 16 == 16 and "defeat_koga" in completed and "obtain_surf" in completed
+        and (scope.home != VIRIDIAN or ("reach_cinnabar" in completed and raw.badge_bits == 255))
+        and raw.battle_state == 0
         and field.map_id == raw.map_id and field.ready and field.interruption is None
         and SURF_CAPABILITY in field.capabilities and _raw_party_fully_restored(raw)
         and PokemonRedPartyReader(runtime.emulator).preparation_specimen_refs() == scope.specimen_refs
@@ -78,6 +95,9 @@ def offer_mansion(runtime, raw, field, completed):
 
 
 def quote_round_trip(world, start, nurse_route, grass_route):
+    scope = target_at_opening()
+    if scope is None or start.map_id not in (scope.home, CINNABAR) or tuple(start.at) != AT:
+        return None
     try:
         local_nurse = red_living_dex_route_terminal_snapshot(world, start, nurse_route)
         if (local_nurse.map_id, local_nurse.at) != (CINNABAR, AT):
@@ -87,7 +107,10 @@ def quote_round_trip(world, start, nurse_route, grass_route):
             return None
         return_local = world.plan_feasible_to_map(grass, CINNABAR, goal_at=AT)
         restored = red_living_dex_route_terminal_snapshot(world, grass, return_local)
-        return_original = world.plan_feasible_to_map(restored, VIRIDIAN, goal_at=AT)
+        return_original = world.plan_feasible_to_map(restored, scope.home, goal_at=AT)
+        terminal = red_living_dex_route_terminal_snapshot(world, restored, return_original)
+        if (terminal.map_id, terminal.at) != (scope.home, AT):
+            return None
         return return_local.cost, return_original.cost
     except (RoutePlanningError, RedLivingDexProviderPlanError):
         return None
@@ -105,7 +128,8 @@ def record_venue_selection(record):
         weighted = detail.get("highest_encounter_level") or {}
         sources = {row["source"]: row["weighted_level"] for row in weighted.get("legal_venues", ())}
         chosen = detail["venues"][detail["selected_index"]]
-        CAMPAIGN.get().record("route22-workshop-venue-inventory", dict(
+        CAMPAIGN.get().record("route22-workshop-venue-inventory" if scope.home == VIRIDIAN
+                              else "native-center-workshop-venue-inventory", dict(home_map=scope.home,
             legal_venue_weights=sources, selected_index=detail["selected_index"], selected=chosen,
             targets=detail["member_target"], learned_ranker_used=detail["model_selected"],
             stock_route21_visible=ROUTE21 in sources, no_new_goal_selection_rule=True))
@@ -122,7 +146,7 @@ def return_after_earned_venue_course(runtime, actions, route, corridor, trainer,
     starter = original.read().members[0]
     if starter.level < scope.required_level:
         return None
-    if raw.map_id == VIRIDIAN and (raw.player_y, raw.player_x) == AT:
+    if raw.map_id == scope.home and (raw.player_y, raw.player_x) == AT:
         return None
     if raw.map_id != CINNABAR or (raw.player_y, raw.player_x) != AT or not _raw_party_fully_restored(raw):
         raise ValueError("Selected course did not settle at its genuine Cinnabar nurse")
@@ -131,27 +155,27 @@ def return_after_earned_venue_course(runtime, actions, route, corridor, trainer,
         raise ValueError("The completed course replaced the enrolled starter or changed the held field roster")
     actions_before, frames_before = actions.actions_executed, runtime.emulator.frame_count
     state_before = sha256(runtime.emulator.save_state_bytes()).hexdigest()
-    record("route22-workshop-viridian-return-start", dict(
-        from_field=[CINNABAR, *AT], to_field=[VIRIDIAN, *AT], before=state_before, level=starter.level))
-    transport = replace(route, destination_map=VIRIDIAN, destination_at=AT, observe_terrain=True, allow_surf=True)
+    record("starter-workshop-center-return-start", dict(
+        from_field=[CINNABAR, *AT], to_field=[scope.home, *AT], before=state_before, level=starter.level))
+    transport = replace(route, destination_map=scope.home, destination_at=AT, observe_terrain=True, allow_surf=True)
     transport(actions, runtime.reader, runtime.emulator)
     restored_here = False
     raw = runtime.reader.read()
-    if (raw.map_id, raw.player_y, raw.player_x) != (VIRIDIAN, *AT):
-        raise ValueError("The selected course did not return to the matched Viridian native room")
+    if (raw.map_id, raw.player_y, raw.player_x) != (scope.home, *AT):
+        raise ValueError("The selected course did not return to the matched native Center")
     if not _raw_party_fully_restored(raw):
         from .red_goal_skills import RedCenterRestoreGoalProvider
 
         offer = RedCenterRestoreGoalProvider(actions, runtime.reader, runtime.emulator, runtime.adapter,
                                             require_full_pp_restore=True).offer(runtime.adapter.observe())
         if offer.binding is None:
-            raise ValueError("Return travel consumed resources and no legal Viridian recovery was available")
+            raise ValueError("Return travel consumed resources and no legal Center recovery was available")
         restore(offer.binding)
         restored_here = True
     after = runtime.reader.read()
     current = original.read().members[0]
     if (
-        (after.map_id, after.player_y, after.player_x) != (VIRIDIAN, *AT)
+        (after.map_id, after.player_y, after.player_x) != (scope.home, *AT)
         or not _raw_party_fully_restored(after)
         or original.preparation_specimen_refs() != refs
         or tuple(move.move_id for move in current.known_moves) != tuple(move.move_id for move in starter.known_moves)
@@ -161,8 +185,8 @@ def return_after_earned_venue_course(runtime, actions, route, corridor, trainer,
         raise ValueError("Return did not preserve the earned native progress and same ready endpoint")
     evidence = dict(actions=actions.actions_executed - actions_before, frames=runtime.emulator.frame_count - frames_before,
         start_state_sha256=state_before, end_state_sha256=sha256(runtime.emulator.save_state_bytes()).hexdigest(),
-        endpoint=[VIRIDIAN, *AT], restored_after_return=restored_here, earned_required_level=(current.level >= scope.required_level))
-    record("route22-workshop-viridian-return-complete", evidence)
+        endpoint=[scope.home, *AT], restored_after_return=restored_here, earned_required_level=(current.level >= scope.required_level))
+    record("starter-workshop-center-return-complete", evidence)
     return evidence
 
 def verified_viridian_return(runtime, after, entry, specimen, target, report, completion_state, completion_digest):
@@ -171,18 +195,18 @@ def verified_viridian_return(runtime, after, entry, specimen, target, report, co
     if scope is None or entry.map_id != CINNABAR or target > scope.required_level:
         return False
     result = report.evidence.get("completed_target_endpoint") or {}
-    movement = result.get("matched_viridian_return") or {}
+    movement = result.get("matched_viridian_return" if scope.home == VIRIDIAN else "matched_center_return") or {}
     if (
         not result.get("target_reached") or not result.get("fully_restored")
         or result.get("trainee_ref") != specimen or specimen != scope.starter_ref
         or result.get("target_level") != target or not movement.get("earned_required_level")
-        or movement.get("endpoint") != [VIRIDIAN, *AT]
+        or movement.get("endpoint") != [scope.home, *AT]
         or not isinstance(movement.get("frames"), int) or not 0 < movement["frames"] <= report.frames_executed
         or not isinstance(movement.get("actions"), int) or not 0 < movement["actions"] <= report.actions_executed
         or completion_state != movement.get("end_state_sha256")
         or result.get("terminal_sha256") != completion_state
         or canonical_sha256(dict(report.evidence)) != completion_digest
-        or (after.raw.map_id, after.raw.player_y, after.raw.player_x) != (VIRIDIAN, *AT)
+        or (after.raw.map_id, after.raw.player_y, after.raw.player_x) != (scope.home, *AT)
         or not _raw_party_fully_restored(after.raw)
         or runtime.emulator.pressed_buttons or runtime.reader.read_bottom_dialogue_box_visible()
         or not runtime.reader.read_input_readiness().ready
