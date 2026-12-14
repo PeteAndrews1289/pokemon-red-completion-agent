@@ -878,6 +878,12 @@ def run_autonomous_options(
         if not before.safe or (continuous_player and not observable_player_boundary(before)):
             stop = "unsafe_decision_boundary"
             break
+        from .misty_readiness_recheck import before_boundary as misty_before_boundary
+        closed_misty_readiness = misty_before_boundary(step, before, _record)
+        if closed_misty_readiness is not None:
+            _write(step / "terminal.state", before.state)
+            stop = closed_misty_readiness
+            break
         try:
             sequence_context = None
             menu_started = monotonic()
@@ -1246,6 +1252,12 @@ def run_autonomous_options(
                 and not (kind_receipt and kind_receipt.get("overridden") is True)
             ),
         )
+        from .misty_readiness_recheck import check_choice as misty_check_choice
+        choice, closed_misty_readiness = misty_check_choice(step, choice, before, _record)
+        if closed_misty_readiness is not None:
+            _write(step / "terminal.state", before.state)
+            stop = closed_misty_readiness
+            break
         _record(step / "decision.json", choice.public_dict())
         selection_seconds = monotonic() - selection_started
         diagnostic_started = monotonic()
