@@ -265,15 +265,6 @@ def _native_save_binding(active,before,*,pending_workshop=False):
     current=active.recovery.last_save
     if current is not None and state==current.snapshot:
         return None
-    if current is not None and not pending_workshop:
-        center_maps={value for name,value in MapId.__members__.items()
-                     if name.endswith("POKECENTER")} | {MapId.INDIGO_PLATEAU_LOBBY}
-        unchanged=all(value==current.snapshot[key] for key,value in state.items() if key!="field")
-        since_save=read_clock(active.controller)-current.clock_after_save
-        if unchanged and current_map not in center_maps and 0<=since_save<2700:
-            active.record("native-save-deferred-unchanged-travel",dict(
-                map_id=current_map,anchor_sha256=current.digest,paid_ticks_since_save=since_save))
-            return None
     frame=active.controller.frame_count
     used=False
 
