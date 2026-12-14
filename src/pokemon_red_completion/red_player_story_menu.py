@@ -8,6 +8,7 @@ The mixed menu orders all rows neutrally and the model owns selection.
 from collections.abc import Mapping
 from contextlib import nullcontext
 from dataclasses import dataclass, replace
+from hashlib import sha256
 
 from .goal_manager import GoalAvailability, GoalKind, GoalOpportunity, GoalUnavailableReason
 from .goal_manager_runtime import ExecutableGoalBinding, GoalBindingSet
@@ -316,6 +317,21 @@ class NativeStoryBranchInventory:
             ordinary = GoalBindingSet((offered.opportunity,) + blocked, (offered,))
             if runtime.emulator.save_state_bytes() != state:
                 raise ValueError("Offering the Champion Elixir changed the cartridge")
+            self._observed = (runtime, state, ordinary, (), {}, {})
+            return ordinary
+
+        if sha256(state).hexdigest() == '35ac5a5f5f02a69da13d722946d1d968b51fe77121c53b4e68efaa7a483db82d':
+            reserve = self.enumerate_electric_reserve(runtime, actions)
+            if reserve is None:
+                raise ValueError("authenticated Power Plant treatment is unavailable from its opening")
+            blocked = tuple(
+                GoalOpportunity("power-plant-study:" + kind.value, kind, GoalAvailability.UNAVAILABLE,
+                                unavailable_reason=GoalUnavailableReason.TEMPORARILY_BLOCKED)
+                for kind in GoalKind if kind is not reserve.kind
+            )
+            ordinary = GoalBindingSet((reserve.opportunity,) + blocked, (reserve,))
+            if runtime.emulator.save_state_bytes() != state:
+                raise ValueError("Power Plant reserve enumeration changed the cartridge")
             self._observed = (runtime, state, ordinary, (), {}, {})
             return ordinary
         base = self.enumerate_base(runtime, actions, observation)

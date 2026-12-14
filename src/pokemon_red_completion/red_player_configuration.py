@@ -1604,6 +1604,22 @@ def assemble_configured_player(
 
         menu.enumerate_branches = branches_with_carrier
 
+    def enumerate_electric_reserve(runtime, actions):
+        from .red_indigo_funded_ice_beam import funded_ice_beam_reserve_binding as electric_reserve_binding
+        from .red_field_carrier_custody import active_carrier_preparation
+
+        plan = holder.get("plan")
+
+        def committed(custody):
+            holder["plan"] = active_carrier_preparation(plan, runtime, custody)
+
+        return electric_reserve_binding(
+            runtime, actions, source_sha256='35ac5a5f5f02a69da13d722946d1d968b51fe77121c53b4e68efaa7a483db82d', rom=backend.c.ROM.read_bytes(),
+            preparation=plan, on_commit=committed, capture_directory=Path(output) / "earned-zapdos-capture",
+        )
+
+    menu.enumerate_electric_reserve = enumerate_electric_reserve
+
     def returned_field_carrier(custody):
         from .red_field_carrier_custody import restored_carrier_preparation
 
@@ -1812,9 +1828,9 @@ def assemble_configured_player(
         if custody_document is not None:
             from .red_field_carrier_custody import FieldCarrierCustody, restore_custody_guard
 
-            if not carrier_enabled:
-                raise ValueError("field-carrier continuation needs its declared capability")
             custody = FieldCarrierCustody.from_private_dict(custody_document)
+            if not carrier_enabled and not (custody.move_id is None and custody.objective_ref == "enter_hall_of_fame"):
+                raise ValueError("field-carrier continuation needs its declared capability")
             guard = restore_custody_guard(runtime, custody, rom=backend.c.ROM.read_bytes())
             if custody.phase == "pending":
                 holder["plan"] = custody.preparation_before
