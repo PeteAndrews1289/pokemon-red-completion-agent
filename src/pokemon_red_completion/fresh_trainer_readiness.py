@@ -14,7 +14,7 @@ from .red_live_option_menu import RedLiveOptionChoice, RedLiveOptionSelectionMod
 from .trainer_coverage_readiness import LeadMove, RecoveryQuote, project_type_coverage
 
 
-CASE = "fresh-dec11-primary-starter-status-dragonite-koga-pp-r3"
+CASE = "fresh-dec11-primary-starter-status-dragonite-koga-pp-mansion-r4"
 POLICY_ID = "fresh-native-trainer-readiness-v1"
 RECEIPT = "trainer-readiness-private.json"
 RESULT = "trainer-readiness-restoration.json"

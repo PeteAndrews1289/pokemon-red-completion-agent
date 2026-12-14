@@ -3916,6 +3916,9 @@ def assembly(
             # not a supplied decision to fight him or train another member.
             early_venues, later_venues = early_venues[:3], ()
         sources = (early_venues if include_early_preparation else ()) + later_venues
+        from pokemon_red_completion.starter_route22_mansion_workshop import SOURCE as mansion_source, offer_mansion, quote_round_trip
+        if ordinary_preparation_venue_policy is not None and offer_mansion(rt, raw, start, completed):
+            sources = (*sources, mansion_source)
         from pokemon_red_completion.observation import ItemId
         if dict(raw.bag_items or ()).get(ItemId.SILPH_SCOPE,0) and "rescue_fuji" in completed:
             sources=(*sources,*(f"wild:PokemonTower{floor}F:grass" for floor in range(3,8)))
@@ -3977,6 +3980,7 @@ def assembly(
                         # The northern grass is approached from Pallet, not by
                         # traversing the full sea route to the Cinnabar nurse.
                         c.MapId.ROUTE_21: c.MapId.VIRIDIAN_POKECENTER,
+                        c.MapId.POKEMON_MANSION_3F: c.MapId.CINNABAR_POKECENTER,
                     }[map_id]
                 )
                 # Quote the actual approach to this service, not a fictional
@@ -3993,6 +3997,11 @@ def assembly(
                     if travel is None:
                         continue
                     effort=home_travel.cost+travel.cost
+                    if source_id == mansion_source:
+                        round_trip=quote_round_trip(quote_world,start,home_travel,travel)
+                        if round_trip is None:
+                            continue
+                        effort += sum(round_trip)
                 venues.append(
                     (
                         preparation_venue_rank(levels, effort),
@@ -4024,6 +4033,7 @@ def assembly(
             from pokemon_red_completion.red_ordinary_preparation_venue import OrdinaryPreparationVenue
             from pokemon_red_completion.red_player_member_preparation import learned_member_preparation_options
             typed_venues = tuple(OrdinaryPreparationVenue(v[2], v[3], v[4]) for v in venues)
+            from pokemon_red_completion.starter_route22_mansion_workshop import record_venue_selection
             rows = learned_member_preparation_options(rt, actions, plan=holder['plan'],
                 opponent_levels=opponent_levels,
                 forecast_ref='actual-cartridge-frontier' if preview is not None else 'observed-native-story-loss' if lost is not None else 'quoted-renewable-income-opposition',
@@ -4031,7 +4041,7 @@ def assembly(
                 battler_for_map=preparation_actor, venue_policy=ordinary_preparation_venue_policy,
                 maximum_level_gains=(1, 3), reference_mode='strongest',
                 allow_above_reference=lost is not None, observed_defeat=lost,
-                record=record, hideout_timing=HideoutTiming(),
+                record=record_venue_selection(record), hideout_timing=HideoutTiming(),
                 maximum_battles=preparation_battles, maximum_recoveries=preparation_recoveries,
                 repeat_health_limited_zero_progress=True, prepare_transport_escort=True,
                 restore_exhausted_partial=True)

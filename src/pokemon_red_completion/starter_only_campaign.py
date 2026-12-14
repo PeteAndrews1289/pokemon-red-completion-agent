@@ -27,6 +27,7 @@ class Campaign:
     last_workshop_save_xp: int | None = None
     pending_lobby_reset: object = None
     viridian_workout: object = None
+    route22_mansion_workshop: object = None
 
     def battle_event(self, row):
         self.log.write(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
@@ -500,6 +501,7 @@ def recover_forced_helper(error):
     origin=active.controller.frame_count
     actions=active.actions.actions_executed
     faint=active.runtime.reader.read()
+    active.route22_mansion_workshop = None
     active.loss_enemy_level=faint.enemy_level
     loss_level=faint.party_levels[0]
     before_reset=sha256(active.runtime.emulator.save_state_bytes()).hexdigest()
@@ -517,6 +519,9 @@ def recover_forced_helper(error):
             trainer_objective="starter_fainted_with_field_helper",
             starting_experience=saved_experience,aftermath=None)
         active.record("starter-workshop-assigned",active.workshop.public_dict())
+    from .starter_route22_mansion_workshop import observe_verified_route22_recovery
+
+    active.route22_mansion_workshop = observe_verified_route22_recovery(active, faint, result)
     from .starter_only_pending_lobby_reset import stage_lobby_reset
     pending_reset = stage_lobby_reset(active, faint, result, after_reset)
     if pending_reset is not None:

@@ -607,6 +607,9 @@ def preparation_binding(
                     raise ValueError(
                         "completed preparation restoration changed progress or readiness"
                     )
+                from .starter_route22_mansion_workshop import return_after_earned_venue_course
+
+                course_return = return_after_earned_venue_course(runtime, actions, route, corridor, ref, record, restore)
                 completed_state_sha256 = sha256(runtime.emulator.save_state_bytes()).hexdigest()
                 result = dict(
                     result,
@@ -619,6 +622,7 @@ def preparation_binding(
                         terminal_sha256=completed_state_sha256,
                         restoration=restoration,
                         model_queries=0,
+                        **({"matched_viridian_return": course_return} if course_return is not None else {}),
                     ),
                 )
                 completed_report_digest = canonical_sha256(result)
@@ -768,12 +772,17 @@ def preparation_binding(
                 return GoalVerification.failed(GoalFailureReason.RESOURCE_LOST)
             return GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED)
         ref = trainee.specimen_ref
+        from .starter_route22_mansion_workshop import verified_viridian_return
+
+        native_home = (after.raw.map_id == raw.map_id and (after.raw.player_y, after.raw.player_x) == nurse_at)
+        matched_return = verified_viridian_return(
+            runtime, after, raw, ref, target, report, completed_state_sha256, completed_report_digest
+        )
         if (
             used
             and report.actions_executed > 0
             and preserved
-            and after.raw.map_id == raw.map_id
-            and (after.raw.player_y, after.raw.player_x) == nurse_at
+            and (native_home or matched_return)
             and not after.raw.battle_state
             and after.input_ready
             and not runtime.reader.read_bottom_dialogue_box_visible()

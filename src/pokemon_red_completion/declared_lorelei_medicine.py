@@ -68,3 +68,12 @@ def apply(actions, reader, emulator, before):
     _scope["verified_use"] = receipt
     _campaign_spent = True
     return after, receipt
+
+
+_ORIGINAL_QUALIFIED_BAG = qualified_bag
+
+
+def qualified_bag(before, after):
+    from .fresh_final_dragonite_port import qualified_bag as lance_qualified_bag
+
+    return lance_qualified_bag(before, after) or _ORIGINAL_QUALIFIED_BAG(before, after)
