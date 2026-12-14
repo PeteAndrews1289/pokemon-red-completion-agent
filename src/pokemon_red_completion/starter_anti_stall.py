@@ -26,25 +26,6 @@ def choose(observation, prepared, catalog, ordinary, available, history, memory)
     status = battle.get("status_context") or {}
     stages = status.get("opponent_stages") or ()
     accuracy = battle.get("player_accuracy_stage")
-    if (starter_only_runtime.starter_only_enabled() and observation.get("mode")=="battle"
-            and features.get("menu",{}).get("kind")=="battle_main"
-            and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:route_22"
-            and party.get("active_index")==0 and party.get("count")==2
-            and (lead.get("hp") or 0)>0 and lead.get("status",False) is None
-            and battle.get("active") is True and battle.get("kind")=="trainer"
-            and status.get("player_confused") is False and accuracy==0
-            and battle.get("opponent_using_trapping_move") is False
-            and battle.get("player_disable_turns")==0 and battle.get("player_disabled_move_slot",0) is None
-            and len(stages)==6 and stages[5]==0 and battle.get("opponent_defense_stage")==0):
-        ids={k:int(m["move_ref"].split(":")[-1]) for k,m in moves.items()}
-        foe=int(battle["opponent_species_ref"].split(":")[-1])
-        if ids=={1:34,2:91,3:57,4:70} and foe==149 and hp==battle.get("opponent_max_hp") and slot==1 and moves[2]["pp"]>=3 and moves[3]["pp"]>=6 and (lead.get("hp") or 0)<=130:
-            native={idx+1 for idx,legal,supported,pp in zip(prepared.features.slot_indices,
-                prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
-                if legal and supported and pp>0 and idx+1 in available and moves.get(idx+1,{}).get("pp")==pp}
-            if slot in native and 3 in native:
-                return BattleAction.move(3),{"schema":"pokemon.red.surfmind71.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":3,"opponent_hp":hp}
-    # Supplied development rule. Compare two ordinary turns with one charge.
     # Test a physical hit instead of Dig against full-HP Alakazam.
     if (starter_only_runtime.starter_only_enabled() and observation.get("mode") == "battle"
             and features.get("menu", {}).get("kind") == "battle_main"
