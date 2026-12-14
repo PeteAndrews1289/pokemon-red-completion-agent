@@ -42,8 +42,8 @@ def choose(observation, prepared, catalog, ordinary, available, history, memory)
             native={idx+1 for idx,legal,supported,pp in zip(prepared.features.slot_indices,
                 prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
                 if legal and supported and pp>0 and idx+1 in available and moves.get(idx+1,{}).get("pp")==pp}
-            if slot in native and 2 in native:
-                return BattleAction.move(2),{"schema":"pokemon.red.digmind71.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":2,"opponent_hp":hp}
+            if slot in native and 3 in native:
+                return BattleAction.move(3),{"schema":"pokemon.red.surfmind71.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":3,"opponent_hp":hp}
     # Supplied development rule. Compare two ordinary turns with one charge.
     # Test a physical hit instead of Dig against full-HP Alakazam.
     if (starter_only_runtime.starter_only_enabled() and observation.get("mode") == "battle"
