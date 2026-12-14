@@ -663,9 +663,6 @@ class NativeStoryBranchInventory:
                 if len(refs) != len(set(refs)) or runtime.emulator.save_state_bytes() != state:
                     raise ValueError("Viridian stock observer changed native inventory or state")
                 extra += stock
-        from . import starter_only_runtime as _solo
-        if _solo.starter_only_enabled() and observation.input_ready and not runtime.emulator.pressed_buttons:
-            ordinary, extra = _celadon_low_dig(ordinary,extra,observation.raw)
         self._observed = (
             runtime,
             state,
@@ -892,25 +889,3 @@ def _plural_bindings(base, branches, situation, kind, label):
         )
         supplements.append(supplemental_live_option(binding, candidate))
     return ordinary, tuple(supplements)
-
-def _celadon_low_dig(ordinary,extra,raw):
-    from .observation import MapId
-    if (raw.map_id!=MapId.CELADON_GYM or raw.battle_state or not raw.party_hp
-            or raw.party_species_ids[0]!=179 or raw.party_status[0] or not 0<raw.party_hp[0]*10<=raw.party_max_hp[0]*7):
-        return ordinary,extra
-    pp={k:v&63 for k,v in zip(raw.party_moves[0],raw.party_pp[0],strict=True)}
-    if set(pp)!={34,91,145,61} or pp[91]>4:
-        return ordinary,extra
-    bindings=ordinary.bindings+tuple(row.binding for row in extra)
-    if (len(bindings)!=3 or any(b.kind not in (GoalKind.ADVANCE_STORY,GoalKind.RESTORE_TEAM) for b in bindings)
-            or sum(b.binding_ref.startswith('pokemon.red:story-battle:') for b in bindings)!=1
-            or sum(b.binding_ref.startswith('pokemon.red:story-travel:') for b in bindings)!=1):
-        return ordinary,extra
-    heals=[b for b in ordinary.bindings if b.kind==GoalKind.RESTORE_TEAM and b.binding_ref.startswith('pokemon.red:routed-restoration:')]
-    if len(heals)!=1:
-        return ordinary,extra
-    heal=heals[0]
-    kinds=set(row.kind for row in ordinary.opportunities)-{heal.kind}
-    other=tuple(GoalOpportunity('starter-celadon-refill:'+kind.value,kind,GoalAvailability.UNAVAILABLE,
-        unavailable_reason=GoalUnavailableReason.TEMPORARILY_BLOCKED)for kind in sorted(kinds,key=lambda k:k.value))
-    return GoalBindingSet((heal.opportunity,)+other,(heal,)),()
