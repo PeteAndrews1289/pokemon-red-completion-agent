@@ -1,0 +1,122 @@
+{
+  "all_attempts_charged": true,
+  "all_six_lanes_idle": true,
+  "authority_promotions": 0,
+  "closed_eastern": "2026-12-09T20:36:40-05:00",
+  "failed_preboot_attempts": [
+    {
+      "case": "trial-dec09-primary-surge-learned-repeated-prompt",
+      "new_ticks": 0,
+      "reason": "watchdog below broker minimum",
+      "receipt_sha256": "48377885b416efdc8a2b0478b45f61a170ef6ae2b51b457cc720caa90254d38c"
+    },
+    {
+      "case": "trial-dec09-random-0035-learned-repeated-prompt",
+      "new_ticks": 0,
+      "reason": "missing imported tactics module",
+      "receipt_sha256": "0c911add3a1b00a2cacb8162466f5042cf916f2926549e3a530f25a3b76dc521"
+    }
+  ],
+  "fit_allowed": false,
+  "focused_tests_passed": 123,
+  "fresh_full_hall_qualification": false,
+  "independent_0035_defense_drop_observation_sha256": "5714d7e50e2f4e8a14523ff738ea880ca52a6e35087b1943a738f5a3b009b68a",
+  "independent_0035_prior_defense_audit_sha256": "9b8bb4f01c9eae29256b0d40a4d9676d707c10bd98548d3bd4a88943ae163e9c",
+  "measured_probes": {
+    "0042-wild-successor": {
+      "new_ticks": 1454,
+      "receipt_sha256": "120d1a2a4deaba6ab9fd600bf392300870c7c2c19300444d3f54c10a066ce915",
+      "verified": true
+    },
+    "tower-control": {
+      "new_ticks": 0,
+      "receipt_sha256": "1e58aeaaad9f4affafc6897a09a1f25f3e28f811480ab938b75612efeea93ba7",
+      "verified": false
+    },
+    "tower-repair": {
+      "new_ticks": 432,
+      "receipt_sha256": "0d688700e938213fb592daf8b672bf254b1e278f6409ec775bdc941e991d581b",
+      "verified": true
+    },
+    "tower-tile-verified": {
+      "new_ticks": 432,
+      "receipt_sha256": "2ca99296c470c3a94d3cbca1e1398e0bb42795f5bbad64c9ab0190493123f89e",
+      "verified": true
+    }
+  },
+  "new_fit_rows": 0,
+  "new_fits": 0,
+  "new_played_cartridge_ticks": 583653,
+  "new_registered_weights": 0,
+  "new_train_origins": 0,
+  "optional_decisions": {
+    "independent_0035": {
+      "candidate_decisions": 18,
+      "candidate_declines": 2,
+      "control_decisions": 27,
+      "saved_cartridge_ticks": 11188
+    },
+    "surge": {
+      "attacks": 3,
+      "decisions": 5,
+      "declines": 2,
+      "end_hp": 23
+    }
+  },
+  "parked_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "partition": "development",
+  "primary_slowbro_observation_sha256": "34b3408e905ef5cfcb532623a465a32e62893749d97e4dfb5e0557d41ad61bab",
+  "runtime_llm_calls": 0,
+  "session": "battle-execution-reliability-20261209",
+  "signed_cases": {
+    "independent_0035": {
+      "carried_ticks": 426675,
+      "case": "trial-dec09-random-0035-learned-repeated-prompt-r1",
+      "charged_ticks": 2139282,
+      "execution_errors": {},
+      "new_ticks": 26778,
+      "raw_ticks": 1712607,
+      "receipt_sha256": "2657832a4889b332c0fd326ca4fc40d473e6e0acfc6ce5e44804c769e3873261"
+    },
+    "independent_0042_control": {
+      "carried_ticks": 209406,
+      "case": "trial-dec09-random-0042-dialogue-transition-diagnostic",
+      "charged_ticks": 4343271,
+      "execution_errors": {
+        "RouteExecutionError": 1
+      },
+      "new_ticks": 207952,
+      "raw_ticks": 4133865,
+      "receipt_sha256": "fb09bd63bf117894a445a110cd8c1f79fa9fb32d2b35551d84d7c6fcbc7459be"
+    },
+    "independent_0042_repair": {
+      "carried_ticks": 417358,
+      "case": "trial-dec09-random-0042-faint-handoff-repair",
+      "charged_ticks": 4667279,
+      "execution_errors": {},
+      "model_decisions": 7,
+      "new_ticks": 324008,
+      "raw_ticks": 4249921,
+      "receipt_sha256": "1ce7ecffea5da5463983410299401f04294615d19af5adbd0a130b92ee81085b",
+      "same_opening_step_001_sha256": "358d8b0e435739aa55ab84d043a6df8bf4650f4f95a85dfd425bdac953139ad5",
+      "segment_result_sha256": "491245d5692fbe9dd947c55ee2794e8e71b03164bf52d09e1f43ebebd2025e17",
+      "support_decisions": 1,
+      "terminal_state_sha256": "11e985d59c42ea9d2961c16775cc99268cdd17fc046610ffc2045e4c41a454a1"
+    },
+    "surge": {
+      "carried_ticks": 2671744,
+      "case": "trial-dec09-primary-surge-learned-repeated-prompt-r1",
+      "charged_ticks": 4756348,
+      "execution_errors": {},
+      "new_ticks": 22597,
+      "raw_ticks": 2084604,
+      "receipt_sha256": "cc5255ba5079323a0ec5fc63b9b651975d1cb154fba12eb55340e3cb1faec725"
+    }
+  },
+  "standing_admission": false,
+  "training_fit": {
+    "independent_train_boots": 8,
+    "minimum_confidence": 0.8,
+    "receipt_sha256": "9aeeadfb75e8f93473bd1d96b4a886327621ccbcc5d6cda06495e9ab7b5b8960"
+  }
+}

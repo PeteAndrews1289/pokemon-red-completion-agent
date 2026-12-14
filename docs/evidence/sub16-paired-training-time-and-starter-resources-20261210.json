@@ -1,0 +1,73 @@
+{
+  "cartridge_ledger": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-reserve-course-and-owned-coverage-costs-9ba1c7cae2356d.json",
+    "sha256": "0f0d985996b179633b1c78c2a2d8127076a4b1ea60125a0f3dd7f29296dd040b"
+  },
+  "dashboard": "http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec10-starter-followthrough-sub16",
+  "decisions": {
+    "candy_pilot": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-zapdos-owned-candy-before-lorelei/native/SIGNED-CANDY-EFFECT.json",
+      "sha256": "6390760f6cbb51a354ef3b3011ece85ce792e7087a3720126991ad64d1f748bc"
+    },
+    "cheap_course_readback": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-short-misty-priced-bill-through-surge-s028-step001-training-price-readback.json",
+      "sha256": "e8810b9d48ccd1da284ce905a6fa4624edad7f9b98e21c150434bdd63941c934"
+    },
+    "cut_dialogue": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-short-misty-priced-bill-through-surge-anne-boarding-poison-custody.json",
+      "sha256": "5720037ab72ce6d54cbab0ce7befb94ceb85e03a6fa1e8e4ff2271cb5514c492"
+    },
+    "cut_terminal": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-short-misty-priced-bill-through-surge-signed-closeout.json",
+      "sha256": "5e167a883f9e102764ce9f488892b70f1fff05737442480e81cd5351a035217d"
+    },
+    "dec11-primary-owned-candy-exact-ready-coordinate-readback.json": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-owned-candy-exact-ready-coordinate-readback.json",
+      "sha256": "ffd98b6737a0d9cf4a00f04eb38d91b8e800e1e4a67f0230fcdca97467124979"
+    },
+    "dec11-primary-owned-candy-ordinary-bruno-signed-closeout.json": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-owned-candy-ordinary-bruno-signed-closeout.json",
+      "sha256": "e65a63c7cdf017e4f415a4afc3a281a00d86a322fa021363354bd214003d6cf3"
+    },
+    "giovanni": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-after-gyarados-hyper-potion/nested-r1/campaign-model-owned-center/ordinary-giovanni/SIGNED-PAID-ORDINARY-GIOVANNI-AND-RECOVERY.json",
+      "sha256": "f472ac7c2d5d9dbcb3d319416011a9f40e64b21e8b1741595283ff7fed585a21"
+    },
+    "giovanni_comparators": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-after-gyarados-hyper-potion/nested-r1/campaign-model-owned-center/SIGNED-COMPETING-READY-GIOVANNI-ROUTES.json",
+      "sha256": "b333eba5b586f2a2ac6e34276d7c49fdf6d090eec5488b17db41851993ffc793"
+    },
+    "lorelei": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-owned-candy-first-ready-lorelei-signed-closeout.json",
+      "sha256": "aaf4a00a3469d588322d6a103fb167329fd97b131e3bbcc65bc4c280c57df579"
+    },
+    "portable_fuji": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-portable-training-price-through-fuji/SIGNED-PAID-PORTABLE-PRICE-THROUGH-FUJI.json",
+      "sha256": "dbfb0f721a778d71f14ae02f54339cf2cc9a8cd98e5adbe9165a944bc5534305"
+    },
+    "route25": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-short-misty-route25-priced-bill-nested-signed-closeout.json",
+      "sha256": "9c2153bb3420a730ccffcd9223cd52ba5b3172c249e18eb4b897ede86b4b2eb9"
+    },
+    "silph": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-after-gyarados-hyper-potion/nested-r1/campaign-model-owned-center/SIGNED-PAID-SILPH-D12-ORDINARY-READY-RECOVERY.json",
+      "sha256": "75bd51a2c2eb31a63886bfbe757e188c285ae1541ece3edf83401d8954db5220"
+    },
+    "tower": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-tower-course-price-through-fuji/SIGNED-PAID-TOWER-COURSE-PRICE-THROUGH-FUJI.json",
+      "sha256": "17e604320f1ceb9d4f2fe4b1535ab285517ade8538e543376886ed04d9b3660c"
+    },
+    "tower_displacement": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-tower-course-price-through-fuji/SIGNED-DISPLACED-TOWER-F2-COURSE-READBACK.json",
+      "sha256": "48cc9f8a84ef987cbf8964e31e6aad7160c680f4f6853c84255399dde9dd17f5"
+    }
+  },
+  "fresh_benchmark_promotions": 0,
+  "genuine_power_on": "21:00:18.80",
+  "new_model_fits": 0,
+  "new_native_ticks": 1931152,
+  "new_train_origins": 0,
+  "paid_checkpoint": "23:39:50.90",
+  "primary_seed": 202611161702301,
+  "session": "sub16-paired-training-time-and-starter-resources-20261210"
+}

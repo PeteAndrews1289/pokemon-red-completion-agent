@@ -1,0 +1,53 @@
+{
+  "clean_hall": {
+    "badges": 8,
+    "extra_boot_frames": 0,
+    "improvement_ticks": 376392,
+    "league_setback_ticks": 222740,
+    "native_readback_sha256": "bf9573d9ccc0542066360087942882a0e112c61781faa7c3e8c1a1f55e688491",
+    "native_registrations": 14,
+    "physical_ticks": 4674700,
+    "receipt_sha256": "6f4cc95122110345df36c20e3e29eb5f186ae363be1ac1ddddcf9bcb8d9ed8ca",
+    "state_loads": 0
+  },
+  "counters_changed": false,
+  "date_eastern": "2026-12-08",
+  "fit_allowed": false,
+  "paid_hall": {
+    "carry_ticks": 436754,
+    "charged_ticks": 5111454,
+    "fresh": false,
+    "physical_ticks": 4674700,
+    "receipt_sha256": "de471702cce7b8147e9cafff842287d9f1ae28a398e27f18b4909153a52f29dd"
+  },
+  "safari_pacing": {
+    "common_terminal": true,
+    "comparison_cost_ticks": 108350,
+    "native_gain_ticks": 39324,
+    "receipt_sha256": "b7b539b5a6d41b4a34dceeb77e977b41e44501c93d625babd36fa0bbf4b077bd"
+  },
+  "source_seed": 202611161702301,
+  "strict_threshold_ticks": 3456000,
+  "time_audit_sha256": "868e51bb02ac64a0f8940a47d9c88a76da09ca08f75cd7477cac81e4c606a54a",
+  "development_comparisons": {
+    "short_misty": {
+      "native_readback_sha256": "7438ccaad9536f63ab789b215ece30935bd370f89f9a4728871da3824c5c6ca9",
+      "cartridge_ticks": 573191,
+      "gain_ticks": 168494,
+      "charged_ticks": 2073936,
+      "stage": "Cascade Badge, checkpoint"
+    },
+    "early_misty_readiness": {
+      "native_evidence_sha256": "bff30d65bc4562c4b6cadb98e5663519e16cb436b7a1e25e8ac503d27b2d7459",
+      "recorded_train_founders": 3,
+      "new_paired_field_observation": true,
+      "held_founder_passes": 0,
+      "runtime_enabled": false
+    },
+    "observed_phase_schedule": {
+      "audit_sha256": "03bae66140c5a1a45496697cb3eee097bddbed7d4f1becfaaf11b7ea9a5b03fa",
+      "complete_clean_halls": 20,
+      "scope": "Individual observed phase minima. Continuous qualification pending."
+    }
+  }
+}

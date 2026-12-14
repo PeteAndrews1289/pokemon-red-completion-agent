@@ -1,0 +1,93 @@
+{
+  "avoided_duplicate_historical_carry": true,
+  "clock_rank_sha256": "a569c04eb57b1e3db7ce92b0ad1568db2ad8c3f820b9799661122d14ad8b9488",
+  "execution_fix": {
+    "focused_tests_passed": 732,
+    "mansion_approach_sha256": "92c8099c55a87e548979c52b5bfeaf14b2a95dc612faabbd183fe3f1c62430bf",
+    "regression_suite_sha256": "b5f3551590d4c23976b5195a1d8a57f34d5a3a1b1354a5ac1e0e6d222fb17450",
+    "runtime_sha256": "76cb2b2aa17a7f60cb22216501f240d21bbe768db3107bc3012d67ea2b9ee719"
+  },
+  "genuine_power_on": {
+    "case": "fresh-dec09-primary-league-starter-restore",
+    "digest": "18fbbd4ecf1e5128be4d4e2d65f20dcd7c88b7daed4b178d1fd0c3d2f0dae967",
+    "time": "21:00:18.80"
+  },
+  "isolated_receipt_digests": {
+    "dec10-agatha-exact-pair-new-native-charge.json": "4fc755c5402d964802f878837ca7a73ac51940c42ca592fb04e253b91f114bc1",
+    "dec10-bruno-healed-d3-surf/EXACT-PAIR-NEW-NATIVE-COST.json": "6166e2d20e60e0ab55bbc24a2f33975d2c8b9ca5059a91d16d6fd3f2b994adf0",
+    "dec10-fresh-route22-hyper-potion-passive-declined.json": "7b9b9a8e5b1a0d74e8ae5a29652892ac480a8bb86defa276cd6fda076526c85a",
+    "dec10-independent-0040-earth-cost-breakdown.json": "8a0a393712faa36c0dc54b89bb2bdd0649052f6da2eb4a7c4276920223dbe812",
+    "dec10-native-work-82788cef5a9995.json": "c08e54aa65849b023e54aede56dea08e26f4d1855c819ea665388518eefe8a09",
+    "dec10-nearest-surge-to-fuji-retention-costs.json": "b4a6b7d3c92876780d5c4843fa3b9ede8064faf3ccb7227b3c42e2896e6c8d07",
+    "dec10-poisoned-tower-main-menu-pair/hall-follow-through/SIGNED-CLOSED-HALL-COMPARISON.json": "d27947944befafc6447867ce7076a4820a27ca373edcfaf7d1bab8533f256ef7",
+    "dec10-poisoned-tower-main-menu-pair/hall-follow-through/silph-D37/treatment/native-pair/VERDICT.json": "60eece84e8698b0d1c2423876dec545a824abad79df61427227abd5186508b4e",
+    "dec10-priced-moon-fuji-phase-costs.json": "7041d10c101e4987995d2e2843f5756d0bce8c8848b55d77ec154b32cabd61fa",
+    "dec10-rock-tunnel-double-ko-withdraw/FUJI-CAMPAIGN-VERIFIED.json": "3bed2a63ef6b75cfefd0d5484ca1e274d6ed18e375ed23c7cbb9ed721f24e931",
+    "dec10-route22-alakazam-d13-body-slam-rank/CAMPAIGN-TERMINAL-VERIFIED.json": "07fbea9e5b72827bd85fdacf1733372e863dcb682241a77c02dfc11b65731653",
+    "dec10-route22-alakazam-d13-body-slam-rank/FIELD-READBACK-VERIFIED.json": "520301624db5d2a444bc1ba9cb37586ce547e44115c4cba06acd9a4cbc73d989",
+    "dec10-route22-alakazam-d13-same-priority-guard.json": "c2557e0ea1364e9ce121f55e016b1e33fce0bba69674a8d205c1c0ea340b2117",
+    "dec10-route22-follow-through-first-bruno-fitted-heal-forecast.json": "a0e61ad588d95e33e244332b4a164604ec8dc92203765fc3b5bd90fef068f1e1",
+    "dec10-route22-indigo-portable-readback.json": "61582a3d796f353f05cbcc0de664e94798215d4b4a6e020561be96d2ff789d08",
+    "dec10-signed-native-empty-story-menu-audit-v2.json": "7647581b47e421325e3d6cd2ef6c68450f7bb368f6dfd26bf7cfdcf68d2d3c05",
+    "dec10-train-course-travel-and-settlement.json": "8d0027b3adc9a3de29637cdc4db9b129127232fa93e661126337dc51a8d7c40b",
+    "dec10-training-boundary-cost-viridian-shadow.json": "6c9b9c6bd733900fc792f44442fff89c8a8b5b31dd1255e6b3e460e241067c5b",
+    "dec10-viridian-workload-and-repeated-cost-shadow.json": "27c901c95dd75d0c96ddb3a67ed805de9df17136a6bf97d37acdb886baeb70e3"
+  },
+  "local": {
+    "dec10-agatha-exact-pair-new-native-charge": {
+      "new_ticks": 69120,
+      "sha256": "4fc755c5402d964802f878837ca7a73ac51940c42ca592fb04e253b91f114bc1"
+    },
+    "dec10-bruno-healed-d3-surf": {
+      "new_ticks": 62648,
+      "sha256": "6166e2d20e60e0ab55bbc24a2f33975d2c8b9ca5059a91d16d6fd3f2b994adf0"
+    },
+    "dec10-confirmed-field-rock-tunnel-own-dig-opening": {
+      "new_ticks": 154364,
+      "sha256": "bac02363f992c35783eb12cc95ea51e6c2246479ff124093c50d2255a2c15830"
+    },
+    "dec10-fresh-record-route22-d4-surf": {
+      "new_ticks": 72530,
+      "sha256": "dfff1a72dd96326ac1dfb29ec0ee48eba05ebed9b283f5fab6ad0548fbe1ac95"
+    },
+    "dec10-poisoned-tower-main-menu-pair/hall-follow-through/silph-D37/treatment/native-pair": {
+      "new_ticks": 132334,
+      "sha256": "60eece84e8698b0d1c2423876dec545a824abad79df61427227abd5186508b4e"
+    },
+    "dec10-poisoned-tower-main-menu-pair/native-pair": {
+      "new_ticks": 17578,
+      "sha256": "960dfd3d8c528a4220bbcaecdab40a9564307b1180067870f2c80ab04043b1b0"
+    },
+    "dec10-rock-tunnel-double-ko-withdraw": {
+      "new_ticks": 1021,
+      "sha256": "80e5e6f2a89b8baec99ef2ce444b1d8d62702ba33bb2aca33df038c894453c6f"
+    },
+    "dec10-route22-alakazam-d13-body-slam-rank": {
+      "new_ticks": 102203,
+      "sha256": "520301624db5d2a444bc1ba9cb37586ce547e44115c4cba06acd9a4cbc73d989"
+    }
+  },
+  "new_fits": 0,
+  "new_train_origins": 0,
+  "no_battler_or_goal_ranker_promotion": true,
+  "paid": {
+    "private_record_sha256": "bcb0d0dde3c4a31d71e6b295ea1832cc3fb2c6a451c74c6a48f94801c1699ab2",
+    "record_items": 24
+  },
+  "paid_checkpoint": {
+    "case": "trial-dec08-primary-funded-indigo-ice-beam-to-hall",
+    "digest": "de471702cce7b8147e9cafff842287d9f1ae28a398e27f18b4909153a52f29dd",
+    "time": "23:39:50.90"
+  },
+  "partition": "development",
+  "session": "sub16-route-readiness-20261210",
+  "status": "closed",
+  "unique_new_native_ticks": 23119985,
+  "projection": {
+    "private_file_sha256": "7bd39049647e71303beb121c4533e37219bf4583b5b20648c9dd8b460dffd45f",
+    "summarized_fields": [
+      "paid"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}
