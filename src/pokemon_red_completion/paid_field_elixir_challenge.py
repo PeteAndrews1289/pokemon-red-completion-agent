@@ -112,8 +112,8 @@ from pathlib import Path
 from .starter_only_runtime import starter_ref
 from .provenance import canonical_sha256
 
-FOREST_SCOPE = Path('private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-level12-to-brock-full-r2-retirement/DECLARATION.json')
-FOREST_SCOPE_SHA = '7a1b4198b1e5a05e7b473adb3aa03c5b92f263b3fd49de6a965a5f51ec8af997'
+FOREST_SCOPE = Path('private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-level12-to-brock-full-r3-canonical/DECLARATION.json')
+FOREST_SCOPE_SHA = 'cb42ba7931c7e11b311884129db7adaca696c49c6040fb973575d8ea231acb63'
 FOREST_RECEIPT = "declared-fresh-forest-direct.json"
 FOREST_COUNTERFACTUAL = "unexecuted-ordinary-forest-course-choice.json"
 FOREST_MARKER = "DECLARED-FRESH-FOREST-DIRECT-USED.json"
@@ -478,7 +478,10 @@ def retire_level12_route(root, output, row, context, marker, record):
     observed = read(outcome_file)
     boulder = read(marker)
     ready_sha = sha256(released_state.read_bytes()).hexdigest()
-    if (read(result_file) != row or read(context_file) != context
+    # The producer returns live tuples (including physical coordinates),
+    # while its verified checkpoint journals encode sequences as JSON arrays.
+    if (canonical_sha256(read(result_file)) != canonical_sha256(row)
+            or canonical_sha256(read(context_file)) != canonical_sha256(context)
             or row.get("context_sha256") != sha256(context_file.read_bytes()).hexdigest()
             or row.get("continuation_reason") != "declared_consequence_complete"
             or row.get("paired_context_authenticated") is not True or row.get("field_ready") is not True
