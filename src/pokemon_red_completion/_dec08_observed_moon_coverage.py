@@ -98,14 +98,22 @@ def strategy_option(runtime, actions, rom):
     terminal = report = None
     attempted = False
 
-    witnessed = set()
-
+    from pokemon_red_completion.gen1_cartridge import wild_tables
+    tables=wild_tables(rom)
+    witnessed=set()
+    wild_views=set()
+    # Qualify only live species + level pairs from the cartridge on those two floors.
+    # The native identity can lag the encounter flag, especially while text is scrolling.
     class WalkingReader(PokemonRedStateReader):
         def read(self):
             raw = reader.read()
-            species = _wild_number(raw)
-            if species is not None:
-                witnessed.add(species)
+            if raw.map_id in (JUNCTION[0],ITEM_STANCE[0]) and raw.battle_state==1:
+                species=_confirmed_view(raw,tables)
+                if species is not None:
+                    seen=reader.read_pokedex_state().seen_species
+                    wild_views.add((int(raw.map_id),raw.enemy_level,species,species in seen))
+                    if species in seen:
+                        witnessed.add(species)
             return raw
 
     walk_reader = WalkingReader(emulator)
@@ -135,12 +143,13 @@ def strategy_option(runtime, actions, rom):
             or any(getattr(raw, name) != getattr(baseline, name) for name in PROTECTED)
             or not _verified_stock(stock, (reader.read_all_box_states(), reader.read_pokedex_state(), reader.read_pc_items()), witnessed)
         ):
-            raise ValueError("The earned TM01 lesson changed protected cartridge resources")
+            raise ValueError("TM01 invariant failed. Seen changes %s, witnessed %s, views %s" % (
+                sorted(reader.read_pokedex_state().seen_species-stock[1].seen_species),sorted(witnessed),sorted(wild_views)))
         terminal = emulator.save_state_bytes()
         report = GoalExecutionReport(
             actions.actions_executed - start_actions, emulator.frame_count - start_frames,
             dict(source="mt_moon_field_item", earned_item=ITEM, lesson=5, replace_slot=2, replaced_move=39,
-                 new_pp=20, turn_flees=turn_flees, witnessed_wild_dex=sorted(witnessed), added_seen_dex=sorted(witnessed-stock[1].seen_species), start_level=baseline.party_levels[0], field=[int(JUNCTION[0]), *JUNCTION[1:]],
+                 new_pp=20, turn_flees=turn_flees, wild_views=sorted(wild_views), witnessed_wild_dex=sorted(witnessed), added_seen_dex=sorted(witnessed-stock[1].seen_species), start_level=baseline.party_levels[0], field=[int(JUNCTION[0]), *JUNCTION[1:]],
                  source_sha256=sha256(opening).hexdigest(), terminal_sha256=sha256(terminal).hexdigest()),
         )
         return report
@@ -152,3 +161,10 @@ def strategy_option(runtime, actions, rom):
 
     return ExecutableGoalBinding("native-mt-moon-coverage:" + sha256(opening).hexdigest(), GoalKind.DEVELOP_TEAM,
                                  0.02, 0.0, execute, verify, maximum_cash_debit=0)
+
+def _confirmed_view(raw,tables):
+    if raw.map_id not in (JUNCTION[0],ITEM_STANCE[0]) or raw.battle_state!=1:
+        return None
+    if (raw.enemy_level,raw.enemy_species_id) not in tables[raw.map_id]:
+        return None
+    return _wild_number(raw)

@@ -898,7 +898,7 @@ def _defer_optional_course(ordinary,extra,raw,active):
     # Keep healing, recovery and all post-faint training available.
     from .observation import EventFlag,event_flag_is_set
     if (active is None or active.workshop.target is not None or raw.battle_state
-        or raw.map_id not in {1,2,13,50,51,54,58} or raw.party_species_ids != (177,)
+        or raw.map_id not in {1,2,13,41,42,47,50,51,54,58} or raw.party_species_ids != (177,)
         or raw.party_levels not in ((12,),(13,)) or raw.party_status != (0,)
         or raw.party_hp[0]*4 < raw.party_max_hp[0]*3
         or raw.party_moves[0][:3] != (33,39,145) or raw.party_pp[0][2]&63 < 8
@@ -911,4 +911,8 @@ def _defer_optional_course(ordinary,extra,raw,active):
         return ordinary,extra
     test=SafeStopSuppression()
     test.hold(GoalKind.DEVELOP_TEAM,1)
+    if (raw.map_id==51 and raw.party_hp==raw.party_max_hp and
+            any(b.binding_ref.startswith("pokemon.red:story-battle:") for b in ordinary.bindings) and
+            all(b.binding_ref.startswith('pokemon.red:resupply:viridian-one-antidote:') for b in bindings if b.kind==GoalKind.RESUPPLY)):
+        test.hold(GoalKind.RESUPPLY,1)
     return test.apply(ordinary,extra)
