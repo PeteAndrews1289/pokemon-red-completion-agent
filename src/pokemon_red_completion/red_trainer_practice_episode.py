@@ -614,7 +614,31 @@ def run_red_trainer_practice_episode(
                     "state_before": _resource_state(raw),
                 },
             )
-            from . import declared_lorelei_medicine
+            from . import declared_erika_awakening_paid, declared_lorelei_medicine
+
+            erika_quote = (
+                declared_erika_awakening_paid.battle_quote(observation, raw)
+                if not forced and not prompt else None
+            )
+            if erika_quote is not None:
+                execution_started_ns = perf_counter_ns()
+                frames_before = _frame_count(session)
+                _emit(event_sink, {
+                    "event": "choice_recorded", "decision_index": decision_index,
+                    "selected_action": "owned_battle_medicine", "authority": "declared_owned_awakening",
+                    "policy_elapsed_ns": 0, "model_diagnostics": {},
+                })
+                after, medicine = declared_erika_awakening_paid.use_once(actions, reader, session, raw, erika_quote)
+                decision = {
+                    "decision_index": decision_index, "observation": observation,
+                    "observation_sha256": observation_sha256, "kind": "owned_battle_medicine",
+                    "medicine": medicine, "model_diagnostics": {},
+                    "opponent_hp_before": raw.enemy_hp, "opponent_hp_after": after.enemy_hp,
+                }
+                _complete_decision(decisions, decision, raw, after, 0, execution_started_ns,
+                                   session, frames_before, event_sink, policy)
+                player_turns += 1
+                continue
 
             if not forced and not prompt and declared_lorelei_medicine.available(raw):
                 execution_started_ns = perf_counter_ns()

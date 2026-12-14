@@ -209,9 +209,13 @@ def continue_learned_trainer_battle(
         for item, count in victory_items:
             rewarded_bag[item] = rewarded_bag.get(item, 0) + count
         from .declared_lorelei_medicine import qualified_bag
+        from .declared_erika_awakening_paid import qualified_inventory
 
-        inventory_ok = qualified_bag(initial.bag_items, raw.bag_items) or raw.bag_items == initial.bag_items or (
-            rewards_allowed and dict(raw.bag_items or ()) == rewarded_bag
+        inventory_ok = (
+            qualified_bag(initial.bag_items, raw.bag_items)
+            or raw.bag_items == initial.bag_items
+            or (rewards_allowed and dict(raw.bag_items or ()) == rewarded_bag)
+            or qualified_inventory(initial,raw,rewards_allowed=rewards_allowed,victory_items=victory_items)
         )
         badge_ok = raw.badge_bits == initial.badge_bits or (
             rewards_allowed
