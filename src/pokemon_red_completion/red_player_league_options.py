@@ -585,7 +585,7 @@ resource legality. A verified ordinary loss is a failed goal, never a victory.
         from . import declared_lorelei_medicine, fresh_final_dragonite_port, league_pacing_phase
 
         lance_scope = fresh_final_dragonite_port.begin(target.objective_id, runtime, before)
-        item_scope = target.objective_id == "defeat_lorelei" and not league_pacing_phase.active
+        item_scope = False
         if item_scope:
             declared_lorelei_medicine.begin(before.bag_items)
         if record is not None and target.objective_id == "defeat_lorelei":
