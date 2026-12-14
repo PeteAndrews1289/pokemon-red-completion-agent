@@ -28,6 +28,24 @@ def choose(observation, prepared, catalog, ordinary, available, history, memory)
     accuracy = battle.get("player_accuracy_stage")
     if (starter_only_runtime.starter_only_enabled() and observation.get("mode")=="battle"
             and features.get("menu",{}).get("kind")=="battle_main"
+            and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:lances_room"
+            and party.get("active_index")==0 and party.get("count")==1
+            and (lead.get("hp") or 0)>0 and lead.get("status",False) is None
+            and battle.get("active") is True and battle.get("kind")=="trainer"
+            and status.get("player_confused") is False and accuracy==0
+            and battle.get("opponent_using_trapping_move") is False
+            and battle.get("player_disable_turns")==0 and battle.get("player_disabled_move_slot",0) is None
+            and len(stages)==6 and stages[5]==0 and battle.get("opponent_defense_stage")==0):
+        ids={k:int(m["move_ref"].split(":")[-1]) for k,m in moves.items()}
+        foe=int(battle["opponent_species_ref"].split(":")[-1])
+        if ids=={1:34,2:91,3:57,4:70} and foe==22 and ids[slot]==57 and hp==battle.get("opponent_max_hp") and history.battle_turn==0 and moves[1]["pp"]>=12 and moves[4]["pp"]>=10:
+            native={idx+1 for idx,legal,supported,pp in zip(prepared.features.slot_indices,
+                prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
+                if legal and supported and pp>0 and idx+1 in available and moves.get(idx+1,{}).get("pp")==pp}
+            if slot in native and 1 in native:
+                return BattleAction.move(1),{"schema":"pokemon.red.lance-opening-slam.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":1,"opponent_hp":hp}
+    if (starter_only_runtime.starter_only_enabled() and observation.get("mode")=="battle"
+            and features.get("menu",{}).get("kind")=="battle_main"
             and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:route_22"
             and party.get("active_index")==0 and party.get("count")==2
             and (lead.get("hp") or 0)>0 and lead.get("status",False) is None
@@ -216,8 +234,8 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
     party=features["party"];lead=party["lead"]
     if not (starter_only_runtime.starter_only_enabled() and observation.get("mode")=="battle"
             and features.get("menu",{}).get("kind")=="battle_main"
-            and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:route_22"
-            and party.get("active_index")==0 and party.get("count")==2
+            and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:champions_room"
+            and party.get("active_index")==0 and party.get("count")==1
             and lead.get("species_ref")=="pokemon.red.gb.us.rev0:species:028"
             and lead.get("status",False) is None and b.get("active") is True and b.get("kind")=="trainer"
             and b.get("opponent_using_trapping_move") is False
@@ -231,10 +249,10 @@ def choose(observation,prepared,catalog,ordinary,available,history,memory):
     pp={n:m["pp"]for n,m in moves.items()}
     foe=int(b["opponent_species_ref"].split(":")[-1]);hp=b["opponent_hp"]
     mine=lead["hp"];slot=chosen.move_slot;full=hp==b["opponent_max_hp"]
-    if mine>0 and hp>0 and (foe==149 and hp<=40 and mine<=60 and slot==1 and pp[3]>=3):
+    if mine>0 and hp>0 and (foe==151 and hp<=50 and pp[4]<=5 and pp[3]==2 and pp[2]<=3 and slot==3):
         native={idx+1 for idx,legal,supported,value in zip(prepared.features.slot_indices,
            prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
            if legal and supported and value>0 and idx+1 in available and pp.get(idx+1)==value}
-        if slot in native and 3 in native:
-            return BattleAction.move(3),{"schema":"pokemon.red.silphsurf.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":3,"opponent_hp":hp}
+        if slot in native and 4 in native:
+            return BattleAction.move(4),{"schema":"pokemon.red.skyfinish.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":4,"opponent_hp":hp}
     return chosen,info
