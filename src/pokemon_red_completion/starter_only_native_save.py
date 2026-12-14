@@ -446,34 +446,6 @@ class NativeSaveRecovery:
                 self._wait(CONTINUE_DRAW_FRAMES if phase == "summary" else WAIT_PULSE)
         raise SaveRecoveryError("native Continue did not return to a settled field")
 
-    def _settle_verified_faint(self,anchor):
-        # Preserve the normal key-free wait. At the old timeout, acknowledge
-        # only the completed drain text on an already authenticated faint.
-        for _ in range(128):
-            if any("faint" in _normal(row) for row in self._rows()[13:17]):
-                return 0
-            self._require_forced_helper(anchor)
-            self._reset_tick(8)
-        raw=self._require_forced_helper(anchor)
-        rows=self._rows()
-        if any("faint" in _normal(row) for row in rows[13:17]):
-            return 0
-        if _drain_message(raw,rows):
-            self.record("starter-drain-text-acknowledgement",dict(
-                frame=self.emulator.frame_count, text=[rows[14],rows[16]], slot=0,
-                map_id=raw.map_id, species=raw.party_species_ids[0]))
-            self._button_event('down','b')
-            try:
-                self._reset_tick(2)
-            finally:
-                self._button_event('up','b')
-            for _ in range(96):
-                self._reset_tick(4)
-                self._require_forced_helper(anchor)
-                if any("faint" in _normal(row) for row in self._rows()[13:17]):
-                    return 2
-        raise SaveRecoveryError("The original starter faint text did not settle before reset")
-
     def reset_forced_helper(self):
         self._assert_shared_controller()
         anchor = self.last_save
@@ -493,9 +465,18 @@ class NativeSaveRecovery:
         restored_clock = None
         verified = False
         try:
-            pressed=self._settle_verified_faint(anchor)
+            # A scripted fatal turn can still be displaying the enemy's move.
+            # Wait without keys until the native faint message appears. The
+            # existing reset receipt meters these frames with the recovery.
+            for _ in range(128):
+                if any("faint" in _normal(row) for row in self._rows()[13:17]):
+                    break
+                self._require_forced_helper(anchor)
+                self._reset_tick(8)
+            else:
+                raise SaveRecoveryError("The original starter faint text did not settle before reset")
             self.record("native-reset-faint-message-settled",dict(frame=self.emulator.frame_count,
-                        idle_frames=self.emulator.frame_count-before_frame-pressed,acknowledgement_frames=pressed))
+                        idle_frames=self.emulator.frame_count-before_frame))
             self._chord()
             self._continue()
             restored_clock = self._clock()
@@ -521,10 +502,3 @@ class NativeSaveRecovery:
         self.last_save = anchor
         self._last_save_digest = anchor.digest
         return result
-
-def _drain_message(raw,rows):
-    names={28:'BLASTOISE',179:'WARTORTLE'}
-    return (raw.game_started and raw.battle_state==2 and raw.active_party_index==0
-        and raw.active_party_hp==0 and raw.party_hp[0]==0 and any(raw.party_hp[1:])
-        and raw.enemy_hp is not None and raw.enemy_hp>0 and raw.party_species_ids[0] in names
-        and tuple(x.strip() for x in rows[13:18])==('','Sucked health from','',names[raw.party_species_ids[0]],''))
