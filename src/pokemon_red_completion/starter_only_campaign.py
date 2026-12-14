@@ -353,6 +353,57 @@ def _settled_lance_battle(step,episode):
     return candidates[0]
 
 
+def observe_field_blackout(active, outcome):
+    """A recovery entirely outside battle must still open a starter workshop."""
+    evidence = (outcome.get("evidence") or {}).get("blackout") or {}
+    before, after = outcome.get("before") or {}, outcome.get("after") or {}
+    if (outcome.get("selected_kind") != "recover_control" or before.get("battle_state") != 0
+            or evidence.get("loss_origin") != "field"):
+        return False
+    if outcome.get("verification") != "succeeded" or outcome.get("safe_terminal") is not True:
+        raise ValueError("Unsettled field blackout")
+    old, new = before.get("diagnostics") or {}, after.get("diagnostics") or {}
+    first, restored = active.workshop._starter(before), active.workshop._starter(after)
+    anchor = outcome.get("terminal_state_sha256")
+    cash = old.get("player_money")
+    if not (
+        outcome.get("error") is None and evidence.get("blackout_verified") is True
+        and evidence.get("scripted_support") == "native blackout dialogue"
+        and isinstance(anchor, str) and len(anchor) == 64 and all(x in "0123456789abcdef" for x in anchor)
+        and before.get("buttons_released") is True and before.get("input_ready") is False
+        and old.get("party_hp") and not any(old["party_hp"]) and first.get("hp") == 0
+        and after.get("battle_state") == 0 and after.get("buttons_released") is True
+        and after.get("input_ready") is True and new.get("party_hp") == new.get("party_max_hp")
+        and new["party_hp"] and all(hp > 0 for hp in new["party_hp"]) and not any(new.get("party_status") or ())
+        and restored["hp"] == restored["max_hp"] > 0
+        and old.get("party_species_ids") == new.get("party_species_ids")
+        and old.get("party_levels") == new.get("party_levels")
+        and type(cash) is int and cash >= 0 and new.get("player_money") == cash // 2
+        and evidence.get("cash_before") == cash and evidence.get("cash_after") == cash // 2
+        and evidence.get("cash_lost") == cash - cash // 2
+        and evidence.get("destination_map") == new["map_id"]
+        and before.get("completed_objectives") == after.get("completed_objectives")
+        and all(first[k] == restored[k] for k in ("experience","level","species_id","max_hp","specimen_ref"))
+        and [m[0] for m in first["moves"]] == [m[0] for m in restored["moves"]]
+    ):
+        raise ValueError("Inconsistent field blackout")
+    current = active.workshop.target
+    if current and current.source_sha256 == anchor:
+        return True
+    if restored["level"] > 97:
+        raise ValueError("Cannot earn three more levels after field faint")
+    from .starter_only_workshop import WorkshopTarget
+    target = max(current.level if current else 0, restored["level"] + 3)
+    active.record("starter_blackout_pending", dict(starter_hp=0,map_id=old["map_id"],anchor_sha256=anchor,
+                  field=True,starter_level=first["level"],source=outcome["before_state_sha256"]))
+    active.record("starter-field-blackout-verified", dict(source=anchor,level=restored["level"],evidence=evidence))
+    active.loss_enemy_level = None
+    active.workshop.target = WorkshopTarget(active.workshop.starter_ref, target, anchor,
+                                           "native_wild_blackout", restored["experience"], None)
+    active.record("starter-workshop-assigned", active.workshop.public_dict())
+    return True
+
+
 def observe_outcome(step,outcome):
     active=_ACTIVE.get()
     if active is None:
@@ -374,6 +425,8 @@ def observe_outcome(step,outcome):
             active.workshop.target=WorkshopTarget(active.workshop.starter_ref,target,anchor,
                 "native_wild_blackout",restored["experience"],None)
             active.record("starter-workshop-assigned",active.workshop.public_dict())
+        return
+    if observe_field_blackout(active, outcome):
         return
     if observe_wild_blackout(active, outcome):
         return

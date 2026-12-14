@@ -267,7 +267,57 @@ def realized_configuration(template, *, origin_sha256, origin_id, starter_ref, t
     )
 
 
-def model_handoff_verified(episodes, *, recovered_control_handoffs=()):
+def field_loss_proved(outcome, handoffs, events):
+    """Require the original failure, retained control and an earned field target."""
+    if (outcome.get("error_type") != "Gen1FieldBlackoutPending" or
+            outcome.get("error") != "observed all-party field poison faint requires native blackout"):
+        return False
+    src = outcome.get("terminal_state_sha256")
+    if not isinstance(src,str) or len(src)!=64 or set(src)-set("0123456789abcdef"):
+        return False
+    receipts = [h for h in handoffs if h.get("state_sha256")==src and
+                h.get("schema")=="pokemon.red.qualified-native-control-handoff.v1" and
+                h.get("binding_ref")=="pokemon.red:field-blackout:"+src and
+                h.get("failed_outcome_sha256")==outcome.get("original_outcome_sha256") and
+                isinstance(h.get("failed_outcome_sha256"),str) and
+                h.get("strategic_substitution") is False and
+                all(h.get(k) is True for k in ("retained_field_blackout","qualified","original_terminal_safe","failed_transport_preserved")) and
+                all(type(h.get(k)) is int and h[k]==0 for k in ("inputs","frames","model_queries"))]
+    if len(receipts)!=1:
+        return False
+    starters=[e.get("specimen_ref") for e in events if e.get("event")=="starter_enrolled" and e.get("slot")==1]
+    if len(starters)!=1 or not starters[0]:return False
+    pairs=[i for i,e in enumerate(events) if e.get("event")=="starter_blackout_pending"
+           and (e.get("details") or {}).get("source")==src]
+    if len(pairs)!=1 or pairs[0]+3>=len(events):return False
+    p=pairs[0]
+    pending,check,assigned=events[p:p+3]
+    d=pending["details"];b=check.get("details")or {};w=assigned.get("details")or {}
+    anchor=d.get("anchor_sha256");level=d.get("starter_level")
+    if not (d.get("field")is True and d.get("starter_hp")==0 and type(level)is int and 1<=level<=97
+            and isinstance(anchor,str) and len(anchor)==64 and not set(anchor)-set("0123456789abcdef")
+            and anchor!=src and check.get("event")=="starter-field-blackout-verified"
+            and b.get("source")==anchor and b.get("level")==level
+            and (b.get("evidence")or {}).get("blackout_verified")is True
+            and (b.get("evidence")or {}).get("loss_origin")=="field"
+            and assigned.get("event")=="starter-workshop-assigned" and w.get("specimen_ref")==starters[0]
+            and w.get("source_sha256")==anchor and w.get("trainer_objective")=="native_wild_blackout"
+            and type(w.get("starting_experience"))is int and type(w.get("target_level"))is int
+            and level+3<=w["target_level"]<=100):
+        return False
+    for event in events[p+3:]:
+        kind=event.get("event")
+        if kind in ("starter_field_entry","starter_blackout_pending","native-reset-start","starter-workshop-assigned"):
+            return False
+        if kind=="starter-workshop-target-reached":
+            z=event.get("details")or {}
+            return (all(z.get(k)==w[k] for k in ("specimen_ref","source_sha256","target_level","starting_experience","trainer_objective"))
+                    and z.get("hp",0)>0 and z.get("level",0)>=w["target_level"]
+                    and z.get("experience",0)>w["starting_experience"])
+    return False
+
+
+def model_handoff_verified(episodes, *, recovered_control_handoffs=(),field_stream=None):
     """Require local choice and no unresolved failure.
 
     Only exact live-guard receipts confirmed by a later settled chunk may
@@ -310,6 +360,10 @@ def model_handoff_verified(episodes, *, recovered_control_handoffs=()):
     }
 
     def unresolved_error(outcome):
+        if outcome.get("error_type")=="Gen1FieldBlackoutPending":
+            if not field_stream or not field_stream.is_file():return True
+            field_events=[json.loads(line)for line in field_stream.read_bytes().splitlines()]
+            return not field_loss_proved(outcome,recovered_control_handoffs,field_events)
         if not outcome.get("error_type") or outcome["error_type"] in CHUNK_BUDGET_ERRORS:
             return False
         if (outcome.get("error_type") == "ProtectedRecoveryError" and outcome.get("error") == ERROR
@@ -349,7 +403,7 @@ def compact_handoff_episode(episode):
         "outcomes": [
             dict(
                 {key: outcome.get(key) for key in ("error_type", "error", "selected_kind", "terminal_state_sha256")},
-                **({"original_outcome_sha256": canonical_sha256(outcome)} if catcher_switch_failure(outcome) else {}),
+                **({"original_outcome_sha256": canonical_sha256(outcome)} if catcher_switch_failure(outcome) or outcome.get("error_type")=="Gen1FieldBlackoutPending" else {}),
             )
             for outcome in episode.get("outcomes", ())
             if outcome.get("error_type")
@@ -757,12 +811,12 @@ def run(plan_path):
                 )
                 result.update(
                     ready=model_handoff_verified(
-                        episodes, recovered_control_handoffs=recovered_control_handoffs
+                        episodes, recovered_control_handoffs=recovered_control_handoffs, field_stream=root/"STARTER-ONLY-EVENTS.jsonl"
                     ),
                     native_facts=facts,
                     spent=spent,
                     passed=model_handoff_verified(
-                        episodes, recovered_control_handoffs=recovered_control_handoffs
+                        episodes, recovered_control_handoffs=recovered_control_handoffs, field_stream=root/"STARTER-ONLY-EVENTS.jsonl"
                     ),
                     verified_automatic_control_recoveries=recovered_control_handoffs,
                     pending_automatic_control_recoveries=pending_control_handoffs,
