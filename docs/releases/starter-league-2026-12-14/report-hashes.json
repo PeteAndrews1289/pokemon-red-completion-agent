@@ -1,0 +1,1182 @@
+{
+  "docs/evidence/battle-execution-reliability-20261209.json": {
+    "original_file_sha256": "7b4f4dec36384d6c80832f08c057cd82dfe4442eeecd411d1fd8c93314f25808",
+    "public_file_sha256": "7b4f4dec36384d6c80832f08c057cd82dfe4442eeecd411d1fd8c93314f25808",
+    "projected": false
+  },
+  "docs/evidence/battle-history-preference-20261125-01.json": {
+    "original_file_sha256": "0ebd4502bd5c8d5300052b6298ed9546813bbf9ce22b83f5463ad6d54b023f11",
+    "public_file_sha256": "8235dedbc4a7b624beb4fca9f272cded2c3c8d92cd04f3fee9da79c2f6511ef8",
+    "projected": true
+  },
+  "docs/evidence/blastoise-restore-lorelei-20261125-01.json": {
+    "original_file_sha256": "9ee063f46234f618e89ad33a3350dacb397a27df402a7a3cf4578e9e46da2f17",
+    "public_file_sha256": "bdf034c8a10dfbf0805723ab5fa8cb94a116813c7dc4a246cf5b64aeb92a6d0b",
+    "projected": true
+  },
+  "docs/evidence/bruno-last-revive-20261124-01.json": {
+    "original_file_sha256": "6976eac56931a8e93c12738f0c4fc4dee50713c58663fddf12bf9c20b2cf8713",
+    "public_file_sha256": "bf215fe45164e6709b5b0468488fc5740917ec9608293ef7460218a99ef4f72c",
+    "projected": true
+  },
+  "docs/evidence/card-key-shop-20261201.json": {
+    "original_file_sha256": "e22e158987a0b3f73d50c50482f8023d0573b4f401536815f4f857e488b17040",
+    "public_file_sha256": "37841bd33305b1f909dd485bfa9a0982b27766fd551dc89d48ca90f642ec1a90",
+    "projected": true
+  },
+  "docs/evidence/champion-pp-20261122-01.json": {
+    "original_file_sha256": "5306a1c071bb28217123d3c92e204a5730d2f387cee65f073dbeab541d9be93d",
+    "public_file_sha256": "5306a1c071bb28217123d3c92e204a5730d2f387cee65f073dbeab541d9be93d",
+    "projected": false
+  },
+  "docs/evidence/champion-zero-pp-3373-2026-11-20.json": {
+    "original_file_sha256": "ee7e1985a4545a12da6d2e4fbacf69e105a222dfb661dc1de332be2b8131bbca",
+    "public_file_sha256": "ee7e1985a4545a12da6d2e4fbacf69e105a222dfb661dc1de332be2b8131bbca",
+    "projected": false
+  },
+  "docs/evidence/early-badge-speed-2026-11-19.json": {
+    "original_file_sha256": "e3b8e90ae6723cba12c3933ee3630ab89372495265edad3336b6a3c3d2bc7268",
+    "public_file_sha256": "e3b8e90ae6723cba12c3933ee3630ab89372495265edad3336b6a3c3d2bc7268",
+    "projected": false
+  },
+  "docs/evidence/erika-unseen-lead-2026-11-19.json": {
+    "original_file_sha256": "3d5471aa90b8e9b243bd352c807c760588f70b9a2980185c95c0a0e15103609e",
+    "public_file_sha256": "3d5471aa90b8e9b243bd352c807c760588f70b9a2980185c95c0a0e15103609e",
+    "projected": false
+  },
+  "docs/evidence/four-session-speed-transfer-20261123-01.json": {
+    "original_file_sha256": "7f2ec8aeabe64e8f8b152d45e1ccba822625111c940b6304551f7d9648155699",
+    "public_file_sha256": "65742c6b983ff5ee190fda0f0d6b0006deab31bbd84ffc9725bb1f102a114164",
+    "projected": true
+  },
+  "docs/evidence/general-battler-pp-20261125-01.json": {
+    "original_file_sha256": "b03eb4b89d9c5c1c56c10056a1d020cd6e5ae9cd1b58b2c27f4c15e57c168727",
+    "public_file_sha256": "b6e8611a6db3095032ddd299d4e523a70986bf6f541942c492320dd086ee75f7",
+    "projected": true
+  },
+  "docs/evidence/giovanni-deferred-practice-20261124-01.json": {
+    "original_file_sha256": "7886fb74dfe28afc4301713efc09f989744cf68f54917f43930a43fd8bedc68e",
+    "public_file_sha256": "7886fb74dfe28afc4301713efc09f989744cf68f54917f43930a43fd8bedc68e",
+    "projected": false
+  },
+  "docs/evidence/hall-of-fame-speed-comparisons-2026-11-21.json": {
+    "original_file_sha256": "841ce2651512c73f74b7ce56b831037b25d2cc9bcbc09df920df277397f99d54",
+    "public_file_sha256": "841ce2651512c73f74b7ce56b831037b25d2cc9bcbc09df920df277397f99d54",
+    "projected": false
+  },
+  "docs/evidence/hof-five-speed-20261121-01.json": {
+    "original_file_sha256": "7cf0af24afaa6823d3519f2db78871ee96d44b5ea6bd58b8c12c2f854aaedba0",
+    "public_file_sha256": "7cf0af24afaa6823d3519f2db78871ee96d44b5ea6bd58b8c12c2f854aaedba0",
+    "projected": false
+  },
+  "docs/evidence/hof-five-speed-20261121-02.json": {
+    "original_file_sha256": "3c5e9e0d67a1bddfada5c7528deb7c8d4005ae7fbf31f751746065df75960f28",
+    "public_file_sha256": "3c5e9e0d67a1bddfada5c7528deb7c8d4005ae7fbf31f751746065df75960f28",
+    "projected": false
+  },
+  "docs/evidence/hof-five-speed-20261121-03.json": {
+    "original_file_sha256": "3c2a5201c8db8aff0e174a849f25c0bb6d2d334c0b02a45c157cdad00df804d3",
+    "public_file_sha256": "3c2a5201c8db8aff0e174a849f25c0bb6d2d334c0b02a45c157cdad00df804d3",
+    "projected": false
+  },
+  "docs/evidence/hof-five-speed-20261121-04.json": {
+    "original_file_sha256": "528a464cf2725d54e733a770c0afb8cecec78d5e5eba58d410363dffc43d044e",
+    "public_file_sha256": "528a464cf2725d54e733a770c0afb8cecec78d5e5eba58d410363dffc43d044e",
+    "projected": false
+  },
+  "docs/evidence/hof-five-speed-20261121-05.json": {
+    "original_file_sha256": "c7efeef6693cd0453f592c5eb6ded5895aba20af304b1f57dbafd3114b232423",
+    "public_file_sha256": "c7efeef6693cd0453f592c5eb6ded5895aba20af304b1f57dbafd3114b232423",
+    "projected": false
+  },
+  "docs/evidence/hof-five-speed-20261121-06.json": {
+    "original_file_sha256": "9f980b8a28072d0ec81b48abdb56ec11b7e1e45cd05eacfa69c614ce830ce42f",
+    "public_file_sha256": "9f980b8a28072d0ec81b48abdb56ec11b7e1e45cd05eacfa69c614ce830ce42f",
+    "projected": false
+  },
+  "docs/evidence/hof-speed-block-02-2026-11-21.json": {
+    "original_file_sha256": "ce71cbdf9053161863f707a83ed0eec6b34cdfdad15b2697ac88b54eaa835ccc",
+    "public_file_sha256": "ce71cbdf9053161863f707a83ed0eec6b34cdfdad15b2697ac88b54eaa835ccc",
+    "projected": false
+  },
+  "docs/evidence/hof-speed-block-03-2026-11-21.json": {
+    "original_file_sha256": "893aa59ad9d697447866fdb827f2f5407c415badbfa3e12400533182c8b7be95",
+    "public_file_sha256": "893aa59ad9d697447866fdb827f2f5407c415badbfa3e12400533182c8b7be95",
+    "projected": false
+  },
+  "docs/evidence/hof-speed-block-04-2026-11-21.json": {
+    "original_file_sha256": "60d0766ff9a220f6fc15b461d47d5b3e111f307bf45a7050136e097c544931d5",
+    "public_file_sha256": "60d0766ff9a220f6fc15b461d47d5b3e111f307bf45a7050136e097c544931d5",
+    "projected": false
+  },
+  "docs/evidence/hof-speed-da8c26a92e7c.json": {
+    "original_file_sha256": "613de07c3f4e3075e11c57696198c7f25c7eab90f62037096d2ef9683b544661",
+    "public_file_sha256": "52f824e3363fb4b9a66570637c6fb02c7931aa2641b2b41fa5b4aa340c6a18da",
+    "projected": true
+  },
+  "docs/evidence/indigo-shop-roadmap-20261125-01.json": {
+    "original_file_sha256": "873f5da13c539132712a57d5f9ff4541302bcd113fded76d47a56bb116abde56",
+    "public_file_sha256": "547527d88b42317d4b2464ad7c474b422efa2d48fdac3fdda7de66e7256652ce",
+    "projected": true
+  },
+  "docs/evidence/lance-choice-through-hall-20261125-01.json": {
+    "original_file_sha256": "9bb2d92af4efa7ed19dbd1a3a6df7c73654ca55566442e7ecd62106c10a4a89b",
+    "public_file_sha256": "8608b388d661bb892f51c09a52696118e079945ec5c6ab7464891740b3730c53",
+    "projected": true
+  },
+  "docs/evidence/league-learned-switch-unseen-2026-11-20.json": {
+    "original_file_sha256": "7a4622d6a456c402183e8ae689c77b028dea6f76bb663b02791bbf3841d8381a",
+    "public_file_sha256": "7a4622d6a456c402183e8ae689c77b028dea6f76bb663b02791bbf3841d8381a",
+    "projected": false
+  },
+  "docs/evidence/league-reentry-transfer-2026-11-20.json": {
+    "original_file_sha256": "d41bd304e9934c45eaccd437fc03c63d0a162b6b96bbb8e98d070f3abfab2f1e",
+    "public_file_sha256": "d41bd304e9934c45eaccd437fc03c63d0a162b6b96bbb8e98d070f3abfab2f1e",
+    "projected": false
+  },
+  "docs/evidence/league-reset-management-20261125-01.json": {
+    "original_file_sha256": "0b4d63376afca38ecd2d35da5780e3181c65654c450d89e8068265c2c5903e39",
+    "public_file_sha256": "1b2168fa1e0f3180ae16e7615a593c8c77a0417f0823e916947cb46a67d436a4",
+    "projected": true
+  },
+  "docs/evidence/league-speed-transfer-20261123-01.json": {
+    "original_file_sha256": "1eb4fc5046ace8fdd73f6ec544fd4f91cec141162d8a6e918f2ab2b909f9774c",
+    "public_file_sha256": "4cae003cd0605b3b4f357550850f6b2b784ac679ecd367eec7b848c458bff289",
+    "projected": true
+  },
+  "docs/evidence/league-surf-20261201.json": {
+    "original_file_sha256": "dc47650f2d8725dc10641baebc2605ae7958063411e11ff6e115155615132278",
+    "public_file_sha256": "9b1c15136f61655ad8daf4b697937ced9c1795eecdc1e3a799428cf514d0f1b7",
+    "projected": true
+  },
+  "docs/evidence/learned-switch-preference-20261125-01.json": {
+    "original_file_sha256": "4b2bf8aa8f47cf1bf80c4604b3a605676e29fe2dca677f3172e8522765e706b2",
+    "public_file_sha256": "865ad43a348bdafc9aed79d6f5e09e950818c6516086d89fe469e3120b49b04f",
+    "projected": true
+  },
+  "docs/evidence/lorelei-slowbro-20261124-01.json": {
+    "original_file_sha256": "209c70c69f38dce0abccc41e6d0ce2d24dafbda5a23eac73232fa21e7bcf6757",
+    "public_file_sha256": "343a8c62a18bebd9b1fb82f90286d24e6ae4c4a6cafa4d77ca2720655c13fe3c",
+    "projected": true
+  },
+  "docs/evidence/open-ended-red-hof-five-e16a415682ee.json": {
+    "original_file_sha256": "914846e4d0397de4663c1e4dac60d172ce25ee3bf67b4ab5a57ef4382f838894",
+    "public_file_sha256": "e6aef0c1f77fb0eda50e7fed40265d73f79a5f9c42521a475e775485c7dd0d47",
+    "projected": true
+  },
+  "docs/evidence/open-ended-red-hof-route-d5a43439579c.json": {
+    "original_file_sha256": "e5e8857fa358d793665c13bf88d7d678b62b2a07284351cf36c8bc0b13a6b8c6",
+    "public_file_sha256": "328d398dad69730283ab1891b04268b6b7f71afb2f119787817e5a22ee0e7c72",
+    "projected": true
+  },
+  "docs/evidence/open-ended-red-hof-team-7277e086149e.json": {
+    "original_file_sha256": "b9cc453e7638178bd53cbcc567081e339e0c65c30fa4fef430749bf7b7fb1c1d",
+    "public_file_sha256": "7d311e16d72abd90284b88bb4ef3d367025ed3e4d6b47910efbdbdae051660d6",
+    "projected": true
+  },
+  "docs/evidence/party-target-choice-20261125-01.json": {
+    "original_file_sha256": "70e522807f5048d7b4fec207d4a57bfafa942ec6553d0522e39e2aa64b18c436",
+    "public_file_sha256": "a962b0d779275bd854da02d45dbfda3f728cd464e2384ea0fd6a0d45e7dcd8aa",
+    "projected": true
+  },
+  "docs/evidence/pre-surf-speed-20261122-01.json": {
+    "original_file_sha256": "73f8d17a7e608750ec6a4cbefab5f1d9ddb007f3c50fe88e80e8d13cc8d464d9",
+    "public_file_sha256": "ad65c905b69cb80c401a87c8618f7d68528fbb87a007d53640ac621c942dac53",
+    "projected": true
+  },
+  "docs/evidence/primary-under40-20261201.json": {
+    "original_file_sha256": "81494f24a5d05ed2c99273c10ba9a1c58019336fc2f65841370415349c885ce6",
+    "public_file_sha256": "f8cc0dde8376effd10bb7cf47f04c5ef329fb94544907c6fc6f39fc02ba2b180",
+    "projected": true
+  },
+  "docs/evidence/repeated-switch-20261126-01.json": {
+    "original_file_sha256": "4d931571d3dca9c0f32454abfe1f2df47c4aee38241dbf9bbfd94b7342d2c602",
+    "public_file_sha256": "e45640d54dc1c2bfb32046eede3a1111f76e7f1cb1330238b17006db8081c8e0",
+    "projected": true
+  },
+  "docs/evidence/risk-aware-party-choice-20261125-01.json": {
+    "original_file_sha256": "4b23dc7c98abf482e98927d90b241f1ad7d8aee9c6e90f6d7cdba6c0d9ff0aaa",
+    "public_file_sha256": "8e46f6329e45da46cc07917f0fcc59d468a8ced02004bc0ec51ede85389a3a72",
+    "projected": true
+  },
+  "docs/evidence/rock-tunnel-2047-readiness-2026-11-20.json": {
+    "original_file_sha256": "d579ba8d8765694d514c9e475325353a6b457c4556ab81744a00e5e4b7ef33de",
+    "public_file_sha256": "d579ba8d8765694d514c9e475325353a6b457c4556ab81744a00e5e4b7ef33de",
+    "projected": false
+  },
+  "docs/evidence/rock-tunnel-3373-heal-2026-11-19.json": {
+    "original_file_sha256": "56af5ec873785fa9162d263403f81820e1da453e3c2bd27f899d77f871d48941",
+    "public_file_sha256": "56af5ec873785fa9162d263403f81820e1da453e3c2bd27f899d77f871d48941",
+    "projected": false
+  },
+  "docs/evidence/rock-tunnel-lavender-2026-11-19.json": {
+    "original_file_sha256": "7f435ddcde1e8ed410ebe3f61c723c7356d8f932aadd26b2d08235a30148c8dd",
+    "public_file_sha256": "7f435ddcde1e8ed410ebe3f61c723c7356d8f932aadd26b2d08235a30148c8dd",
+    "projected": false
+  },
+  "docs/evidence/same-seed-hof-speed-test-2026-11-21.json": {
+    "original_file_sha256": "5d885454301400806b441b3a3244e57c9769e2501eb226ba3818bf36d030ae37",
+    "public_file_sha256": "fcd84e91b4d5919d39eacfe4e10448a9391316a19dc8cc4b45caa77ad7342436",
+    "projected": true
+  },
+  "docs/evidence/silph-lead-milestone-2026-11-19.json": {
+    "original_file_sha256": "55864d8cf477ea28faefa3c092c5ebfc9bb866c9ec7d1f8c3c14f94004281c71",
+    "public_file_sha256": "55864d8cf477ea28faefa3c092c5ebfc9bb866c9ec7d1f8c3c14f94004281c71",
+    "projected": false
+  },
+  "docs/evidence/silph-lead-preparation-transfer-2026-11-19.json": {
+    "original_file_sha256": "565186ac91d2c84bbb3374a0999e588bab326ea5403ad5f062d42e04c39884ea",
+    "public_file_sha256": "565186ac91d2c84bbb3374a0999e588bab326ea5403ad5f062d42e04c39884ea",
+    "projected": false
+  },
+  "docs/evidence/silph-rematch-speed-2026-11-19.json": {
+    "original_file_sha256": "63a5d557abcd6963cc77532f8636303857349965e1d6f8014f7b7cb421559d16",
+    "public_file_sha256": "63a5d557abcd6963cc77532f8636303857349965e1d6f8014f7b7cb421559d16",
+    "projected": false
+  },
+  "docs/evidence/silph-rival-level42-20261201.json": {
+    "original_file_sha256": "c432d9c53084ef0270974d55dfa85986413f003f48128c4092bc651818d62c22",
+    "public_file_sha256": "0ff0c0cefe9403507b6766fa5fcd8d31d66b26cfd25eea8613bcdc94dcaaef4a",
+    "projected": true
+  },
+  "docs/evidence/silph-switch-speed-2026-11-19.json": {
+    "original_file_sha256": "80319aa7623db0bf6f43c5de79b5d092a7c36bf0d6edcf4b14bccc22fefc16c8",
+    "public_file_sha256": "80319aa7623db0bf6f43c5de79b5d092a7c36bf0d6edcf4b14bccc22fefc16c8",
+    "projected": false
+  },
+  "docs/evidence/six-member-gym-20261125-01.json": {
+    "original_file_sha256": "eb1631bea99dd2b734dba2bcc84f332f4d05f6bf7e70074f3672ea1b2b3fab18",
+    "public_file_sha256": "08f49997ef622a6294db427c82f1a8f9a0525cc41c4a90634074935df413fbca",
+    "projected": true
+  },
+  "docs/evidence/speed-route-audit-20261124-01.json": {
+    "original_file_sha256": "fccdefc80fce96804fcbf586d387435e008616bff6b66ef4d75dba25f4dd1384",
+    "public_file_sha256": "7d70a34c3322186bfd8bb717d86af467039ecf0b174c4fd56ae75440470644e5",
+    "projected": true
+  },
+  "docs/evidence/starter-project-review-20261212.json": {
+    "original_file_sha256": "f7751dfa31ec2cc319611d1e0101262203ac207434756d499873484611df0fab",
+    "public_file_sha256": "f7751dfa31ec2cc319611d1e0101262203ac207434756d499873484611df0fab",
+    "projected": false
+  },
+  "docs/evidence/starter-sub12-combined-20261213.json": {
+    "original_file_sha256": "657cce0d67126ef6c678c1c634a452ccd40c341d21d81f467de812b2218158aa",
+    "public_file_sha256": "711e7322720339a92fba75cbe6bccdd0381d13ba629a95c997bd183d44c189c8",
+    "projected": true
+  },
+  "docs/evidence/starter-sub12-evening-20261212.json": {
+    "original_file_sha256": "c73f929545f2c40796aded90ec328f99483bf2e74217bfb0d6c351eef4382034",
+    "public_file_sha256": "9098d0ea9ebf93a956be15900f21bfe0ee2bd9d36311a99805da44208c4857f0",
+    "projected": true
+  },
+  "docs/evidence/starter-sub12-finish-20261213.json": {
+    "original_file_sha256": "9d4ec7bd9d11f6df151db9c0956fd5979313c4c04fdedd135efcdec31658aa1f",
+    "public_file_sha256": "f03866a72ac12a02eb933d2a9799175ddc066b4de981a7b5119b7117434de62d",
+    "projected": true
+  },
+  "docs/evidence/starter-sub12-lance-20261213.json": {
+    "original_file_sha256": "07f19c10fb62604c7f728aaf0fbf636b1eb844f7179294efd4b867a44890926b",
+    "public_file_sha256": "781870a9bcd4994e39409eb98f94ac2170a2206250f17a86611eb1cf67a908ff",
+    "projected": true
+  },
+  "docs/evidence/starter-sub12-launch-20261212.json": {
+    "original_file_sha256": "9d215fd74dd6cd473a4e02122e610c1284e8ecf3d55719835b5a819783d56a80",
+    "public_file_sha256": "ff7bcaab1e8f33495a0158dac1023338ab74e1ee290402d4bed9d9c9e1410e89",
+    "projected": true
+  },
+  "docs/evidence/starter-sub12-league-20261212.json": {
+    "original_file_sha256": "ee43c16079a9a945683e2ec423263998dac9a03e2eacf8883fd854032be2adef",
+    "public_file_sha256": "05f831378745df27f799e26567055f6df10a228ebbe0332502b48f891bb75347",
+    "projected": true
+  },
+  "docs/evidence/starter-sub12-monitor-20261212.json": {
+    "original_file_sha256": "23197a09547cc0148ae5a589c860166aec55f8987d340223c51401b42d70ab83",
+    "public_file_sha256": "61e5560f87fe8b1cc339b4531c072eb0aec9d31d13fb36a0d78ba0c135f8ba0b",
+    "projected": true
+  },
+  "docs/evidence/starter-sub12-night-20261212.json": {
+    "original_file_sha256": "7a53f7db4e55b07b1ae8a7c8d5600544d01908a33be5c996aec0b3f53831a0ad",
+    "public_file_sha256": "1c91a577a9bbb71eb5f77d0847db51f5b285cb30bd6695b2da0bb7cd04d63084",
+    "projected": true
+  },
+  "docs/evidence/starter-sub12-pp-20261213.json": {
+    "original_file_sha256": "3cf52ae870cba8eca71b39ee096e7f8b1212bdd78d41e912f637132b1930d32a",
+    "public_file_sha256": "034952c31e68eb40bcba6b61d337e5857407b7457bccca70a2dd4bcef18b5852",
+    "projected": true
+  },
+  "docs/evidence/starter-sub12-push-20261213.json": {
+    "original_file_sha256": "beb2a30dd8f891bb0e77fb1a21f5a6846cc469e235a616cd693139ac5e0b9331",
+    "public_file_sha256": "3f36dbaf07db015db64fe1fa3a9d9fc8f672e52f1552650cda4262dcb5c699a9",
+    "projected": true
+  },
+  "docs/evidence/starter-sub12-reflection-20261213.json": {
+    "original_file_sha256": "efc199b601e040bc06ae9d4695b06fe4b1bcf86d3e35434a97086fef1ab231f4",
+    "public_file_sha256": "efc199b601e040bc06ae9d4695b06fe4b1bcf86d3e35434a97086fef1ab231f4",
+    "projected": false
+  },
+  "docs/evidence/starter-sub12-rematch-20261212.json": {
+    "original_file_sha256": "ad17ca72b40f31b42d8c48d6d0fd14bd1c9e04ab6e00c4b0bd271715c4bb4bb7",
+    "public_file_sha256": "14e36a11215a08d8ad91c5cbd9b3e3f5c4248023d04a1e8d78aeec9a76ff9a07",
+    "projected": true
+  },
+  "docs/evidence/starter-sub12-six-20261214.json": {
+    "original_file_sha256": "2e4d61379624c86a07c92c4b3aa25d6dfc3b7f8ef3ffdfad14277faca8db3e5b",
+    "public_file_sha256": "767b8517f0a9990ce08fffc5f49890cef41f7bbddd5a850c25124d359d139f4d",
+    "projected": true
+  },
+  "docs/evidence/starter-timing-20261213.json": {
+    "original_file_sha256": "125b458d84b16c392c2109e7a04e039adadc92a72bdb40e218a342c1ff29d193",
+    "public_file_sha256": "125b458d84b16c392c2109e7a04e039adadc92a72bdb40e218a342c1ff29d193",
+    "projected": false
+  },
+  "docs/evidence/starter-timing-20261214.json": {
+    "original_file_sha256": "b751bf28ec0c84718f1d5d8576e8f00d5569c18ebed96ef7f2068eadf2de1814",
+    "public_file_sha256": "b751bf28ec0c84718f1d5d8576e8f00d5569c18ebed96ef7f2068eadf2de1814",
+    "projected": false
+  },
+  "docs/evidence/sub16-clean-hall-20261208.json": {
+    "original_file_sha256": "911e4e55336db8d2b3d503d84c50f48a103548fd05427e8a0b1723e2787deda2",
+    "public_file_sha256": "911e4e55336db8d2b3d503d84c50f48a103548fd05427e8a0b1723e2787deda2",
+    "projected": false
+  },
+  "docs/evidence/sub16-early-route-study-20261208.json": {
+    "original_file_sha256": "76c902749e565d70cf592ba9e16d392f56711e29e93bb13df56ddd76ce2100f8",
+    "public_file_sha256": "76c902749e565d70cf592ba9e16d392f56711e29e93bb13df56ddd76ce2100f8",
+    "projected": false
+  },
+  "docs/evidence/sub16-fitted-preparation-retention-20261210.json": {
+    "original_file_sha256": "c9ab392c3d12993a12415c42a6fa187f45b13ad46e3d1208282ca1411287ebf4",
+    "public_file_sha256": "0de7f80c4c303a22c41a12bdb52b051bff70796a02a172aa84eaf94f55cd8f77",
+    "projected": true
+  },
+  "docs/evidence/sub16-four-lane-route-and-recovery-20261210.json": {
+    "original_file_sha256": "4697aa12f7487536585960a1a6e1793e19a185cf89cadcbbf540bc2bbe9426cf",
+    "public_file_sha256": "6732c670163b69a12c87fa33d6b161de15be6ef50e14d7d174722cffe3c1c5f2",
+    "projected": true
+  },
+  "docs/evidence/sub16-fuji-silph-training-20261210.json": {
+    "original_file_sha256": "e62c5c0f343c5edb8b7ddbf63b2a54eb7a9d90dc8aecacb11bc4979172bbf4d0",
+    "public_file_sha256": "1485550a8fef77c120cccdcc2c857e3e3b47c97c5d0a2971f6c5f197131a388f",
+    "projected": true
+  },
+  "docs/evidence/sub16-paired-training-time-and-starter-resources-20261210.json": {
+    "original_file_sha256": "8a351a3ac3b287a19daa3274c69dd8f83a28a8fed708c16e5f7dfbf1fb866f8f",
+    "public_file_sha256": "4c94aea310cc1a315a55bb4a9605cd59c37d8188eb702f909f4593de92aeaf2b",
+    "projected": true
+  },
+  "docs/evidence/sub16-preparation-transfer-20261208.json": {
+    "original_file_sha256": "13910445c57e0f7caf0a75b4aabd05dfb8ae3bf76776826179bc60d37881f416",
+    "public_file_sha256": "832c3e6d9075ef8f68cce8d5989a7d1badad304c44691df7f1635620dfe498df",
+    "projected": true
+  },
+  "docs/evidence/sub16-retention-midgame-20261210.json": {
+    "original_file_sha256": "f896f9043e231e0eaf891575766d9457d080a853b2630ec06cfc819171d84dc2",
+    "public_file_sha256": "c056965265dadbe05830bd6f829b26efc61d79a602d0432fdaff53f136711144",
+    "projected": true
+  },
+  "docs/evidence/sub16-route-readiness-20261210.json": {
+    "original_file_sha256": "7bd39049647e71303beb121c4533e37219bf4583b5b20648c9dd8b460dffd45f",
+    "public_file_sha256": "cc2d9e81ce59ec3feb2c35fdfb29ff37420c44c66b3d10ad0f544c52b2b8232f",
+    "projected": true
+  },
+  "docs/evidence/sub16-starter-followthrough-20261210.json": {
+    "original_file_sha256": "3651ec295fa7bb2b40fa561bfffe7ff49d7ab66cd34dca908a2d3e66fe84c740",
+    "public_file_sha256": "3651ec295fa7bb2b40fa561bfffe7ff49d7ab66cd34dca908a2d3e66fe84c740",
+    "projected": false
+  },
+  "docs/evidence/sub16-starter-led-20261209.json": {
+    "original_file_sha256": "49de7be9031117b0ededed04ed75162101885f2ad56efac86c10c63f974509bb",
+    "public_file_sha256": "41244edbdc5fd03fade0043cd7c5c48b6e454ea62d5afc2dfd3f22c3debd08ce",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1425-observation.json": {
+    "original_file_sha256": "60a88862666a772ed06d59e2d4eeb7172c1edd22b8c3f10d16f1aa872aced424",
+    "public_file_sha256": "be79cc865d6e34bf55ebd3b46fd36d82b05f05f61fcee39df67252ba3a80827c",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1451-paid-erika-and-hall.json": {
+    "original_file_sha256": "dfb7515c2612a37caf0cd2f0374295ae310f75d28c302414a5dfd8839baa396d",
+    "public_file_sha256": "5ab54d62915a6661912d7e9a76f2ebcd4dadd68b05caa48838b6b9edf1ab8f90",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1516-champion-and-live-screen.json": {
+    "original_file_sha256": "c9a1d9d46fb039bdfc79f35eebd12dd82622fbc5a21ccc8d22532cf42ea3bdb5",
+    "public_file_sha256": "b631ce6e5dd65e0f3e3cbf3f4453273682937b47f99e4e6f1166312291fb5b58",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1518-fresh-hall.json": {
+    "original_file_sha256": "f402643f20f0a30ef625aef79a2e3fb18f9d0666eeb782c9fe612fe0c80f7e06",
+    "public_file_sha256": "8fac515c8f86fbfe31cc4391dcbda8af64f272ffbb59428390620bbba64ee592",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1539-league-and-route.json": {
+    "original_file_sha256": "56c92ba09b1f1e609a4eb2c5702cfe4ba43fe45c00641b8848c145dc0324e0cd",
+    "public_file_sha256": "bb228d1585bfceac63581721b15ac7d1d742ba007260da14328ee9509a32d5cf",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1605-fresh-fly-and-training.json": {
+    "original_file_sha256": "1eddb9f1e49ba70aaa4542ab3bea68eb131e1a6d331dc745fdb74bd64027ff18",
+    "public_file_sha256": "73472c8931be0878731448ff2d8d3310d68fe71d782fa4a0c9a7cdad02daa1ad",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1614-live-feeds-and-repels.json": {
+    "original_file_sha256": "4439c352e07649ced1f024990ee7a40647dac8cdfa30327d50b4d7578204be41",
+    "public_file_sha256": "5fc4de8f5186027b6b60241f96ecebb9a292a535487bd70ac62f70b351cf5857",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1633-lorelei-and-indigo.json": {
+    "original_file_sha256": "12f0c32bc4595cedefd0e8b68cd05db6b3c4086e971b0304e1464b2d063d43bb",
+    "public_file_sha256": "6910d7a3f3944e41550c76f14b1df116de502a1abd8802ff2da6211c3f918bfa",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1645-fuji-and-paid-recovery.json": {
+    "original_file_sha256": "f7c32fce44bc2a2aa175502a7db2596f1f3b345d4a2cf8cfde6fcfb6d49ed5c2",
+    "public_file_sha256": "85d3e11edf407a19b7bb86562b608a0834599d1974fd912950c3db4a791f572b",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1710-accelerated-monitor-and-hall.json": {
+    "original_file_sha256": "811bdb00d0cf616c0e86d1072550a7254afff62fec887cc08fe53642feaf0440",
+    "public_file_sha256": "b6fa4e49ce9673f6bde476b7579454800e887c398f1ac07a954e4bb0d6bced04",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1725-bruno-and-silph.json": {
+    "original_file_sha256": "281b2deb99423e37269abcbb01edfdc4f56989c923ac9b323beff225fd0a91fe",
+    "public_file_sha256": "d65b74e2bfb58dfcd75cf5cfe1c444e3aadda091d9edd0d1093dafc11e75384e",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1825-fresh-and-viridian.json": {
+    "original_file_sha256": "22fc86fa78f0ca076ef4b5fbce45c5f216f9b16ee3f4a7d141873fcbf6b5bc66",
+    "public_file_sha256": "590a039b98f1088a72c08d4af5651e4f4c93634a02e84c30843d0a6074a8978b",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1843-agatha.json": {
+    "original_file_sha256": "f000b4a0045aadcfb53ba1eb445832fb748f03c984d59745e7cd11c11ca35ef8",
+    "public_file_sha256": "a4f78ed958436c6f6a45fc86ea438c3377ed4cf33325ad1af6d44a12bc9a1f25",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1857-champion-pp.json": {
+    "original_file_sha256": "2fa5a05ad360b8dd14ff2cff165b258c045f9030f7330dc681443df01885360f",
+    "public_file_sha256": "83574d8cd721430b87065d2dcd0373353db42034b9187718eff7a35243d61305",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1925-saffron-streets.json": {
+    "original_file_sha256": "03f91362ed5682c07212cf19dc2cde99d8af2b029135b95f517a605763bf6b8d",
+    "public_file_sha256": "c02d1ee9abe7651376cc7f847b1d0e1da0c3cd830fdf72edbb27b7ea8cd50f92",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-1957-safari-and-indigo.json": {
+    "original_file_sha256": "399b7f836327d4cec7f45c105d306a9b8eca87ac00ae588cc52c6b59b5da04da",
+    "public_file_sha256": "8b64a6ffb4ea8fb40b8c2287bf79762838c8f968f0079255b9ed4d367ed9d474",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-2010-koga-and-observation.json": {
+    "original_file_sha256": "92fbca17df4f745cb8803fe57a7ff5d8d5664a765845c58fc5188830956322d2",
+    "public_file_sha256": "50ad1a7e6a0bf1b425654f8fa0e8b0d04bc02ab8b2fd173ecbd495f24f0e7834",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-2030-koga-and-route-battler.json": {
+    "original_file_sha256": "1b04faa18a64a9256af6c6f5ab2661dbe54960d15f7df47eb795566e7ad38604",
+    "public_file_sha256": "88ce235a43d263e75ec1d54faf08a21deaeceea9d2aecb77a7bee778c85a6732",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-2043-celadon-and-league-screens.json": {
+    "original_file_sha256": "76d7a1c78f74fca5c5176d0ecd5d6d11c05454710cc40350ab8349760ca4e175",
+    "public_file_sha256": "e587c86610e5013deab7a2d5664c4acbe507b24dbfe5a91435e029f7f2ddc1cc",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-day-closeout.json": {
+    "original_file_sha256": "5cee9a381be6013b16b3c194b363119a4781b54fbca7417b3d7bdb6817aa4cca",
+    "public_file_sha256": "c0333fc79e62ec45e5567d8da99bd283375a1fa7d44f02ae216874e59455904d",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-postloss-candy.json": {
+    "original_file_sha256": "b9a8c807396ad1bec78e125a62a9a35104ed4a2b39ae2d21392529472a2228dd",
+    "public_file_sha256": "67ca5e322d14cb1f7ff9a9bbfeaafdef6554a90974502e0303a4c728b88173f6",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-route22-and-viridian.json": {
+    "original_file_sha256": "473196996994417615606e6034001f5b25d7180e16e7d0118c33649a2b7f3162",
+    "public_file_sha256": "d3f73bb5377947bf569d0c6ede0927a8b990f1557ca9e55c71345f3644fa7807",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-saffron-card-key-nurse.json": {
+    "original_file_sha256": "0220b9ad8dcfcef7eb15786cb6ba65bc31b818d9b43b9be19e86e718b71e6f56",
+    "public_file_sha256": "fbebf106671e59f78aa68d6c498169289ad0c258cd21aaf8de6f910fd34d3e80",
+    "projected": true
+  },
+  "docs/evidence/sub24-20261202-variance-post-lance.json": {
+    "original_file_sha256": "f302fc756ae800e7b33a1c4691f023a4272753fbe838198b1de377f80326a50c",
+    "public_file_sha256": "690db24c8c62163211a62467b0e4ab55201838304766fb7876f76748b0ba9f91",
+    "projected": true
+  },
+  "docs/evidence/sub24-bruno-surf-reserve-20261202.json": {
+    "original_file_sha256": "d7a84c1ba667ec68333b9a4b8a7e334e2f1ac83a7bbaa7e274b7b287e394351c",
+    "public_file_sha256": "5896483ec0ecbb3847e49af3b048b3cccf3a6e974e8b8432bb9c4732f20d9c9a",
+    "projected": true
+  },
+  "docs/evidence/sub24-cave-agatha-replay-20261202.json": {
+    "original_file_sha256": "a1fe506806295f20237c88c9c5fe616caa96c85e357c417d6d84d4a886b9a000",
+    "public_file_sha256": "27bbe397144f1797cae563253e43b35ac9e4e056c0c605aee9e0a1838675d629",
+    "projected": true
+  },
+  "docs/evidence/sub24-champion-and-opening-costs-20261202.json": {
+    "original_file_sha256": "c8ee43114830465f95bd2d82ac0449df76335a869e13028136831464c432d35d",
+    "public_file_sha256": "8a85b9999aadda2f20c062f13256f2304094b62345dba37208b8341ae9f8b395",
+    "projected": true
+  },
+  "docs/evidence/sub24-champion-rematch-costs-20261202.json": {
+    "original_file_sha256": "3eb28819524808cf889e3a8319a13f3c1f1e7b579e13bed05c75f7dd930b455d",
+    "public_file_sha256": "31e80fc0391c739ba541e763957341ab00b6dedc3d80169f84100cb44d7cc309",
+    "projected": true
+  },
+  "docs/evidence/sub24-confirmed-and-split-plan-20261202.json": {
+    "original_file_sha256": "55196dcf4a533d9be1a527e090efb96fdc3345a67ffbf72733bbc3934b021b5d",
+    "public_file_sha256": "e200105fc73ff38eab87f02a0814a846ba621cd6dc66cfc28c0f7f9357154cac",
+    "projected": true
+  },
+  "docs/evidence/sub24-earlier-strength-and-fuji-20261202.json": {
+    "original_file_sha256": "851d2e45d4fb20ca34227a468dffb2a2e5dbadf5ffa4f4880a3ea1b0af406b88",
+    "public_file_sha256": "920678515eeb924cb5a0c59d59d541fd0a7998efb006e3bc846910d9a39e7324",
+    "projected": true
+  },
+  "docs/evidence/sub24-earned-fly-341341-20261202.json": {
+    "original_file_sha256": "7b2af2ae52389743a7becb1dc8aab4d799df76266f481624d4c0599e6b631098",
+    "public_file_sha256": "dac9a2001029232c6222b55e12d08b746bf488afe3fd0afeda0614d6d8d09cbb",
+    "projected": true
+  },
+  "docs/evidence/sub24-earned-item-and-closed-tests-20261202.json": {
+    "original_file_sha256": "b5e59d0900ce6620f479af9c12c4fac72a346b787b7e1cfb604c481d40a0b427",
+    "public_file_sha256": "89b20c8102fdf17bc7a9b9f7a38350330665e0566186365483cbacb5ddb71fa3",
+    "projected": true
+  },
+  "docs/evidence/sub24-earned-road-fuji-and-fresh-silph-20261202.json": {
+    "original_file_sha256": "dfb98fe48f58f8e0217eed2ed5a054b1f419c914fc6e374d2c8bb46b0f0ba16f",
+    "public_file_sha256": "a9a27c20c782d99e24fa4694f00e85ecf905e565678c7cdcf13039a030f171b7",
+    "projected": true
+  },
+  "docs/evidence/sub24-elixir-and-lavender-20261202.json": {
+    "original_file_sha256": "c25c96250600085cb2dbcc00b9ec149dd1db7d7a0bc7cec11d58f46653fc9a39",
+    "public_file_sha256": "c25c96250600085cb2dbcc00b9ec149dd1db7d7a0bc7cec11d58f46653fc9a39",
+    "projected": false
+  },
+  "docs/evidence/sub24-first-earned-354640-20261202.json": {
+    "original_file_sha256": "48c5b2239825064775fa4f3cc6b0cb11ff0f4dd78bccadeb0df30eabf9352c8e",
+    "public_file_sha256": "ad22876133d7d00049144ee0fb8ae1cf8fad7fc2f2c78a2c44076045c7bc7347",
+    "projected": true
+  },
+  "docs/evidence/sub24-first-fresh-370030-20261202.json": {
+    "original_file_sha256": "340b3a72af565751e7cad3a9f3ed857e1682ce717d203c8f15750f3488a60cec",
+    "public_file_sha256": "b9b1ace8ad8479a4b79b402aa2774186e59fc8b1af5d34f64904b2df2258e6b6",
+    "projected": true
+  },
+  "docs/evidence/sub24-first-native-surf-20261202.json": {
+    "original_file_sha256": "9b6d9bee05286e9e4ff389fbdd111fa9673dbefcca4af1ec0f1cb6633a35148f",
+    "public_file_sha256": "000ff596ab05a3662b097ed819c2d33dc0feef544253050c5eaa19d0ecbb52d1",
+    "projected": true
+  },
+  "docs/evidence/sub24-first-rock-tunnel-switch-20261202.json": {
+    "original_file_sha256": "6b282f8212b162310df31708ef92f2138a3e66c1c982495f5dcab9df4130ba94",
+    "public_file_sha256": "832fcdd24795e32b4663ccb67149fff742c83bb2bdd94b877af1a16971a94f7b",
+    "projected": true
+  },
+  "docs/evidence/sub24-forced-replacements-endgame-20261202.json": {
+    "original_file_sha256": "ac40180620ca695b62d86fcb3d5bc7efc42e4966b032a6ac5890b80f7b109cfc",
+    "public_file_sha256": "086afed0f4bdcc032339e13c9c93788fef0fd780c86f8ff3ab068904807140d5",
+    "projected": true
+  },
+  "docs/evidence/sub24-fresh-preparation-transfer-20261202.json": {
+    "original_file_sha256": "c6709aa03fc2e22d3acbeabacccf868347bcdbb4d436a6794982edfa3e372adb",
+    "public_file_sha256": "a36d5cf4a706c96252fff07c59a5efe7bad8c8a69bdc3e4354e3881735c0b542",
+    "projected": true
+  },
+  "docs/evidence/sub24-fuchsia-guard-20261202.json": {
+    "original_file_sha256": "48b1b86485286cc7eb9835ce1c5fc437aef5eba11ae1c8cadcb8e4dd512893fe",
+    "public_file_sha256": "4c880a8bfe84e8100fa844425abcc95961c15ca252ed664c0bb6759650b7ada0",
+    "projected": true
+  },
+  "docs/evidence/sub24-fuchsia-switch-win-20261202.json": {
+    "original_file_sha256": "24d236e6ed79d1331d2c73a399d3f7e0ac8c8f3355f9fe392e650ff00e1e308e",
+    "public_file_sha256": "211045e0908a26e59e69140f4717bc3ca96829c6dc222dd7088d5d2ffa4f5733",
+    "projected": true
+  },
+  "docs/evidence/sub24-fuji-champion-continuations-20261202.json": {
+    "original_file_sha256": "0ba69a7cb9ab9977071a7b4b3aad6143201e1de2053631033622932064eaf56d",
+    "public_file_sha256": "a26e8fefcb8df8fcf2787dc6b8fd40e6d916a8871647903f77ff454eb2968075",
+    "projected": true
+  },
+  "docs/evidence/sub24-fuji-phase-priorities-20261202.json": {
+    "original_file_sha256": "4d2817ad3be59f64436dd7ef71458f6615a1bcf44646d9f7b856c3115bf7de44",
+    "public_file_sha256": "206a80d1f66479e4c81713628b19c55ad255ba16fa18ffdf89a6ffd0387a44a5",
+    "projected": true
+  },
+  "docs/evidence/sub24-fuji-reproduction-and-gym-cost-20261202.json": {
+    "original_file_sha256": "590fad980fd362c399cb9fa8db2e04da4dc71f7f37abfb8eb37f1342022694c0",
+    "public_file_sha256": "73b356a5e6952495740f81099bf237d617d77eae99fe9124726bcad003d7952d",
+    "projected": true
+  },
+  "docs/evidence/sub24-gym-giovanni-20261202.json": {
+    "original_file_sha256": "f8832886d83cb96b5d99aa5ca11c9f15c7cda697be6d8b1c59746f6fe0f36298",
+    "public_file_sha256": "d20b84cfc2498f9aa1ee09ca89de77ac3e9d9cabf1e79845be2ea8e7f8ef9919",
+    "projected": true
+  },
+  "docs/evidence/sub24-initial-comparisons-20261201.json": {
+    "original_file_sha256": "c20ac6afc8fbb2c0a9645f5ca5b30cd9e5c6904b4e512b55288e3f3df4c85286",
+    "public_file_sha256": "c20ac6afc8fbb2c0a9645f5ca5b30cd9e5c6904b4e512b55288e3f3df4c85286",
+    "projected": false
+  },
+  "docs/evidence/sub24-lance-and-celadon-coverage-20261202.json": {
+    "original_file_sha256": "c152ea35246320b0c124b68e1ae46ddf7e765963e3e99a7822691e3935208b4d",
+    "public_file_sha256": "0766fed34caac6a2b87aeebdec54cc1522155d10c0222a0a705219fb9503ecc4",
+    "projected": true
+  },
+  "docs/evidence/sub24-lance-and-paid-bruno-decision-20261202.json": {
+    "original_file_sha256": "84d643c17b523948343f90b5d5d2fc0b0d103efaf8cb69b285851e326cfc9009",
+    "public_file_sha256": "82ef6afd5d1c98f32bc0d0841f6dcc3be93c076dd0a1fe91a63846b5d9b2b811",
+    "projected": true
+  },
+  "docs/evidence/sub24-league-budget-and-healing-20261202.json": {
+    "original_file_sha256": "2b543038aa66e487e9b2c3eb0eda1ab408b331bb49705c90ee1e37a7341f7518",
+    "public_file_sha256": "1217142a305f43698e743f3ffb144a487cd1186fd026587f39cbdfa716f673ce",
+    "projected": true
+  },
+  "docs/evidence/sub24-league-opponents-20261201.json": {
+    "original_file_sha256": "317e0f7e15b70077a63af20307f4fd0cd7c51f35efb344780560a262d50802a7",
+    "public_file_sha256": "317e0f7e15b70077a63af20307f4fd0cd7c51f35efb344780560a262d50802a7",
+    "projected": false
+  },
+  "docs/evidence/sub24-league-qualification-20261202.json": {
+    "original_file_sha256": "0f697b656c99bdff6794d1e1a87acd9e3c17c3d5a53f83c62fbe1ff5125f84b9",
+    "public_file_sha256": "0f697b656c99bdff6794d1e1a87acd9e3c17c3d5a53f83c62fbe1ff5125f84b9",
+    "projected": false
+  },
+  "docs/evidence/sub24-league-resource-plan-20261207.json": {
+    "original_file_sha256": "3d77692b3badb8f4ba83ebddd4b146a335af6d8df0c1cf9c52c28324619da1bf",
+    "public_file_sha256": "3d77692b3badb8f4ba83ebddd4b146a335af6d8df0c1cf9c52c28324619da1bf",
+    "projected": false
+  },
+  "docs/evidence/sub24-league-switch-and-training-20261202.json": {
+    "original_file_sha256": "0c8967a335b25fe83d18dac565e7a4d5c5ae7136112188ad0dbbdc21c7b1de68",
+    "public_file_sha256": "0c8967a335b25fe83d18dac565e7a4d5c5ae7136112188ad0dbbdc21c7b1de68",
+    "projected": false
+  },
+  "docs/evidence/sub24-live-dashboard-20261202.json": {
+    "original_file_sha256": "ae364fe5b85dcd1af5dd0eb14b4637037ecab9bab872d46994f3c97407bf4365",
+    "public_file_sha256": "9b3fd8d7a6753c6e707952bc4948601b6493ef6bf0532bc7b2eba39768dd31ab",
+    "projected": true
+  },
+  "docs/evidence/sub24-lorelei-first-six-20261202.json": {
+    "original_file_sha256": "cc65a83221410d8d9c152839a17fc56bc8cca968216fb024333b4b731b813a30",
+    "public_file_sha256": "6ed32eb3835ed01260c249dc97c2db53923d3ac96340d13dce013fc3d381bd5e",
+    "projected": true
+  },
+  "docs/evidence/sub24-native-fly-route22-20261202.json": {
+    "original_file_sha256": "6decca8a522521426424fde4afee394c2b8858aa3384cf301dc722db85410589",
+    "public_file_sha256": "36f9a92f069e735d9c512b46051a71e4e41099e5ee185f8df64f6f82a9c35312",
+    "projected": true
+  },
+  "docs/evidence/sub24-one-loss-silph-20261202.json": {
+    "original_file_sha256": "32bb27c4ff47ffa8cb478ef6ac978a060e8842f3d9f1d861bc3a21ee06e5c478",
+    "public_file_sha256": "530d5d4adf1a77eb539fa65cc85dbea9c01c2373d4102718f31572da0a24f00e",
+    "projected": true
+  },
+  "docs/evidence/sub24-option-success-silph-20261202.json": {
+    "original_file_sha256": "592b3e53b203e8e1bc57ace28a395e5d64e10a446e9ffddabf7337287a01954a",
+    "public_file_sha256": "8b3efea71f3d2297a35c95df09707eb57e28959561c65e4f21c0ea5769e575f0",
+    "projected": true
+  },
+  "docs/evidence/sub24-paid-fuji-hall-20261202.json": {
+    "original_file_sha256": "4ad6c8dab73b3dfd19a7eb35aee6040dad07826b8586132d1ce684ccbee8763a",
+    "public_file_sha256": "4b1212513d00a5661180bb325829adf53e4460020da63fda262640a900f1bcca",
+    "projected": true
+  },
+  "docs/evidence/sub24-paid-lavender-switch-20261202.json": {
+    "original_file_sha256": "7a9569a40f89c318f7469f4322a9b412593f3f3c7050ac9c24acb840d10b03fa",
+    "public_file_sha256": "4ff08dfc53254d45194f9cace84f3ecae884b3161960340b5ef0f112f0316744",
+    "projected": true
+  },
+  "docs/evidence/sub24-post-silph-training-20261202.json": {
+    "original_file_sha256": "f56ee9856c7ad6699deeb322376983344b5e2ae23e4d992c17576e6d4f29b4be",
+    "public_file_sha256": "63d763e803d0eaef71f400348a35ffb39960c9fc587c43f7ddb5832697ef580c",
+    "projected": true
+  },
+  "docs/evidence/sub24-record-battle-budget-20261202.json": {
+    "original_file_sha256": "4d02040221c76e3f6a8bedd8dd8d4000314f9ab653cb3fb119c38792091073fc",
+    "public_file_sha256": "4d02040221c76e3f6a8bedd8dd8d4000314f9ab653cb3fb119c38792091073fc",
+    "projected": false
+  },
+  "docs/evidence/sub24-recovery-and-switches-20261202.json": {
+    "original_file_sha256": "18a91c53ccfa3667c89cc8111a5aac205ef02c8d10e870427af01c2995811732",
+    "public_file_sha256": "18a91c53ccfa3667c89cc8111a5aac205ef02c8d10e870427af01c2995811732",
+    "projected": false
+  },
+  "docs/evidence/sub24-retry-budget-20261201.json": {
+    "original_file_sha256": "6edc46f0342b766cebeb6577995fde6f6be4444584bd596d2a7b5efa2687cbfc",
+    "public_file_sha256": "6edc46f0342b766cebeb6577995fde6f6be4444584bd596d2a7b5efa2687cbfc",
+    "projected": false
+  },
+  "docs/evidence/sub24-rock-tunnel-and-silph-20261202.json": {
+    "original_file_sha256": "5b98b6a63543d46881a38e53b2f4c6f106e156005c11d160d70e4783af0d93d4",
+    "public_file_sha256": "9cf77477215c31ac0c27a1ed3d3cf92156fe214841143ee4b442feb52dd296f2",
+    "projected": true
+  },
+  "docs/evidence/sub24-roof-price-and-paid-hall-20261202.json": {
+    "original_file_sha256": "068d71e9e7994963c025a8c4a2540846b2bd44bb256957ab8a0f386a4e05becc",
+    "public_file_sha256": "59987584c2f92b006663bebf505b1b6d339a6a2116bd913e1aacaf4184749824",
+    "projected": true
+  },
+  "docs/evidence/sub24-route-trainer-silph-20261202.json": {
+    "original_file_sha256": "7debf0ffaf0c86cadad4a0abc7b70acc8b0e5f39cf5c3e8cd8eaff1c4049977b",
+    "public_file_sha256": "3a4294c17c85f2f5b3a74deb48e28340fef4ace540b1d9983bb674aed29e92bb",
+    "projected": true
+  },
+  "docs/evidence/sub24-route22-and-hall-20261202.json": {
+    "original_file_sha256": "e3c8c425007bd88d3e26e57fe6b233759fc30f4002d5f4d7522e3f4b79ffb0ac",
+    "public_file_sha256": "e3c8c425007bd88d3e26e57fe6b233759fc30f4002d5f4d7522e3f4b79ffb0ac",
+    "projected": false
+  },
+  "docs/evidence/sub24-route22-and-retry-costs-20261201.json": {
+    "original_file_sha256": "a18a9b95bdeabceb3f52433e2b661238283c9a19d51f384c2e8c2eac1b06b46d",
+    "public_file_sha256": "a18a9b95bdeabceb3f52433e2b661238283c9a19d51f384c2e8c2eac1b06b46d",
+    "projected": false
+  },
+  "docs/evidence/sub24-route22-strength-three-lance-attempts-20261202.json": {
+    "original_file_sha256": "048f4b5c16a18955715455b14acc303493480a8467172b0e77181c8f20ec4aa5",
+    "public_file_sha256": "01c11498dd10f81b0d4fb13c3abf277fe9bd6eeee3cafd63cb7dc79d3cfd8e3f",
+    "projected": true
+  },
+  "docs/evidence/sub24-silph-and-hall-tests-20261202.json": {
+    "original_file_sha256": "297d108bf2c84b21213d6542aa09ede63d7787d34e6b2c454112e3a627635b2e",
+    "public_file_sha256": "c147df503ee7766e1e5f26f9043a1ee0d0f23e119959777c2241637c1f2e2974",
+    "projected": true
+  },
+  "docs/evidence/sub24-silph-and-route22-20261201.json": {
+    "original_file_sha256": "1bc3c60f8f7f01a0a00e20efe678727805131b3f57e7098ae4a4ab0f0dce2d5f",
+    "public_file_sha256": "1bc3c60f8f7f01a0a00e20efe678727805131b3f57e7098ae4a4ab0f0dce2d5f",
+    "projected": false
+  },
+  "docs/evidence/sub24-silph-evolution-20261202.json": {
+    "original_file_sha256": "6e62bd6357f3d478ac703baef0d15e74d34cdc88c77e11b1b6da45c8b8aca2e3",
+    "public_file_sha256": "b6152776daa0985f8c02abff189759f914a8515ce2f9c467da4622581d06b742",
+    "projected": true
+  },
+  "docs/evidence/sub24-silph-training-and-champion-reserve-20261202.json": {
+    "original_file_sha256": "0e4b363c4cc985dba6f676d0764148895008b11a1d4572fd0206d647db290adb",
+    "public_file_sha256": "5d8fc5acbc629e9ca84ec04e0eef0a0d6e1282e632aac143ea2f7ae78f41345d",
+    "projected": true
+  },
+  "docs/evidence/sub24-split-budget-20261201.json": {
+    "original_file_sha256": "7f61e230f816c232a887f5fdc96b31d36bf5ffb1169cbf38407835814bf01694",
+    "public_file_sha256": "7f61e230f816c232a887f5fdc96b31d36bf5ffb1169cbf38407835814bf01694",
+    "projected": false
+  },
+  "docs/evidence/sub24-strength-and-training-20261202.json": {
+    "original_file_sha256": "c48397d1bdbc3239f30bc564f3677c3d54c1b97101ab899f36735586382f62ed",
+    "public_file_sha256": "c48397d1bdbc3239f30bc564f3677c3d54c1b97101ab899f36735586382f62ed",
+    "projected": false
+  },
+  "docs/evidence/sub24-surge-erika-silph-koga-20261202.json": {
+    "original_file_sha256": "de8d51507d25dd31082a30c859ec1405289a3c5a8fdbcfb43d54b608f67b0230",
+    "public_file_sha256": "1aece3dc3b8b68102e260ccc66147f1e2d69d7c99178161cb2ca5015f42a38e7",
+    "projected": true
+  },
+  "docs/evidence/sub24-surge-fast-fuji-20261202.json": {
+    "original_file_sha256": "38e653d534559b3101f004dbb0ed77b03054ef9eee8a58aaec13cbd1762e2dbc",
+    "public_file_sha256": "700a0a222d4beb26976980102b0e328091b0b5b0fa9658e53a69e41e60af9dad",
+    "projected": true
+  },
+  "docs/evidence/sub24-training-and-routing-20261201.json": {
+    "original_file_sha256": "1c7bfc1a33177085af9656e05c4d1e36e05225411bf62d30080eb5e49ec79478",
+    "public_file_sha256": "1c7bfc1a33177085af9656e05c4d1e36e05225411bf62d30080eb5e49ec79478",
+    "projected": false
+  },
+  "docs/evidence/sub24-training-observations-20261201.json": {
+    "original_file_sha256": "6c0b67573cb12b670f0f1fac486c868d71c08d5168838f0d8fbd2300e4fa1f4d",
+    "public_file_sha256": "6b71848cf3990dde2cca14a6d000c23919cc0aaeeb8af5fbe3c4cdae6552c95f",
+    "projected": true
+  },
+  "docs/evidence/sub24-travel-and-recovery-20261202.json": {
+    "original_file_sha256": "34ed558e8c6fb055547bcfa0f051ebbd914908739c9d2aa03f0fb4cba7ff7b4a",
+    "public_file_sha256": "04a7cd12cefa34a4d9ff3bb47163713bfb49808d8e8d72dc4492174b749f6eee",
+    "projected": true
+  },
+  "docs/evidence/sub24-victory-road-20261202.json": {
+    "original_file_sha256": "8e72e3dc93d3582b87254c1255c3a354abd19933ea3f9ab1da53b1843f7385be",
+    "public_file_sha256": "8e72e3dc93d3582b87254c1255c3a354abd19933ea3f9ab1da53b1843f7385be",
+    "projected": false
+  },
+  "docs/evidence/sub24-victory-road-211445-20261202.json": {
+    "original_file_sha256": "404b7f7edde0e1bb4086d28189c9a54c2a209a1facbc5916e2da2fd9aea2c000",
+    "public_file_sha256": "c3e9eee8708352a9b6d598c591596d82f6deec7aa5706157316232484e64bed4",
+    "projected": true
+  },
+  "docs/evidence/team-balance-audit-20261122.json": {
+    "original_file_sha256": "c432bee2dc52298171993c277a2c6321750e117a0b614984a0ed87987fafc324",
+    "public_file_sha256": "7f8f5d6c108559f5b6067b2d38efed6fb04c7f6b6298678fac265673a4682342",
+    "projected": true
+  },
+  "docs/evidence/team-specialist-20261122-01.json": {
+    "original_file_sha256": "434ed91114bbd6b45f131ce2e9ce514ee2477fb4d8f6b797718ebba11179988c",
+    "public_file_sha256": "640fb8eb87dc7f9069c3c445c8a81e4e5fa525fe87c0e00acdc6b39a6ac418ec",
+    "projected": true
+  },
+  "docs/evidence/three-same-seed-hof-2026-11-20.json": {
+    "original_file_sha256": "c7d6dcd7a82335603ccfeca10a0794de9d00a710606670e94f24cc4fdf804568",
+    "public_file_sha256": "c7d6dcd7a82335603ccfeca10a0794de9d00a710606670e94f24cc4fdf804568",
+    "projected": false
+  },
+  "docs/evidence/victory-road-run-ready-2026-11-20.json": {
+    "original_file_sha256": "a63868db9de95b6bf497e319b689f51386ed114128c100ba31e0242c8aa9635f",
+    "public_file_sha256": "a63868db9de95b6bf497e319b689f51386ed114128c100ba31e0242c8aa9635f",
+    "projected": false
+  },
+  "docs/evidence/victory-road-wall-20261122-01.json": {
+    "original_file_sha256": "cdf934311db3b991b7684efc5cff3de99228a1625aaf9102a4449201865c4437",
+    "public_file_sha256": "cdf934311db3b991b7684efc5cff3de99228a1625aaf9102a4449201865c4437",
+    "projected": false
+  },
+  "docs/work-sessions/battle-execution-reliability-2026-12-09.md": {
+    "original_file_sha256": "c2abbf38c2440f1d7cb6fac409db03bc8ffea7ed4472dea90aa13a0b7e370575",
+    "public_file_sha256": "c2abbf38c2440f1d7cb6fac409db03bc8ffea7ed4472dea90aa13a0b7e370575",
+    "projected": false
+  },
+  "docs/work-sessions/battle-history-preference-20261125-01.md": {
+    "original_file_sha256": "2ece0657eb54a669ef5b1533f9592cda9156692141adbc8bfb29b483fc299202",
+    "public_file_sha256": "2ece0657eb54a669ef5b1533f9592cda9156692141adbc8bfb29b483fc299202",
+    "projected": false
+  },
+  "docs/work-sessions/blastoise-restore-lorelei-20261125-01.md": {
+    "original_file_sha256": "106dc7549305d49241bc89fd7c7dd8a53ea8b3e83ce3121f4dd7389ce06ca336",
+    "public_file_sha256": "106dc7549305d49241bc89fd7c7dd8a53ea8b3e83ce3121f4dd7389ce06ca336",
+    "projected": false
+  },
+  "docs/work-sessions/bruno-last-revive-20261124-01.md": {
+    "original_file_sha256": "31602117f2c62c9ef1dd56da27498e28a76559916e6992da9ff41c682ced1eea",
+    "public_file_sha256": "31602117f2c62c9ef1dd56da27498e28a76559916e6992da9ff41c682ced1eea",
+    "projected": false
+  },
+  "docs/work-sessions/card-key-shop-20261201.md": {
+    "original_file_sha256": "c559a9934e08d415aa9463d9bfd5f2c35750884c7042a0ffd26cdb90e8dc1395",
+    "public_file_sha256": "c559a9934e08d415aa9463d9bfd5f2c35750884c7042a0ffd26cdb90e8dc1395",
+    "projected": false
+  },
+  "docs/work-sessions/champion-pp-20261122-01.md": {
+    "original_file_sha256": "8f69301f464e81f2f94b355cf38fccc0bc4334323161af3605802bafafec877c",
+    "public_file_sha256": "8f69301f464e81f2f94b355cf38fccc0bc4334323161af3605802bafafec877c",
+    "projected": false
+  },
+  "docs/work-sessions/champion-zero-pp-3373-2026-11-20.md": {
+    "original_file_sha256": "c78ff2d7ae892a8df6853cf249fc87155ff6d5420d41f3b3ab33dc13a4829d7f",
+    "public_file_sha256": "c78ff2d7ae892a8df6853cf249fc87155ff6d5420d41f3b3ab33dc13a4829d7f",
+    "projected": false
+  },
+  "docs/work-sessions/early-badge-speed-2026-11-19.md": {
+    "original_file_sha256": "d6c29679517b14b7e4ae056b762423464852eedd0684b771b763a1ead0c8482c",
+    "public_file_sha256": "d6c29679517b14b7e4ae056b762423464852eedd0684b771b763a1ead0c8482c",
+    "projected": false
+  },
+  "docs/work-sessions/erika-unseen-lead-2026-11-19.md": {
+    "original_file_sha256": "b7096a91d8e9401f78344124f4b16369874af58651b25ff82b8adc6d60e9e517",
+    "public_file_sha256": "b7096a91d8e9401f78344124f4b16369874af58651b25ff82b8adc6d60e9e517",
+    "projected": false
+  },
+  "docs/work-sessions/five-hall-of-fame-speed-investigations-2026-11-21.md": {
+    "original_file_sha256": "3963b0e5683f435acdd4f5ccc586fa65ed080f52a060cb334444fbb49cb1d4fb",
+    "public_file_sha256": "3963b0e5683f435acdd4f5ccc586fa65ed080f52a060cb334444fbb49cb1d4fb",
+    "projected": false
+  },
+  "docs/work-sessions/four-session-speed-transfer-20261123-01.md": {
+    "original_file_sha256": "2583a853a04556b6e55f7d53503578db0b5e368743278867d3cd2f4bc8e7beff",
+    "public_file_sha256": "2583a853a04556b6e55f7d53503578db0b5e368743278867d3cd2f4bc8e7beff",
+    "projected": false
+  },
+  "docs/work-sessions/general-battler-pp-20261125-01.md": {
+    "original_file_sha256": "dc1988d40becb6e88f350710a050bcf27bbbde1092d7e5574ac6a4dcd23d924a",
+    "public_file_sha256": "dc1988d40becb6e88f350710a050bcf27bbbde1092d7e5574ac6a4dcd23d924a",
+    "projected": false
+  },
+  "docs/work-sessions/giovanni-deferred-practice-20261124-01.md": {
+    "original_file_sha256": "019c4f6deb5ccd5d1f6e470625074f9a4361a233cd5f1820b93029351cb024b6",
+    "public_file_sha256": "019c4f6deb5ccd5d1f6e470625074f9a4361a233cd5f1820b93029351cb024b6",
+    "projected": false
+  },
+  "docs/work-sessions/hall-of-fame-speed-comparisons-2026-11-21.md": {
+    "original_file_sha256": "ef8258597b71a735166aa7b9afb75d341ac29fd0dc44b92f0fb558854bb4a22e",
+    "public_file_sha256": "ef8258597b71a735166aa7b9afb75d341ac29fd0dc44b92f0fb558854bb4a22e",
+    "projected": false
+  },
+  "docs/work-sessions/hof-speed-da8c26a92e7c.md": {
+    "original_file_sha256": "afb5a0a93ef0df335db57abfc5625ff18560e9fe21b88136600498fc8e23a237",
+    "public_file_sha256": "afb5a0a93ef0df335db57abfc5625ff18560e9fe21b88136600498fc8e23a237",
+    "projected": false
+  },
+  "docs/work-sessions/indigo-shop-roadmap-20261125-01.md": {
+    "original_file_sha256": "d4474b8d3a5b6b530b88eb03de15f74a3f7fa41d97c0bbb8e9dd03bd77e5acb7",
+    "public_file_sha256": "d4474b8d3a5b6b530b88eb03de15f74a3f7fa41d97c0bbb8e9dd03bd77e5acb7",
+    "projected": false
+  },
+  "docs/work-sessions/lance-choice-through-hall-20261125-01.md": {
+    "original_file_sha256": "a709b44abbb3efe18aa1569eb5ec68f85a5f2528ff46b8adbdf43dfdd0ccbd09",
+    "public_file_sha256": "a709b44abbb3efe18aa1569eb5ec68f85a5f2528ff46b8adbdf43dfdd0ccbd09",
+    "projected": false
+  },
+  "docs/work-sessions/league-learned-switch-unseen-2026-11-20.md": {
+    "original_file_sha256": "8046332994acb5400f6f94248cfb2bd169cafdeb5a8314167d3d0280eb4b2e63",
+    "public_file_sha256": "8046332994acb5400f6f94248cfb2bd169cafdeb5a8314167d3d0280eb4b2e63",
+    "projected": false
+  },
+  "docs/work-sessions/league-reentry-transfer-2026-11-20.md": {
+    "original_file_sha256": "f0c6bea09416d81acc8a13766e49856769f962f8edc10f7519ea6345d932015e",
+    "public_file_sha256": "8f809971daa12a16b06d28934d4b19b24ce9fdedeb16de968a2feff4d4258290",
+    "projected": true
+  },
+  "docs/work-sessions/league-reset-management-20261125-01.md": {
+    "original_file_sha256": "a37a661182e6134df85f7c890f32baea30cab38d64495a4009e766148441dff0",
+    "public_file_sha256": "a37a661182e6134df85f7c890f32baea30cab38d64495a4009e766148441dff0",
+    "projected": false
+  },
+  "docs/work-sessions/league-speed-transfer-20261123-01.md": {
+    "original_file_sha256": "c0e8cdf02f4f6e8c4dd9e3e3d8b33d42a40c269dc1ddfb5ead033e9a3de8cc9c",
+    "public_file_sha256": "c0e8cdf02f4f6e8c4dd9e3e3d8b33d42a40c269dc1ddfb5ead033e9a3de8cc9c",
+    "projected": false
+  },
+  "docs/work-sessions/league-surf-20261201.md": {
+    "original_file_sha256": "0fc11ec691fbbd46ac92af87843ed82232d7bd73677ae4fb324f2c6d87b9d4b6",
+    "public_file_sha256": "0fc11ec691fbbd46ac92af87843ed82232d7bd73677ae4fb324f2c6d87b9d4b6",
+    "projected": false
+  },
+  "docs/work-sessions/learned-switch-preference-20261125-01.md": {
+    "original_file_sha256": "98e2e11abb946bb77950ea3632651af35ba79f6bdc9fe7743d550a0b88e0ea06",
+    "public_file_sha256": "98e2e11abb946bb77950ea3632651af35ba79f6bdc9fe7743d550a0b88e0ea06",
+    "projected": false
+  },
+  "docs/work-sessions/lorelei-slowbro-20261124-01.md": {
+    "original_file_sha256": "875da956ccaa3170d7765c99a93a37ac5a90569c69b308dc10f5e57f05cf9566",
+    "public_file_sha256": "875da956ccaa3170d7765c99a93a37ac5a90569c69b308dc10f5e57f05cf9566",
+    "projected": false
+  },
+  "docs/work-sessions/open-ended-red-hof-five-e16a415682ee.md": {
+    "original_file_sha256": "a0a980df0eb43a47b9a9ef7ff25216143d4a096667f1156f8e2a01d01d6d7207",
+    "public_file_sha256": "a0a980df0eb43a47b9a9ef7ff25216143d4a096667f1156f8e2a01d01d6d7207",
+    "projected": false
+  },
+  "docs/work-sessions/open-ended-red-hof-route-d5a43439579c.md": {
+    "original_file_sha256": "da83d5c6915f333930d82dc98081f8c3167a32b2c93ead32743f4bc5d0d75f6e",
+    "public_file_sha256": "da83d5c6915f333930d82dc98081f8c3167a32b2c93ead32743f4bc5d0d75f6e",
+    "projected": false
+  },
+  "docs/work-sessions/open-ended-red-hof-team-7277e086149e.md": {
+    "original_file_sha256": "cc5d67d80cd47f4a1c57984c7dbc8eb4d9b93dfd31d4286f3c45387604399b81",
+    "public_file_sha256": "cc5d67d80cd47f4a1c57984c7dbc8eb4d9b93dfd31d4286f3c45387604399b81",
+    "projected": false
+  },
+  "docs/work-sessions/party-target-choice-20261125-01.md": {
+    "original_file_sha256": "81e85346670dab0bcc54dac04b500d007c18637266d8e29c5496c000cb33432c",
+    "public_file_sha256": "81e85346670dab0bcc54dac04b500d007c18637266d8e29c5496c000cb33432c",
+    "projected": false
+  },
+  "docs/work-sessions/pre-surf-speed-20261122-01.md": {
+    "original_file_sha256": "61004d8310c6e6dda105cb44e408d13d03a8eb5cff61ae1274fa31920d26f4cc",
+    "public_file_sha256": "61004d8310c6e6dda105cb44e408d13d03a8eb5cff61ae1274fa31920d26f4cc",
+    "projected": false
+  },
+  "docs/work-sessions/primary-under40-20261201.md": {
+    "original_file_sha256": "e56d90cd4fec58a353f940ac265a6d570ecf94adb813e3a8425375d5cb028606",
+    "public_file_sha256": "e56d90cd4fec58a353f940ac265a6d570ecf94adb813e3a8425375d5cb028606",
+    "projected": false
+  },
+  "docs/work-sessions/repeated-switch-20261126-01.md": {
+    "original_file_sha256": "2405397d749b95734d56dbb356513f0a6b344b6b455598ba4e8da55fc6f94616",
+    "public_file_sha256": "2405397d749b95734d56dbb356513f0a6b344b6b455598ba4e8da55fc6f94616",
+    "projected": false
+  },
+  "docs/work-sessions/risk-aware-party-choice-20261125-01.md": {
+    "original_file_sha256": "cb7375a481307f8e4744c453271a13d544e08a603e2c8229ba9c950d44db3d85",
+    "public_file_sha256": "cb7375a481307f8e4744c453271a13d544e08a603e2c8229ba9c950d44db3d85",
+    "projected": false
+  },
+  "docs/work-sessions/rock-tunnel-2047-readiness-2026-11-20.md": {
+    "original_file_sha256": "ba155b954585e5fec27bd4387c821b7900b069b02902e9e1e9a11fefb6f4eacb",
+    "public_file_sha256": "ba155b954585e5fec27bd4387c821b7900b069b02902e9e1e9a11fefb6f4eacb",
+    "projected": false
+  },
+  "docs/work-sessions/rock-tunnel-3373-heal-2026-11-19.md": {
+    "original_file_sha256": "6c768a64e724bbcf7ee86b51f74fc6598c3a2a34dbfacbd876363a37550c2bdc",
+    "public_file_sha256": "6c768a64e724bbcf7ee86b51f74fc6598c3a2a34dbfacbd876363a37550c2bdc",
+    "projected": false
+  },
+  "docs/work-sessions/rock-tunnel-lavender-2026-11-19.md": {
+    "original_file_sha256": "8ae51c398956f4ead43224249b76028d2a7fca9ef344cffc276ba38688556d0e",
+    "public_file_sha256": "8ae51c398956f4ead43224249b76028d2a7fca9ef344cffc276ba38688556d0e",
+    "projected": false
+  },
+  "docs/work-sessions/same-seed-hof-speed-test-2026-11-21.md": {
+    "original_file_sha256": "3564dd0a1897a8f6e97a0e0f2f04b013822798e0f7cf1749b2ca39de93d0aada",
+    "public_file_sha256": "3564dd0a1897a8f6e97a0e0f2f04b013822798e0f7cf1749b2ca39de93d0aada",
+    "projected": false
+  },
+  "docs/work-sessions/seed-transfer-panel-02-20261201.md": {
+    "original_file_sha256": "166f7140372728f2a7f0197143f05aa5b493a4ec7fed12c4f1e35408bdd796fb",
+    "public_file_sha256": "166f7140372728f2a7f0197143f05aa5b493a4ec7fed12c4f1e35408bdd796fb",
+    "projected": false
+  },
+  "docs/work-sessions/silph-lead-milestone-2026-11-19.md": {
+    "original_file_sha256": "3ab5d06f97130dd0701ce0bf617bc914d89920d90f5110b7be8ab498b18de556",
+    "public_file_sha256": "3ab5d06f97130dd0701ce0bf617bc914d89920d90f5110b7be8ab498b18de556",
+    "projected": false
+  },
+  "docs/work-sessions/silph-lead-preparation-transfer-2026-11-19.md": {
+    "original_file_sha256": "7e61e2f882d678d87a31889273de35425c14c0ce1b62b121546d6a55fd699b15",
+    "public_file_sha256": "7e61e2f882d678d87a31889273de35425c14c0ce1b62b121546d6a55fd699b15",
+    "projected": false
+  },
+  "docs/work-sessions/silph-rematch-speed-2026-11-19.md": {
+    "original_file_sha256": "ff5e2d5d2676b4be4c239526df0ca21fb23f2c764b02ca2007f1d9d7e69e1747",
+    "public_file_sha256": "ff5e2d5d2676b4be4c239526df0ca21fb23f2c764b02ca2007f1d9d7e69e1747",
+    "projected": false
+  },
+  "docs/work-sessions/silph-rival-level42-20261201.md": {
+    "original_file_sha256": "77a03b867600b54f572eb8b1a8586a9a800ccb06c781241e643e73d910ba0819",
+    "public_file_sha256": "77a03b867600b54f572eb8b1a8586a9a800ccb06c781241e643e73d910ba0819",
+    "projected": false
+  },
+  "docs/work-sessions/silph-switch-speed-2026-11-19.md": {
+    "original_file_sha256": "1ba7cb48d39d91ce094b344a0bab4475847a5af890ed74ac422eb5670ac97512",
+    "public_file_sha256": "1ba7cb48d39d91ce094b344a0bab4475847a5af890ed74ac422eb5670ac97512",
+    "projected": false
+  },
+  "docs/work-sessions/six-member-gym-20261125-01.md": {
+    "original_file_sha256": "43aa0c6cbd2e6b12ce1eb6571ab65b0a0c40c9306354ef555137a9caf025ba64",
+    "public_file_sha256": "43aa0c6cbd2e6b12ce1eb6571ab65b0a0c40c9306354ef555137a9caf025ba64",
+    "projected": false
+  },
+  "docs/work-sessions/speed-route-audit-20261124-01.md": {
+    "original_file_sha256": "20e3f55f3e1c287bc0f8502a031364090daa6f1bdf4b462da1bd70db6f2ce34d",
+    "public_file_sha256": "20e3f55f3e1c287bc0f8502a031364090daa6f1bdf4b462da1bd70db6f2ce34d",
+    "projected": false
+  },
+  "docs/work-sessions/starter-handoff-through-2026-12-10.md": {
+    "original_file_sha256": "b1699533d93c2c4ee645c9adb3cbfbd94ba96f0ee821dcc71804d9b9f616d46d",
+    "public_file_sha256": "0f4c851b5bfb53f32bc21e3df3982b38a3041a0be56dbdcbf26f2a8711c8607b",
+    "projected": true
+  },
+  "docs/work-sessions/starter-project-review-2026-12-12.md": {
+    "original_file_sha256": "80be7fbcda901c66ceabf5547f2a323240a70a25bca6de7feaa92118d5bee2f0",
+    "public_file_sha256": "80be7fbcda901c66ceabf5547f2a323240a70a25bca6de7feaa92118d5bee2f0",
+    "projected": false
+  },
+  "docs/work-sessions/starter-sub12-combined-2026-12-13.md": {
+    "original_file_sha256": "b5bced3ddca4b26b6f83527489b624dc8a816826e957432fcf5f483787c5ec6c",
+    "public_file_sha256": "d60b089db468a1749e1c45a242ed80d3afdffccb5381c2b35a557bb53f612f4d",
+    "projected": true
+  },
+  "docs/work-sessions/starter-sub12-evening-2026-12-12.md": {
+    "original_file_sha256": "3869690d414de00afde77220c3cd927fe77fbfd00ccf2b86c04eab2f4ddaa260",
+    "public_file_sha256": "42aae1f5214c23773a143ae74cbd974d662fb07ccfa584964a9ea8c25c3342ad",
+    "projected": true
+  },
+  "docs/work-sessions/starter-sub12-finish-2026-12-13.md": {
+    "original_file_sha256": "fb5493dfa81ecd330f1f596d0f4e718ed2e6bd8dac140408372810f3c59015ee",
+    "public_file_sha256": "bfc8e2a3e004131179812c456390ca9d18915fbe6e6fc8794aad56cb9b4bb368",
+    "projected": true
+  },
+  "docs/work-sessions/starter-sub12-lance-2026-12-13.md": {
+    "original_file_sha256": "e5fb235f905618f59f0ddc45156886a58b28172531c526f1425dd27b35ce9633",
+    "public_file_sha256": "a4443f975f3d32304dae6bca7385bf34ac34dc6a22dd3277863471c1e1221d5f",
+    "projected": true
+  },
+  "docs/work-sessions/starter-sub12-launch-2026-12-12.md": {
+    "original_file_sha256": "c73e861b26abbc0fb4ad744a01371618d6cea97a8e8375d952bd3674d97ede62",
+    "public_file_sha256": "c73e861b26abbc0fb4ad744a01371618d6cea97a8e8375d952bd3674d97ede62",
+    "projected": false
+  },
+  "docs/work-sessions/starter-sub12-league-2026-12-12.md": {
+    "original_file_sha256": "c3e9eb3adb212044523dab48e1ee87a4136213d22eb3892e2886abde49473f35",
+    "public_file_sha256": "c0fb7a8275686efad59e09a16f45e44578e613757358c73a13a7a71c7ad1284f",
+    "projected": true
+  },
+  "docs/work-sessions/starter-sub12-monitor-2026-12-12.md": {
+    "original_file_sha256": "29fe4fd8c5a3267a6adfc7bd3a2a2538a5f6785cc11b7d44d9e4bebeb425c789",
+    "public_file_sha256": "29fe4fd8c5a3267a6adfc7bd3a2a2538a5f6785cc11b7d44d9e4bebeb425c789",
+    "projected": false
+  },
+  "docs/work-sessions/starter-sub12-night-2026-12-12.md": {
+    "original_file_sha256": "76a5a28712a7c9f4a3f6778e4e81c6907671c55a9fb21542d72202b9f0e0ac8b",
+    "public_file_sha256": "4cb3d712f28da2112a5705fc611bd6405664daba4e1a8cbbc611d7e01f27cfa8",
+    "projected": true
+  },
+  "docs/work-sessions/starter-sub12-pp-2026-12-13.md": {
+    "original_file_sha256": "ca6bdd602f17a76f18eb4d1b79cfbc5c57e30dc3642d33a6b341db6e0d2b6cdf",
+    "public_file_sha256": "98699c70bb35ee8ad0f91ea555ad9f0d2b9cadc1effdaa31eed5523ae5cd45f7",
+    "projected": true
+  },
+  "docs/work-sessions/starter-sub12-push-2026-12-13.md": {
+    "original_file_sha256": "02318e59fb0b14f8e2cc7821da8a71c5b99cb71f1a2fe1d99b78c39833cbb81f",
+    "public_file_sha256": "89ef99b37113807d79ea2c5ccbca63f01ea98035662d6b543ee9c39f4d8eb544",
+    "projected": true
+  },
+  "docs/work-sessions/starter-sub12-reflection-2026-12-13.md": {
+    "original_file_sha256": "e0e85fd8b91b39627ad7971cd1372649eaa0f915e3834d4874413c0a49da12b4",
+    "public_file_sha256": "5c49bfa0b18f9709a9bfa358f95a14a7de393eb8a05b6ddab1388427f5ac8211",
+    "projected": true
+  },
+  "docs/work-sessions/starter-sub12-six-2026-12-14.md": {
+    "original_file_sha256": "29dad154c72df792fb338bdbd64078db65f0dfc64c8d0d85ff9bfe4d3ec6a364",
+    "public_file_sha256": "934ddb5348464f466b22966dcc8e866034a744861e13fa16f75cef49ea61f7f5",
+    "projected": true
+  },
+  "docs/work-sessions/strength-transfer-20261201.md": {
+    "original_file_sha256": "f9668ca2d79b2fd030c0388456a727d00f07584975b261574d47d6ef0cb18a0c",
+    "public_file_sha256": "f9668ca2d79b2fd030c0388456a727d00f07584975b261574d47d6ef0cb18a0c",
+    "projected": false
+  },
+  "docs/work-sessions/sub16-route-readiness-2026-12-10.md": {
+    "original_file_sha256": "836bd44a01509c13ac08676e8c9d1ebd0b2cec627b433cb1ed1ffd97859d2a8a",
+    "public_file_sha256": "836bd44a01509c13ac08676e8c9d1ebd0b2cec627b433cb1ed1ffd97859d2a8a",
+    "projected": false
+  },
+  "docs/work-sessions/sub16-start-2026-12-08.md": {
+    "original_file_sha256": "388a9f7644941c211f4614680d47a0ba91d20dd62e9dc94d776ec1f06d4cb537",
+    "public_file_sha256": "3247cb5c392cb309e5e51039a3db6edd2eeee146297815370aa47b490f800689",
+    "projected": true
+  },
+  "docs/work-sessions/sub16-starter-2026-12-09.md": {
+    "original_file_sha256": "d163891833494f39945c1f6ee0448ab1d19a59cff955a45fe984702e3d50642a",
+    "public_file_sha256": "d163891833494f39945c1f6ee0448ab1d19a59cff955a45fe984702e3d50642a",
+    "projected": false
+  },
+  "docs/work-sessions/sub16-starter-followthrough-2026-12-10.md": {
+    "original_file_sha256": "92d013d6be38152dc662524e928c39b02d9883f5be69bad60777dae337690b12",
+    "public_file_sha256": "0ad937d1dba47ca0d89f298a4e33f3999b287412505ef92ae4e154a64c1517fc",
+    "projected": true
+  },
+  "docs/work-sessions/sub24-speed-plan-20261201.md": {
+    "original_file_sha256": "f4ec1900245cbb001a9f0784b987f10bd46d3519a2b1390c2eee6744714c9200",
+    "public_file_sha256": "f4ec1900245cbb001a9f0784b987f10bd46d3519a2b1390c2eee6744714c9200",
+    "projected": false
+  },
+  "docs/work-sessions/team-balance-audit-20261122.md": {
+    "original_file_sha256": "d18bc7fea14d9264a3ab0c0a2d808060d313507f06f11c60ea933c4d481e41a6",
+    "public_file_sha256": "d18bc7fea14d9264a3ab0c0a2d808060d313507f06f11c60ea933c4d481e41a6",
+    "projected": false
+  },
+  "docs/work-sessions/team-specialist-20261122-01.md": {
+    "original_file_sha256": "d0e340e56c37030e6b18eec6b565b40b026ce365bf09d927fd62ecf980312fed",
+    "public_file_sha256": "d0e340e56c37030e6b18eec6b565b40b026ce365bf09d927fd62ecf980312fed",
+    "projected": false
+  },
+  "docs/work-sessions/three-same-seed-hof-2026-11-20.md": {
+    "original_file_sha256": "0aa5e404171ac23c57151f7ee58be92d7f691dab48b9998ffb447886359b4096",
+    "public_file_sha256": "0aa5e404171ac23c57151f7ee58be92d7f691dab48b9998ffb447886359b4096",
+    "projected": false
+  },
+  "docs/work-sessions/victory-road-run-ready-2026-11-20.md": {
+    "original_file_sha256": "0d826ca5726e3a27c1db553fdc5a56a5250bd77c0f77e9369dc6591a1670554c",
+    "public_file_sha256": "0d826ca5726e3a27c1db553fdc5a56a5250bd77c0f77e9369dc6591a1670554c",
+    "projected": false
+  },
+  "docs/work-sessions/victory-road-wall-20261122-01.md": {
+    "original_file_sha256": "84f1c11313cc2ac384689deba8e11aa913e00ccd9b37050a76f4d9a20b5f92f7",
+    "public_file_sha256": "84f1c11313cc2ac384689deba8e11aa913e00ccd9b37050a76f4d9a20b5f92f7",
+    "projected": false
+  }
+}
