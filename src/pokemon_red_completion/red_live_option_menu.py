@@ -968,6 +968,35 @@ def build_red_live_option_set(
     )
 
 
+def _credit_ready_story_unlock(model, options, scores, utility, safety):
+    """Credit a typed, already available story interaction in planning utility.
+
+    The live binding still supplies the prerequisites and verifies the outcome.
+    The actual success, continuation, and cost predictions stay in the score.
+    """
+    from .player_option_story_unit import OptionStoryUnit
+    from .starter_only_runtime import starter_only_enabled
+
+    if not starter_only_enabled() or options.situation.safety_pressure >= safety.safety_gate:
+        return scores
+
+    credited = []
+    for binding, candidate, score in zip(options.bindings, options.menu.candidates, scores, strict=True):
+        if (
+            score is not None
+            and binding.story_objective_ref is not None
+            and binding.story_unit == candidate.story_unit == OptionStoryUnit("interaction", False)
+            and candidate.features.kind is LivingDexOptionKind.UNLOCK_ACCESS
+            and candidate.challenge is not None and not candidate.challenge.combat_required
+            and candidate.features.dependency_unlock_gain > 0
+        ):
+            predicted=model.predict_candidate(options.menu.context, candidate).dependency_unlock_gain
+            missing_credit=max(0.0, candidate.features.dependency_unlock_gain - predicted)
+            score += utility.dependency_unlock_weight * missing_credit
+        credited.append(score)
+    return tuple(credited)
+
+
 def select_red_live_option(
     model: LivingDexOptionValueModel,
     options: RedLiveOptionSet,
@@ -1093,6 +1122,7 @@ def select_red_live_option(
             else score
             for candidate, score in zip(options.menu.candidates, raw_scores, strict=True)
         )
+    raw_scores = _credit_ready_story_unlock(model, options, raw_scores, utility, safety)
     available = options.menu.available_indices
     concrete: list[float] = []
     for index in available:

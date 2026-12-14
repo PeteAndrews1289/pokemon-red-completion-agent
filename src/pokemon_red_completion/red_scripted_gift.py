@@ -154,6 +154,13 @@ def scripted_gift_bindings(runtime, observation, actions, world):
         return ()
     reader = runtime.reader
     gift = silph_gift(world.rom)
+    policy = runtime.registration_policy
+    if policy is not None and policy.target_species is not None and gift.species_ref not in policy.targets:
+        from .starter_only_runtime import starter_only_enabled
+
+        if starter_only_enabled():
+            # This optional collection gift cannot advance the declared starter-only targets.
+            return ()
     if not gift_available(reader, observation, gift):
         return ()
     observer = Gen1TraversalObserver(

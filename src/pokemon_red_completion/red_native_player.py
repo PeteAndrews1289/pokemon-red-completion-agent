@@ -1571,9 +1571,11 @@ def run_native_continuous_player(
     def finish_with_declared_task():
         from .starter_only_campaign import native_registration_tasks_stop_campaign
         if registration_task_owned is None or not native_registration_tasks_stop_campaign():
-            return session.finish_decision()
-        return finish_native_registration_task(session, collector,
-            initial_owned=registration_task_owned, task_sha256=sequence_task_sha256)
+            ordinary = session.finish_decision()
+        else:
+            ordinary = finish_native_registration_task(session, collector,
+                initial_owned=registration_task_owned, task_sha256=sequence_task_sha256)
+        return record_fresh_fuji_boundary(session) or ordinary
 
     try:
         blackout = None
@@ -1999,3 +2001,42 @@ def finish_native_registration_task(session, collector, *, initial_owned, task_s
         collector.mark_task_terminal(task_sha256=task_sha256, boundary_sha256=snapshot.sha256)
         return True
     return stop
+
+
+def record_fresh_fuji_boundary(session) -> bool:
+    """Yield after the ordinary native rescue so the next menu uses earned pacing."""
+    from hashlib import sha256
+    from .observation import ItemId, MapId
+    from .red_autonomous_player import _record
+
+    bootstrap = session.output.parents[2] / "bootstrap"
+    marker = bootstrap / "FRESH-ORDINARY-FUJI-RESCUE.json"
+    if (not (bootstrap / "FRESH-FUJI-PACING-ARMED.json").is_file() or marker.exists()
+            or session.runtime.reader.read().map_id != MapId.MR_FUJIS_HOUSE):
+        return False
+    steps = sorted((session.output / "episode").glob("step-*/outcome.json"))
+    if not steps:
+        return False
+    outcome = steps[-1]
+    row = json.loads(outcome.read_bytes())
+    before, after = row["before"], row["after"]
+    if "rescue_fuji" in before["completed_objectives"] or "rescue_fuji" not in after["completed_objectives"]:
+        return False
+    event = row["evidence"]
+    raw = after["diagnostics"]
+    before_bag = dict(before["diagnostics"]["bag_items"])
+    after_bag = dict(raw["bag_items"])
+    snapshot = session.snapshot()
+    if (row["selected_kind"] != "advance_story" or row["verification"] != "succeeded"
+            or not row["safe_terminal"] or not snapshot.safe or snapshot.sha256 != row["terminal_state_sha256"]
+            or not after["input_ready"] or not after["buttons_released"] or after["battle_state"] != 0
+            or raw["map_id"] != MapId.MR_FUJIS_HOUSE or event.get("support") != "native_fuji_interaction"
+            or event.get("phase") != "flute" or event.get("objective_completed") is not True
+            or before_bag.get(int(ItemId.POKE_FLUTE),0) != 0 or after_bag != before_bag | {int(ItemId.POKE_FLUTE):1}
+            or len(after["combat_specimen_refs"]) != 1
+            or before["combat_specimen_refs"] != after["combat_specimen_refs"]):
+        raise ValueError("The ordinary Fuji rescue did not produce a verified ready native reward")
+    _record(marker, dict(schema="pokemon.red.fresh-ordinary-fuji-rescue.v1",state_sha256=snapshot.sha256,
+        outcome=str(outcome),outcome_sha256=sha256(outcome.read_bytes()).hexdigest(),
+        original_starter_ref=after["combat_specimen_refs"][0],map_id=int(MapId.MR_FUJIS_HOUSE),poke_flute=True))
+    return True

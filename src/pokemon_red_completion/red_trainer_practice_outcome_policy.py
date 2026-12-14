@@ -212,6 +212,18 @@ class RedTrainerPracticeOutcomePolicy:
         prior_pp_choices = legal_moves
         legal_moves = _champion_pp_choices(observation, prepared, legal_moves)
         reserve_removed = tuple(slot for slot in prior_pp_choices if slot not in legal_moves)
+        matchup_release = None
+        if reserve_removed:
+            from .starter_matchup_pp import release_matchup_pp
+
+            matchup_release = release_matchup_pp(
+                observation, prepared, self.catalog, legal_moves, reserve_removed,
+            )
+            if matchup_release is not None:
+                slot = matchup_release["released_slot"]
+                legal_moves = tuple(s for s in prior_pp_choices if s in legal_moves or s == slot)
+                reserve_removed = tuple(s for s in reserve_removed if s != slot)
+        mechanically_available = legal_moves
         finishing_quotes = ()
         damage_reference = getattr(self.model, "damage_reference", None)
         if damage_reference is not None:
@@ -480,6 +492,23 @@ class RedTrainerPracticeOutcomePolicy:
                 "schema": "pokemon.red.capped-stat-screen.v1",
                 "removed_move_slots": list(capped_removed),
                 "supplied_rules_not_learned": True,
+            }
+        if (
+            _starter_only.starter_only_enabled()
+            and action.kind is BattleActionKind.SELECT_MOVE
+            and "observed_closing_hit" not in self.last_decision_diagnostics
+            and "tactical_comparison" not in self.last_decision_diagnostics
+        ):
+            from .portable_starter_tactics import choose_better_attack
+
+            action, public_comparison = choose_better_attack(
+                observation, prepared, self.catalog, action, mechanically_available,
+            )
+            if public_comparison is not None:
+                self.last_decision_diagnostics["portable_public_tactical_move"] = public_comparison
+        if matchup_release is not None:
+            self.last_decision_diagnostics["starter_matchup_pp_admission"] = {
+                **matchup_release, "final_action": action.public_dict(),
             }
         self.history.advance(action, observation)
         if finishing_quotes:
