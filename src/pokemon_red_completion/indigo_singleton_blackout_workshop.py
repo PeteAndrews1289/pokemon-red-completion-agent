@@ -35,7 +35,11 @@ def pending_singleton_workshop(active, runtime):
     ):
         return False
     if debt.aftermath is None:
-        if raw.map_id != LOBBY or debt.trainer_objective != "starter_fainted_with_field_helper":
+        if debt.trainer_objective == "native_wild_blackout":
+            if (reader.read_league_challenge_started() or not active.indigo_singleton_enabled
+                    or len(debt.source_sha256)!=64 or raw.badge_bits!=255):
+                return False
+        elif raw.map_id != LOBBY or debt.trainer_objective != "starter_fainted_with_field_helper":
             return False
     elif (
         debt.trainer_objective not in LEAGUE or debt.aftermath.result.value != "lost"
@@ -58,10 +62,12 @@ def lobby_approach(active, runtime, actions):
         return None
     reader = runtime.reader
     origin = reader.read()
-    if field_position(origin) != (BLACKOUT, EXTERIOR_BLACKOUT_TILE) or not reader.read_league_challenge_started():
+    wild = active.workshop.target.trainer_objective == "native_wild_blackout"
+    started = reader.read_league_challenge_started()
+    if field_position(origin) != (BLACKOUT, EXTERIOR_BLACKOUT_TILE) or started == wild:
         return None
-    expected_flags, resets = projected_fresh_league_events(origin.event_flags, challenge_started=True)
-    if not resets:
+    expected_flags, resets = projected_fresh_league_events(origin.event_flags, challenge_started=started)
+    if (not wild and not resets) or (wild and (resets or expected_flags != origin.event_flags)):
         return None
     rom = ROM.read_bytes()
     if sha256(rom).hexdigest() != ROM_SHA256:
@@ -99,7 +105,7 @@ def lobby_approach(active, runtime, actions):
         return GoalExecutionReport(
             actions.actions_executed - used_actions, runtime.emulator.frame_count - frame,
             dict(stock_native_lobby_walk=True, route_steps=len(plan.steps), trainer_objective=target.trainer_objective,
-                 retained_required_level=target.level, expected_lobby_reset=True),
+                 retained_required_level=target.level, expected_lobby_reset=started),
         )
 
     def verify(_):

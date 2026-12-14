@@ -33,11 +33,29 @@ class Campaign:
     route22_mansion_workshop: object = None
     bill_progress_quotes: set = field(default_factory=set)
 
+    assigned_league_recovery: dict | None = None
+    earned_league_recovery: dict | None = None
+
     def battle_event(self, row):
         self.log.write(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
         self.log.flush()
 
     def record(self,event,data):
+        if event=="starter-workshop-assigned":
+            self.earned_league_recovery=None
+            self.assigned_league_recovery=None
+            if (self.indigo_boxed_helper and data.get("specimen_ref")==self.workshop.starter_ref
+                    and data.get("trainer_objective") in ("defeat_lorelei","defeat_bruno","defeat_agatha","defeat_lance","defeat_champion")):
+                self.assigned_league_recovery=dict(data)
+        if event=="starter-workshop-target-reached":
+            assigned=self.assigned_league_recovery
+            self.earned_league_recovery=None
+            if (assigned and all(data.get(k)==assigned[k] for k in
+                    ("specimen_ref","source_sha256","trainer_objective","target_level","starting_experience"))
+                    and data["level"]>=assigned["target_level"] and data["hp"]>0
+                    and data["experience"]>assigned["starting_experience"]):
+                self.earned_league_recovery=dict(data)
+            self.assigned_league_recovery=None
         self.battle_event(dict(event=event,schema="pokemon.red.starter-only-campaign.v1",details=data))
 
 
@@ -263,7 +281,7 @@ def nested_field_blackout(outcome, starter_ref):
         and course.get("learned_recovery") is False
         and course.get("terminal_sha256") == boundary
         and blackout.get("blackout_verified") is True
-        and blackout.get("loss_origin") == "field"
+        and blackout.get("loss_origin") in ("field", "battle")
         and blackout.get("scripted_support") == "native blackout dialogue"
         and type(cash) is int and cash >= 0
         and blackout.get("cash_after") == raw.get("player_money") == cash // 2
@@ -281,7 +299,7 @@ def nested_field_blackout(outcome, starter_ref):
         return None
     if any(
         entry.get("schema") != "pokemon.red.player-lesson-snapshot.v1"
-        or entry.get("in_battle") is not False
+        or entry.get("in_battle") is not (entry is before and blackout["loss_origin"] == "battle")
         or entry.get("objective_catalog") != field.get("objective_catalog")
         or entry.get("completed_objectives") != terminal.get("completed_objectives")
         for entry in (before, after, field)
@@ -309,6 +327,8 @@ def observe_outcome(step,outcome):
     active=_ACTIVE.get()
     if active is None:
         return
+    if (outcome.get("evidence") or {}).get("native_prerequisite")=="defeat_lorelei":
+        active.earned_league_recovery=None
     settled=nested_field_blackout(outcome,active.workshop.starter_ref)
     if settled is not None:
         restored,evidence=settled
@@ -376,6 +396,50 @@ def _support_options(options,binding):
     return RedPlayerSupport(GoalBindingSet((binding.opportunity,blocked),(binding,)),readiness)
 
 
+def _paid_menu_support(active, before, refs, available):
+    """Only optional training after a verified earned League recovery."""
+    from .fresh_indigo_singleton import singleton_lobby_save_eligible
+    from .red_party import PokemonRedPartyReader
+    from .red_party_pp import decode_red_party_pp
+    proof=active.earned_league_recovery
+    if (not proof or active.workshop.target is not None or not active.indigo_singleton_enabled
+            or not active.indigo_boxed_helper or proof["specimen_ref"] != active.workshop.starter_ref
+            or not any(refs[i].startswith("league-model-choice:") for i in available)
+            or not singleton_lobby_save_eligible(active,before)):
+        return ()
+    raw=active.runtime.reader.read()
+    if (raw.party_hp!=raw.party_max_hp or raw.party_status!=(0,) or raw.party_levels[0]<proof["target_level"]
+            or PokemonRedPartyReader(active.runtime.emulator).read().members[0].experience<proof["experience"]
+            or any(m.current_pp!=m.maximum_pp for m in decode_red_party_pp(raw.party_moves[0],raw.party_pp[0]).moves)):
+        return ()
+    removed=tuple(i for i in available if refs[i].startswith("pokemon.red:member-preparation:"))
+    if len(available)-len(removed)<2:
+        return ()
+    return removed
+
+
+def _after_recovery_options(active,options,before):
+    from .red_live_option_menu import RedLiveOptionSet
+    from dataclasses import replace
+    if not isinstance(options,RedLiveOptionSet):
+        return options
+    refs=tuple(b.binding_ref for b in options.bindings)
+    removed=_paid_menu_support(active,before,refs,options.menu.available_indices)
+    if not removed:
+        return options
+    if any(options.menu.candidates[i].features.kind.value!="develop"
+            or options.menu.candidates[i].level_workload is None for i in removed):
+        return options
+    kept=tuple(i for i in range(len(refs)) if i not in removed)
+    menu=replace(options.menu,candidates=tuple(options.menu.candidates[i] for i in kept))
+    bindings=tuple(options.bindings[i] for i in kept)
+    narrowed=replace(options,menu=menu,bindings=bindings,
+        ordinary_binding_refs=options.ordinary_binding_refs.intersection(refs[i] for i in kept))
+    active.record("paid-indigo-optional-develop-withheld",dict(
+        state=before.sha256,earned=active.earned_league_recovery,
+        removed=[refs[i] for i in removed],remaining=[refs[i] for i in kept]))
+    return narrowed
+
 def _first_lobby_save_options(active, options, before):
     from .starter_only_indigo_lobby_save import (
         is_first_lobby_league_menu, lobby_anchor_matches_current_field,
@@ -391,7 +455,7 @@ def _first_lobby_save_options(active, options, before):
         if handoff is not None:
             return _support_options(options, handoff)
     if lobby_anchor_matches_current_field(active):
-        return options
+        return _after_recovery_options(active, options, before)
     checkpoint = _native_save_binding(active, before, require_lobby_anchor=True)
     if checkpoint is None:
         raise SaveRecoveryError("League entry requires a verified native Indigo Lobby SAVE")
