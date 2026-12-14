@@ -104,95 +104,51 @@ def prefer_progress(active, options, before):
     return support
 
 
-# DEVELOPMENT only. Keep both ordinary options in a resource-limited grass gym matchup.
-# No selector weights, binding payloads, battle plans or recovery rules are changed.
-_prior_celadon_progress = prefer_progress
-
-def _funded_field_options(active, options, before, raw):
-    from dataclasses import replace
-    from .observation import WARTORTLE_SPECIES_ID, ItemId
-    from .red_live_option_menu import RedLiveOptionSet
-
-    if (not isinstance(options, RedLiveOptionSet) or active.workshop.target is not None
-            or raw.map_id not in (int(MapId.CELADON_GYM), int(MapId.CELADON_CITY))):
-        return options
-    city = raw.map_id == int(MapId.CELADON_CITY)
-    gym_key = ("defer-grass-matchup", int(MapId.CELADON_GYM))
-    key = ("defer-grass-matchup", int(raw.map_id))
-    if key in active.bill_progress_quotes or (city and gym_key not in active.bill_progress_quotes):
-        return options
-    facts = before.facts
-    lead = facts.get("combat_specimen_refs", ())
-    goals = set(facts.get("completed_objectives", ()))
-    if (not facts.get("input_ready") or not facts.get("buttons_released")
-            or not lead or lead[0] != active.workshop.starter_ref
-            or raw.battle_state != 0 or raw.badge_bits != 7
-            or raw.party_species_ids[0] != WARTORTLE_SPECIES_ID or raw.first_party_status
-            or raw.first_party_hp <= 0 or 2 * raw.first_party_hp <= raw.first_party_max_hp
-            or 4 * raw.first_party_hp > 3 * raw.first_party_max_hp
-            or "reach_celadon" not in goals or {"defeat_erika","clear_rocket_hideout"} & goals):
-        return options
-    if any(item in dict(raw.bag_items) for item in
-           (ItemId.AWAKENING, ItemId.FULL_HEAL, ItemId.FULL_RESTORE, ItemId.POKE_FLUTE)):
-        return options
-    # Keep the ordinary safety choice. Never route a stranded starter onward.
-    paid = {q.move_id:q for q in decode_red_party_pp(raw.party_moves[0],raw.party_pp[0]).moves}
-    if (91 not in paid or 34 not in paid
-            or not 0 < 2 * paid[91].current_pp <= paid[91].maximum_pp
-            or 2 * paid[34].current_pp < paid[34].maximum_pp):
-        return options
-    if len(options.bindings) != 3 or len(options.menu.available_indices) != 3:
-        return options
-    rows = tuple(zip(options.menu.candidates, options.bindings, strict=True))
-    original = frozenset(b.binding_ref for b in options.original_bindings.bindings)
-    if len(original) != 2 or original != options.ordinary_binding_refs:
-        return options
-    kept = tuple((row,b) for row,b in rows if b.binding_ref in original)
-    extras = tuple((row,b) for row,b in rows if b.binding_ref not in original)
-    if len(kept) != 2 or len(extras) != 1:
-        return options
-    if not any(b.kind == GoalKind.RESTORE_TEAM
-               and b.binding_ref.startswith("pokemon.red:routed-restoration:")
-               for _,b in kept):
-        return options
-    if not any(b.kind == GoalKind.ADVANCE_STORY
-               and b.binding_ref.startswith("pokemon.red:story-travel:")
-               and b.story_objective_ref == "clear_rocket_hideout"
-               and row.challenge is not None and not row.challenge.combat_required
-               and row.story_unit is not None and row.story_unit.mode == "movement"
-               and not row.movement_revisit for row,b in kept):
-        return options
-    extra, binding = extras[0]
-    if binding.kind != GoalKind.ADVANCE_STORY or binding.story_objective_ref != "defeat_erika":
-        return options
-    if city:
-        if not binding.binding_ref.startswith("pokemon.red:story-travel:"):
-            return options
-    else:
-        c = extra.challenge
-        if (not binding.binding_ref.startswith("pokemon.red:story-battle:")
-                or c is None or not c.combat_required or not c.opposition_known
-                or c.opponent_fraction < 0.5 or not -0.05 <= c.maximum_level_deficit <= 0.05):
-            return options
-    revised = replace(options, bindings=tuple(b for _,b in kept),
-        menu=replace(options.menu, candidates=tuple(row for row,_ in kept)))
-    active.bill_progress_quotes.add(key)
-    active.record("defer-grass-matchup", dict(map=int(raw.map_id), city_follow_through=city,
-        starter_hp=raw.first_party_hp, max_hp=raw.first_party_max_hp, level=raw.first_party_level,
-        dig_pp=paid[91].current_pp, deferred=binding.binding_ref,
-        retained=[b.binding_ref for b in revised.bindings], supplied=True, learned=False,
-        selection="existing-model"))
-    return revised
-
+# Disclosed development comparison. No case identity, model scores or recorded outcomes.
+_route_original = prefer_progress
 
 def prefer_progress(active, options, before):
-    original = _prior_celadon_progress(active, options, before)
-    if (original is not options or isinstance(options, RedPlayerSupport)
-            or active.workshop.target is not None):
-        return original
-    # Scope this additional reader call to the two relevant field maps only.
-    if before.facts.get("diagnostics", {}).get("map_id") not in (int(MapId.CELADON_GYM),
-                                                                int(MapId.CELADON_CITY)):
-        return original
-    return _funded_field_options(active, options, before, active.runtime.reader.read())
-
+    if active.workshop.target is not None or isinstance(options, RedPlayerSupport):
+        return options
+    raw = active.runtime.reader.read()
+    if raw.map_id != int(MapId.ROUTE_2):
+        return _route_original(active, options, before)
+    key = ("route2-funded-progress", int(MapId.ROUTE_2))
+    facts = before.facts
+    seen = set(facts.get("completed_objectives", ()))
+    if (key in active.bill_progress_quotes or raw.badge_bits or raw.battle_state
+            or not facts.get("input_ready") or not facts.get("buttons_released")
+            or raw.party_count != 1 or raw.first_party_status or raw.first_party_hp <= 0
+            or raw.first_party_hp != raw.first_party_max_hp
+            or "receive_pokedex" not in seen or "reach_pewter" in seen
+            or list(facts.get("combat_specimen_refs", ())) != [active.workshop.starter_ref]):
+        return options
+    attacks = set()
+    for paid in decode_red_party_pp(raw.party_moves[0], raw.party_pp[0]).moves:
+        if not paid.move_id:
+            continue
+        move = RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(paid.move_id))
+        if move.power < 2 or "self_destruct" in move.effect_flags:
+            continue
+        if not paid.current_pp or paid.current_pp != paid.maximum_pp:
+            return options
+        attacks.add(move.category)
+    if not {"physical", "special"}.issubset(attacks):
+        return options
+    pairs = [(options.menu.candidates[i], options.binding(i)) for i in options.menu.available_indices]
+    travel = [(row,b) for row,b in pairs if b.kind == GoalKind.ADVANCE_STORY
+              and b.binding_ref.startswith("pokemon.red:story-travel:")]
+    train = [b for row,b in pairs if b.kind == GoalKind.DEVELOP_TEAM
+             and b.binding_ref.startswith("pokemon.red:member-preparation:")]
+    if not train or len(travel) != 1 or len(train) + 1 != len(pairs):
+        return options
+    row, go = travel[0]
+    if row.readiness is None or not all(0 < go.estimated_effort < b.estimated_effort
+            and 0 <= go.estimated_risk <= b.estimated_risk for b in train):
+        return options
+    answer = StarterWorkshop._singleton(options, go, row.readiness)
+    active.bill_progress_quotes.add(key)
+    active.record("route2-funded-travel", dict(level=raw.first_party_level,
+        choice=go.kind.value, offered=[b.binding_ref for _, b in pairs],
+        binding=go.binding_ref, supplied=True, learned=False))
+    return answer
