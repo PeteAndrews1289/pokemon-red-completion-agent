@@ -1,7 +1,7 @@
 {
-  "attack": "victreebel",
-  "case": "fresh-dec13-primary-starter-under12-erika-tempo-r60",
-  "control": 45,
+  "attack": "direct",
+  "case": "fresh-dec13-primary-starter-under12-direct-care-r61",
+  "control": 15,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
       "original_sha256": "4c55d0f6e9e95196c216a1f7b3065bc1ede2879aa5850ec9244a2838fdb9efea",
@@ -88,16 +88,16 @@
       "public_sha256": "4532ef6d2e13726e68655542c01a15910db685097eb8ec302c6256812aff7af8"
     },
     "src/pokemon_red_completion/fresh_final_dragonite_port.py": {
-      "original_sha256": "a00e4aaf8ba277061958b62bdc627cf07c2e394c155ebba3f88e0bce6bf534a0",
-      "public_sha256": "a00e4aaf8ba277061958b62bdc627cf07c2e394c155ebba3f88e0bce6bf534a0"
+      "original_sha256": "0a5615aee7020c299f4c00d9d814090baf0c18b30f37eedf9d7ce61ab197d202",
+      "public_sha256": "0a5615aee7020c299f4c00d9d814090baf0c18b30f37eedf9d7ce61ab197d202"
     },
     "src/pokemon_red_completion/fresh_indigo_singleton.py": {
       "original_sha256": "903a6a88a2a2e80f65cf98f78baaaa8072818cba3d52d5beb82f20e71a345070",
       "public_sha256": "903a6a88a2a2e80f65cf98f78baaaa8072818cba3d52d5beb82f20e71a345070"
     },
     "src/pokemon_red_completion/fresh_trainer_readiness.py": {
-      "original_sha256": "14a026f13627493cebef01c3fa82df0e3595b0c92a61d37bc5628090fa04c87d",
-      "public_sha256": "14a026f13627493cebef01c3fa82df0e3595b0c92a61d37bc5628090fa04c87d"
+      "original_sha256": "73eca54ea2c283787a78b245389821a63da6f9ca045ba93350a91d457ec528a7",
+      "public_sha256": "73eca54ea2c283787a78b245389821a63da6f9ca045ba93350a91d457ec528a7"
     },
     "src/pokemon_red_completion/fuchsia.py": {
       "original_sha256": "91cdd1b797ba4d092600470818aabe90560930e9c4bafd6f1e62d14e7c3391c1",
@@ -144,8 +144,8 @@
       "public_sha256": "bf4afbe4cc37d9cff76e36fad76ab29513081472c7f3eea394dbe2c49be48fa7"
     },
     "src/pokemon_red_completion/lance_fitted_history_receipt.py": {
-      "original_sha256": "021f00362b435a525d1a3a4a9151b71ca5e68df71654ca6d031db52ad870ef43",
-      "public_sha256": "021f00362b435a525d1a3a4a9151b71ca5e68df71654ca6d031db52ad870ef43"
+      "original_sha256": "25159c74b4f6eb22bffbfb738c5ea8998b85d578e80df0df929424a1a26bcfbf",
+      "public_sha256": "25159c74b4f6eb22bffbfb738c5ea8998b85d578e80df0df929424a1a26bcfbf"
     },
     "src/pokemon_red_completion/lance_last_dragonite_threat.py": {
       "original_sha256": "26f62bd4f5cbcc213ddda496988157ea0d7b426e68e340fd3871e607fa5310f0",
@@ -560,16 +560,16 @@
       "public_sha256": "b3be2083d82453187bb25d9dd63175df3a0af19aec2f2b046a69317db5f2961c"
     },
     "src/pokemon_red_completion/starter_anti_stall.py": {
-      "original_sha256": "86c6cb5ef2bc5f6c209abe619ef9d50cb58e203cbbc2c6432a51ec7d1a885c98",
-      "public_sha256": "86c6cb5ef2bc5f6c209abe619ef9d50cb58e203cbbc2c6432a51ec7d1a885c98"
+      "original_sha256": "dfec75ac1af65c4cb348c6da17dc44153648ed82685eb88663278f3e151bb54d",
+      "public_sha256": "dfec75ac1af65c4cb348c6da17dc44153648ed82685eb88663278f3e151bb54d"
     },
     "src/pokemon_red_completion/starter_battery_recovery.py": {
       "original_sha256": "cd77117eef5b4a0aca4bfffa60d821826fea31a0f43cd6c5f5c90f5586c9df2b",
       "public_sha256": "cd77117eef5b4a0aca4bfffa60d821826fea31a0f43cd6c5f5c90f5586c9df2b"
     },
     "src/pokemon_red_completion/starter_bill_restore.py": {
-      "original_sha256": "902e5c3b172d8e91e8b2e333b78ed671583b2e94c0527fe4b5e9d8d8bab97c38",
-      "public_sha256": "902e5c3b172d8e91e8b2e333b78ed671583b2e94c0527fe4b5e9d8d8bab97c38"
+      "original_sha256": "24a32a690837f8747b469557ab1937ba138ad7bbec64404a014e11e7498985ab",
+      "public_sha256": "24a32a690837f8747b469557ab1937ba138ad7bbec64404a014e11e7498985ab"
     },
     "src/pokemon_red_completion/starter_boosted_special_pp.py": {
       "original_sha256": "868842755f8285a8bdbd374def8cb272b3e66dd6fb3f07d794f2e475d33bbcdb",
@@ -670,6 +670,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "ebd535b0a05541acba6fcf7fcfbc67087858e631bbd2c429621068880ebe731f",
-  "snapshot": "R60"
+  "recipe": "0335d207a8c5bb8a980a463d6f6a44c3a168b5d78035165af88b9f6b910f1965",
+  "snapshot": "R61"
 }
