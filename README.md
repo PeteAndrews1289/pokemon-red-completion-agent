@@ -14,7 +14,9 @@ This study measures the first Hall. The full project also requires 124 Pokédex 
 
 A local player for Pokémon Red that chooses goals, fights battles and works toward 124 legitimate Pokédex registrations on one save. The player uses Pokémon game state, small learned models and a Game Boy emulator. It makes zero runtime calls to an LLM.
 
-## November baseline
+## What works today
+
+The November campaigns tested the wider registration goal.
 
 **Four development campaigns started from power-on on the same seed. All four earned eight badges, entered the Hall of Fame and finished the 124-species route on their own saves.** An independent read of each terminal save verified the result. All four needed external continuations. The fastest used 8h 12m 59s of active campaign time and 10h 52m 12s from launch to exit. [Four-run results and all 40 splits](docs/work-sessions/four-run-splits-2026-11-19.md)
 
