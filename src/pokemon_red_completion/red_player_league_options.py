@@ -171,6 +171,47 @@ def bind_live_league_runtime(
     ), actor, target
 
 
+def _singleton_can_skip_additional_revives(runtime):
+    """Recognize only the verified Indigo handoff or a committed boxed helper."""
+    from .starter_only_campaign import _ACTIVE
+    campaign = _ACTIVE.get()
+    if (campaign is None or not campaign.indigo_singleton_enabled
+            or not campaign.indigo_singleton_rom):
+        return False
+    from .fresh_indigo_singleton import LEAGUE_FLAGS
+    from .indigo_singleton_deposit import BLACKOUT, LOBBY, START, field_position, member_identity, settled
+    from .red_party import PokemonRedPartyReader
+    reader = runtime.reader
+    raw = reader.read()
+    if (raw.map_id != LOBBY or raw.badge_bits != 255 or not settled(reader)
+            or reader.read_last_blackout_map() != BLACKOUT or reader.read_league_challenge_started()
+            or any(event_flag_is_set(raw.event_flags, int(flag)) for flag in LEAGUE_FLAGS)
+            or raw.party_hp != raw.party_max_hp or not raw.party_hp or min(raw.party_hp) <= 0
+            or any(raw.party_status)):
+        return False
+    party = PokemonRedPartyReader(reader._memory)
+    refs = party.preparation_specimen_refs()
+    if len(refs) != raw.party_count or refs[0] != campaign.workshop.starter_ref:
+        return False
+    stored = campaign.indigo_boxed_helper
+    pending = campaign.workshop.target
+    if pending is not None:
+        # The shopping menu is quoted before protect_menu observes the boundary.
+        # A genuine post-training boundary may already have paid this exact debt.
+        # Verify read-only here. The normal workshop still decides whether to release.
+        from .starter_only_workshop import WorkshopTarget
+        if (stored is None or not isinstance(pending, WorkshopTarget)
+                or raw.party_count != 1 or pending.specimen_ref != refs[0]
+                or raw.party_levels[0] < pending.level
+                or party.read().members[0].experience <= pending.starting_experience):
+            return False
+    if stored is not None:
+        return (raw.party_species_ids == (28,) and stored[1] == 185
+                and stored in tuple(map(member_identity, reader.read_box_specimen_identities())))
+    return (field_position(raw) == (LOBBY, START) and raw.party_species_ids == (28, 185)
+            and len(set(refs)) == 2 and len(reader.read_current_box_state().species_ids) < 20)
+
+
 def league_medicine_profiles(
     runtime, *, full_restore_target=4, revive_target=2, full_heal_target=0,
 ):
@@ -188,6 +229,8 @@ def league_medicine_profiles(
             or supply.parameters.get("map_id") != int(MapId.INDIGO_PLATEAU_LOBBY)):
         raise ValueError("League medicine lots require the configured Indigo mart")
     bag = dict(runtime.reader.read().bag_items)
+    if revive_target and _singleton_can_skip_additional_revives(runtime):
+        revive_target = 0
     profiles = []
     for item, index, price, target in (
         (ItemId.FULL_RESTORE, 2, 3000, full_restore_target),
@@ -243,6 +286,8 @@ def league_medicine_reserve_binding(
         or (minimum_revive_coverage and not balanced_first_lots)
     ):
         raise ValueError("Minimum revive coverage requires balanced explicit stack targets")
+    if revive_target and _singleton_can_skip_additional_revives(runtime):
+        revive_target = minimum_revive_coverage = 0
     profiles = league_medicine_profiles(runtime, full_restore_target=full_restore_target,
                                         revive_target=revive_target,
                                         full_heal_target=full_heal_target)
