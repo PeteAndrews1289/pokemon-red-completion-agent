@@ -1,0 +1,1305 @@
+{
+  "agatha_earned_timing_resume": {
+    "added_lance_ticks": 25325,
+    "alternate_hall_charged_ticks": 6651990,
+    "alternate_hall_raw_ticks": 5209596,
+    "alternate_reached_medicine": false,
+    "alternate_signed_hall_sha256": "e1e84033007d832a4637fc5265066c83b59be2b019680374d627457da8c7416c",
+    "amend_lance_ticks": 4353676,
+    "amend_terminal_sha256": "62e7f693f7671279fe5d282317513e6f6241cbde911d38f422cc85c599650b19",
+    "amended_champion_available": false,
+    "amended_paid_dispatch_sha256": "113ff8f20d707bfebe5affd2c6356c567954c60c0f2239c2983977452147c155",
+    "archived_resume_wait_frames": [
+      180,
+      120,
+      180
+    ],
+    "chosen_medicine_party_index": 0,
+    "control_lance_ticks": 4328351,
+    "control_recipient_index": 4,
+    "earned_wait_frames": [
+      90,
+      30,
+      90
+    ],
+    "fit_allowed": false,
+    "frozen_model_unchanged": true,
+    "legal_strength_relesson": false,
+    "native_input_in_staged_repair": 0,
+    "native_parity_verified": true,
+    "opening_sha256": "3803d2798c5376edc8bfe1b7b2827c39b37a79352342588a29410a0026530f36",
+    "outcome_proof_sha256": "3d1b248722d2f6b5fb5595a21e8a3a4aba0bc6497c0325baac51ac4fbe2c8d70",
+    "receipt_sha256": "cd97e456e7c11b07806b50f400deb0e780c75cae94aefa736875c95a12f71dd1",
+    "remaining_party_hp": [
+      0,
+      22,
+      0,
+      0,
+      0,
+      0
+    ],
+    "seconds_to_agatha": {
+      "alternate": 72.6666666667,
+      "control": 50.9666666667
+    }
+  },
+  "archived_train_intake_native_fit_authority": {
+    "native_fit_authorized": 0,
+    "receipt_sha256": "886fb36fdc003823afdbcfbe4d836b74330d9777edafe0b224f3eff8323dddc4",
+    "selected_cases": 2
+  },
+  "cascade_greedy_workload": {
+    "anne_workload_dispatch_sha256": "a0ac43c6c3ae653a7c6e9ef9d99273443a9f8800ac704ab09e95be360d48310d",
+    "bill_gained_ticks": 43986,
+    "bill_ticks": 1174895,
+    "cut_lost_ticks": 195604,
+    "cut_ticks": 1630272,
+    "extra_courses_ticks": [
+      138502,
+      190844
+    ],
+    "fresh_control_cascade_ticks": 741685,
+    "initial": {
+      "carry": 199429,
+      "hall": false,
+      "paid": 741685,
+      "raw": 542256,
+      "reason": "worker exit lacking terminal receipt",
+      "receipt_sha256": "18fe516841601d282972421d6659409a22370d55e3cde58e4d3a7c48b0c94758"
+    },
+    "native_course_ticks": [
+      120938,
+      9339
+    ],
+    "post_dig_cut_verification": {
+      "native_ticks": 1469133,
+      "original_comparison_ticks": 1630272,
+      "receipt_sha256": "45f62a848eadef4ccccc9478dd1ec2f454e7017eca984db6fff7200204ef7c3b",
+      "saved_native_ticks": 161139
+    },
+    "post_dig_surge": {
+      "matched_original_surge_ticks": 1730786,
+      "native_surge_ticks": 1552765,
+      "paid_hall_dispatch_sha256": "bb4d3625beffc198db69f3ff2560444da19b954a5ece464dc04ed508e1300888",
+      "result_sha256": "1113d71aa840d1c66796f4dea32e2128b53b980d7fcb515f6377412c6774414b",
+      "saved_native_ticks": 178021
+    },
+    "post_dig_training_ticks": 174589,
+    "repeated_menus": {
+      "carry": 625620,
+      "hall": false,
+      "paid": 1359226,
+      "raw": 733606,
+      "reason": "cartridge_comparison_bound",
+      "receipt_sha256": "08226d960ed41f249d50c3402648d19682877125846cc460fcc6b26e30e34bfb"
+    },
+    "rival_setback_ticks": 74314,
+    "saved_cascade_ticks": 8079,
+    "single_menu": {
+      "carry": 199429,
+      "hall": false,
+      "paid": 1167876,
+      "raw": 968447,
+      "reason": "cartridge_comparison_bound",
+      "receipt_sha256": "fa3d1102c95d665c9b17a1130798bc275254b7cbba0bebbc6e16366ea9cc64d8"
+    },
+    "target_xp": [
+      2836,
+      205
+    ]
+  },
+  "champion_ground_immunity": {
+    "closed_empty_menu_sha256": "9c66d9742576c4bf8f9212077e86ea36d638b9f146e7fe02e76f417d77efb863",
+    "first_loss_analysis": {
+      "current_lead_level": 70,
+      "final_opponent_types": [
+        "grass",
+        "poison"
+      ],
+      "remaining_strength_pp_when_lead_fainted": 7,
+      "super_effective_fly_carrier_level": 13,
+      "super_effective_owned_attack_lesson_for_lead": false
+    },
+    "first_loss_ticks": 44901,
+    "fit_allowed": false,
+    "hall_cartridge_ticks": 5635972,
+    "hall_charged_ticks": 5957038,
+    "hall_receipt_sha256": "0fe77bfe48fac37e971706c8eb76f36fbca5d5275b8dff875f4647f37eff3a63",
+    "inherited_comparison_ticks": 321066,
+    "last_opponent_hp": 115,
+    "lesson_ticks": 5037,
+    "new_strength_pp": 15,
+    "opponents_knocked_out": 5,
+    "paid_hall_verified": true,
+    "paid_recovery_dispatch_sha256": "8106c72688fdfc8f1e1ebb17ee41b742ea89464a268b27b0980dce9d03a20c3f",
+    "ready_cartridge_ticks": 5044021,
+    "state_loads": 1,
+    "usable_lead_dig_pp": 2
+  },
+  "clean_hall_ticks": 4674700,
+  "comparisons": {
+    "private_record_sha256": "062462f1f8b37bb954a42b2eb258e978404fe8200ddc34052be3d2e7821599a3",
+    "record_items": 34
+  },
+  "consistent_forest_and_declared_trainer": {
+    "consistent_price": {
+      "carry_ticks": 1298570,
+      "hall": false,
+      "paid_ticks": 2169536,
+      "raw_ticks": 870966,
+      "reason": "cartridge_comparison_bound",
+      "sha256": "960c2077131d37985db936f22483573c9f5d3a9d5c0c63953c6f6f82acc29237"
+    },
+    "consistent_price_brock_ticks": 375352,
+    "consistent_price_misty_ticks": 864024,
+    "declared_low_level_misty_ticks": 753342,
+    "declared_low_level_receipt": {
+      "carry_ticks": 2073219,
+      "hall": false,
+      "paid_ticks": 2836087,
+      "raw_ticks": 762868,
+      "reason": "cartridge_comparison_bound",
+      "sha256": "1f50a81af115ad72d8e3afda6a28b4e9bfec99abe9ec20563153ea16c7cdd955"
+    },
+    "declared_once": true,
+    "first_level_nine_brock_gain_ticks": 129282,
+    "first_level_nine_brock_ticks": 220877,
+    "first_level_nine_dispatch_sha256": "45fb08b47a84301785b3a97ed8d1ad04fc1990316eb728a8facf6c4760299758",
+    "first_level_nine_trainer_ticks": 10250,
+    "first_level_nine_trainer_turns": 6,
+    "fit_allowed": false,
+    "long_preparation_ticks": 117218,
+    "offered_long_preparation_xp": 1124,
+    "offered_short_preparation_xp": 39,
+    "post_brock_bounded_result": {
+      "cartridge_ticks": 668851,
+      "charged_ticks": 3271455,
+      "hall": false,
+      "reason": "cartridge_comparison_bound",
+      "receipt_sha256": "a24e2b6c5b0d885079ddd0a25da05cac4b2f2db9dd68d345b9144baa11963c88"
+    },
+    "post_brock_cerulean_dispatch_sha256": "df6209374096ca4d4575d1068151e13553037178d6382fc3f585cbc860b0deb9",
+    "post_brock_cerulean_mission_sha256": "76fdd921f1a70484dec180387f1aa84e5ed23718ef06dc9b49e7ef730d2ad75e",
+    "post_brock_earned_misty_gain_vs_clean_ticks": 80008,
+    "post_brock_earned_misty_ticks": 661677,
+    "post_brock_matched_step_gain_ticks": 97623,
+    "post_brock_observed_choice_sha256": "019f4c63bf754e00204d96f121140506fc1d3ba6846d6fef08bf5378ec0fd775",
+    "post_brock_paid_hall_dispatch_sha256": "4e69a8e20b9a2cacf7d25df7118dc4370a4d5f9b1a517c696274b8ec171b3c1b",
+    "proof_sha256": "6ada0ee00e3333e611300ff61cc75ff5b51c316760224468c54e1f89412c0dc7",
+    "real_short_course_ticks": 19595,
+    "scope_matched_proof_sha256": "d77d667d1b220abeda1717b659fddae96a20f4f2133be973975ac1836b38e983"
+  },
+  "counters_changed": false,
+  "date_eastern": "2026-12-08",
+  "detached_switch_development": {
+    "detached_fit_probe": 1,
+    "fit_receipt_sha256": "9aeeadfb75e8f93473bd1d96b4a886327621ccbcc5d6cda06495e9ab7b5b8960",
+    "held_cases": 40,
+    "held_gain_ticks": 5036,
+    "independent_native_receipt_sha256": "42fa5eed73f5b10a8687bd246ac7a64c260dc5be930b6f4e0a83abbba20d0438",
+    "live_scope": "one authenticated optional switch prompt in independent paid development",
+    "native_holdout_gain_ticks": 58393,
+    "native_holdout_total_ticks": 209483,
+    "new_native_branches": 40,
+    "new_panel_ticks": 237324,
+    "new_train_teacher_roots": 4,
+    "official_counters_changed": false,
+    "train_family_holdout_wins": 39
+  },
+  "earlier_erika_hall": {
+    "hall": true,
+    "paid": 15981283,
+    "raw": 6865326,
+    "reason": "timed_hall_of_fame",
+    "receipt_sha256": "eee9fc8c64a6dfd16a981379c0029977a8d1420583202f99537ad4d80f98c77c"
+  },
+  "earlier_indigo_funding": {
+    "added_zapdos": true,
+    "bruno_ticks": 4212437,
+    "candidate_count": 25,
+    "carried_paid_ticks": 2291857,
+    "cash_after_ordinary_purchase": 1595,
+    "cash_after_setup": 495,
+    "cash_earned_on_sale": 5000,
+    "cash_when_available": 2195,
+    "explicit_initial_authority": true,
+    "fit_allowed": false,
+    "food_or_medicine_chosen_by_resource_safety": true,
+    "full_restores": 3,
+    "initial_model_query_count": 0,
+    "lorelei_ticks": 4195316,
+    "matched_scoring_retry_dispatch_sha256": "998c2bf74b12020b988cbdcc3843ecdb22b30aba63a2f376170ab86135aaf86f",
+    "matched_scoring_retry_mission_sha256": "124dba62959dead73bbbaa8109db13e83e4ff731b4de48fa6d40e8edf82c0eb9",
+    "model_owned_dispatch_sha256": "a8d139e9b18ebb2648455e57e7a68a24e4d130386f14411422faf51d3d4046c0",
+    "model_owned_initial_result": {
+      "cartridge_ticks": 4031379,
+      "charged_ticks": 6428160,
+      "hall": false,
+      "reason": "cartridge_comparison_bound",
+      "receipt_sha256": "4cda00a48f2e4ddaa4dd3ed3947257a3108bb228e6eda3a9a5e79a1aa45191ef"
+    },
+    "model_owned_mission_sha256": "82f3a424fc61e5d679e927a6cc82fefb8bc02389a6c35c0bc3b937655ebab3f7",
+    "native_setup_sha256": "17c9a183e9220d5a669fe4bbf97bd2e1c0e28fb9d7f251cb09c711a3668befce",
+    "native_setup_split": 4099753,
+    "native_setup_ticks": 78595,
+    "new_move_pp": 10,
+    "passive_proof_sha256": "7d0d104211bc3b4bb357e04fb62ad302070783b44e4f06a9015687af2332b236",
+    "zero_input_preflight": true
+  },
+  "earlier_tm_pair": {
+    "changed_choices": 0,
+    "earlier_than_clean_ticks": 75259,
+    "final_pair_sha256": "dfad6863524ae8440999be4cdf4cbbd3e91a1cacf5cdfdd424752376239fa573",
+    "fuji_completed": false,
+    "fuji_pending": false,
+    "lavender_readback_sha256": "1ba637a4cead8b6afc489139d8c8cf532619ed90b1dd0818cf13adacffd989c9",
+    "ordinary_dispatch_sha256": "b199b83710c076a1620a72115194ce57db652f55703432b54b216710f8d734df",
+    "physical_lavender_ticks": 1804314,
+    "same_state": true,
+    "tower_follow_through_sha256": "953a63a1d0ff91c13562b9428793f36057681ed9bd0de2c2290f7298f8498b0b",
+    "workload_dispatch_sha256": "e6fae12d5f29837590c0d308e6ac77405a4a9bfdc5d2d34662a9b2c741e6178d"
+  },
+  "fast_bill_early_return": {
+    "carry": 2864853,
+    "case": "trial-dec09-primary-fast-bill-first-empty-dose-to-fuji",
+    "fuji_reached": false,
+    "hall": false,
+    "matched_original_course_xp": 187,
+    "paid": 5008021,
+    "raw": 2143168,
+    "reason": "native_execution_error",
+    "receipt_sha256": "3f334ba7ca0e13b1772a57b4e6f5cc664129bc0e82eb96f274296c13f1b47a82",
+    "treatment_course_xp": 0
+  },
+  "finishing_move_fit_and_paid_trial": {
+    "admission_sha256": "6e10584cdabe73c4f979ad28d8de8661c6d58fcfd3dc43b9d012669cf03d103c",
+    "both_win_gain_ticks": 11272,
+    "changed_heldout_choices": 5,
+    "clean_cost_windows": {
+      "audit_sha256": "b13e8f2e57b0f61fdc2e76c11b3e2652851e7f28c20b219143190e5053012634",
+      "early_team_development": 205329,
+      "fuji_to_fuchsia": 652313,
+      "misty_to_bill_capture": 200960,
+      "route_22_losses": 122035
+    },
+    "decisive_fit_pairs": 16,
+    "fit_deployed": false,
+    "fit_pairs": 20,
+    "fit_receipt_sha256": "fb85ecdcaf3401b21df06a0632eedd131bc211a0f6131fe71cadc03bf339411b",
+    "fitted_roots": 4,
+    "held_out_pairs": 10,
+    "held_out_roots": 2,
+    "heldout_new_losses": 0,
+    "holdout_verdict_sha256": "54dcb8321489746c20d62ba57c2f97a02aeff1533cf6fd2db296d2caacce44b0",
+    "independent_0033_lorelei_recovery": {
+      "applies_current_final_turn_loss_settlement": true,
+      "automatic_recovery_in_progress": true,
+      "carry_ticks": 3497416,
+      "close_cart_ticks": 4475580,
+      "close_paid_ticks": 7863634,
+      "closed_reference_sha256": "4cb991335230f757ebe02927ccbb028d2e686f3e8bf883a1ba1e6bc9867014c7",
+      "initial_terminal_party_hp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "next_attempt_added_ticks": 136526,
+      "next_attempt_paid_ticks": 8000160,
+      "recovery_dispatch_sha256": "2024041ddaca0bc612e8ec055a488f85ae487cfbeb624aaaacda12e5191008eb",
+      "released_start_ticks": 4366218,
+      "reported_bound": "story_battle_decision_budget",
+      "stopping_party_alive": 3,
+      "tests_passed": 116
+    },
+    "leave_one_root_out_new_losses": 1,
+    "metered_fuchsia_hall": {
+      "fresh": false,
+      "hall": true,
+      "paid": 8826433,
+      "raw": 5487703,
+      "receipt_sha256": "d14b41d1f8cce7f596f6f57eb4ba28eecaa6aa0ac270f57ec39c51cb8bc9f8f7"
+    },
+    "native_arms": 60,
+    "native_trial": {
+      "blaine_badge_ticks": 3656614,
+      "blaine_gain_ticks": 13044,
+      "blaine_readback_sha256": "800746b09f54d1a910e93b82ca6805eee61dc64e4f8a449fa07e336b2cec9c5b",
+      "carry_ticks": 2217477,
+      "dispatch_sha256": "8774c5f573ac7525fedc92d8b108478d797e3980105cdf386c2f0512b4e63eda",
+      "fresh": false,
+      "giovanni_gain_vs_manual_koga_ticks": 260809,
+      "giovanni_gain_vs_ordinary_paid_ticks": 30554,
+      "giovanni_ticks": 3707474,
+      "lane": 5,
+      "manual_surf_segment_end_byte_match": true,
+      "matched_viridian_step_gain_ticks": 12184,
+      "native_badge_readback_sha256": "ec51ddd100d77b1c8fbc2fb330266d3dbbe89e108058f9e6c9e9dea8d9d38c3f",
+      "native_badge_ticks": 3568413,
+      "start_ticks": 3359156,
+      "uses_fit": false,
+      "uses_public_comparison": true,
+      "versus_control_saved_ticks": 15279,
+      "viridian_readback_sha256": "8b9acb45f0d0865d12eb2c83ec231141a635ddfc89f1e0adc5b3f31df6a82b2e"
+    },
+    "panel_charged_ticks": 506519,
+    "primary_koga_probability": 0.497897,
+    "primary_used_for_fit": false
+  },
+  "first_forest_workload_native_comparison": {
+    "carry_ticks": 645368,
+    "changed_to_story_choices": 3,
+    "clean_first_course_encounters": 20,
+    "clean_first_course_ticks": 100387,
+    "clean_second_course_encounters": 25,
+    "clean_second_course_ticks": 104942,
+    "closure": {
+      "carry_ticks": 645368,
+      "hall": false,
+      "paid_ticks": 1394887,
+      "raw_ticks": 749519,
+      "reason": "cartridge_comparison_bound",
+      "sha256": "db2408dbd06009281bdb243a18fa11596b38a93944fefa610864da1968a54c51"
+    },
+    "different_projected_choices": 5,
+    "dispatch_sha256": "8d38d7815bd08b05c6f9f31c0c89b3062e51f6c4deadbede0e7c437e3feba53a",
+    "first_course_requested_xp": 541,
+    "independent_four_encounter_xp": 141,
+    "lane": 0,
+    "misty_ticks": 726953,
+    "native_comparison_started": true,
+    "origin_ticks": 96317,
+    "plan_sha256": "165506104d2cac06316275d11ba6ce5df2e053903250fe7e4a04ccc8196efcfa",
+    "preflight_cartridge_input_ticks": 0,
+    "projected_opening_score": 5.543926195665008,
+    "projected_priced_training_score": 4.216980306257675,
+    "readback_sha256": "639ff030a9035939399c7e195b07d34f27ece2ac97b7adce8463bc976493a712",
+    "reviewed_menus": 12,
+    "reviewed_roots": 4,
+    "tested_checks": 240,
+    "victory_gain_ticks": 14732
+  },
+  "fit_allowed": false,
+  "fuchsia_course_and_verified_saffron": {
+    "cartridge_in_sampled_route_error_ticks": 111018,
+    "control_koga_ticks": 3951020,
+    "course_actual_ticks": 445431,
+    "course_earned_xp": 404,
+    "declared_movement_dispatch_sha256": "aa518953bf8632f895b229011989e5cc0b9c7af28471b6b583f046bb0ef8157a",
+    "early_ice_paid_hall_sha256": "1545f3b612ac92e990df870f4e758ad7de6e529f13b07dbcba602ed852dc2afb",
+    "erika_context_readback_sha256": "b9f17e72655cc4a3a4f1fabe97ffa7e399ecdf48839683f9c87607a62a1f585b",
+    "erika_late_treatment_staged_sha256": "d98c2992f50da0bd19dfe50e3267c37e7d20ef62630f8c6f3afe317127da871e",
+    "fast_lance_medicine_allocation_dispatch_sha256": "ddfda0c8b2c4a20e94e84a5238c12079a0dd09ab6f589479fca78acc9d104651",
+    "fuchsia_course_comparison_sha256": "102d89c361df9d306b81202bdb0636e6ce5604ae9a4540a9ec0ae3ed0ad31f5a",
+    "fuchsia_course_live_dispatch_sha256": "e32eb8d72e2bac5797c93371f7a4f3064ef814fd5305594e2354a072d9b590fa",
+    "fuchsia_metered_dispatch_sha256": "d4fdac17f2adebd775c6e605a93a89e2b854f1d0e6228edca88d9cb92eca35b1",
+    "fuchsia_metered_first_course_sha256": "887163f30aba86db2e6b19438c8aee9a2e58aa38b1b9f034cfb5c9dbd8c3c387",
+    "fuchsia_original_movement_control_failed_sha256": "18cae26a9f5aa1cfcc47381365ba835224f93d96fb08af0bb5284d4d6f60fdaf",
+    "independent_0040_four_encounter_dispatch_sha256": "ebd88042ad886bee30a6c4fcc7981277c8eb3b27406b2c87723d873f2462d127",
+    "independent_0040_original_sha256": "849a63ca3f5fd9990c027d5cee9aecc44b48dbb4a6b124b01d87809406e16dab",
+    "independent_09_late_badge_receipt_sha256": "5a1ded91682bb6b6fdee705dfcfd5c86e84443e9a4c4d9872a5e59f283dc7a39",
+    "independent_surge_milestone_sha256": "fede1cfe204c56a8b0b16b0f97bf691648b0a55b1dc5a978fa7b6ded3d3a9295",
+    "late_lesson_retained_sha256": "fc3fa8bef021303a9e4481caf2fafbe18a414b206d26a088648782975f44c5f7",
+    "late_lesson_rooftop_stop_sha256": "355f45df91c74256c11af85b1a1550554aece3716f56e8b1cc69097a4f2f5085",
+    "ranked_course_stop_sha256": "de40924c3c05278211605b2d6134c483570ff4b66855aff499fb9b706fe62dbe",
+    "sampled_course_stop_sha256": "972d4e5506adb929aef0de8499486ee09549bd789353626fe17ebc1cad9d6f6f",
+    "selection_validation_action_ticks": 0,
+    "silph_departure_audit_sha256": "825779f43c71665ad705a7e102329eaf504be9aedbf53df904f86d44797868cb",
+    "silph_departure_live_recovery_sha256": "bd1c5a2df10cb312c3150bd6d4a73a6b6f632cadb8426479d79109287ffcf2c1",
+    "silph_departure_native_ticks_at_stop": 3366704,
+    "silph_departure_paid_ticks_at_stop": 3687770,
+    "silph_departure_stopped_receipt_sha256": "2966b1c78e3d86d76b2b0d1cd991a06678da3912f40b9227f416d13a5bc24fbd",
+    "tower_route_effort_hall_sha256": "6b35119b2915187e637c80149e11dd19eb9966f76691dd5d4cca03bd7427e35d"
+  },
+  "independent_0033_hall": {
+    "cartridge_ticks": 6243227,
+    "charged_ticks": 6761498,
+    "fit_allowed": false,
+    "matched_control_cartridge_ticks": 6060078,
+    "matched_control_charged_ticks": 6239727,
+    "native_receipt_sha256": "c58c2cb5390cc36cadf1fcc5d0537f1286ede51f14c2165e85c4a4f1608a8615"
+  },
+  "independent_0035_second_menu": {
+    "control_battle": {
+      "battle_ticks": 30023,
+      "capture": {
+        "endpoint.json": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec03-spare-random-0035/runs/segment-038/battles/battle-0001/endpoint.json",
+          "sha256": "bf510bb1b4e8aa4dbfcce2dafd812ed83f94897ec28011b20086bcac31da94eb"
+        },
+        "final.state": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec03-spare-random-0035/runs/segment-038/battles/battle-0001/final.state",
+          "sha256": "3e51fd0c6ada6f67a99ca96091c190f9203727b4f0116a4dc1210415b2e69e9d"
+        },
+        "initial.state": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec03-spare-random-0035/runs/segment-038/battles/battle-0001/initial.state",
+          "sha256": "8029376c0475171a3865e82527d061d98a11b4626797048612b666e0264173b5"
+        },
+        "initial.state.json": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec03-spare-random-0035/runs/segment-038/battles/battle-0001/initial.state.json",
+          "sha256": "c80ac1bab193d1fc4a99c1b69cf84373386dbe90e245f1781413c124d235eac9"
+        },
+        "outcome.json": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-dec03-spare-random-0035/runs/segment-038/battles/battle-0001/outcome.json",
+          "sha256": "db12e254455b0db22dcae94f46c7e9282bf71fb09bf964169363736908dcc2f4"
+        }
+      },
+      "decisions": 27,
+      "event_chain_tip": "acdf919d4f7f043394065cb7d099323ec2550e52df2445031710298ca1dfb662",
+      "opponent_faints": 4,
+      "party_faints": 5,
+      "selected_move_pp_spent": 14,
+      "termination": "battle_won",
+      "won": true
+    },
+    "cut_ticks_more": 235363,
+    "fit_performed": false,
+    "last_foe_stage_audit_sha256": "9b8bb4f01c9eae29256b0d40a4d9676d707c10bd98548d3bd4a88943ae163e9c",
+    "matched_prefix_decisions": 16,
+    "receipt_sha256": "e014be567db3246ac15ad391c39a4bedf850d191f3eeabf03d07099575790def",
+    "treatment_battle": {
+      "battle_ticks": 32798,
+      "capture": {
+        "endpoint.json": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-dec09-random-0035-unchanged-menu-cut/runs/segment-038/battles/battle-0001/endpoint.json",
+          "sha256": "2f2128569cc22ee1d94d13d4c20e0a74d63b003aacfec56e736ceb7e1ff5319b"
+        },
+        "final.state": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-dec09-random-0035-unchanged-menu-cut/runs/segment-038/battles/battle-0001/final.state",
+          "sha256": "2a9f0ad8a5e395ab30a205cb41ecdf056f0522bac218c93a4e60fbc0e26bb50b"
+        },
+        "initial.state": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-dec09-random-0035-unchanged-menu-cut/runs/segment-038/battles/battle-0001/initial.state",
+          "sha256": "8029376c0475171a3865e82527d061d98a11b4626797048612b666e0264173b5"
+        },
+        "initial.state.json": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-dec09-random-0035-unchanged-menu-cut/runs/segment-038/battles/battle-0001/initial.state.json",
+          "sha256": "c80ac1bab193d1fc4a99c1b69cf84373386dbe90e245f1781413c124d235eac9"
+        },
+        "outcome.json": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-dec09-random-0035-unchanged-menu-cut/runs/segment-038/battles/battle-0001/outcome.json",
+          "sha256": "055c6937bbc1d5493de6b823cc1b8c14d8fc471c935dbb8a5f410d67fde266ff"
+        }
+      },
+      "decisions": 32,
+      "event_chain_tip": "c8362d29938927d5c7ff45c44f225c4e6cf8cea1d9f2726d31a75e83db7a98da",
+      "opponent_faints": 3,
+      "party_faints": 6,
+      "selected_move_pp_spent": 17,
+      "termination": "party_defeated",
+      "won": false
+    }
+  },
+  "independent_0038_dispatch": {
+    "receipt_sha256": "888d978f8a8e09bcca67e0b90c6fefbfa388220f248c9bf3f9e9815e3bb719d2",
+    "seed": 4828187602538795730,
+    "startup_frames": 78
+  },
+  "independent_0038_result": {
+    "carry": 0,
+    "hall": false,
+    "paid": 2297853,
+    "raw": 2297853,
+    "reason": "native_execution_error",
+    "receipt_sha256": "ef4e5f2ecc925c638cc286aa1b3b33042755485ff8331f6572c16d3a6e6ddcad"
+  },
+  "independent_0039_dispatch": {
+    "receipt_sha256": "015e89f9a1a7222c003f6120ec6f6bd8cea874d96aefbcb5754246f26ddd02b9",
+    "seed": 1404807454191911871,
+    "startup_frames": 129
+  },
+  "independent_native_finisher_pairs": {
+    "candidate_scan_sha256": "4d2d03f94330dbe631462213694c7ed414f2cd5bfa312cf621153f5db8192f8f",
+    "fit_allowed": false,
+    "item_readback_sha256": "3ca0cf176a71f49efebfa01c1ac692885612edcb5799f15a0abb5ef13ba74eea",
+    "paralysis": {
+      "attack_ticks": 69631,
+      "control_ticks": 87617,
+      "won_both": true
+    },
+    "paralysis_verdict_sha256": "d46674300a837d8e7d8562beab77d64a5d08976736c704e909819439419ca068",
+    "sleep": {
+      "attack_ticks": 23020,
+      "control_ticks": 18428,
+      "won_both": false
+    },
+    "sleep_verdict_sha256": "e5a5dae4ba4584b2e92f7dfa51ba90e2a27caf456c0d926bb5c06dcdc55e6b5f",
+    "total_cartridge_ticks": 198696
+  },
+  "koga_attendant_exact_surf_comparison": {
+    "active_hp": 75,
+    "active_level": 44,
+    "changed_one_choice": true,
+    "charged_carry_ticks": 1997735,
+    "comparison_receipt_sha256": "43df5cf141125e44623ddefe183bfc73ea7515085496540f11f074b624085b6f",
+    "control_attendant_faints": 5,
+    "control_decisions": 37,
+    "control_ticks": 55624,
+    "control_voluntary_switches": 11,
+    "dispatch_sha256": "b44bffac831b3a1a7d7f21022d9ded7f2b41abeb9d959286de28672d95d9819f",
+    "fastest_stance_after_third_win_steps": 42,
+    "fit_allowed": false,
+    "gain_ticks": 41232,
+    "hazard_free_entry_quote": false,
+    "matched_badge": {
+      "clean_ticks": 3457684,
+      "control_ticks": 3583692,
+      "gain_ticks": 15279,
+      "hall_pending": true,
+      "late_relative_to_clean_ticks": 110729,
+      "treatment_native_outcome_sha256": "6025e67630fcbb328ba7864a47610a94c60666c4297c34feb4e665899864af33",
+      "treatment_ticks": 3568413,
+      "verified": true
+    },
+    "native_matched": true,
+    "native_result_pending": false,
+    "opponent_hp": 7,
+    "original_decisions": 37,
+    "proposed_move": 57,
+    "replacement_level": 12,
+    "template_sha256": "63956087919ce1a9bb24da1c2616486b5117de01d7d678291454ec21600159c6",
+    "treatment_attendant_faints": 0,
+    "treatment_decisions": 10,
+    "treatment_ticks": 14392,
+    "treatment_voluntary_switches": 0,
+    "whole_hall_verified": false
+  },
+  "latest_independent_spare": {
+    "0041": {
+      "carry_ticks": 0,
+      "hall": false,
+      "paid_ticks": 1907227,
+      "raw_ticks": 1907227,
+      "reason": "native_execution_error",
+      "sha256": "794853b3b845b91e5658bcfa02a8012a56226f56913d36121a3ed0d3c162a365"
+    },
+    "0042": {
+      "dispatch_sha256": "1686c69f79b7ae224b927a18efb5ebde98af2b665c782b46d941f3d38359ffbb",
+      "seed": 8252328261101233620,
+      "startup_frames": 65
+    }
+  },
+  "latest_paid_releases": {
+    "independent_0040": {
+      "hall": false,
+      "paid": 7980129,
+      "raw": 7330738,
+      "reason": "host timeout",
+      "receipt_sha256": "60983143f31d185d2147fbfdc2cf9363f55a07af061fcf638407dd562cd6228b"
+    },
+    "original_local_silph_winner": {
+      "hall": true,
+      "paid": 8114075,
+      "raw": 6347388,
+      "reason": "timed_hall_of_fame",
+      "receipt_sha256": "742eaa25917fa24acb7d094b4ce6b630e08c20150cb336c14a5d53976c7d7e80"
+    }
+  },
+  "matched_workload_lance_restore": {
+    "added_native_ticks": 28834,
+    "control_opponent_faints": 3,
+    "control_voluntary_switches": 0,
+    "offered_attack_replay": {
+      "hall": false,
+      "paid": 7104348,
+      "raw": 5367520,
+      "reason": "cartridge_comparison_bound",
+      "receipt_sha256": "43f82608e84c5787cdd5dace1e58f3a24579887c4f4550dc244db19868adeb0f"
+    },
+    "paid_ticks": 6843103,
+    "recipient_hp": [
+      82,
+      191
+    ],
+    "terminal_sha256": "587bec826e379ea040d7e79af37a7fea4ebf7dee067067e90d2af580081ba231",
+    "treatment_opponent_faints": 3,
+    "treatment_voluntary_switches": 9
+  },
+  "midday_tower_erika_and_0039": {
+    "anne_badge": {
+      "cartridge_ticks": 2543907,
+      "case": "trial-dec09-primary-anne-erika-story-retry-cost",
+      "earned": [
+        "begin_adventure",
+        "choose_starter",
+        "defeat_brock",
+        "defeat_erika",
+        "defeat_misty",
+        "defeat_surge",
+        "help_bill",
+        "obtain_cut",
+        "power_on",
+        "reach_celadon",
+        "reach_cerulean",
+        "reach_lavender",
+        "reach_pewter",
+        "reach_saffron",
+        "reach_vermilion",
+        "receive_pokedex"
+      ],
+      "outcome_sha256": "b721509cc10230169e7bbc1bd3c98ae0dd3c62fd24af05fb6dcf70dee675e78c",
+      "terminal_sha256": "0a76118b318191ae28daf958e59a00b32c5453a554033013819e4050b76089ac"
+    },
+    "anne_control": {
+      "carry_ticks": 859688,
+      "cartridge_ticks": 2883489,
+      "case": "trial-dec09-primary-anne-dig-through-hall",
+      "charged_ticks": 3743177,
+      "hall": false,
+      "reason": "repeated_movement_without_progress",
+      "receipt_sha256": "86d76b41aa80cb5232fada1e38ac4c2b44e4fe0e806a7dccbb6c119504f4967b",
+      "splits": {}
+    },
+    "anne_fuji": {
+      "charged_ticks": 4442941,
+      "settled_ticks": 2955587,
+      "sha256": "4e4e8261b0be28d4f3eb2aaa6cc9de142271d0afa82aad28a48986a088736e47",
+      "ticks": 2955307
+    },
+    "before_first_erika_ice": {
+      "cartridge_ticks": 1980554,
+      "case": "trial-dec09-primary-anne-first-erika-coverage-through-hall",
+      "earned": [
+        "begin_adventure",
+        "choose_starter",
+        "defeat_brock",
+        "defeat_misty",
+        "defeat_surge",
+        "help_bill",
+        "obtain_cut",
+        "power_on",
+        "reach_celadon",
+        "reach_cerulean",
+        "reach_lavender",
+        "reach_pewter",
+        "reach_saffron",
+        "reach_vermilion",
+        "receive_pokedex"
+      ],
+      "outcome_sha256": "0a90050aa2f924592644b7d2e85559baf4385f95e90f01d2b33b06f22b44be86",
+      "terminal_sha256": "287009599c11319c88f26aaf2b3f44e4e86295bc6f707894843e5c88971af238"
+    },
+    "bill": {
+      "carry_ticks": 537845,
+      "cartridge_ticks": 1638444,
+      "case": "trial-dec09-primary-bill-route-effort-price",
+      "charged_ticks": 2176289,
+      "hall": false,
+      "native_surge_readback": {
+        "clean_ticks": 1477916,
+        "outcome_sha256": "55f2b228dc4405d4bb52d3438d44d8d15c651e171b1d13ccfe1f1ee5e246cbec",
+        "sha256": "bc23f1e022faf8763071d2c05e7cda69c8f2ceda8becb80b4b9d8e0e37d7ec65",
+        "ticks": 1632364
+      },
+      "reason": "cartridge_comparison_bound",
+      "receipt_sha256": "18fe4bcdfda3fdb417ab77328c1245b8d6101543752b21c919022f6703948663",
+      "splits": {}
+    },
+    "cascade_badge": {
+      "cartridge_ticks": 3597697,
+      "case": "trial-dec09-primary-cascade-erika-story-retry-cost",
+      "earned": [
+        "begin_adventure",
+        "choose_starter",
+        "defeat_brock",
+        "defeat_erika",
+        "defeat_misty",
+        "defeat_surge",
+        "help_bill",
+        "obtain_cut",
+        "power_on",
+        "reach_celadon",
+        "reach_cerulean",
+        "reach_lavender",
+        "reach_pewter",
+        "reach_saffron",
+        "reach_vermilion",
+        "receive_pokedex"
+      ],
+      "outcome_sha256": "6a5bb0d492a18a527546407cc0a14f01fc73c598cdc4aa63ab260cf36e4f931f",
+      "terminal_sha256": "4f18885b379772abb0fd02aad868955d96b177cb270ceda91924b6bbbed1de08"
+    },
+    "cascade_control": {
+      "carry_ticks": 625620,
+      "cartridge_ticks": 3683531,
+      "case": "trial-dec09-primary-cascade-workload-through-hall",
+      "charged_ticks": 4309151,
+      "hall": false,
+      "reason": "repeated_movement_without_progress",
+      "receipt_sha256": "df89c6c565c14e9f0beb02e916c017fbca2eaa58708234700097c04e43e5a859",
+      "splits": {}
+    },
+    "fit_allowed": false,
+    "guarded_lesson_probe": {
+      "fit_allowed": false,
+      "sha256": "91079343030f56188cc255d74b2dd8ae4882c8fdd18f09d07408b7407f1d175d",
+      "ticks": 3882
+    },
+    "independent_fuji": {
+      "cartridge_ticks": 3777613,
+      "case": "trial-dec09-random-0039-guarded-lesson-through-hall-r2",
+      "earned": [
+        "begin_adventure",
+        "choose_starter",
+        "clear_rocket_hideout",
+        "defeat_brock",
+        "defeat_erika",
+        "defeat_misty",
+        "defeat_surge",
+        "help_bill",
+        "obtain_cut",
+        "obtain_silph_scope",
+        "power_on",
+        "reach_celadon",
+        "reach_cerulean",
+        "reach_lavender",
+        "reach_pewter",
+        "reach_saffron",
+        "reach_vermilion",
+        "receive_pokedex",
+        "rescue_fuji"
+      ],
+      "outcome_sha256": "bb7afef9bfe607c7399f657656476b6d0c620ce6b394ed71f32cff25eb7460c3",
+      "terminal_sha256": "fb52cf3c87618a5a5923124565489fe72bf641416020322d9a8ddf8ef7d11d92"
+    },
+    "independent_lesson": {
+      "cartridge_ticks": 3375812,
+      "case": "trial-dec09-random-0039-guarded-lesson-through-hall-r2",
+      "earned": [
+        "begin_adventure",
+        "choose_starter",
+        "defeat_brock",
+        "defeat_erika",
+        "defeat_misty",
+        "defeat_surge",
+        "help_bill",
+        "obtain_cut",
+        "power_on",
+        "reach_celadon",
+        "reach_cerulean",
+        "reach_lavender",
+        "reach_pewter",
+        "reach_saffron",
+        "reach_vermilion",
+        "receive_pokedex"
+      ],
+      "outcome_sha256": "c8ec84f3539f91299851ef97582bc73370b05a9ef0d172fee5715b215b49e4e7",
+      "terminal_sha256": "ed5c7be00bdcc0bb74aee55e3e26e0d75fbeb9dbdefa3190565b24ad8866f07e"
+    },
+    "independent_original": {
+      "carry_ticks": 0,
+      "cartridge_ticks": 3364012,
+      "case": "fresh-dec03-spare-random-0039",
+      "charged_ticks": 3364012,
+      "hall": false,
+      "reason": "native_execution_error",
+      "receipt_sha256": "be299eed747b7e049cb738205e6a8730891f8b863228910256ef08574bbbe4b9",
+      "splits": {
+        "defeat_brock": 331539,
+        "defeat_erika": 3350097,
+        "defeat_misty": 922077,
+        "defeat_surge": 1715626,
+        "help_bill": 1485058,
+        "obtain_cut": 1654706,
+        "reach_celadon": 2064153,
+        "reach_cerulean": 414466,
+        "reach_lavender": 2037047,
+        "reach_pewter": 319270,
+        "reach_saffron": 2302059,
+        "reach_vermilion": 1606098,
+        "receive_pokedex": 40430
+      }
+    },
+    "matched_attack": {
+      "additional_ticks": 80902,
+      "fit_allowed": false,
+      "sha256": "7b8a9810ef67062a2c8caee1854d08bdca29506efab293b82f93f3a8fed22648"
+    },
+    "model_ice_quote": {
+      "battle_score": 7.7201995544353625,
+      "first_battle_lost": true,
+      "ice_score": 5.133179989809044,
+      "native_legal_choices": 16,
+      "sha256": "e111cf45e94d6837c774ed6724969311d5c18e6487e858f9174e906ab3f15591"
+    },
+    "previous_handoff_sha256": "32d9189cecca8a99d96b912650ad6ee0bb0d840644b9b704e1b60fe87c677f87",
+    "tower_control": {
+      "carry_ticks": 7891551,
+      "cartridge_ticks": 3713547,
+      "case": "trial-dec09-primary-tower-native-ghost-gate",
+      "charged_ticks": 11605098,
+      "hall": false,
+      "reason": "cartridge_comparison_bound",
+      "receipt_sha256": "3d76c62a1041fa9fa98adf9f864360e109b9ac9eda7b09ec63a7fedf97f1bfef",
+      "splits": {}
+    },
+    "tower_treatment": {
+      "carry_ticks": 8931351,
+      "cartridge_ticks": 2904750,
+      "case": "trial-dec09-primary-tower-route-effort-price",
+      "charged_ticks": 11836101,
+      "hall": false,
+      "reason": "cartridge_comparison_bound",
+      "receipt_sha256": "4e64d1f825b2876c75d12963d15f525006f3e74c88777f71b66c31bdafeb26d2",
+      "splits": {
+        "rescue_fuji": 2879886
+      }
+    },
+    "verified_targeted_tests": 104
+  },
+  "model_owned_route22": {
+    "all_local_attempts_charged_ticks": 203258,
+    "dispatch_sha256": "634e23bde48e608b66c941384c610c571d6dfed89fdb58ae13e6149247563ba7",
+    "fit_allowed": false,
+    "local_cartridge_gain_ticks": 96242,
+    "native_receipt_sha256": "416c9a36f149519702c1fc27c0418d0eec515bcc4acaf757dea86fbe505554ac"
+  },
+  "observed_strength_walking_native_comparison": {
+    "audit_sha256": "1b1cee789b8302470735f4b4728abfacd3e7f4c972bc1c091d203a15567a187a",
+    "available_independent_comparison_roots": 2,
+    "clean_cave_ticks": 77639,
+    "clean_wild_escapes": 2,
+    "control_boulder_steps": 87,
+    "control_indigo_ticks": 4020825,
+    "control_public_wild_escapes": 7,
+    "default_enabled": false,
+    "full_push_wait_frames": 120,
+    "independent_recheck": {
+      "final_proof_sha256": "317e5e5bca763d637e98571642e62974826ab96adca2f04d29e0024cae2a036d",
+      "preboot_cartridge_ticks": 0,
+      "preboot_stop_sha256": "e2dbecb760c355f44c5dd200c49cba916ea4ad466bfd3efdcf11afc0e3e87501",
+      "receipt": {
+        "carry_ticks": 54757,
+        "hall": false,
+        "paid_ticks": 6662361,
+        "raw_ticks": 6607604,
+        "reason": "cartridge_comparison_bound",
+        "sha256": "8785e387e486da35723f087f48a15f29b1de296f71691bb3c5db2fb1ae9dc7e5"
+      },
+      "retry_dispatch_sha256": "d873872187d8fbaccb73f3ceeb32ae2c351f21e9622627dccb6b31bfc18cfd61",
+      "saved_ticks": 24680,
+      "seed": 7025858111268654250,
+      "shared_indigo_ticks": 6582227
+    },
+    "mission_sha256": "4a66f47766b5c14a61ddb49406fae190c1ecb63746f3a91d4b3b2998c9635914",
+    "native_comparison_started": true,
+    "observed_indigo_ticks": 3996213,
+    "observed_wild_escapes": 4,
+    "ordinary_walk_poll_frames": 12,
+    "paid_carry_ticks": 2259336,
+    "plan_sha256": "9d67475c3be20dfaa3c56be74f7f3f135e3ee4cff982cc1957fec7ec2e00a7eb",
+    "primary_proof_sha256": "e24af3a5a5413c93b46ebe83415c6735f63f505cce6889fcc047b590d1992c18",
+    "public_cave_ticks": 90565,
+    "settled_primary": {
+      "carry_ticks": 2259336,
+      "hall": false,
+      "paid_ticks": 6286686,
+      "raw_ticks": 4027350,
+      "reason": "cartridge_comparison_bound",
+      "sha256": "e0a0205abb72278339216f6f387665528cd1fd714bd3e48ef606f2a9adcf6d0c"
+    },
+    "shared_indigo_gain_ticks": 24612,
+    "tests_passed": 182
+  },
+  "paid_hall_ticks": 5111454,
+  "partition": "development",
+  "paused_run_closeout": {
+    "private_record_sha256": "9decddd7031e0f17833df791d250b79b115bc39b2fea1ecff3d0facae919eb64",
+    "record_items": 19
+  },
+  "primary_signed_ranking_sha256": "a206d155b5180b1c8d23ab5b5a1adf1712d1399852bbd073929089d5bfa248fe",
+  "public_champion_strength_continuation": {
+    "carried_paid_ticks": 2217477,
+    "dig_pp_at_opening": 5,
+    "dispatch_sha256": "81ff57f7071362fbca5522b9ebf376a0e4a47408b550ec9ec791da1d444b89a2",
+    "first_loss_ticks": 27269,
+    "fit_allowed": false,
+    "hall": {
+      "cartridge_ticks": 5882451,
+      "charged_ticks": 8099928,
+      "hall": true,
+      "reason": "timed_hall_of_fame",
+      "receipt_sha256": "74a095c6ed1177f0adea28190487e0e0078bdcc941f8ef646309b7e2714879ad"
+    },
+    "lead_hp_at_opening": 41,
+    "lesson_ticks": 5325,
+    "mission_sha256": "b4faa714b28936f77fd9e3252640feb9d06c3d95533b7fea4da43cf23fca0100",
+    "public_stop": {
+      "carry_ticks": 2217477,
+      "hall": false,
+      "paid_ticks": 7760670,
+      "raw_ticks": 5543193,
+      "reason": "native_admission_error",
+      "sha256": "ad1be2473b7431f8e2a285ce7de65d3d74c1b33673f438f8be6b00e61123c563"
+    },
+    "target_strength_pp": 15
+  },
+  "public_indigo_reserve_readback": {
+    "clean_reserve_supplied_at_exact_state": true,
+    "first_six_lorelei_loss_ticks": 460794,
+    "native_inputs": 0,
+    "portable_comparison_receipt_sha256": "4f3441b5c03d8cb46db6ab5c6a0f52a2d4c3ad36bd5560458be8e80a51f1bb82",
+    "public_cash_after_extra_revive": 95,
+    "public_cash_before_extra_revive": 1595,
+    "public_reserve_in_menu": false,
+    "verified_audit_sha256": "682c2332bec94bcffbdc9e22fe2858582eb7285fb4c3c4f74daafb2b09ba5234"
+  },
+  "rival_restore_followthrough": {
+    "center_ticks": 2730,
+    "first_failed_reserve_training_ticks": 229117,
+    "fit_allowed": false,
+    "old_surf_uses": 0,
+    "proof_sha256": "d77d667d1b220abeda1717b659fddae96a20f4f2133be973975ac1836b38e983",
+    "restored_surf_uses": 15
+  },
+  "rock_tunnel_hall": {
+    "hall": true,
+    "paid": 16425647,
+    "raw": 7717033,
+    "reason": "timed_hall_of_fame",
+    "receipt_sha256": "422ddbd17fc15983c0370b788f4fbec4a075877be81dcad4c292c0f745286b11"
+  },
+  "route22_learned_restore_from_public_comparison": {
+    "carry_ticks": 2480385,
+    "damaging_pp_capacity": 40,
+    "diagnostic_cartridge_ticks": 0,
+    "diagnostic_receipt_sha256": "5566bf7614d58e1429e2ca283427b57b146aa4a5b2b2a069acd2738b365cf58c",
+    "dispatch_sha256": "9019a9b1b6a2bc1584f198f992f62d4482b9d079b8c2c746f406c21dfee64e82",
+    "first_damaging_pp": 17,
+    "first_readiness_score": 0.31166666666666665,
+    "fully_supplied_attempts": 3,
+    "lane": 2,
+    "native_comparison_started": true,
+    "plan_sha256": "4a489c891b9ea6804a13aa262903808bf84396eead224b674cd6915d6b53fa0d",
+    "subsequent_wins": [
+      false,
+      false,
+      true
+    ],
+    "threshold": 0.40714285714285714
+  },
+  "same_trainer_pp_study": {
+    "detached_fit": {
+      "composed_readback_sha256": "0d863c6530b73214f075bf320cd7dfd0af942f771e00485a38d55a5c651bd9a8",
+      "fit_sha256": "b198c4e7720c7393d8101285e5e7c907e8e37ddf5f1ebd2e7560f6412bf9d8fd",
+      "heldout_paid_ticks": 287899,
+      "heldout_sha256": "f7b66af36561dfce9ee2710b39909673cf8b870819aa7690fa2e8da86865b9fc",
+      "heldout_ticks_more": 62152,
+      "heldout_wins_per_arm": 10,
+      "live_policy_promoted": false
+    },
+    "high_pp_fastest": "pokemon.core:battle:move:2",
+    "low_pp_fastest": "pokemon.core:battle:move:1",
+    "native_outcomes": 40,
+    "native_wins": 40,
+    "new_fits": 0,
+    "physical_sha256": "7d2e54ac9f9ca2af376b9dcd34f22210b4b5e34dff83256ecd2593ea96d01e6c",
+    "score_readback_sha256": "f94e0033120f1f3b74d69d23dc2373cbe55ab9bd9d55ccb5a48d98a6262e3ad9",
+    "total_paid_ticks": 578077,
+    "train_founders": 1
+  },
+  "session": "sub16-preparation-transfer-20261208",
+  "silph_same_floor_giovanni": {
+    "battle_transfer_verified": false,
+    "comparison_suffix_ticks": 1641107,
+    "dispatch_sha256": "8fa88307fd9f1a5b1ec66ea11b8f8b12ff419bf0d7f3e43cf48caed8a2ad61d5",
+    "first_live_menu": {
+      "authority": "deterministic_safety",
+      "candidate_count": 6,
+      "chosen_kind": "restore_team",
+      "declared_control_staged_sha256": "1198f715d9f276f7cff3bd7df72ddb8bbf997257d264041b93e5209da39cdb66",
+      "native_control_executed": false,
+      "offline_scores": {
+        "local_giovanni": 7.291966279204223,
+        "reach_fuchsia": 7.631516693111452,
+        "recovery": 3.6694925893122425
+      },
+      "receipt_sha256": "9c79427e47c0b4d4c893371626680ee449e93f86211a92ac574e9d85e5bc6b79",
+      "recovery_ticks": 3570,
+      "same_field": true,
+      "same_recovery_terminal": true
+    },
+    "fit_allowed": false,
+    "frozen_model_chooses": true,
+    "independent_native_boss": {
+      "case": "trial-dec09-random-0033-declared-local-giovanni-through-hall",
+      "comparison_carry_ticks": 3388054,
+      "control_sha256": "6af68363a3a51622d53f082a1fea38e58b0ca0b3c24c44a81e6590e72aa19a90",
+      "control_ticks": 3302216,
+      "dispatch_sha256": "8b23e86d2c5142436debfc475cf4e72e2b6b302ca4c7fa5d9354b4c982c33a9d",
+      "fit_allowed": false,
+      "gain_ticks": 15493,
+      "treated_sha256": "7e4eec48154273a919901b4b073264c9291ed05158cd6eb6b1a3d91148936939",
+      "treatment_decisions": 13,
+      "treatment_ticks": 3286723,
+      "whole_hall_verified": false
+    },
+    "independent_readback_sha256": "2bdb072e9055c84e08820566c6bae3b34369c137f47d975f9634d2fd4ead2dd0",
+    "later_primary": {
+      "attendant_battle_ticks": 89894,
+      "attendant_voluntary_switches": 15,
+      "combined_safari_delta_ticks": 34290,
+      "koga_delta_ticks": 126008,
+      "koga_ticks": 3583692,
+      "qualified_for_fresh": false,
+      "sabrina_actions_ticks": 83675,
+      "strength_ticks": 3461421,
+      "surf_ticks": 3456672
+    },
+    "native_control": {
+      "boss_advantage_ticks": 260462,
+      "boss_step_ticks": 49156,
+      "boss_ticks": 3166669,
+      "closed_cartridge_ticks": 3199196,
+      "closed_paid_ticks": 4949806,
+      "control_boss_ticks": 3427131,
+      "dispatch_sha256": "a92a3365edc53cfaf938d2232755801dd803cb7bc240364dfea5fa03f7caf620",
+      "frozen_battler": true,
+      "one_declared_field_choice": true,
+      "signed_closed_sha256": "877bc2afaf381fc7714ebfd9575b809cc870d059c6c6c0aed3d6b719a352427e"
+    },
+    "paid_hall_url": "http://127.0.0.1:8840/generations/trial-dec09-primary-silph-local-giovanni-through-hall.html",
+    "paid_template_sha256": "d3e1f5b04b4cc6109a98fcc1fba7f59bd85bc4622c9cf43a4fe82a3225ebb353",
+    "prompt_settlement": {
+      "failed_ticks": 16077,
+      "fit_allowed": false,
+      "hall_verified": false,
+      "moves_unchanged": true,
+      "native_confirmation_sha256": "ce49c853c1b5e40a52cb952cd5fe217fb7d1fa439ccf28dd0e72a59a35abd608",
+      "paid_continuation_dispatch_sha256": "12d6cfdbc964f156b8464559889c66f8de57b821c1c0d1b69a9d91e57e1503da",
+      "retained_carry_ticks": 1766687,
+      "same_opening": true,
+      "same_switch_decline": true,
+      "successful_ticks": 10153
+    },
+    "readback_native_input_frames": 0,
+    "readback_party_lead_hp": {
+      "independent_0033": 106,
+      "primary": 97
+    },
+    "readback_steps": {
+      "independent_0033": 8,
+      "primary": 8
+    },
+    "start_ticks": 3033593,
+    "two_common_milestones": {
+      "completed": [
+        "liberate_silph",
+        "reach_fuchsia"
+      ],
+      "control_ready_ticks": 3427131,
+      "gained_ticks": 67975,
+      "recovered_ready_ticks": 3359156,
+      "safari_rewards_or_hall_verified": false
+    }
+  },
+  "source_seed": 202611161702301,
+  "stat_drop_practice_selection": {
+    "actual_stat_drop": 0,
+    "fits": 0,
+    "live_policy_promoted": false,
+    "main_with_legal_reserve": 72,
+    "practice_selection_sha256": "a18718e71f42e181ca793d6ec9428472295ebda0f0d7881f889dbdcf3b3702b0",
+    "registered_origins": 4,
+    "targeted_tests_passed": 109,
+    "train_intake_sha256": "16cd259963b908dace82580e8fe8d56b0df8ab4e1e130a300f844035c58b274f"
+  },
+  "strict_threshold_ticks": 3456000,
+  "tower_combat_and_silph_return": {
+    "independent_coverage_09": {
+      "fit_allowed": false,
+      "legal_debit": 200,
+      "native_opening_ticks": 2177462,
+      "ordinary_erika_ticks": 2348332,
+      "ordinary_receipt_sha256": "959545758ee797e665cc2892ae3473f85022a6f57f5ee2670f937ecf63ca8df9",
+      "treatment_charged_ticks": 2649088,
+      "treatment_erika_ticks": 2440131,
+      "treatment_receipt_sha256": "c7e2d7f4d4348c4fe5fd618a861ae57f665188e2ccca785faa6fb6ce4464be50",
+      "treatment_setback_ticks": 81348,
+      "treatment_setbacks": 2
+    },
+    "silph_11f_approach": {
+      "all_probe_ticks": 237146,
+      "independent_0033_gain_ticks": 14800,
+      "live_dispatch_sha256": "71ff51c9a125bac715929ab0c57746af7d829f3d97d57361a1ffb2f5f39b3e2d",
+      "live_native_rocket": {
+        "ordinary_step_sha256": "bc4f344e7b8239cf2e88debdd1135376720c3ba3c656de1e07313e9470b6cddd",
+        "original_decisions": 23,
+        "paced_decisions": 28,
+        "paired_step_sha256": "0d2c9bcf5767dc61d9e0b69e55f533413e2f3ff805b39b551a8146d6b760cc5a",
+        "settled_gain_ticks": 19846
+      },
+      "native_pair_sha256": [
+        "ef15e93c9ffbbc8a93d07a8139317af2a6b02907b3093ec97e57a54e40fe27d3",
+        "db85b20f1dba36e3616a8e97a1cadc49a8fd22fa44430fa68962e0ec419690e9",
+        "4a48cec1f5b52f4addcd4e9fc3e574781e8141e0a60747c4e9e2eb641872ff1c"
+      ],
+      "primary_gain_ticks": 22224
+    },
+    "tower_combat": {
+      "charged_ticks": 4564524,
+      "fuji_ticks": 2562137,
+      "live_dispatch_sha256": "2b6927e271eb9d73229ab300a70faea288411865c3f03f6636a036bf8f46d227",
+      "receipt_sha256": "23f9f819ec2ed9764d6666fc13d84dcfde98ba9ed264a05f1857663046b5b324",
+      "settled_ticks": 2562417
+    }
+  },
+  "tower_issued_step": {
+    "initial_walk": [
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        10
+      ]
+    ],
+    "landing": [
+      16,
+      11
+    ],
+    "native_replay_dispatch_sha256": "bb1ac5cbdd056e1e926404da4d8ec49837f43d0373f2475a53cc4577f9c80f41",
+    "readback_sha256": "15c16936fa08cba655ae6424e4081936f6afc117b5115981233c140f3f636ab9",
+    "replan": {
+      "hall": false,
+      "paid": 10565274,
+      "raw": 2673747,
+      "reason": "native_execution_error",
+      "receipt_sha256": "a4d5092af1c727f46cb0bf921a65a06fdbafc47900b07c8f1b2e8f8f7b4d4238"
+    },
+    "replan_additional_ticks": 29623,
+    "replan_reason": "planner_no_route_map_147_to_148",
+    "replan_verified_landings": 3,
+    "test_result": 268
+  },
+  "tower_passage_gate": {
+    "model_opening": {
+      "chosen_collection": 2.5257994832773294,
+      "ghost_score": 1.9741720645945446
+    },
+    "probe_sha256": "b77e8bedd8d4d64ac3348091118dc2bce4a4f88f24c65259954aefdb2883bcbb",
+    "probe_ticks": 24,
+    "tests_passed": 285,
+    "verification_sha256": "f41e33d599d6cfbdb3bfba19f7848e63b58dcb27e285fde437fa1c188ee1abe0"
+  },
+  "tower_recovery_deferral": {
+    "cartridge_clock_control_fuji": 2614318,
+    "clean_fuji": 2551812,
+    "clean_fuji_to_earth_ticks": 1107144,
+    "clean_phase_cost_sha256": "868e51bb02ac64a0f8940a47d9c88a76da09ca08f75cd7477cac81e4c606a54a",
+    "fuchsia_stop": {
+      "bounded_nurse_movement_ticks": 2130,
+      "charged": 5614128,
+      "raw": 4126774,
+      "result_sha256": "ff6e9923e3fdbdd41285e7671994475bde3d3b8c1a7c88318314d3ecfe3cd747"
+    },
+    "new_admitted_examples": 0,
+    "prospective_founders": [
+      {
+        "case": "fresh-dec09-train-celadon-coverage-origin-08",
+        "execution_sha256": "59dd148e3727f0e92ca4b8a3e5bdd08984457378cecd3aeb9010799073e51de1",
+        "plan_sha256": "c8f7383a276e194a172ace6bec1ed36a207060ba930f59d5a25d132a66b27c84"
+      },
+      {
+        "case": "fresh-dec09-train-celadon-coverage-origin-09",
+        "execution_sha256": "3280014eba7f1a03cb2358d23d752897da405ce5f3b4cc10d879a9ee14de5395",
+        "plan_sha256": "1fe02f3675eb684150ca2ea489365a083365265c5688a53a9246ec799507295c"
+      }
+    ],
+    "recovery_circuit_readback_sha256": "3385cf7f34d38e6b0ec6828c1d7c68c17a9895212460bfac29ab2a4b50a4b8f7",
+    "recovery_round_trip_ticks": [
+      8291,
+      11490,
+      26220,
+      26172
+    ],
+    "rescue_and_flute": {
+      "charged": 4609910,
+      "fuji": 2586090,
+      "result_sha256": "8d10782838eb2ee8fd611c846d803cfd01a0a6179d94ed43cf61f675e9048a08",
+      "settled": 2588380
+    },
+    "rescue_only": {
+      "charged": 4551028,
+      "fuji": 2588798,
+      "result_sha256": "cf281454f9b0ea428cccd0a608ee19ef12ca64303613d88b0a3f8ae61109ee67",
+      "settled": 2604053
+    },
+    "standard_actor": {
+      "decisions": [
+        {
+          "receipt_sha256": "ea091b846d4b4c9b7150aa4e6f5fb2278b573bf4ab844ab2fb0b4754a0612fad",
+          "terminal_ticks": 2583642
+        },
+        {
+          "receipt_sha256": "0b363ddaab879f4f8f4c02b48bcbec45a35d3e7c98082a651057c314d5aa78df",
+          "terminal_ticks": 2586090
+        }
+      ],
+      "plan_sha256": "5dfd27b9d3c91eee51f1272ede2f40714b66038dc1a038388dd132e0ea44cd04",
+      "settled_sha256": "44ccf9b2aff2135d5fb345341f0f91c1ae37f1a4283002eaab5c1f3fecf021d5"
+    }
+  },
+  "workload_lance_finish": {
+    "added_paid_ticks": 65439,
+    "compared_hall_gain_ticks": 482236,
+    "finish": {
+      "carry": 2212315,
+      "hall": false,
+      "paid": 7371107,
+      "raw": 5158792,
+      "reason": "cartridge_comparison_bound",
+      "receipt_sha256": "0d32b2cb4d5904a50127b328594c04fa352cf9bdb7e2595256d8eaa2b91a4ed4"
+    },
+    "hall": {
+      "carry": 2212315,
+      "hall": true,
+      "paid": 7415985,
+      "raw": 5203670,
+      "reason": "timed_hall_of_fame",
+      "receipt_sha256": "410b8c6d983f780607ba7b244065b25ce5eb6ba13de8122d12145a2648275080"
+    },
+    "lance_decisions": [
+      80,
+      26
+    ],
+    "native_hall_readback_sha256": "e56dbc14ee3d293fcd3df34c9982939ffef69a98201d63ac5f22050dd8462370",
+    "restored_lead": {
+      "carry": 1998073,
+      "hall": false,
+      "paid": 7207827,
+      "raw": 5209754,
+      "reason": "cartridge_comparison_bound",
+      "receipt_sha256": "949a37da9af214f16f592436b5dbdea5c755a86cd1d456781acd7a4537cda89f"
+    },
+    "two_restores": {
+      "carry": 2101552,
+      "hall": false,
+      "paid": 7318590,
+      "raw": 5217038,
+      "reason": "cartridge_comparison_bound",
+      "receipt_sha256": "56f8c284d4a05f60dc183b7b0764b3f54b5d7a37eb8438a4d9a0aed6d52cc658"
+    }
+  },
+  "workload_through_hall": {
+    "control_charged": 7699190,
+    "control_raw": 7540579,
+    "fresh": false,
+    "paid_ticks_saved": 348644,
+    "physical_sha256": "d241476ca07edf82b5b01b421f48a717c50339b71b1950ecd6ac28fb5811d4f3",
+    "raw_ticks_saved": 1854673,
+    "treatment_charged": 7350546,
+    "treatment_raw": 5685906
+  },
+  "projection": {
+    "private_file_sha256": "13910445c57e0f7caf0a75b4aabd05dfb8ae3bf76776826179bc60d37881f416",
+    "summarized_fields": [
+      "comparisons",
+      "paused_run_closeout"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

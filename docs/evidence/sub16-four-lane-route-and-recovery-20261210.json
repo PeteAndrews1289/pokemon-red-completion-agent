@@ -1,0 +1,44 @@
+{
+  "analysis": {
+    "attrition_choice": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-direct-erika-attrition-story-choice-readback.json",
+      "sha256": "4fa2e44fdda24be46985f7f75382121abdfee4dd65c060c07378860992540f62"
+    },
+    "attrition_ready": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/trial-dec11-primary-erika-attrition-parent-choice/SIGNED-COLD-NO-INPUTS.json",
+      "sha256": "0690fd751cf4d0a174a0372e2178f2ca0b5b76384ec17aa8ef2d8b216fd6557b"
+    },
+    "course_quote": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-direct-lavender-erika-rotated-course-readback.json",
+      "sha256": "1d473df1e4da616cf397b1e69c0f6d923d6248cbf147856130f99285958ac9b3"
+    },
+    "lane_ledger": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-parallel-cut-safari-agatha-and-route-costs-abdb0aa2612937.json",
+      "sha256": "c627f253d3ba9da91784a6079cf728a6162710aa270953c54e2a09a3d185e84b"
+    },
+    "sabrina_ready": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-fast-silph-through-safari-and-badges/sabrina-first-switch-continuity/SIGNED-EXACT-SABRINA-CHOICE-CONTINUITY-COLD.json",
+      "sha256": "0c7293bd84f7e00ea85ae03a8c29fb21e2f99676ab97c1a536238904b06b8f9b"
+    }
+  },
+  "dashboard": "http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec10-starter-followthrough-sub16",
+  "genuine_hall": "21:00:18.80",
+  "new_fits": 0,
+  "new_fresh_halls": 0,
+  "paid_hall": "23:39:50.90",
+  "primary_seed": 202611161702301,
+  "signed_results": {
+    "direct_fuji": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec11-primary-direct-lavender-through-fuji.json",
+      "sha256": "ada2ec02e103ac1e85e9d5461ddbcaf5ca0607ee9fd76be65655c2916ec457f3"
+    },
+    "independent_lance": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec11-random-0040-ordinary-lance.json",
+      "sha256": "8f15de73a0cf8b5867e844acb9aa916948fca013c4bd27e69ac59fa7a2ba1810"
+    },
+    "registered_agatha": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/dec03-sub24/results/trial-dec11-primary-candy-bruno-agatha-d13-decline.json",
+      "sha256": "cf74f67932e10b3b842cdf7cf625c3d9943eddbc01d34b61da78b358984eff4b"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "counters_changed": false,
+  "date_eastern": "2026-12-08",
+  "early_route_paid_surge": {
+    "charged_ticks": 2894462,
+    "native_split_receipt_sha256": "28b85004e1ed81d2447b87b354afea13304842217d7d53714b48ffe0a24482c3",
+    "physical_ticks": 1366316,
+    "saved_ticks": 111600
+  },
+  "fit_allowed": false,
+  "fresh_candidate": {
+    "bill_ticks": 1009474,
+    "case": "fresh-dec08-primary-metered-preparation",
+    "signed_review_sha256": "5b6f136832d08fe83440d7e6fce47a75179acc8f2a3f2d741d969cdffedce6ba",
+    "status": "stopped_at_erika",
+    "stop_ticks": 2188640,
+    "surge_ticks": 1390013,
+    "zero_input_preflight_sha256": "b1aa13520f6d6ddb32f24aa0df1c19d466b316f64dbcc5bb3f4e4c395cdd4cab"
+  },
+  "fresh_hall": {
+    "extra_boot_frames": 0,
+    "physical_ticks": 5051092,
+    "receipt_sha256": "3122e280770ae79cff912fe21ed32e37b38343fb8e00bd77a24015079603b6c9",
+    "state_loads": 0
+  },
+  "gym_search": {
+    "charged_ticks": 86724,
+    "independent_candidate": 5,
+    "independent_controls": 8,
+    "primary_candidate": 4,
+    "primary_controls": 112
+  },
+  "independent_0033_observed_hall": {
+    "charged_ticks": 6560199,
+    "original_ticks": 6633125,
+    "physical_ticks": 6303684
+  },
+  "matched_turns": {
+    "independent_0033_seconds_control": 33.0,
+    "independent_0033_seconds_observed": 22.333333,
+    "primary_faster_turned_into_miss": true,
+    "primary_seconds_control": 29.6,
+    "primary_seconds_observed": 25.733333,
+    "verified_selected_pp_debit": true
+  },
+  "new_paid_fuji": {
+    "charged_ticks": 4081651,
+    "raw_ticks": 2553505,
+    "reference_ticks": 2551812
+  },
+  "paid_hall": {
+    "charged_ticks": 5121144,
+    "fresh": false,
+    "physical_ticks": 5051092
+  },
+  "route9_optional_switches": {
+    "charged_ticks": 273510,
+    "independent": 33,
+    "independent_candidate": 7,
+    "primary": 23,
+    "primary_candidate": 15,
+    "review_sha256": "60cb8fab8e1a3982915faeaf01c524365f993173739873216dcca482d1858036"
+  },
+  "source_seed": 202611161702301,
+  "study_checkpoint_ticks_strictly_below": 3456000
+}

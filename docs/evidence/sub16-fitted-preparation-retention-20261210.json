@@ -1,0 +1,48 @@
+{
+  "cartridge_ledger": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec10-frozen-preparation-and-cave-costs-240ff34549b863.json",
+    "sha256": "cab30a2c27bed2069ad8219b8c53c90cd8f8375a84ac34ad4e1290ca5e3e03a4"
+  },
+  "dashboard": "http://127.0.0.1:8840/generations/dec03-training-and-battler.html#dec10-starter-followthrough-sub16",
+  "decisions": {
+    "SIGNED-INDEPENDENT-CENTER-ERIKA-WIN.json": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-independent-sleeping-erika-center/history-r1/SIGNED-INDEPENDENT-CENTER-ERIKA-WIN.json",
+      "sha256": "856fc108ff24f5c80d8c75ffc7b2387ca9e0ffc5fc51ba22861c4b2fd4acbc25"
+    },
+    "SIGNED-PAID-ERIKA-FIT-THROUGH-FUJI.json": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-tunnel-r1-erika-fit-through-fuji/SIGNED-PAID-ERIKA-FIT-THROUGH-FUJI.json",
+      "sha256": "06a99bd0605c7068ed6866a03784db3ed3dfd4134550925601699fa7425b8c61"
+    },
+    "dec11-0033-champion-d13-owned-pp-readback.json": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-0033-champion-d13-owned-pp-readback.json",
+      "sha256": "6fda09134cec50a0ad907bc597a89cab249941d36cb148c7be8f16a90d1b7832"
+    },
+    "dec11-erika-fuji-expensive-training-price-readback.json": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-erika-fuji-expensive-training-price-readback.json",
+      "sha256": "4a6d2af61a72cfd204e425783cf20adeb1954374c4652da5a68e4b59626f2edf"
+    },
+    "dec11-primary-route4-train-priced-misty-r2-signed-closeout.json": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-route4-train-priced-misty-r2-signed-closeout.json",
+      "sha256": "28a3de4cc6e89de5b03b2b64369dd9794cf50ee4e6e8836cd0f53226c01edeab"
+    },
+    "lavender": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-s035-fitted-starter-ready-lavender-signed-verdict.json",
+      "sha256": "36dfb6acee5795a71f0e989c496e08aeeb92b564591d95c1e6dcdc8aaf3069af"
+    },
+    "route4": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-route4-train-priced-misty-r1-signed-closeout.json",
+      "sha256": "c473334bb99ecdff99099463c34d69d52528698a0ac7b89e7001458d40a28723"
+    },
+    "silph": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-after-gyarados-hyper-potion/nested-r1/exact-r1-d12-local/SIGNED-SILPH-D12-MODEL-OWNED-HYPER-POTION-VERDICT.json",
+      "sha256": "73748aac8c465ccc8f2b80f9d4a95832261caad7f0ba3cb3e8759491503c7076"
+    }
+  },
+  "fresh_benchmark_promotions": 0,
+  "genuine_power_on": "21:00:18.80",
+  "new_model_fits": 0,
+  "new_native_ticks": 2439141,
+  "paid_checkpoint": "23:39:50.90",
+  "primary_seed": 202611161702301,
+  "session": "sub16-fitted-preparation-retention-20261210"
+}

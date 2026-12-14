@@ -1,0 +1,63 @@
+{
+  "isolated_receipt_digests": {
+    "PRIMARY-ROUTE12-READY-KOGA-BEFORE-COURSE-COURSE-CUSTODY.json": "8997f3d74e6761efc582478328555523d4b2525464786ae3eff652754afc0705",
+    "ROUTE12-KOGA-POISONED-STARTER-CHOICE-READBACK.json": "6d31f5531cf5bc75b2bd050766977c72d30e53aff373b692d0ecd03d675b1fe6",
+    "ROUTE12-KOGA-READY-CHARGED-COMPARISON.json": "fb4f510cec733cbe1e93c7bc034faad1393821a1f6f1fd9dd695843242dfcf04",
+    "ROUTE12-POISON-CURE-PAID-READBACK.json": "dfe1ea1d9cc19dfd0d6c225643e416848349c4c59ed1b44075939885090e58ae",
+    "VERIFIED-21-RUN-PHASE-BUDGET.json": "f967d6994fe3cb016d7fc3ad30398fc331d557b47e48358c776040424fe0aa63",
+    "dec09-owned-dig-hideout-guard18-prompt-pair/VERDICT.json": "aa134999ffffa896694b91f29ebfff77781117484d7ced001d73605efaf4b2be",
+    "guard18_fuji_common_milestone": "1a216efc3840c30bff6aefc3a8ce82eb6622793559268deaff3e1cd24d9dce83",
+    "independent-0035-defense-drop-native/attempt-01/VERDICT.json": "c2e66626edacaaaf87fd4baab011e337d2bfbcfb671183386a599c54aad40c38",
+    "independent-0035-lorelei-one-nudge/VERDICT.json": "7936d1a7d2aef143a4ce2de51d13f6a0eba43568dd8b0b7fd4abd945f27863f8",
+    "independent-0035-lorelei/VERDICT.json": "4ee8fb866fc68a3c36e9e930c54bad241888dfd133bf54d35c7c76f1cf082bfd",
+    "independent_0033_league_total_attempts": "1060fa5fb48fcd2a6962f7506ae431b44f73e5fb42096d690c32b30d44efacb2",
+    "independent_0040_zero_input_broker_stop": "4e91845b74829328c089f436232fce6c975998e38c31a93cac408f6873891ac3",
+    "latest_lineage_guard16_pair": "43a4cdef32d835ce669eaca7b111f2abd5846e71aaed89d2cee6ef89662af1cf",
+    "primary-champion-starter-field-heal/FITTED-PAID-HALL.json": "e73d4d71e371b55eccf0e09aaff0f24dd47f003c6af02d8488ee0b5acfe77416",
+    "primary-champion-starter-field-heal/SIGNED-PAID-FOLLOW-THROUGH.json": "f7dcd9fb370f1dd28334ae134f4e762ef4639f408f216f1b23edc2554439a93b",
+    "primary-corrected-bill-surge-fit/attempt-01/VERDICT.json": "b9086ef3e9ba4c68b6336ebc4dbbb2146d0e46f132d054cf1e95f2e8e637ea3f",
+    "primary-prepared-lance-exact-native/attempt-01/VERDICT.json": "0918d0ae418adbb251599ab039fa38b2829daf6773771f3d0763df7f00054ee9",
+    "primary-prepared-lance-exact-native/finisher-01/VERDICT.json": "202c6be7cf470f0c146b5f77abc8b73cb4003e6a575b1c644e006aefe41b2c06",
+    "primary_earlier_ice_beam_fuji_comparison": "2ae0547a4faa3e63abe89a161aeeb668ec53391d9022157c766a6fdde6627a54",
+    "primary_earlier_ice_beam_status_readback": "b372cd56bfc353d680e3f75edd84c44bfdbe2ef406f3b0c5d3fbc979a5f253ba",
+    "route22-first-rival-one-nudge/VERDICT.json": "f2ddfd65400628ac615a7af7457957ed4bbb35ac6ba33768e65e8c9129fa1e9a",
+    "route22-first-rival-one-shortlist/VERDICT.json": "3b56e016fbd3ed121ee582b42f5ab5942a0cc43db4f65b679ec0625bf1613507",
+    "slowbro-primary-one-nudge/VERDICT.json": "5907093b02437cf72bf19a30ae87154e7b069e40d3717dd120c4a04d5f7b4bb5",
+    "slowbro-primary/VERDICT.json": "fc214069ce530410e23383ec9f129adfdbe9ed0bb6b18a3b02ccc8010c404468"
+  },
+  "new_fits": 0,
+  "new_train_origins": 0,
+  "paid": {
+    "private_record_sha256": "8bfcd4ab14d0a2d94cbd98f62eda8fd1f097d942b09d4305f9035e1dcf50ff6c",
+    "record_items": 25
+  },
+  "partition": "development",
+  "power_on": {
+    "case": "fresh-dec09-primary-league-starter-restore",
+    "charged_ticks": 4537128,
+    "disclosed_starter_full_restore": true,
+    "dispatch_sha256": "e239fd3bb2dbdc5a8855f3598850187f08b79d6dcd855c8d3d47acc20d7dd660",
+    "extra_boot_frames": 0,
+    "hall": true,
+    "native_readback_sha256": "c18423490f794df74421781e7eef365aa179fcc99356b90ff52006dc325f66e5",
+    "ordinary_setbacks": 16,
+    "rank_sha256": "d5c016e8f0ff94c1a0fc027658b5e7da1f1996e531ab8ba13eae2fce2517bb9d",
+    "raw_ticks": 4537128,
+    "reductions_ticks": 137572,
+    "remaining_to_strict_sub16_ticks": 1081129,
+    "sha256": "18fbbd4ecf1e5128be4d4e2d65f20dcd7c88b7daed4b178d1fd0c3d2f0dae967",
+    "starter_full_restore_executed": true,
+    "state_loads": 0,
+    "technical_errors": 4,
+    "verified_record": true
+  },
+  "session": "sub16-starter-led-20261209",
+  "status": "closed",
+  "projection": {
+    "private_file_sha256": "49de7be9031117b0ededed04ed75162101885f2ad56efac86c10c63f974509bb",
+    "summarized_fields": [
+      "paid"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}
