@@ -882,8 +882,6 @@ def run_autonomous_options(
             sequence_context = None
             menu_started = monotonic()
             options = observe(ordinal)
-            from .starter_only_campaign import constrain_menu
-            options = constrain_menu(options, before, step)
             after_menu = snapshot()
             menu_seconds = monotonic() - menu_started
             if after_menu != before:
@@ -1427,13 +1425,7 @@ def run_autonomous_options(
             if failure_phase == "execution":
                 verification = GoalVerification.failed(GoalFailureReason.EXECUTION_BUDGET_EXHAUSTED)
         except BaseException as error:
-            from .starter_only_campaign import recover_forced_helper
-            recovered = recover_forced_helper(error)
-            if recovered is None:
-                execution_error = error
-            else:
-                report,verification = recovered
-                failure_phase = "starter_native_recovery"
+            execution_error = error
         finally:
             phase_ended = monotonic()
             if execution_seconds is None:

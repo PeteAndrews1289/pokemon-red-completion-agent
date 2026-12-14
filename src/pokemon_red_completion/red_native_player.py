@@ -1028,12 +1028,15 @@ class NativePlayerSession:
             if settled_player_boundary(boundary):
                 return PlayerBudgetStop(boundary.sha256, "settlement_budget")
 
+        from .starter_only_campaign import constrain_menu, recover_forced_helper
+        options = constrain_menu(options, self.snapshot(), ordinal)
         # Count support attempts before input, so a failed restore is not refunded.
         def wrap(binding):
             resource_record = None
+            recovered_verdict = None
 
             def execute():
-                nonlocal resource_record
+                nonlocal resource_record, recovered_verdict
                 if self.consequence is not None:
                     self.consequence.begin(options, binding)
                 if self.resource_setup_receipt is not None and binding.kind in {
@@ -1052,9 +1055,17 @@ class NativePlayerSession:
                 self.decisions += 1
                 self.active_kind = binding.kind
                 self.recorder.enabled = True
+                action_start = self.actions.actions_executed
+                frame_start = self.controller.frame_count
                 try:
                     return binding.execute()
                 except BaseException as error:
+                    recovered = recover_forced_helper(error)
+                    if recovered is not None:
+                        from .goal_manager_runtime import GoalExecutionReport
+                        report, recovered_verdict = recovered
+                        return GoalExecutionReport(self.actions.actions_executed - action_start,
+                            self.controller.frame_count - frame_start, report.evidence)
                     if self.consequence is not None:
                         self.recorder.enabled = False
                         self.consequence.end(None, None, error)
@@ -1065,7 +1076,7 @@ class NativePlayerSession:
 
             def verify(report):
                 try:
-                    verdict = binding.verify(report)
+                    verdict = binding.verify(report) if recovered_verdict is None else recovered_verdict
                     if not isinstance(verdict, GoalVerification):
                         raise ValueError("continuous resource verifier returned an invalid verdict")
                 except BaseException as error:
