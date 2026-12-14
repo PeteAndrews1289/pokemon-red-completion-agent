@@ -1,6 +1,6 @@
 {
   "attack": null,
-  "case": "fresh-dec12-primary-starter-under12-champion-finisher-r21",
+  "case": "fresh-dec12-primary-starter-under12-fuchsia-heal-r22",
   "control": null,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
@@ -88,16 +88,16 @@
       "public_sha256": "4532ef6d2e13726e68655542c01a15910db685097eb8ec302c6256812aff7af8"
     },
     "src/pokemon_red_completion/fresh_final_dragonite_port.py": {
-      "original_sha256": "0d16050ebcbdb93cd221f169fa28d775585b73e7cf37f0c92978080b76d9e3fe",
-      "public_sha256": "0d16050ebcbdb93cd221f169fa28d775585b73e7cf37f0c92978080b76d9e3fe"
+      "original_sha256": "027c1be7c03a07a4acb90f65af80f0ae4341298e1996308a6cb6ece38a874ab1",
+      "public_sha256": "027c1be7c03a07a4acb90f65af80f0ae4341298e1996308a6cb6ece38a874ab1"
     },
     "src/pokemon_red_completion/fresh_indigo_singleton.py": {
       "original_sha256": "903a6a88a2a2e80f65cf98f78baaaa8072818cba3d52d5beb82f20e71a345070",
       "public_sha256": "903a6a88a2a2e80f65cf98f78baaaa8072818cba3d52d5beb82f20e71a345070"
     },
     "src/pokemon_red_completion/fresh_trainer_readiness.py": {
-      "original_sha256": "cdfb11fc185e82ea243688dd105957e441176de89fd04482e7a6f3a4ffba09c7",
-      "public_sha256": "cdfb11fc185e82ea243688dd105957e441176de89fd04482e7a6f3a4ffba09c7"
+      "original_sha256": "757e6d1a818e9dbfb5560691ae73d346bd9005168a505c306f7c08420cb13411",
+      "public_sha256": "757e6d1a818e9dbfb5560691ae73d346bd9005168a505c306f7c08420cb13411"
     },
     "src/pokemon_red_completion/fuchsia.py": {
       "original_sha256": "91cdd1b797ba4d092600470818aabe90560930e9c4bafd6f1e62d14e7c3391c1",
@@ -144,8 +144,8 @@
       "public_sha256": "bf4afbe4cc37d9cff76e36fad76ab29513081472c7f3eea394dbe2c49be48fa7"
     },
     "src/pokemon_red_completion/lance_fitted_history_receipt.py": {
-      "original_sha256": "9d4dde816f2799ea3380b15041000c904f0fd322dd34322a9e4a5db1a9bc5f27",
-      "public_sha256": "9d4dde816f2799ea3380b15041000c904f0fd322dd34322a9e4a5db1a9bc5f27"
+      "original_sha256": "e870a64012e0773d8101a509a4d2fc76c17f4348b525ef0b33ed94efafdafb8f",
+      "public_sha256": "e870a64012e0773d8101a509a4d2fc76c17f4348b525ef0b33ed94efafdafb8f"
     },
     "src/pokemon_red_completion/lance_last_dragonite_threat.py": {
       "original_sha256": "26f62bd4f5cbcc213ddda496988157ea0d7b426e68e340fd3871e607fa5310f0",
@@ -512,8 +512,8 @@
       "public_sha256": "339e0fc71a5525170b5f4a3ffcfcaaa737ea9415df9ae6940c31cdb9f3462368"
     },
     "src/pokemon_red_completion/red_trainer_practice_outcome_policy.py": {
-      "original_sha256": "53706d825f0d70a10276879bde3fe2b11dcc17425b06dfa825016b49952dd83b",
-      "public_sha256": "7f595786df0b5fbf013b8efa3ac9a8f7bfd3046ec2e14f63fa32a6c20a64c8a2"
+      "original_sha256": "b30630ca634aa8c1f5d17843bf837bcbef8fd0ab670458b2507ecea888b0f2f1",
+      "public_sha256": "fde35032a210a9e7ae356b5d660cf937b559b288606ba1f28a2a151dfd7c7403"
     },
     "src/pokemon_red_completion/red_trainer_story.py": {
       "original_sha256": "12c11c3389e1ce20d1ea404b4db18f761328ec96cfdfb5d1e60a93b9e3f2d37d",
@@ -564,8 +564,8 @@
       "public_sha256": "cd77117eef5b4a0aca4bfffa60d821826fea31a0f43cd6c5f5c90f5586c9df2b"
     },
     "src/pokemon_red_completion/starter_bill_restore.py": {
-      "original_sha256": "902e5c3b172d8e91e8b2e333b78ed671583b2e94c0527fe4b5e9d8d8bab97c38",
-      "public_sha256": "902e5c3b172d8e91e8b2e333b78ed671583b2e94c0527fe4b5e9d8d8bab97c38"
+      "original_sha256": "52c539ad01bc354f557785f361f910cbbba494d5711683a11de14db7151defcb",
+      "public_sha256": "52c539ad01bc354f557785f361f910cbbba494d5711683a11de14db7151defcb"
     },
     "src/pokemon_red_completion/starter_boosted_special_pp.py": {
       "original_sha256": "868842755f8285a8bdbd374def8cb272b3e66dd6fb3f07d794f2e475d33bbcdb",
@@ -666,6 +666,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "751f6f6fe4090e7a3bd1a805f4c288c6e7d6340c2ca512cdb11d2934a91eb01d",
-  "snapshot": "R21"
+  "recipe": "893b55fde029d0d69c3d99e7d60cb7fa2cb9ae86f97400ad6952b966f213c4fc",
+  "snapshot": "R22"
 }

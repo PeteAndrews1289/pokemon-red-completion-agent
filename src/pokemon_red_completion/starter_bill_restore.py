@@ -103,3 +103,32 @@ def prefer_progress(active, options, before):
        original_available=[b.binding_ref for _,b in pairs],supplied=True,learned=False))
     return support
 
+
+# One observed, local restoration only. Preserve the exact R13 decision elsewhere.
+_prior_refill=prefer_progress
+def prefer_progress(active,options,before):
+    if active.workshop.target is not None or isinstance(options,RedPlayerSupport):
+        return options
+    raw=active.runtime.reader.read()
+    if raw.map_id!=154:
+        return _prior_refill(active,options,before)
+    facts=before.facts
+    key=('nurse-after-field-lessons',154)
+    if (key in active.bill_progress_quotes or raw.battle_state!=0 or (raw.player_y,raw.player_x)!=(3,3)
+            or raw.badge_bits!=31 or raw.party_status[0] or not 0<2*raw.first_party_hp<raw.first_party_max_hp
+            or not facts.get('input_ready') or not facts.get('buttons_released')
+            or facts['combat_specimen_refs'][0]!=active.workshop.starter_ref):
+        return options
+    goals=set(facts['completed_objectives'])
+    if not {'obtain_surf','obtain_strength','defeat_koga'}.issubset(goals) or goals.intersection({'liberate_silph','reach_cinnabar'}):
+        return options
+    pairs=[(options.menu.candidates[i],options.binding(i))for i in options.menu.available_indices]
+    nurses=[(r,b) for r,b in pairs if b.kind==GoalKind.RESTORE_TEAM and b.binding_ref.startswith('pokemon.red:routed-restoration:') and 0<b.estimated_effort<=0.02]
+    if len(pairs)!=2 or len(nurses)!=1 or not any(b.kind==GoalKind.ADVANCE_STORY and b.binding_ref.startswith('pokemon.red:story-travel:') for r,b in pairs):
+        return options
+    row,selected=nurses[0]
+    if row.readiness is None:return options
+    support=StarterWorkshop._singleton(options,selected,row.readiness)
+    active.bill_progress_quotes.add(key)
+    active.record('fuchsia-native-low-health-offer',dict(map=int(raw.map_id),starter_hp=raw.first_party_hp,level=raw.party_levels[0],choice=selected.kind.value,binding=selected.binding_ref,original_available=[b.binding_ref for _,b in pairs],supplied=True,learned=False))
+    return support
