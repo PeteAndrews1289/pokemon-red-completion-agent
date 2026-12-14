@@ -1,0 +1,37 @@
+{
+  "study": "blastoise-restore-lorelei-20261125-01",
+  "original_seed": 202611161702301,
+  "clock_units": "60 cartridge subsecond ticks per game second. Wall times are measured seconds at unrestricted headless speed.",
+  "reference_full_wall": 7043.44916510582,
+  "receipts": {
+    "private_record_sha256": "48f6d2179b44050a7b0bf231159f3605725b2a5c8624d842c5f11dc81d681293",
+    "record_items": 33
+  },
+  "independent": {
+    "private_record_sha256": "0169db826915fcb83b7e546bf8cd720abfa1078323c4da9fb26f14e6131c01f2",
+    "record_items": 28
+  },
+  "original_fresh": null,
+  "workers": {
+    "private_record_sha256": "033a4a72a91603764630c9e848ecdeb21149c3fe34b00ac3993a77dfeeaf31cf",
+    "record_items": 13
+  },
+  "wall_by_type": {
+    "checkpoint": 5276.868505239487,
+    "power_on": 2153.6659598350525
+  },
+  "total_worker_seconds": 7430.534465074539,
+  "parked_solo_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "new_train_examples": 0,
+  "parameter_fits": 0,
+  "official_runs": 0,
+  "projection": {
+    "private_file_sha256": "9ee063f46234f618e89ad33a3350dacb397a27df402a7a3cf4578e9e46da2f17",
+    "summarized_fields": [
+      "receipts",
+      "independent",
+      "workers"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

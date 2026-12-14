@@ -1,0 +1,50 @@
+{
+  "assessment": "Both independent Red TRAIN openings reached the Silph rival victory in all four lead/preparation conditions. Fastest: 2047 Blastoise L38 after one extra preparation (2:52:17), 2153 Raticate L30 after one extra preparation (3:00:33).",
+  "fit_calls": 0,
+  "partition": "development",
+  "session": "silph-lead-prep-transfer-20261119-01",
+  "solo_parked": true,
+  "status": "closed_native_comparison",
+  "study": [
+    {
+      "attempts": 18,
+      "case": "2047-reserve-again",
+      "ticks": 1991024
+    },
+    {
+      "attempts": 15,
+      "case": "2047-reserve-now",
+      "ticks": 1424526
+    },
+    {
+      "attempts": 3,
+      "case": "2047-starter-again",
+      "ticks": 620194
+    },
+    {
+      "attempts": 12,
+      "case": "2047-starter-now",
+      "ticks": 1136364
+    },
+    {
+      "attempts": 3,
+      "case": "2153-reserve-again",
+      "ticks": 650002
+    },
+    {
+      "attempts": 7,
+      "case": "2153-reserve-now",
+      "ticks": 746214
+    },
+    {
+      "attempts": 20,
+      "case": "2153-starter-again",
+      "ticks": 2323378
+    },
+    {
+      "attempts": 9,
+      "case": "2153-starter-now",
+      "ticks": 950116
+    }
+  ]
+}

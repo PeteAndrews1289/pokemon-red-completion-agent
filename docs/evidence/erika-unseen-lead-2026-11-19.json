@@ -1,0 +1,30 @@
+{
+  "assessment": "All four branches earned Erika\u2019s Rainbow Badge. Across two new TRAIN origins the experimental lead choice was 0:44:50 slower in summed cartridge time, with 2 candidate party-menu swaps.",
+  "fit_calls": 0,
+  "partition": "development",
+  "session": "erika-unseen-lead-20261119-01",
+  "solo_parked": true,
+  "status": "closed_native_comparison",
+  "study": [
+    {
+      "attempts": 2,
+      "case": "3217-baseline-a",
+      "ticks": 1242506
+    },
+    {
+      "attempts": 2,
+      "case": "3217-candidate-a",
+      "ticks": 1377554
+    },
+    {
+      "attempts": 1,
+      "case": "3373-baseline-promptprobe2",
+      "ticks": 655040
+    },
+    {
+      "attempts": 1,
+      "case": "3373-candidate-promptprobe2",
+      "ticks": 681394
+    }
+  ]
+}

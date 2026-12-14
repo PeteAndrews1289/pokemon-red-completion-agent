@@ -1,0 +1,303 @@
+{
+  "seed": 202611161702301,
+  "fork_ticks": 7834203,
+  "cases": {
+    "control": {
+      "ticks": 13061919,
+      "hall": false,
+      "stop": "cartridge_comparison_bound",
+      "setbacks": 14,
+      "wall_seconds": 5043.150032997131,
+      "cost": {
+        "actions": 56648,
+        "cash_spent": -15336,
+        "completed_actions": 56648,
+        "frames": 5231208
+      },
+      "decisions": 153,
+      "edits_by_room": {},
+      "champion": [
+        {
+          "level": 72,
+          "hp": 115,
+          "surf": 0,
+          "dig": 0,
+          "opponents": 3,
+          "won": false,
+          "stop": "party_defeated"
+        },
+        {
+          "level": 76,
+          "hp": 122,
+          "surf": 0,
+          "dig": 0,
+          "opponents": 3,
+          "won": false,
+          "stop": "party_defeated"
+        }
+      ]
+    },
+    "mild": {
+      "ticks": 13061919,
+      "hall": false,
+      "stop": "cartridge_comparison_bound",
+      "setbacks": 14,
+      "wall_seconds": 2078.695191383362,
+      "cost": {
+        "actions": 56648,
+        "cash_spent": -15336,
+        "completed_actions": 56648,
+        "frames": 5231208
+      },
+      "decisions": 153,
+      "edits_by_room": {},
+      "champion": [
+        {
+          "level": 72,
+          "hp": 115,
+          "surf": 0,
+          "dig": 0,
+          "opponents": 3,
+          "won": false,
+          "stop": "party_defeated"
+        },
+        {
+          "level": 76,
+          "hp": 122,
+          "surf": 0,
+          "dig": 0,
+          "opponents": 3,
+          "won": false,
+          "stop": "party_defeated"
+        }
+      ]
+    },
+    "deep": {
+      "ticks": 13061919,
+      "hall": false,
+      "stop": "cartridge_comparison_bound",
+      "setbacks": 14,
+      "wall_seconds": 2079.6003334522247,
+      "cost": {
+        "actions": 56648,
+        "cash_spent": -15336,
+        "completed_actions": 56648,
+        "frames": 5231208
+      },
+      "decisions": 153,
+      "edits_by_room": {},
+      "champion": [
+        {
+          "level": 72,
+          "hp": 115,
+          "surf": 0,
+          "dig": 0,
+          "opponents": 3,
+          "won": false,
+          "stop": "party_defeated"
+        },
+        {
+          "level": 76,
+          "hp": 122,
+          "surf": 0,
+          "dig": 0,
+          "opponents": 3,
+          "won": false,
+          "stop": "party_defeated"
+        }
+      ]
+    },
+    "late": {
+      "ticks": 13061919,
+      "hall": false,
+      "stop": "cartridge_comparison_bound",
+      "setbacks": 14,
+      "wall_seconds": 2071.1121938228607,
+      "cost": {
+        "actions": 56648,
+        "cash_spent": -15336,
+        "completed_actions": 56648,
+        "frames": 5231208
+      },
+      "decisions": 153,
+      "edits_by_room": {},
+      "champion": [
+        {
+          "level": 72,
+          "hp": 115,
+          "surf": 0,
+          "dig": 0,
+          "opponents": 3,
+          "won": false,
+          "stop": "party_defeated"
+        },
+        {
+          "level": 76,
+          "hp": 122,
+          "surf": 0,
+          "dig": 0,
+          "opponents": 3,
+          "won": false,
+          "stop": "party_defeated"
+        }
+      ]
+    },
+    "moderate": {
+      "ticks": 13165232,
+      "hall": false,
+      "stop": "cartridge_comparison_bound",
+      "setbacks": 22,
+      "wall_seconds": 2272.7903282642365,
+      "cost": {
+        "actions": 58392,
+        "cash_spent": -5219,
+        "completed_actions": 58392,
+        "frames": 5334372
+      },
+      "decisions": 149,
+      "edits_by_room": {
+        "loreleis_room": 75,
+        "brunos_room": 48,
+        "agathas_room": 30,
+        "lances_room": 69
+      },
+      "champion": [
+        {
+          "level": 75,
+          "hp": 120,
+          "surf": 3,
+          "dig": 2,
+          "opponents": 3,
+          "won": false,
+          "stop": "party_defeated"
+        },
+        {
+          "level": 80,
+          "hp": 166,
+          "surf": 3,
+          "dig": 2,
+          "opponents": 5,
+          "won": false,
+          "stop": "party_defeated"
+        }
+      ]
+    },
+    "strong": {
+      "ticks": 13120569,
+      "hall": false,
+      "stop": "cartridge_comparison_bound",
+      "setbacks": 21,
+      "wall_seconds": 2161.7473134994507,
+      "cost": {
+        "actions": 57831,
+        "cash_spent": -8567,
+        "completed_actions": 57831,
+        "frames": 5289738
+      },
+      "decisions": 144,
+      "edits_by_room": {
+        "loreleis_room": 135,
+        "brunos_room": 100,
+        "agathas_room": 35,
+        "lances_room": 59
+      },
+      "champion": [
+        {
+          "level": 71,
+          "hp": 39,
+          "surf": 4,
+          "dig": 1,
+          "opponents": 3,
+          "won": false,
+          "stop": "party_defeated"
+        },
+        {
+          "level": 77,
+          "hp": 87,
+          "surf": 6,
+          "dig": 1,
+          "opponents": 1,
+          "won": false,
+          "stop": "party_defeated"
+        },
+        {
+          "level": 79,
+          "hp": 25,
+          "surf": 4,
+          "dig": 1,
+          "opponents": 3,
+          "won": false,
+          "stop": "party_defeated"
+        }
+      ]
+    },
+    "lance": {
+      "ticks": 12640872,
+      "hall": true,
+      "stop": "timed_hall_of_fame",
+      "setbacks": 16,
+      "wall_seconds": 2056.568883895874,
+      "cost": {
+        "actions": 52701,
+        "cash_spent": -35024,
+        "completed_actions": 52701,
+        "frames": 4809822
+      },
+      "decisions": 135,
+      "edits_by_room": {
+        "lances_room": 73
+      },
+      "champion": [
+        {
+          "level": 79,
+          "hp": 127,
+          "surf": 4,
+          "dig": 3,
+          "opponents": 5,
+          "won": true,
+          "stop": "battle_won"
+        }
+      ]
+    },
+    "surfonly": {
+      "ticks": 13052521,
+      "hall": false,
+      "stop": "cartridge_comparison_bound",
+      "setbacks": 13,
+      "wall_seconds": 1880.904223203659,
+      "cost": {
+        "actions": 57653,
+        "cash_spent": -8279,
+        "completed_actions": 57653,
+        "frames": 5221758
+      },
+      "decisions": 123,
+      "edits_by_room": {
+        "agathas_room": 23,
+        "lances_room": 29,
+        "brunos_room": 2
+      },
+      "champion": [
+        {
+          "level": 68,
+          "hp": 108,
+          "surf": 2,
+          "dig": 0,
+          "opponents": 1,
+          "won": false,
+          "stop": "party_defeated"
+        }
+      ]
+    }
+  },
+  "winner": "lance",
+  "paid_retries": {},
+  "fresh": {
+    "game": "58:31:21",
+    "wall": "1:57:11",
+    "registrations": 18,
+    "fits": 0,
+    "continuations": 0
+  },
+  "parked_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+}

@@ -1,0 +1,20 @@
+{
+  "external_continuations": 0,
+  "partition": "development",
+  "postfinish_error": "native player model corpus binding differs",
+  "session": "open-ended-red-hof-da8c26a92e7c",
+  "splits": {
+    "private_record_sha256": "0cbd6b0945897b620523950033ade507fe07d8c5c68c70415b712fb3bce04a67",
+    "record_items": 34
+  },
+  "status": "closed_timed_milestone_verified",
+  "summary": "On reference seed 202611161702301, Hall of Fame took 85:46:45 on the cartridge, compared with 83:23:08 for the previous solo.",
+  "winning_save_digest": "06aa1a8cf298533910a16d211c865a9bdeaed3f8a3dbbee788025b94be932bad",
+  "projection": {
+    "private_file_sha256": "613de07c3f4e3075e11c57696198c7f25c7eab90f62037096d2ef9683b544661",
+    "summarized_fields": [
+      "splits"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

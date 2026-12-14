@@ -1,0 +1,40 @@
+{
+  "session": "indigo-shop-roadmap-20261125-01",
+  "record": {
+    "seed": 202611161702301,
+    "cartridge": "55:36:58",
+    "ticks": 12013112,
+    "wall_seconds": 7043.44916510582,
+    "proof": "29179e09b799af709be9d9b623600ab657107c137e0537e2afb6e3405209e21f",
+    "cost": "bdf87b391f77dae9dd72a3c3ecb08e507700abf4f6880d038253d251c51a5088",
+    "native": "4e44cb96c7ea5eb812b8d784819b64d780aa1e1919ea9518367acf0cc751bec7"
+  },
+  "campaigns": {
+    "private_record_sha256": "90e455c3b9b9a32eb9751c1a0043e5c2a17a9085ec299ec1cd255dfcc387a0fa",
+    "record_items": 4
+  },
+  "practice_worker_wall": 9.490776777267456,
+  "practice_replay_wall": 2.2481882572174072,
+  "total_emulator_worker_wall": 2485.872327566147,
+  "receipts": {
+    "private_record_sha256": "11b91a97bbf44148f768dda630d2dc1efbe0352c44d0cbc59c34cf4e4464c704",
+    "record_items": 38
+  },
+  "roadmap_change": {
+    "execution": 0,
+    "choices": 0,
+    "learning": 0,
+    "integration": 0,
+    "delivery": 0,
+    "transfer": 0
+  },
+  "parked_solo_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "projection": {
+    "private_file_sha256": "873f5da13c539132712a57d5f9ff4541302bcd113fded76d47a56bb116abde56",
+    "summarized_fields": [
+      "campaigns",
+      "receipts"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

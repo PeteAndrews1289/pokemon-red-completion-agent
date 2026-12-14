@@ -1,0 +1,113 @@
+{
+  "assessment": "On TRAIN opening 3373, sight-first was 0:15:18 slower to Lavender and 0:15:18 slower through full healing compared with the baseline.",
+  "checkpoint_partition": "train",
+  "fit_calls": 0,
+  "partition": "development",
+  "session": "lavender-route-3373-20261119-01",
+  "solo_parked": true,
+  "status": "closed_native_comparison",
+  "study": [
+    {
+      "arm": "baseline",
+      "splits": {
+        "arrival": {
+          "blackouts": 0,
+          "center_heals": 0,
+          "elapsed": 100773,
+          "hp": [
+            70,
+            10,
+            0,
+            0,
+            48,
+            0
+          ],
+          "times": {
+            "trainer": 68058,
+            "wild": 12286
+          },
+          "trainer_losses": 0,
+          "trainer_wins": 6,
+          "wall": 47.88605752000876,
+          "wild": 9,
+          "wild_flees": 9,
+          "wild_losses": 0
+        },
+        "heal": {
+          "blackouts": 0,
+          "center_heals": 1,
+          "elapsed": 102100,
+          "hp": [
+            94,
+            25,
+            31,
+            30,
+            48,
+            41
+          ],
+          "times": {
+            "trainer": 68058,
+            "wild": 12286
+          },
+          "trainer_losses": 0,
+          "trainer_wins": 6,
+          "wall": 47.99127944759675,
+          "wild": 9,
+          "wild_flees": 9,
+          "wild_losses": 0
+        }
+      }
+    },
+    {
+      "arm": "candidate",
+      "splits": {
+        "arrival": {
+          "blackouts": 0,
+          "center_heals": 1,
+          "elapsed": 155825,
+          "hp": [
+            94,
+            23,
+            31,
+            30,
+            48,
+            39
+          ],
+          "times": {
+            "trainer": 84942,
+            "wild": 21892
+          },
+          "trainer_losses": 0,
+          "trainer_wins": 6,
+          "wall": 91.55988989899924,
+          "wild": 16,
+          "wild_flees": 16,
+          "wild_losses": 0
+        },
+        "heal": {
+          "blackouts": 0,
+          "center_heals": 2,
+          "elapsed": 157153,
+          "hp": [
+            94,
+            23,
+            31,
+            30,
+            48,
+            39
+          ],
+          "times": {
+            "trainer": 84942,
+            "wild": 21892
+          },
+          "trainer_losses": 0,
+          "trainer_wins": 6,
+          "wall": 91.66487162739213,
+          "wild": 16,
+          "wild_flees": 16,
+          "wild_losses": 0
+        }
+      }
+    }
+  ]
+}

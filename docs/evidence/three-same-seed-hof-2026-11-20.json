@@ -1,0 +1,31 @@
+{
+  "checkpoint_partition": "development",
+  "findings": [
+    {
+      "continuations": 0,
+      "hall_in_game": "74:44:22",
+      "n": 1,
+      "post_win_error": "native player model corpus binding differs",
+      "real_elapsed": "2:39:01"
+    },
+    {
+      "continuations": 0,
+      "hall_in_game": "74:44:22",
+      "n": 2,
+      "post_win_error": "native player model corpus binding differs",
+      "real_elapsed": "2:39:08"
+    },
+    {
+      "continuations": 0,
+      "hall_in_game": "74:44:22",
+      "n": 3,
+      "post_win_error": "native player model corpus binding differs",
+      "real_elapsed": "2:39:14"
+    }
+  ],
+  "fit_calls": 0,
+  "partition": "development",
+  "session": "open-ended-red-hof-7a1ee220a5b3",
+  "status": "closed_three_fresh_hof_finishes",
+  "summary": "Three fresh same-seed saves earned Hall of Fame at 74:44:22, in 2:39:01 to 2:39:14 real time. No external restarts. The post-victory timing repair passed a native replay."
+}

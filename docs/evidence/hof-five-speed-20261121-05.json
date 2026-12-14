@@ -1,0 +1,119 @@
+{
+  "comparisons": [
+    {
+      "alternative": "4:49:14",
+      "baseline": "59:07:22",
+      "endpoint": "cross_victory_road",
+      "pair": "g-2047",
+      "source_hashes": [
+        "9bc1aaac281004c74eab321c39cd49f3ae125b42aa2e7c888a0f52067dc44ba1",
+        "c481c90d6eeb5d075e6a155c4ca335499157feeb9cb8c8ef3ada68ad9295dae9"
+      ]
+    },
+    {
+      "alternative": "3:05:20",
+      "baseline": "20:54:59",
+      "endpoint": "cross_victory_road",
+      "pair": "g-2153",
+      "source_hashes": [
+        "9faadd36c1fe7f507a855758defe90c398af7d67c74843fc5ae335516a465346",
+        "624b70eba147455f20ece2afb80735b065db2bcc8f6e4053aabd3b91ddb12fcf"
+      ]
+    },
+    {
+      "alternative": "7:06:21",
+      "baseline": "8:56:20",
+      "endpoint": "defeat_lance",
+      "pair": "a-3217",
+      "source_hashes": [
+        "77b8a49b3540e70ff9d28cd1c8b49122dedfd3c1decb04a0eb18388a8b707830",
+        "a6c249cc528e4345d9359c8beeaae559a7d1384cf0981ec79ccb71e4980157ef"
+      ]
+    },
+    {
+      "alternative": "9:07:34",
+      "baseline": "10:57:30",
+      "endpoint": "defeat_lance",
+      "pair": "a-3373",
+      "source_hashes": [
+        "21b3dd768ef2c456d2f30976284954b7af97e10554ba54e05805768bead50c7a",
+        "c339a3af2278c82e8f8856877e0e81fd3c6f9ac89807b989af614ecb0a832400"
+      ]
+    },
+    {
+      "alternative": "7:38:23",
+      "baseline": "11:54:25",
+      "endpoint": "silph_and_surf",
+      "pair": "s-2047",
+      "source_hashes": [
+        "c6957b1273a622b7741a2a5fe0980038de2381045d925894b6c231c54ed76c42",
+        "2498bf1e50e5299a32e9692ed7e2287151f65c8080b15d857b5cccdfc337c9a2"
+      ]
+    },
+    {
+      "alternative": "21:18:47",
+      "baseline": "29:29:05",
+      "endpoint": "silph_and_surf",
+      "pair": "s-2153",
+      "source_hashes": [
+        "915c8d5bc78ac1c37d0e60d8b061a37f74bb85387b865d258f6bc373d76639b6",
+        "a96cf7ca0ce21be24ae902b8cef272ae9d0520039793e48cc6afe4aeb03c0caf"
+      ]
+    },
+    {
+      "alternative": "14:27:41",
+      "baseline": "12:24:31",
+      "endpoint": "enter_hall_of_fame",
+      "pair": "c-3217",
+      "source_hashes": [
+        "2a8f638a0f7d305232b048f8a85881ede37050fb34535dbe5c46df75779c7985",
+        "052d3cd642c4c785ed0141f37e69b0082892c17662cebafe1bc8878ce7ee680a"
+      ]
+    },
+    {
+      "alternative": "11:17:30",
+      "baseline": "11:20:21",
+      "endpoint": "enter_hall_of_fame",
+      "pair": "c-3373",
+      "source_hashes": [
+        "fe3fa96d9f7db8b211d9e31607c16f15c892a442af94ae2fbd271cdcb2914a59",
+        "51c7aa9beaeccaefaffa9eb43e0ca003a8a14bd84e1e2201efa1f32798fb6d81"
+      ]
+    },
+    {
+      "alternative": "10:13:52",
+      "baseline": "14:17:29",
+      "endpoint": "defeat_surge",
+      "pair": "e-2047",
+      "source_hashes": [
+        "e874642171c8378152ca7c298deda48297b7c3116ee14073b0a84aec75e0b983",
+        "e26283999ab587c0ac5e67e34fddfc48b04037a415d9228955b60832c0ed9359"
+      ]
+    },
+    {
+      "alternative": "7:35:57",
+      "baseline": "11:51:32",
+      "endpoint": "defeat_surge",
+      "pair": "e-2153",
+      "source_hashes": [
+        "505a19c99508db8d0230122e9d6ffb0b881b11dc13a9edc94c709f34ff3c850f",
+        "17b91cad6e96b44a78db3dcea9af29a83113f5868be93721e71a650a9b54f491"
+      ]
+    }
+  ],
+  "completion_percent": {
+    "Agatha retries through Lance": 60,
+    "Brock and Misty through Surge": 60,
+    "Champion entry through Hall of Fame": 60,
+    "Giovanni preparation through Victory Road": 80,
+    "Goal switching through Silph and Surf": 60
+  },
+  "fits": 0,
+  "fresh_runs": 0,
+  "frozen_candidate_comparisons": 2,
+  "partition": "development",
+  "session": "hof-five-speed-20261121-05",
+  "status": "closed",
+  "summary": "Matched TRAIN timings and retirements through shared endpoints.",
+  "worker_seconds": 12170.363880404038
+}

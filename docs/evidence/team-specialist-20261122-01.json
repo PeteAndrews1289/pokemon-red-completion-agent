@@ -1,0 +1,152 @@
+{
+  "branches": {
+    "ekans-only": {
+      "end_ticks": 10672688,
+      "league_battles": {
+        "battle_won": 4,
+        "decision_budget": 8,
+        "party_defeated": 8
+      },
+      "training_by_role": {
+        "combat": {
+          "battles": 1,
+          "frames": 8400,
+          "selections": 1
+        },
+        "reserve": {
+          "battles": 23,
+          "frames": 417264,
+          "selections": 1
+        }
+      },
+      "work_seconds": 958.4998893737793
+    },
+    "hold-ace": {
+      "end_ticks": 9123567,
+      "league_battles": {
+        "battle_won": 4,
+        "party_defeated": 8
+      },
+      "training_by_role": {
+        "combat": {},
+        "reserve": {}
+      },
+      "work_seconds": 778.514684677124
+    },
+    "ordinary": {
+      "end_ticks": 12940181,
+      "league_battles": {
+        "battle_won": 32,
+        "decision_budget": 17,
+        "party_defeated": 17
+      },
+      "training_by_role": {
+        "combat": {
+          "battles": 1,
+          "frames": 8796,
+          "selections": 1
+        },
+        "reserve": {
+          "battles": 0,
+          "frames": 0,
+          "selections": 0
+        }
+      },
+      "work_seconds": 1871.047930240631
+    }
+  },
+  "continuations": 0,
+  "fits": 0,
+  "game": "59:54:29",
+  "hall_levels": [
+    78,
+    29,
+    18,
+    18,
+    33,
+    30
+  ],
+  "league_roles": {
+    "by_species": {
+      "Arbok": {
+        "attack": 201,
+        "attacks_with_faint_count": 201,
+        "forced_switch": 9,
+        "opponent_faints_on_attack": 3,
+        "status_changed_on_attack": 2,
+        "switch_prompt": 3,
+        "voluntary_switch": 160
+      },
+      "Blastoise": {
+        "attack": 446,
+        "attacks_with_faint_count": 416,
+        "forced_switch": 9,
+        "opponent_faints_on_attack": 149,
+        "status_changed_on_attack": 24,
+        "switch_prompt": 149,
+        "voluntary_switch": 51
+      },
+      "Ekans": {
+        "attack": 184,
+        "attacks_with_faint_count": 184,
+        "forced_switch": 9,
+        "opponent_faints_on_attack": 3,
+        "switch_prompt": 3,
+        "voluntary_switch": 184
+      },
+      "Gloom": {
+        "attack": 571,
+        "attacks_with_faint_count": 571,
+        "forced_switch": 17,
+        "opponent_faints_on_attack": 13,
+        "status_changed_on_attack": 21,
+        "switch_prompt": 13,
+        "voluntary_switch": 375
+      },
+      "Kadabra": {
+        "attack": 42,
+        "attacks_with_faint_count": 41,
+        "forced_switch": 22,
+        "opponent_faints_on_attack": 2,
+        "switch_prompt": 2,
+        "voluntary_switch": 8
+      },
+      "Rattata": {
+        "attack": 61,
+        "attacks_with_faint_count": 61,
+        "forced_switch": 23,
+        "opponent_faints_on_attack": 0,
+        "status_changed_on_attack": 2,
+        "voluntary_switch": 22
+      },
+      "Spearow": {
+        "attack": 70,
+        "attacks_with_faint_count": 70,
+        "forced_switch": 23,
+        "opponent_faints_on_attack": 0
+      }
+    },
+    "closing": {
+      "battle_won": 32,
+      "decision_budget": 17,
+      "party_defeated": 17
+    }
+  },
+  "previous_game": "62:56:14",
+  "previous_wall": "1:53:25",
+  "registrations": 17,
+  "seed": 202611161702301,
+  "splits": {
+    "private_record_sha256": "178d21f9e1605427d3e4e96ca84544c260b3aa555e3c05efcc277948a77508cf",
+    "record_items": 40
+  },
+  "wall": "2:02:25",
+  "winner": "ordinary",
+  "projection": {
+    "private_file_sha256": "434ed91114bbd6b45f131ce2e9ce514ee2477fb4d8f6b797718ebba11179988c",
+    "summarized_fields": [
+      "splits"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

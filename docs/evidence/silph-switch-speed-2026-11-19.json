@@ -1,0 +1,25 @@
+{
+  "assessment": "Matched diagnostic shell on separately authenticated TRAIN origins",
+  "comparison": [
+    {
+      "both_won": true,
+      "elapsed_difference_ticks": 2387666,
+      "lineage": "fresh-red-lab-rival-train-boot2047",
+      "matched_intervention": true,
+      "same_battle_entry": true
+    },
+    {
+      "both_won": true,
+      "elapsed_difference_ticks": -1621236,
+      "lineage": "fresh-red-lab-rival-train-boot2153",
+      "matched_intervention": true,
+      "same_battle_entry": true
+    }
+  ],
+  "new_fits": 0,
+  "partition": "development",
+  "session": "silph-switch-speed-20261119-01",
+  "solo_parked": true,
+  "status": "closed_native_comparison",
+  "verified_victories": 4
+}

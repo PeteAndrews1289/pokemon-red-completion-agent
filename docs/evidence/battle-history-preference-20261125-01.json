@@ -1,0 +1,186 @@
+{
+  "session": "battle-history-preference-20261125-01",
+  "receipts": {
+    "private_record_sha256": "6724ebdc54c60e79cf3068cfe7522e15aa8fe6a9e407e76c4ebe07cfd5afd121",
+    "record_items": 25
+  },
+  "frozen_candidate_fits": 2,
+  "training_cross_validation_fits": 6,
+  "sources": {
+    "private_record_sha256": "d5c2810d328a883e1e319cbee330592ca9d744911ef8a57e4f4993d60c1e4d81",
+    "record_items": 12
+  },
+  "blocks": {
+    "campaign-openings": {
+      "cost": {
+        "start_unix": 1795655070.22068,
+        "end_unix": 1795655072.4845605,
+        "wall_seconds": 2.263880491256714,
+        "status": 1,
+        "worker": "be2a1ffc3b3a8017eb07633fad7e5d8a801c1e539b5fa0ea12fe91d61e9842b5",
+        "finished_pairs": 0
+      },
+      "receipt": "c8c40e59a3ada9b3b6b457b968e375161b0e49a45d02f8babff1eaf2036f3be4",
+      "plan": "91cfd962824831c71afa69ed2e9cd7396f7e07ff9d0c0ee713d5ac481b988c4c",
+      "source": "8b842bf1ff73af647f6a76fe3a4ea68d61f037dc2083e467e1b0f02e0869970a",
+      "result": null
+    },
+    "campaign-retry": {
+      "cost": {
+        "start_unix": 1795655126.6837094,
+        "end_unix": 1795655423.8300478,
+        "wall_seconds": 297.1463384628296,
+        "status": 0,
+        "worker": "069ed95a8a9d248b08082e8f620e65b3dbcfed5027b164cbddd996c1e971c73f",
+        "finished_pairs": 25
+      },
+      "receipt": "61dc527c9beb89b1f370098a635e2cba72ffb8a25bc8a6b2d7edb4defc6193d4",
+      "plan": "a603e6024843ac5d3df2fb2fd7440c8d13ae9e9895f5098d5dd38faabefc83e4",
+      "source": "aefe54a65e1f7d6714ab98535e5e096c5ec34d9aec31dce85df5fb112e988f1c",
+      "result": "be3c901884003f8556943c67308449500304b6cfc140ba93fc704db56117c630"
+    },
+    "legacy-runtime": {
+      "cost": {
+        "start_unix": 1795655423.8318026,
+        "end_unix": 1795655433.9049678,
+        "wall_seconds": 10.07316517829895,
+        "status": 0,
+        "worker": "10a76c21ff16eb201b8935efeb81d9dda250116d4e4a7d0c8ddbe7e1f2920055",
+        "finished_pairs": 1
+      },
+      "receipt": "4f4ad638274a6b9f1d8ea62a0437243a98f96b98391601dba2a643d9e5c88c67",
+      "plan": "4e3e39b7ea8ad7e5587797c230d87f0146155827d0828525cde92aaba8ecf995",
+      "source": "aefe54a65e1f7d6714ab98535e5e096c5ec34d9aec31dce85df5fb112e988f1c",
+      "result": "933ebc1dc8f230a0377f878a09685cb834fe488382337ccaf5bab6e7d449e5f4"
+    },
+    "lorelei-probe": {
+      "cost": {
+        "start_unix": 1795654941.6845832,
+        "end_unix": 1795654989.6022887,
+        "wall_seconds": 47.91770553588867,
+        "status": 0,
+        "worker": "fda249ec7fb0739a28f996598841ca3b75093d8d19f0009717fc5cfcb0f35e24",
+        "finished_pairs": 10
+      },
+      "receipt": "8d0a2e6451737a90d9829abce69b1627f2d82b92eb52d0b41495866067f7563b",
+      "plan": "20ac4e863bd9e27f6b3741ab3b4eed17d71324841241fb8767065a5161d3b832",
+      "source": "fac6dbfcbd6b697736f3c3c10eeda5498dc45b93c58ce536276e2c9ab73a0592",
+      "result": "8de29d8bfb703d2ca096d3706ed8a90420b3b8f19c8cc0c27f987ff53a525206"
+    },
+    "reserved": {
+      "cost": {
+        "start_unix": 1795654632.2992973,
+        "end_unix": 1795654941.6837163,
+        "wall_seconds": 309.384418964386,
+        "status": 1,
+        "worker": "ec5989c0e2db9fce6ece9dcdca9bacc1a5fade52ac9835ebc626f3b1dfcbfa97",
+        "finished_pairs": 61
+      },
+      "receipt": "e945414d5b3e9e95a408efd2ad51089c8c1defee88271efa2f931a9c330781be",
+      "plan": "756003b937d4c108cb0ef696bec7415c7ab326eaf0b6110adb9820c9f0f3a300",
+      "source": "f9deda74f9edc4e44b72b53f5766f7e87ed11d5a51e23d1d3f7cce2f2a03da4e",
+      "result": null
+    },
+    "reserved-extension": {
+      "cost": {
+        "start_unix": 1795655025.6803694,
+        "end_unix": 1795655069.8837633,
+        "wall_seconds": 44.20339393615723,
+        "status": 0,
+        "worker": "6ae6d966ec80a2f8c47fe97be37750acc4774c60fe6ef29bd2d751ab8e1d7b14",
+        "finished_pairs": 8
+      },
+      "receipt": "7f430f2318299a48b45c3790871eb1c39736b38ebdef623118e1bd0358f0da1d",
+      "plan": "1ce450dc4340ef67a793efba8eeb035e1083df181d809e700b445e6900968713",
+      "source": "f9deda74f9edc4e44b72b53f5766f7e87ed11d5a51e23d1d3f7cce2f2a03da4e",
+      "result": "ac473a5bdded4cf2ea16fd5dfad28aade22944afb73c2076f4c92cc46aca8091"
+    },
+    "retarget": {
+      "cost": {
+        "start_unix": 1795655433.9059012,
+        "end_unix": 1795655538.681208,
+        "wall_seconds": 104.77530670166016,
+        "status": 0,
+        "worker": "e04eca8b673eeca8faccd74b6775d81f21b7ccaee1516a4e6ecfb23f0eb8f624",
+        "finished_pairs": 24
+      },
+      "receipt": "13f7acb0a4f0f762174fed150957e67dfcd144da8d4f8d8d02dbb51ce7222906",
+      "plan": "1092c6755f69e94b11121c139b038717a67395523aeb417a1e724965eeecdaf8",
+      "source": "dc23a4e6df6dbe01152307a893a3f9760717a1fb927a38e2056f1cf870a6db94",
+      "result": "0256a8ad474f665d64c7a407a3d3c42e1d245a6aa5e755885782d9330771ccc7"
+    },
+    "retarget-extended": {
+      "cost": {
+        "start_unix": 1795655572.9334428,
+        "end_unix": 1795655586.8021452,
+        "wall_seconds": 13.868702411651611,
+        "status": 0,
+        "worker": "50e1e6f52ae1868a9074600cabb310c2e37b969a5089a0e7b8217f905b3865ff",
+        "finished_pairs": 1
+      },
+      "receipt": "280df6fd3ed4d225b620be28cef006aba0e9fcace5a7f7c46a310ef5482aefa9",
+      "plan": "b52cb9400376e6c071e451e9db624b7f445be0e9ccfdabda5d574638a36ce341",
+      "source": "75be565afb8a9fde279044c75766f3461d982fc56afd732d22bced4acd404498",
+      "result": "933ebc1dc8f230a0377f878a09685cb834fe488382337ccaf5bab6e7d449e5f4"
+    },
+    "train": {
+      "cost": {
+        "start_unix": 1795654412.081236,
+        "end_unix": 1795654631.176034,
+        "wall_seconds": 219.09479808807373,
+        "status": 0,
+        "worker": "07d3d0a9926a6c4d622155770f59cbbbff5e8d56aef264ef83d0d3a48be7c18f",
+        "finished_pairs": 45
+      },
+      "receipt": "fb5134a9fa459ed51a9f6106e1b564b7bf7bc8ba009f951c6a5554e46379be56",
+      "plan": "21b30d4a503755af3de09d4f08206e900bbcc1f46c5b35a854cba39f81901bf4",
+      "source": "d115a55e5454e9c8691ce6c4e4f0620ebe40c6440c785ed47861d5f54899f95e",
+      "result": "a3d8d571251e16ddb53b07162b6da3bf57aba8211315a6cb043622ceb2f16b56"
+    }
+  },
+  "attempts": {
+    "private_record_sha256": "78b26341813e7614f47928274999f4ed820aba460f8e387e836f76ef795157ac",
+    "record_items": 607
+  },
+  "attempts_stopped_before_arm_receipt": [
+    {
+      "block": "campaign-openings",
+      "opening": "202610171310-1",
+      "variant": "normal",
+      "reason": "Historical cartridge clock already saturated at startup",
+      "proof": "caa9883524ab1c9957301f491cb657250e2f64af6fb4b6b4abe6abd63262546b",
+      "worker": "c8c40e59a3ada9b3b6b457b968e375161b0e49a45d02f8babff1eaf2036f3be4"
+    }
+  ],
+  "campaign_costs": {
+    "scope": "Every sealed study worker. Real worker seconds include startup and post-Hall receipt writing. Native costs count paid outcomes and include ordinary setbacks. Checkpoint and fresh campaigns retain separate totals. Cash decreases and increases are summed from before/after observations for each paid decision. A compound decision may contain multiple transactions.",
+    "workers": [],
+    "wall_by_type": {},
+    "total_worker_seconds": 0
+  },
+  "worker_seconds": 1048.7277097702026,
+  "parked": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "record": {
+    "seed": 202611161702301,
+    "cartridge": "54:10:39",
+    "ticks": 11702347,
+    "wall_seconds": 6443.298593044281,
+    "proof": "32262f565d01d895fe5d335ae3852ac93ee39d234d4ff175542315710416b458",
+    "cost": "25ca5595ada909ef1d73a8adef0df5f9d4143743febb21a0d0e738da49c0b008",
+    "native": "85a43364f28ed903df7f68767d8ebfb1f2e8ac8b8c6609e3855f296c4f7b00b0",
+    "origin": "82aa15051e695e29c4cbe575e34d6dd911feb94106ce02ba85d5c0ad1c8095bb",
+    "previous": "eb2f7d21b227a382f111282701bc12a0de247b6253da54f499d1c464f0d3aff6",
+    "interventions": {
+      "champion_surf_bank": 2
+    }
+  },
+  "projection": {
+    "private_file_sha256": "0ebd4502bd5c8d5300052b6298ed9546813bbf9ce22b83f5463ad6d54b023f11",
+    "summarized_fields": [
+      "receipts",
+      "sources",
+      "attempts"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

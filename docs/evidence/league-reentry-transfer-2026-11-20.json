@@ -1,0 +1,114 @@
+{
+  "checkpoint_partition": "train",
+  "findings": {
+    "battle": {
+      "boot": 2047,
+      "champion_opening_pp": [
+        [
+          24,
+          34,
+          34
+        ],
+        [
+          24,
+          30
+        ]
+      ],
+      "difference_ticks": -189186,
+      "losses": [
+        {
+          "agatha": 1,
+          "champion": 2
+        },
+        {
+          "champion": 1
+        }
+      ],
+      "ordinary_ticks": 825437,
+      "switch_ticks": 636251
+    },
+    "battle_replication": {
+      "boot": 2153,
+      "champion_entry_pp": [
+        [
+          8,
+          6,
+          8,
+          15,
+          10,
+          13,
+          13,
+          20
+        ],
+        [
+          7,
+          17,
+          16,
+          17,
+          18
+        ]
+      ],
+      "difference_ticks": -782054,
+      "losses": [
+        {
+          "bruno": 1,
+          "champion": 7,
+          "lance": 4,
+          "lorelei": 1
+        },
+        {
+          "agatha": 2,
+          "champion": 4,
+          "lance": 4
+        }
+      ],
+      "ordinary_ticks": 3034314,
+      "switch_ticks": 2252260
+    },
+    "field": {
+      "boot": 2153,
+      "difference_ticks": 950567,
+      "immediate_ticks": 3688025,
+      "losses": [
+        {
+          "agatha": 2,
+          "bruno": 1,
+          "champion": 7,
+          "lance": 4,
+          "lorelei": 2
+        },
+        {
+          "agatha": 5,
+          "bruno": 1,
+          "champion": 5,
+          "lance": 5
+        }
+      ],
+      "prepare_first_ticks": 4638592,
+      "tracked_trainee_knockouts": [
+        17,
+        14
+      ],
+      "training": {
+        "helper_xp": 15603,
+        "internal": 114,
+        "level_after": 33,
+        "level_before": 30,
+        "party_xp": 24192,
+        "restorations": {
+          "nested_restoration_attempts": 21,
+          "restoration_attempts": 21,
+          "training_healing_attempts": 0
+        },
+        "species": 15,
+        "target_xp": 8589,
+        "training_battles": 47
+      }
+    }
+  },
+  "fit_calls": 0,
+  "partition": "development",
+  "session": "league-reentry-transfer-20261120-01",
+  "status": "closed_matched_train_study",
+  "summary": "On TRAIN opening 2153, immediate League re-entry took 17:04:27 through the Hall of Fame. Preparing Beedrill first took 21:28:30. Both branches lost 16 more times. On opening 2047, one earlier Lance switch took 2:56:44 through victory versus 3:49:17 for the normal attack. At the first eligible Lance decision on 2153, switching was 3:37:14 faster."
+}

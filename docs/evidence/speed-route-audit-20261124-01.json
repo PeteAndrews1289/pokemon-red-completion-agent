@@ -1,0 +1,32 @@
+{
+  "study": "speed-route-audit-20261124-01",
+  "definition": "First earned milestone on individual fresh cartridges. Decision counts include each paid turn across interrupted and resumed pieces through the first Lorelei win.",
+  "campaigns": {
+    "private_record_sha256": "c062baaa794543738ff25a42f2addb61511b19d8597d8dc611158b69e1735053",
+    "record_items": 3
+  },
+  "pilot": {
+    "declared": 3,
+    "halls": 2,
+    "manifest": "2f0e6ce0f11f5ad83007dd07994479db5f60bff449cee33c5e272290e267a211"
+  },
+  "next_draw": {
+    "seed": 3071086659633500210,
+    "state_loads": 0,
+    "badges": 2,
+    "registrations": 13,
+    "cartridge": "12:18:01",
+    "error": "mixed live menu needs distinct executable candidates: count=0, bindings=()",
+    "receipt": "7ebc3a50da1137f6afad7b00ca9e89b0f639e8c9634eaa6745af8cec34fdb68f"
+  },
+  "gym_choice": "a08c43d2e46785b2ff458d9d9f43ea9affa7a1c84e030964a06b011d556d62b5",
+  "parked": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "fits": 0,
+  "projection": {
+    "private_file_sha256": "fccdefc80fce96804fcbf586d387435e008616bff6b66ef4d75dba25f4dd1384",
+    "summarized_fields": [
+      "campaigns"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

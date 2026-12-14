@@ -1,0 +1,40 @@
+{
+  "assessment": "Raticate was faster by 12:56:24 on the matched 2153 post-training save. The ordinary runner verified the 11F Rocket milestone in 3 of 3 measured continuations.",
+  "lead_pair": {
+    "blastoise": {
+      "fights": 17,
+      "menu_ticks": 0,
+      "ticks": 4320894
+    },
+    "raticate": {
+      "fights": 6,
+      "menu_ticks": 2576,
+      "ticks": 1525858
+    }
+  },
+  "new_fits": 0,
+  "normal": [
+    {
+      "case": "2153-ordinary-continuous",
+      "milestone": true,
+      "stop": "silph_study_boundary",
+      "ticks": 8243191
+    },
+    {
+      "case": "2153-ordinary-from-training",
+      "milestone": true,
+      "stop": "silph_study_boundary",
+      "ticks": 7225721
+    },
+    {
+      "case": "2153-ordinary-victory",
+      "milestone": true,
+      "stop": "silph_study_boundary",
+      "ticks": 639994
+    }
+  ],
+  "partition": "development",
+  "session": "silph-lead-milestone-20261119-01",
+  "solo_parked": true,
+  "status": "closed_native_comparison"
+}

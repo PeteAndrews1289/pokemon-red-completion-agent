@@ -1,0 +1,73 @@
+{
+  "study": "hof-speed-comparisons-20261120-03",
+  "scope": "Timed Hall of Fame copies",
+  "conclusions": "Closed 6 new timed comparison branches. All observations retain their original starting saves, cartridge splits and real worker costs.",
+  "measurements": [
+    {
+      "case": "course-2153-base",
+      "endpoint": "defeat_surge",
+      "cartridge": "11:51:32",
+      "guarded_minutes": 16.9,
+      "losses": {
+        "defeat_misty": 2,
+        "defeat_surge": 5
+      }
+    },
+    {
+      "case": "gym-2047-model-after-badge-cont1",
+      "endpoint": "cross_victory_road",
+      "cartridge": "2:22:19",
+      "guarded_minutes": 14.7,
+      "losses": {
+        "cross_victory_road": 6
+      }
+    },
+    {
+      "case": "silph-2153-fuchsia-cont1",
+      "endpoint": "cross_victory_road",
+      "cartridge": "31:57:51",
+      "guarded_minutes": 67.6,
+      "losses": {
+        "cross_victory_road": 6,
+        "defeat_sabrina": 1,
+        "liberate_silph": 1
+      }
+    },
+    {
+      "case": "silph-2153-organic",
+      "endpoint": "cross_victory_road",
+      "cartridge": "47:08:48",
+      "guarded_minutes": 89.9,
+      "losses": {
+        "cross_victory_road": 11,
+        "defeat_sabrina": 2,
+        "liberate_silph": 14
+      }
+    },
+    {
+      "case": "silph-2153-prep",
+      "endpoint": "cross_victory_road",
+      "cartridge": "47:08:48",
+      "guarded_minutes": 90.2,
+      "losses": {
+        "cross_victory_road": 11,
+        "defeat_sabrina": 2,
+        "liberate_silph": 14
+      }
+    },
+    {
+      "case": "silph-2153-rematch",
+      "endpoint": "cross_victory_road",
+      "cartridge": "17:26:48",
+      "guarded_minutes": 64.5,
+      "losses": {
+        "cross_victory_road": 16,
+        "defeat_sabrina": 1,
+        "liberate_silph": 3
+      }
+    }
+  ],
+  "campaigns_started": 0,
+  "weights_fitted": false,
+  "roadmap_delta_percentage_points": 0
+}

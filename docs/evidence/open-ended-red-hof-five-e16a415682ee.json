@@ -1,0 +1,32 @@
+{
+  "session": "open-ended-red-hof-five-e16a415682ee",
+  "summary": "Fresh same-seed Hall of Fame at 67:02:44 in-game and 2:41:19 elapsed with 0 external continuations. The previous solo took 81:32:44 in-game and 1:54:50 elapsed.",
+  "seed": 202611161702301,
+  "recipe": "e16a415682eecaf694e2b6dfe5545b770e9b064ec964d4df71ffdebe847bd633",
+  "before_game": "81:32:44",
+  "game": "67:02:44",
+  "wall": "2:41:19",
+  "operator_continuations": 0,
+  "earlier_reference_beaten": true,
+  "six_hour_goal": false,
+  "splits": {
+    "private_record_sha256": "41595102422ae0916976bdaa6adcd56dee62533ae42c27982ca2766db9e77670",
+    "record_items": 34
+  },
+  "investigation_percent": {
+    "g": 80,
+    "a": 60,
+    "s": 80,
+    "c": 60,
+    "e": 60
+  },
+  "fixed_seed_observations": 1,
+  "weights_fitted": false,
+  "projection": {
+    "private_file_sha256": "914846e4d0397de4663c1e4dac60d172ce25ee3bf67b4ab5a57ef4382f838894",
+    "summarized_fields": [
+      "splits"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}
