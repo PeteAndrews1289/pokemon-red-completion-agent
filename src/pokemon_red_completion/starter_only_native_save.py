@@ -289,18 +289,10 @@ class NativeSaveRecovery:
         raw=self.reader.read()
         refs=self._party_refs()
         health=raw.party_hp or ()
-        # The caller already authenticated refusal of a forced helper switch.
-        # Both HP bars can be at zero after a native trainer loss.
-        recorded_dual_faint = (
-            raw.battle_state == 2 and raw.battle_result == 1
-            and raw.active_party_index == 0 and raw.active_party_hp == 0
-            and type(raw.enemy_hp) is int and raw.enemy_hp == 0
-        )
         if (not raw.game_started or raw.battle_state not in (1, 2)
                 or raw.party_count!=len(refs) or list(refs)!=anchor.snapshot["refs"]
                 or not 2<=len(refs)==len(health)<=6 or health[0]!=0 or not any(health[1:])
-                or (not recorded_dual_faint
-                    and (type(raw.enemy_hp) is not int or raw.enemy_hp<=0))
+                or type(raw.enemy_hp) is not int or raw.enemy_hp<=0
                 or self.emulator.pressed_buttons):
             raise SaveRecoveryError("Native forced recovery lacks a verified original starter faint")
         return raw

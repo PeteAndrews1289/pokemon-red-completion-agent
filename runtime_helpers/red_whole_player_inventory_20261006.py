@@ -3576,7 +3576,6 @@ def assembly(
 
             def reward(objective, runtime, executor, _):
                 kwargs = {}
-                starter_lesson_blocked = False
                 if objective == "obtain_surf":
                     raw = runtime.reader.read()
                     compatible = sorted(
@@ -3605,31 +3604,16 @@ def assembly(
                     if not legal:
                         return None
                     replaced = moves.index(0) + 1 if 0 in moves else max(legal)
-                    from pokemon_red_completion.starter_only_runtime import starter_only_enabled
-
-                    supplied = "strongest compatible member;last non-HM slot"
-                    projection = None
-                    if starter_only_enabled() and 57 not in moves:
-                        from pokemon_red_completion.starter_machine_move_preservation import starter_replacement_projection
-
-                        projection = starter_replacement_projection(runtime, raw, party_slot=slot, incoming_move=57)
-                        starter_lesson_blocked = projection is None or projection.selected is None
-                        if not starter_lesson_blocked:
-                            replaced = projection.selected.slot
-                            supplied = "same specimen;preserve field moves and unique damaging coverage"
-                    if not starter_lesson_blocked:
-                        holder["hm_mechanics"] = dict(
-                            party_slot=slot,
-                            replace_slot=replaced,
-                            species_id=raw.party_species_ids[slot - 1],
-                            before_move=moves[replaced - 1],
-                            supplied_selection=supplied,
-                            learned_recipient_selection=False,
-                        )
+                    holder["hm_mechanics"] = dict(
+                        party_slot=slot,
+                        replace_slot=replaced,
+                        species_id=raw.party_species_ids[slot - 1],
+                        before_move=moves[replaced - 1],
+                        supplied_selection="strongest compatible member;last non-HM slot",
+                        learned_recipient_selection=False,
+                    )
                     kwargs = dict(party_slot=slot, replace_slot=replaced, record=record)
-                    if projection is not None and not starter_lesson_blocked:
-                        kwargs["replacement_projection"] = projection
-                option = safari_reward_story_option(
+                return safari_reward_story_option(
                     runtime,
                     executor,
                     objective_id=objective,
@@ -3637,14 +3621,6 @@ def assembly(
                     complete_center_approach=True,
                     **kwargs,
                 )
-                if (starter_lesson_blocked and option is not None
-                        and option[0].binding_ref.startswith("pokemon.red:safari-rewards:")):
-                    record("starter-machine-lesson-withheld", dict(
-                        reason="No safe replacement for the enrolled starter",
-                        native_inputs=0,
-                    ))
-                    return None
-                return option
 
             observers.update(
                 {o: lambda *args, o=o: reward(o, *args) for o in ("obtain_surf", "obtain_strength")}
