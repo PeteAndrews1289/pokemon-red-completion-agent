@@ -438,10 +438,7 @@ class RedCartridgeChampionSkill:
             else:
                 guard._require_preserved_living_slots(raw)
             spent = controller.heals_claimed if self.maximum_full_restores else 0
-            from .declared_lorelei_medicine import qualified_freeze_bag,debit_owned_heal
-            paid_heal=qualified_freeze_bag(baseline.bag_items,raw.bag_items)
             expected_bag = (
-                debit_owned_heal(baseline.bag_items) if paid_heal else
                 bag_after_full_restores(baseline.bag_items or (), spent)
                 if self.maximum_full_restores
                 else baseline.bag_items
@@ -456,7 +453,6 @@ class RedCartridgeChampionSkill:
             ):
                 raise RedChampionStoryError("final scene changed protected party or resources")
 
-        from .declared_lorelei_medicine import qualified_freeze_bag
         preserve(current)
         actions.execute(prepared.entry.macro_action)  # owned once, never route-retried
         for _ in range(160):
@@ -584,7 +580,6 @@ class RedCartridgeChampionSkill:
                         "rematch": self.rematch,
                         "concurrent_champion_and_hall_of_fame": True,
                         "bag_items_spent": (
-                            1 if qualified_freeze_bag(baseline.bag_items,reader.read().bag_items) else
                             controller.heals_claimed if self.maximum_full_restores else 0
                         ),
                         "maximum_full_restores": self.maximum_full_restores,

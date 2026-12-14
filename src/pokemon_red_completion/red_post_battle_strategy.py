@@ -318,7 +318,6 @@ def _project(episode, *, fitted_receipt_directory=None):
         elif kind == "model_struggle":
             _model_struggle_evidence(row, before, slot, wild=wild, roster_faints=roster_faints)
         elif kind == "owned_battle_medicine":
-            from .declared_lorelei_medicine import valid_cure
             medicine = row.get("medicine")
             active_before, active_after = row["state_before"], row["state_after"]
             if isinstance(medicine, dict) and medicine.get("native_use_supplied") is False:
@@ -330,7 +329,7 @@ def _project(episode, *, fitted_receipt_directory=None):
                 )
             elif (
                 wild or not isinstance(medicine, dict) or actions[kind] > 1
-                or (medicine.get("item_id") != 16 and not valid_cure(medicine)) or medicine.get("count") != 1
+                or medicine.get("item_id") != 16 or medicine.get("count") != 1
                 or medicine.get("party_slot") != slot + 1
                 or medicine.get("supplied_native_action") is not True or medicine.get("fit_allowed") is not False
                 or row.get("model_diagnostics") != {} or row.get("policy_elapsed_ns") != 0
