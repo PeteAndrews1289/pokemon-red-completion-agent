@@ -55,7 +55,7 @@ def prefer_progress(active,options,before):
                   available=["advance_story","restore_team"],optional_nurse_deferred=True))
     return answer
 
-FOCUS_MAP=33
+FOCUS_MAP=235
 
 # This development arm quotes an already available native option once.
 _base_progress=prefer_progress
@@ -69,32 +69,23 @@ def prefer_progress(active, options, before):
     token=("evening",FOCUS_MAP)
     if (token in active.bill_progress_quotes or not facts.get("input_ready") or not facts.get("buttons_released")
             or raw.battle_state!=0 or raw.party_status[0]!=0 or not raw.first_party_hp
-            or raw.first_party_max_hp<=0 or raw.party_levels[0]<48
+            or raw.first_party_max_hp<=0 or raw.party_levels[0]<45
             or facts["combat_specimen_refs"][0]!=active.workshop.starter_ref):
         return options
     pairs=[(options.menu.candidates[i],options.binding(i)) for i in options.menu.available_indices]
-    stories=[(row,b) for row,b in pairs if b.kind==GoalKind.ADVANCE_STORY]
-    if len(stories)!=1:
+    from .red_player_silph import _at_silph_boss_approach
+    if not _at_silph_boss_approach(raw) or "liberate_silph" in facts['completed_objectives']:
         return options
-    story,gate=stories[0]
+    if raw.first_party_hp*10<raw.first_party_max_hp*9 or raw.badge_bits!=31:
+        return options
     pp=decode_red_party_pp(raw.party_moves[0],raw.party_pp[0]).moves
-    water=[q for q in pp if q.move_id==57]
-    if len(water)!=1 or len(pp)<3:return options
-    if FOCUS_MAP==int(MapId.VIRIDIAN_GYM):
-        if (raw.badge_bits!=127 or "defeat_giovanni" in facts['completed_objectives'] or not gate.binding_ref.startswith("pokemon.red:story-battle:")
-            or len(pairs)<2 or any(b.kind not in (GoalKind.ADVANCE_STORY,GoalKind.DEVELOP_TEAM) for _,b in pairs)
-            or raw.first_party_hp!=raw.first_party_max_hp or any(m.current_pp!=m.maximum_pp for m in pp)):
-            return options
-        row,selected=story,gate
-    else:
-        if (raw.badge_bits!=255 or "defeat_giovanni" not in facts["completed_objectives"]
-            or not gate.binding_ref.startswith("pokemon.red:rival-gate:") or water[0].current_pp>5
-            or not 0<raw.first_party_hp<raw.first_party_max_hp):
-            return options
-        nurses=[(r,b) for r,b in pairs if b.kind==GoalKind.RESTORE_TEAM
-                and b.binding_ref.startswith("pokemon.red:routed-restoration:") and 0<b.estimated_effort<=0.05]
-        if len(nurses)!=1:return options
-        row,selected=nurses[0]
+    if (not any(m.move_id==57 and m.current_pp>=10 for m in pp)
+            or not any(m.move_id==91 and m.current_pp>=5 for m in pp)):
+        return options
+    local=[(r,b)for r,b in pairs if b.kind==GoalKind.ADVANCE_STORY and b.binding_ref.startswith("pokemon.red:silph-giovanni:")]
+    if len(local)!=1 or not any(b.binding_ref.startswith("pokemon.red:story-travel:") for _,b in pairs):
+        return options
+    row,selected=local[0]
     if row.readiness is None:return options
     support=StarterWorkshop._singleton(options,selected,row.readiness)
     active.bill_progress_quotes.add(token)
@@ -103,35 +94,3 @@ def prefer_progress(active, options, before):
        original_available=[b.binding_ref for _,b in pairs],supplied=True,learned=False))
     return support
 
-
-_prior_silph_progress=prefer_progress
-def _local_giovanni(active,options,before):
-    token=("silph-local-fight",)
-    if active.workshop.target is not None or token in active.bill_progress_quotes or isinstance(options,RedPlayerSupport):
-        return None
-    f=before.facts
-    raw=active.runtime.reader.read()
-    if (raw.map_id!=int(MapId.SILPH_CO_11F) or raw.battle_state or raw.badge_bits!=31
-            or not f.get("input_ready") or not f.get("buttons_released") or not f.get("combat_specimen_refs")
-            or f["combat_specimen_refs"][0]!=active.workshop.starter_ref or "liberate_silph" in f["completed_objectives"]
-            or "obtain_surf" not in f["completed_objectives"] or raw.party_species_ids[0]!=28 or raw.party_status[0]
-            or raw.party_levels[0]<46 or raw.first_party_max_hp<=0 or 10*raw.first_party_hp<9*raw.first_party_max_hp):
-        return None
-    pp={r.move_id:r.current_pp for r in decode_red_party_pp(raw.party_moves[0],raw.party_pp[0]).moves}
-    if any(pp.get(move,0)<count for move,count in ((34,10),(91,7),(57,10),(61,10))):
-        return None
-    pairs=[(options.menu.candidates[i],options.binding(i)) for i in options.menu.available_indices]
-    if any(b.kind==GoalKind.RECOVER_CONTROL for _,b in pairs):return None
-    if not any(b.kind==GoalKind.ADVANCE_STORY and b.binding_ref.startswith("pokemon.red:story-travel:") for _,b in pairs):return None
-    here=[(r,b) for r,b in pairs if b.kind==GoalKind.ADVANCE_STORY and b.binding_ref.startswith("pokemon.red:silph-giovanni:")]
-    if len(here)!=1 or here[0][0].readiness is None:return None
-    return here[0]
-
-def prefer_progress(active,options,before):
-    pick=_local_giovanni(active,options,before)
-    if pick is None:return _prior_silph_progress(active,options,before)
-    row,b=pick
-    answer=StarterWorkshop._singleton(options,b,row.readiness)
-    active.bill_progress_quotes.add(("silph-local-fight",))
-    active.record("local-silph-giovanni",dict(binding=b.binding_ref,supplied=True,learned=False))
-    return answer
