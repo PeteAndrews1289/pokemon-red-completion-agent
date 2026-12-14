@@ -663,6 +663,10 @@ class NativeStoryBranchInventory:
                 if len(refs) != len(set(refs)) or runtime.emulator.save_state_bytes() != state:
                     raise ValueError("Viridian stock observer changed native inventory or state")
                 extra += stock
+        from . import starter_only_runtime as _solo
+        if _solo.starter_only_enabled() and observation.input_ready and not runtime.emulator.pressed_buttons:
+            from .starter_only_campaign import _ACTIVE
+            ordinary,extra=_defer_optional_course(ordinary,extra,observation.raw,_ACTIVE.get())
         self._observed = (
             runtime,
             state,
@@ -889,3 +893,22 @@ def _plural_bindings(base, branches, situation, kind, label):
         )
         supplements.append(supplemental_live_option(binding, candidate))
     return ordinary, tuple(supplements)
+
+def _defer_optional_course(ordinary,extra,raw,active):
+    # Keep healing, recovery and all post-faint training available.
+    from .observation import EventFlag,event_flag_is_set
+    if (active is None or active.workshop.target is not None or raw.battle_state
+        or raw.map_id not in {1,2,13,50,51,54,58} or raw.party_species_ids != (177,)
+        or raw.party_levels not in ((12,),(13,)) or raw.party_status != (0,)
+        or raw.party_hp[0]*4 < raw.party_max_hp[0]*3
+        or raw.party_moves[0][:3] != (33,39,145) or raw.party_pp[0][2]&63 < 8
+        or raw.event_flags is None or event_flag_is_set(raw.event_flags,EventFlag.BEAT_BROCK)):
+        return ordinary,extra
+    bindings=ordinary.bindings+tuple(row.binding for row in extra)
+    if not any(b.kind==GoalKind.ADVANCE_STORY and b.binding_ref.startswith(('pokemon.red:story-travel:','pokemon.red:story-battle:')) for b in ordinary.bindings):
+        return ordinary,extra
+    if any(b.kind==GoalKind.DEVELOP_TEAM and not b.binding_ref.startswith('pokemon.red:member-preparation:') for b in bindings):
+        return ordinary,extra
+    test=SafeStopSuppression()
+    test.hold(GoalKind.DEVELOP_TEAM,1)
+    return test.apply(ordinary,extra)

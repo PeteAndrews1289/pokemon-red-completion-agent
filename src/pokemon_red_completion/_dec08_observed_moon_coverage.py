@@ -49,6 +49,35 @@ def _verified_stock(before, after, witnessed):
     return replace(dex, seen_species=expected) == other_dex
 
 
+
+from pokemon_red_completion.red_pc_storage import RedPCStorageError
+from pokemon_red_completion.gen1_route_runtime import flee_wild
+
+def _turn_encounter(raw):
+    return (at(raw)==ITEM_STANCE and raw.battle_state==1 and raw.first_party_hp>0
+            and raw.party_species_ids==(WARTORTLE_SPECIES_ID,) and _wild_number(raw) is not None)
+
+def _face_item(actions, reader):
+    receipts=[]
+    for turn in range(3):
+        try:
+            face_pc_boundary(actions, reader, "up")
+            return receipts
+        except RedPCStorageError:
+            encounter=reader.read()
+            if turn>=2 or not _turn_encounter(encounter):
+                raise
+            result=flee_wild(actions,reader,encounter,expected_map_id=int(ITEM_STANCE[0]),
+                             route_name="Mt Moon item stance",stabilization_frames=120,error_type=ValueError)
+            current=reader.read()
+            if (result is None or not result.verified or current.battle_state!=0
+                    or at(current)!=ITEM_STANCE or reader.trainer_engagement_active()
+                    or not reader.read_input_readiness().ready
+                    or any(getattr(current,key)!=getattr(encounter,key) for key in PROTECTED+("party_pp","party_moves"))):
+                raise ValueError("TM01 turn failed to settle after the wild encounter")
+            receipts.append(result.public_dict())
+    raise ValueError("Unsettled TM01 turn")
+
 def strategy_option(runtime, actions, rom):
     reader, emulator = runtime.reader, runtime.emulator
     baseline = reader.read()
@@ -93,7 +122,7 @@ def strategy_option(runtime, actions, rom):
         start_actions, start_frames = actions.actions_executed, emulator.frame_count
         stock = reader.read_all_box_states(), reader.read_pokedex_state(), reader.read_pc_items()
         travel(ITEM_STANCE)
-        face_pc_boundary(actions, reader, "up")
+        turn_flees = _face_item(actions, walk_reader)
         collect_visible_field_item(actions, reader, item)
         lesson = plan_machine_lesson(rom, reader, item_id=ITEM, party_slot=1, replace_slot=2)
         execute_machine_lesson(emulator, actions, reader, lesson, rom=rom)
@@ -111,7 +140,7 @@ def strategy_option(runtime, actions, rom):
         report = GoalExecutionReport(
             actions.actions_executed - start_actions, emulator.frame_count - start_frames,
             dict(source="mt_moon_field_item", earned_item=ITEM, lesson=5, replace_slot=2, replaced_move=39,
-                 new_pp=20, witnessed_wild_dex=sorted(witnessed), added_seen_dex=sorted(witnessed-stock[1].seen_species), start_level=baseline.party_levels[0], field=[int(JUNCTION[0]), *JUNCTION[1:]],
+                 new_pp=20, turn_flees=turn_flees, witnessed_wild_dex=sorted(witnessed), added_seen_dex=sorted(witnessed-stock[1].seen_species), start_level=baseline.party_levels[0], field=[int(JUNCTION[0]), *JUNCTION[1:]],
                  source_sha256=sha256(opening).hexdigest(), terminal_sha256=sha256(terminal).hexdigest()),
         )
         return report
