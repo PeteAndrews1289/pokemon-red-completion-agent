@@ -774,6 +774,44 @@ def run(plan_path):
                         hall_of_fame_checkpoint=str(output), official_completion_candidate=False,
                     )
                     break
+
+                if plan.get("controlled_direct_forest") is True and not result.get("controlled_early_route_retirement"):
+                    faint_marks=tuple((output/"native/episode").glob("step-*/DIRECT-LEVEL12-FAINT.json"))
+                    if faint_marks:
+                        if len(faint_marks)!=1 or reason!="declared_consequence_complete" or row.get("error"):
+                            raise ValueError("First ordinary faint was not safely closed")
+                        faint=json.loads(faint_marks[0].read_bytes())
+                        if faint["terminal_state_sha256"]!=context["state_sha256"] or not row.get("released"):
+                            raise ValueError("First ordinary faint result and physical state differ")
+                        result.update(terminal_reason="controlled_fresh_level12_first_faint",
+                                      ready=False,passed=False,first_native_faint=str(faint_marks[0]),
+                                      official_completion_candidate=False)
+                        break
+                    claimant = tuple((output/"native/episode").glob("step-*/DIRECT-FOREST-BOULDER-READY.json"))
+                    if claimant:
+                        if (len(claimant)!=1 or reason!="declared_consequence_complete"
+                                or row.get("paired_context_authenticated") is not True
+                                or row.get("field_ready") is not True or row.get("released") is not True
+                                or row.get("error") or "defeat_brock" not in row["completed"]):
+                            raise ValueError("The bounded Forest endpoint lacked a verified paired release")
+                        marked = json.loads(claimant[0].read_bytes())
+                        if marked["terminal_state_sha256"] != context["state_sha256"]:
+                            raise ValueError("The Boulder outcome differs from the released state")
+                        from pokemon_red_completion.paid_field_elixir_challenge import retire_level12_route
+                        retired = retire_level12_route(root, output, row, context, claimant[0], _record)
+                        result.update(controlled_boulder=str(claimant[0]), controlled_early_route_retirement=retired,
+                                      official_completion_candidate=False)
+                        parent = output
+                        continue
+                    if ordinal >= 3 and not (root / "DECLARED-FRESH-FOREST-DIRECT-USED.json").is_file():
+                        result.update(terminal_reason="controlled_level12_required_opening_not_reached",
+                                      ready=False, passed=False, official_completion_candidate=False)
+                        break
+                    if ordinal >= plan["forest_max_segments"] and (
+                            reason in AUTOMATIC_CONTINUATIONS or reason=="automatic_safe_stop_setback"):
+                        result.update(terminal_reason="controlled_forest_segment_cap",
+                            official_completion_candidate=False)
+                        break
                 if (
                     reason not in AUTOMATIC_CONTINUATIONS
                     and reason != "automatic_safe_stop_setback"

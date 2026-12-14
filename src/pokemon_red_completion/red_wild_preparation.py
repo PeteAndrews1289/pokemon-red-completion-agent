@@ -541,10 +541,11 @@ def execute_wild_preparation(
             )
         from .starter_only_runtime import starter_ref
         from .starter_wild_matchup_pp import eligible_for_coverage_refill, grass_encounter_types
+        from .paid_field_elixir_challenge import level12_route_retired
 
         coverage_types = (
             grass_encounter_types(rom, corridor.map_id)
-            if allow_health_retreat and starter_ref() == trainee.specimen_ref
+            if level12_route_retired() and allow_health_retreat and starter_ref() == trainee.specimen_ref
             else ()
         )
         for battle_index in range(maximum_battles):
