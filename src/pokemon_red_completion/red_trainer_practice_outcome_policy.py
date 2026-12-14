@@ -546,6 +546,16 @@ class RedTrainerPracticeOutcomePolicy:
             action, direct = choose_supported_finish(observation,prepared,self.catalog,action,mechanically_available)
             if direct is not None:
                 self.last_decision_diagnostics["starter_public_accuracy_finish"] = direct
+        if (_starter_only.starter_only_enabled() and not matchup_release and not boosted_special
+                and silph_gyarados_admission is None and not finishing_quotes
+                and not any(tag in self.last_decision_diagnostics for tag in (
+                    "observed_closing_hit", "tactical_comparison", "portable_public_tactical_move",
+                    "supplied_two_turn_anti_stall", "starter_public_accuracy_finish"))):
+            candidate, _ = _champion_finisher_screen(
+                observation,prepared,self.catalog,action,mechanically_available)
+            if candidate is not None:
+                action = BattleAction.move(candidate["chosen"])
+                self.last_decision_diagnostics["champion_equivalent_strength_finish"] = candidate
         self.history.advance(action, observation)
         if silph_gyarados_admission is not None:
             self.last_decision_diagnostics["starter_silph_gyarados_admission"] = silph_gyarados_admission
@@ -1246,3 +1256,110 @@ from .red_study_observed_finisher import observed_finisher_offer as _observed_fi
 _observed_finish_areas = ('pokemon.red.gb.us.rev0:area:agathas_room', 'pokemon.red.gb.us.rev0:area:lances_room', 'pokemon.red.gb.us.rev0:area:champions_room')
 
 from . import starter_only_runtime as _starter_only
+
+
+def _champion_finisher_screen(observation, prepared, catalog, ordinary, available, blocked=False):
+    """Protect scarce Surf when Strength covers a current KO under conservative public bounds."""
+    from .provenance import canonical_sha256
+    from .red_battle_catalog import PokemonRedBattleCatalog
+    from .starter_finishing_admission import (
+        _minimum_on_hit, _ordinary_move, _possible_priority_damage, _stage_zero, _stat_upper,
+    )
+    if not _starter_only.starter_only_enabled() or _starter_only.starter_ref() is None:
+        return None, "outside_starter_scope"
+    if blocked or ordinary.kind != BattleActionKind.SELECT_MOVE:
+        return None, "prior_tactic_or_non_move"
+    f = observation.get("features") or {}
+    if (observation.get("mode") != "battle"
+            or (f.get("world") or {}).get("area_ref") != "pokemon.red.gb.us.rev0:area:champions_room"
+            or (f.get("world") or {}).get("area_kind") != "league"
+            or (f.get("menu") or {}).get("kind") != "battle_main"):
+        return None, "outside_champion_command"
+    b = f.get("battle") or {}
+    remaining = b.get("opponent_remaining_count")
+    if (b.get("kind") != "trainer" or b.get("active") is not True or b.get("opponent_party_count") != 6
+            or type(remaining) is not int or not 2 <= remaining <= 6):
+        return None, "no_later_opponent"
+    p = f.get("party") or {}
+    lead = p.get("lead") or {}
+    if (p.get("count") != 1 or p.get("active_index") != 0
+            or lead.get("species_ref") != "pokemon.red.gb.us.rev0:species:028"
+            or type(lead.get("hp")) is not int or not 0 < lead["hp"] <= lead.get("max_hp",0)):
+        return None, "not_the_healthy_singleton"
+    moves = lead.get("moves") or ()
+    if (len(moves) != 4 or any(m.get("slot_index") != i or type(m.get("pp")) is not int
+                               or not 0 <= m["pp"] <= 63 for i,m in enumerate(moves))):
+        return None, "invalid_moves"
+    old = ordinary.move_slot
+    if old not in (1,2,3,4) or moves[old-1]["move_ref"] != "pokemon.red.gb.us.rev0:move:057":
+        return None, "ordinary_is_not_surf"
+    if not 1 <= moves[old-1]["pp"] <= min(3,remaining-1):
+        return None, "no_scarce_surf"
+    strength = [i+1 for i,m in enumerate(moves) if m.get("move_ref")=="pokemon.red.gb.us.rev0:move:070"]
+    if len(strength) != 1:
+        return None, "no_unique_strength"
+    new = strength[0]
+    # Leave at least two neutral actions per later opponent.
+    if moves[new-1]["pp"]-1 < 2*(remaining-1):
+        return None, "insufficient_strength_pp"
+    if type(catalog) is not PokemonRedBattleCatalog or prepared.initial_observation_sha256 != canonical_sha256(observation):
+        return None, "stale_prompt"
+    batch = prepared.features
+    allowed = {i+1 for i,legal,supported,pp in zip(
+        batch.slot_indices,batch.legal_mask,prepared.supported_candidate_mask,batch.current_pp,strict=True)
+        if legal and supported and i+1 in available and pp > 0 and moves[i]["pp"] == pp}
+    if not {old,new}.issubset(allowed):
+        return None, "legal_supported_pp_mask"
+    status = b.get("status_context") or {}
+    if (lead.get("status") is not None or b.get("opponent_status") is not None
+            or status.get("player_confused") is not False or status.get("opponent_confused") is not False
+            or b.get("player_disable_turns") != 0 or b.get("player_disabled_move_slot") is not None
+            or b.get("opponent_using_trapping_move") is not False
+            or b.get("player_accuracy_stage") != 0 or not _stage_zero(status.get("player_stages"))
+            or not _stage_zero(status.get("opponent_stages"))):
+        return None, "unsettled_battle_conditions"
+    own, enemy = lead.get("stats"), b.get("opponent_public_base_stats")
+    level, other_level, hp = lead.get("level"), b.get("opponent_level"), b.get("opponent_hp")
+    if (type(hp) is not int or not 0 < hp <= b.get("opponent_max_hp",0)
+            or any(type(x) is not int or not 1 <= x <= 100 for x in (level,other_level))
+            or any(not isinstance(stats,dict) or any(type(stats.get(k)) is not int
+                    or not 1 <= stats[k] <= 255 for k in ("attack","defense","special","speed")) for stats in (own,enemy))):
+        return None, "invalid_public_stats"
+    _starter_only.require_public_starter(observation)
+    action = _ordinary_move(catalog,moves[old-1]["move_ref"])
+    alt = _ordinary_move(catalog,moves[new-1]["move_ref"])
+    if (action is None or alt is None or action.accuracy != 1.0 or alt.accuracy != action.accuracy
+            or action.priority != 0 or alt.priority != action.priority or alt.category != "physical"):
+        return None, "different_priority_or_accuracy"
+    self_types = catalog.resolve_species(lead["species_ref"]).types
+    foe_types = catalog.resolve_species(b["opponent_species_ref"]).types
+    if catalog.type_effectiveness(alt.type_name,foe_types) != 1:
+        return None, "not_neutral"
+    defense = _stat_upper(enemy["defense"],other_level)
+    floor = min(_minimum_on_hit(catalog,alt,level,own["attack"],value,self_types,foe_types)
+                for value in range(1,2*defense+1))
+    if floor < hp:
+        return None, "insufficient_damage_floor"
+    speed = _stat_upper(enemy["speed"],other_level)
+    if own["speed"] <= speed:
+        return None, "lead_not_certainly_faster"
+    # The existing episode owner remembers the Pidgeot finish for later turns.
+    # Never preempt either of its scarce-Surf replacement windows here.
+    species = b["opponent_species_ref"]
+    if ((species.endswith(":151") and hp <= 10 and moves[old-1]["pp"] <= 2)
+            or (species.endswith(":149") and hp <= 34 and moves[old-1]["pp"] == 1)):
+        return None, "existing_episode_reservation"
+    special = _stat_upper(enemy["special"],other_level)
+    surf_floor = min(_minimum_on_hit(catalog,action,level,own["special"],value,self_types,foe_types)
+                     for value in range(1,2*special+1))
+    if surf_floor < hp:
+        return None, "surf_not_confirmed_to_finish"
+    priority = _possible_priority_damage(catalog,enemy,other_level,foe_types,own,self_types)
+    if priority is None or lead["hp"] <= priority:
+        return None, "priority_risk"
+    return dict(rule="champion_equivalent_strength_finish",ordinary=old,chosen=new,allowed=sorted(allowed),
+        protected_pp=moves[old-1]["pp"],strength_pp=moves[new-1]["pp"],opponents_after=remaining-1,
+        target_hp=hp,minimum_surf_on_hit=surf_floor,minimum_strength_on_hit=floor,maximum_effective_defense=2*defense,
+        lead_speed=own["speed"],opponent_speed_upper=speed,lead_hp=lead["hp"],priority_damage_upper=priority,
+        accuracy=alt.accuracy,priority=alt.priority,conditional_on_target_unchanged=True,
+        supplied=True,fit_allowed=False), "admitted"
