@@ -1,5 +1,17 @@
 # Pokémon Red Completion Agent
 
+<!--speed-review-->
+## Starter-only speed study
+
+**R108 reached the Hall in 14:27:28.37 from power-on.** The time includes every retry. Only the original starter battles. Each faint requires three more levels on that cartridge. The separate paid continuation record is 14:34:51.05.
+
+[Video chapters](docs/releases/starter-league-2026-12-14/README.md) · [Source timeline](docs/releases/starter-league-2026-12-14/SOURCE-INDEX.md) · [Timing charts](docs/starter-speed-study.md)
+
+[Player development](https://github.com/PeteAndrews1289/pokemon-red-completion-agent/tree/codex/red-development-20261214) · [November solo build](docs/releases/red-solo-2026-11-19/README.md)
+
+This study measures the first Hall. The full project also requires 124 Pokédex registrations in one unchanged run.
+<!--/speed-review-->
+
 A local player for Pokémon Red that chooses goals, fights battles and works toward 124 legitimate Pokédex registrations on one save. The player uses Pokémon game state, small learned models and a Game Boy emulator. It makes zero runtime calls to an LLM.
 
 ## What works today
