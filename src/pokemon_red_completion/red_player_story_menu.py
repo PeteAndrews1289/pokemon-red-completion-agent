@@ -911,8 +911,4 @@ def _defer_optional_course(ordinary,extra,raw,active):
         return ordinary,extra
     test=SafeStopSuppression()
     test.hold(GoalKind.DEVELOP_TEAM,1)
-    if (raw.map_id==51 and raw.party_hp==raw.party_max_hp and
-            any(b.binding_ref.startswith("pokemon.red:story-battle:") for b in ordinary.bindings) and
-            all(b.binding_ref.startswith('pokemon.red:resupply:viridian-one-antidote:') for b in bindings if b.kind==GoalKind.RESUPPLY)):
-        test.hold(GoalKind.RESUPPLY,1)
     return test.apply(ordinary,extra)
