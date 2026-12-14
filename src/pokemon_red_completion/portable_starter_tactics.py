@@ -72,6 +72,51 @@ def choose_better_attack(observation, prepared, catalog, ordinary, mechanically_
         if type(moves[slot].get("pp")) is int and moves[slot]["pp"] > 0
     }
     incumbent = mechanics.get(ordinary.move_slot)
+    # Reopen only the supported mechanics set on a trainer turn on Route 22.
+    # This is a declaration, never a learned move or a guarantee of moving first.
+    player_stages = status.get("player_stages")
+    route_compare = (
+        features.get("world", {}).get("area_ref") == "pokemon.red.gb.us.rev0:area:route_22"
+        and battle.get("kind") == "trainer" and status.get("opponent_confused") is False
+        and isinstance(player_stages, (list, tuple)) and len(player_stages) == 6
+        and all(player_stages[i] == 0 for i in (0, 3, 4))
+        and all(opponent_stages[i] == 0 for i in (1, 3, 5))
+    )
+    if (
+        route_compare and incumbent is not None and "charge" in incumbent.effect_flags
+        and type(battle.get("opponent_max_hp")) is int
+        and 4 * battle["opponent_hp"] <= battle["opponent_max_hp"]
+    ):
+        from .starter_finishing_admission import _minimum_on_hit, _stat_upper
+        from .battle_actions import BattleAction
+        own = catalog.resolve_species(lead["species_ref"]).types
+        foe = catalog.resolve_species(battle["opponent_species_ref"]).types
+        finishes = []
+        for slot, attack in mechanics.items():
+            if (not _ordinary_attack(attack) or attack.priority != incumbent.priority
+                    or attack.accuracy != 1.0 or attack.power < 2
+                    or catalog.move_effect(moves[slot]["move_ref"]) not in
+                    ("NO_ADDITIONAL_EFFECT", "PARALYZE_SIDE_EFFECT2")):
+                continue
+            off, defense = ("attack", "defense") if attack.category == "physical" else ("special", "special")
+            defense_upper = 2 * _stat_upper(battle["opponent_public_base_stats"][defense], battle["opponent_level"])
+            if max(lead["stats"][off], defense_upper) > 255:
+                continue
+            floor = _minimum_on_hit(catalog, attack, lead["level"], lead["stats"][off],
+                                    defense_upper, own, foe)
+            if floor >= battle["opponent_hp"]:
+                finishes.append((moves[slot]["pp"], floor, attack.power, -slot))
+        if finishes:
+            pp, floor, _, negative_slot = max(finishes)
+            chosen = BattleAction.move(-negative_slot)
+            return chosen, {
+                "schema": "pokemon.red.route22.direct-finish.v1", "supplied_not_learned": True,
+                "reason": "direct_finish_over_charge", "ordinary_slot": ordinary.move_slot,
+                "selected_action": {"kind": "select_move", "move_slot": -negative_slot},
+                "mechanically_available_slots": sorted(available), "selected_pp": pp,
+                "ordinary_pp": moves[ordinary.move_slot]["pp"], "minimum_damage_if_landed": floor,
+                "assumes_unchanged_hp_before_hit": True,
+            }
     if incumbent is None or not _ordinary_attack(incumbent):
         return ordinary, None
     eligible = tuple(
@@ -102,6 +147,12 @@ def choose_better_attack(observation, prepared, catalog, ordinary, mechanically_
             repeat = _funded_repeat(quote)
             if repeat is not None and baseline_repeat is not None and repeat < baseline_repeat:
                 improvements.append((quote, "fewer_funded_repeat_hits"))
+            elif (
+                route_compare and baseline_repeat is None and repeat is not None
+                and repeat <= 2 and quote.best_attack_fraction >= 1.35 * baseline.best_attack_fraction
+                and quote.first_action_pp >= repeat + 1
+            ):
+                improvements.append((quote, "two_hit_line_over_unfunded_tie"))
     if not improvements:
         return ordinary, None
     chosen, reason = min(improvements, key=lambda item: (
