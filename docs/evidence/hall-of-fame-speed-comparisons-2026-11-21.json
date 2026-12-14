@@ -1,0 +1,37 @@
+{
+  "session": "hof-speed-comparisons-20261120-01",
+  "status": "closed",
+  "partition": "development",
+  "checkpoint_partition": "TRAIN comparisons and separate DEV observation replays",
+  "summary": "Matched early, Silph and League timings on copies. Three-module observation repair qualified.",
+  "findings": {
+    "early_2047_surge": [
+      "14:17:29",
+      "8:44:55"
+    ],
+    "lance_3217_hof": [
+      "17:24:08",
+      "14:45:37"
+    ],
+    "silph_2047_indigo": [
+      "25:22:04",
+      "77:38:53"
+    ],
+    "gym_2047_badge": [
+      "36:37:59",
+      "0:52:32"
+    ],
+    "menu_observation_seconds": [
+      [
+        18.71,
+        10.6
+      ],
+      [
+        36.24,
+        21.65
+      ]
+    ],
+    "fresh_runs": 0
+  },
+  "fit_calls": 0
+}

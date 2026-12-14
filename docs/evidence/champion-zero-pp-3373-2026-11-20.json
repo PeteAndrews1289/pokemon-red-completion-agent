@@ -1,0 +1,33 @@
+{
+  "checkpoint_partition": "train",
+  "findings": [
+    {
+      "arm": "attack",
+      "blackouts": 7,
+      "game_time": "11:45:15",
+      "hall_of_fame_clock": "57:14:30",
+      "losses": {
+        "champion": 3,
+        "lance": 3,
+        "lorelei": 1
+      },
+      "resumed_time": "4:04:01"
+    },
+    {
+      "arm": "model",
+      "blackouts": 8,
+      "game_time": "14:20:16",
+      "hall_of_fame_clock": "59:49:31",
+      "losses": {
+        "champion": 3,
+        "lance": 5
+      },
+      "resumed_time": "2:28:52"
+    }
+  ],
+  "fit_calls": 0,
+  "partition": "development",
+  "session": "champion-zero-pp-3373-20261120-01",
+  "status": "closed_matched_train_study",
+  "summary": "Both stopped TRAIN 3373 saves reached the Hall of Fame after the zero-PP Champion entry repair. The attack choice at Lance was faster by 2:35:01 on the cartridge."
+}

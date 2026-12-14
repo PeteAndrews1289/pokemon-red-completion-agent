@@ -1,0 +1,207 @@
+{
+  "study": "four-session-speed-transfer-20261123-01",
+  "fastest_unrestricted": "55:36:58",
+  "scope": "Pokémon Red development Hall runs",
+  "attempts": {
+    "private_record_sha256": "00d104a6db6139af24f91573346f5eea6a511e6ae07f054f2d683c0fa783b4da",
+    "record_items": 13
+  },
+  "pair": {
+    "game": [
+      "66:40:46",
+      "66:40:46"
+    ],
+    "wall_to_hall": [
+      6681.079793930054,
+      8612.194535017014
+    ],
+    "decisions": [
+      873,
+      873
+    ],
+    "equal_counts": {
+      "selected": 855,
+      "paid": 873,
+      "seed": 700,
+      "menu": 849,
+      "scores": 854,
+      "before": 873,
+      "after": 873
+    },
+    "model_score_comparison": {
+      "both_scored": 775,
+      "exact_score_vectors": 756,
+      "both_unscored": 98,
+      "one_unscored": 0
+    },
+    "splits": {
+      "clear_rocket_hideout": [
+        "15:36:20",
+        "15:36:20"
+      ],
+      "cross_victory_road": [
+        "47:42:00",
+        "47:42:00"
+      ],
+      "defeat_agatha": [
+        "52:02:08",
+        "52:02:08"
+      ],
+      "defeat_blaine": [
+        "33:57:03",
+        "33:57:03"
+      ],
+      "defeat_brock": [
+        "1:57:44",
+        "1:57:44"
+      ],
+      "defeat_bruno": [
+        "51:02:44",
+        "51:02:44"
+      ],
+      "defeat_champion": [
+        "66:40:46",
+        "66:40:46"
+      ],
+      "defeat_erika": [
+        "14:48:40",
+        "14:48:40"
+      ],
+      "defeat_giovanni": [
+        "45:21:10",
+        "45:21:10"
+      ],
+      "defeat_koga": [
+        "32:26:27",
+        "32:26:27"
+      ],
+      "defeat_lance": [
+        "62:50:06",
+        "62:50:06"
+      ],
+      "defeat_lorelei": [
+        "48:27:02",
+        "48:27:02"
+      ],
+      "defeat_misty": [
+        "6:08:52",
+        "6:08:52"
+      ],
+      "defeat_sabrina": [
+        "29:49:01",
+        "29:49:01"
+      ],
+      "defeat_surge": [
+        "9:54:22",
+        "9:54:22"
+      ],
+      "enter_hall_of_fame": [
+        "66:40:46",
+        "66:40:46"
+      ],
+      "help_bill": [
+        "8:34:04",
+        "8:34:04"
+      ],
+      "liberate_silph": [
+        "21:55:34",
+        "21:55:34"
+      ],
+      "obtain_cut": [
+        "9:22:01",
+        "9:22:01"
+      ],
+      "obtain_secret_key": [
+        "33:40:13",
+        "33:40:13"
+      ],
+      "obtain_silph_scope": [
+        "15:36:28",
+        "15:36:28"
+      ],
+      "obtain_strength": [
+        "31:40:59",
+        "31:40:59"
+      ],
+      "obtain_surf": [
+        "31:39:40",
+        "31:39:40"
+      ],
+      "reach_celadon": [
+        "11:31:44",
+        "11:31:44"
+      ],
+      "reach_cerulean": [
+        "2:40:30",
+        "2:40:30"
+      ],
+      "reach_cinnabar": [
+        "32:29:32",
+        "32:29:32"
+      ],
+      "reach_fuchsia": [
+        "31:11:51",
+        "31:11:51"
+      ],
+      "reach_lavender": [
+        "11:21:26",
+        "11:21:26"
+      ],
+      "reach_pewter": [
+        "1:49:42",
+        "1:49:42"
+      ],
+      "reach_saffron": [
+        "11:49:19",
+        "11:49:19"
+      ],
+      "reach_vermilion": [
+        "9:12:14",
+        "9:12:14"
+      ],
+      "receive_pokedex": [
+        "0:32:36",
+        "0:32:36"
+      ],
+      "rescue_fuji": [
+        "16:29:16",
+        "16:29:16"
+      ]
+    },
+    "same_final_state": true
+  },
+  "pilot": {
+    "finished": 2,
+    "starts": 3,
+    "manifest": {
+      "file": "PILOT.json",
+      "sha256": "c0d455650f31a8174fe71f4ab3f1840cac2ebf94e13350dd3681e23fd35bba30"
+    }
+  },
+  "paid_workers": {
+    "private_record_sha256": "482051bc3d0dbf8db5a1df6c6e9c429bccfd5ad4f4aab183343b08948c61d9d4",
+    "record_items": 39
+  },
+  "paid_milestones": {
+    "private_record_sha256": "24e9f11198bd86df005fb1d6a4ca5777c1405c123a4328f110e276888d78e498",
+    "record_items": 4
+  },
+  "cost_ledger": {
+    "file": "ALL-ATTEMPT-COSTS.json",
+    "sha256": "32e0cd1ce138c9257bf432d32b07393b75cfe95d83f5d9a8f1c276d25ad521ac"
+  },
+  "parked_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "verification": {
+    "file": "FOUR-SESSION-VERIFICATION.json",
+    "sha256": "f89999a603a903d82338df6bb5a00dea08c9af347fb8501152a4e6721bd7fede"
+  },
+  "projection": {
+    "private_file_sha256": "7f2ec8aeabe64e8f8b152d45e1ccba822625111c940b6304551f7d9648155699",
+    "summarized_fields": [
+      "attempts",
+      "paid_workers",
+      "paid_milestones"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

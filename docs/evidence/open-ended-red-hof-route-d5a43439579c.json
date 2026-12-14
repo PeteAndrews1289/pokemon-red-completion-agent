@@ -1,0 +1,118 @@
+{
+  "session": "open-ended-red-hof-route-d5a43439579c",
+  "seed": 202611161702301,
+  "recipe": "d5a43439579cc93cd103111bf35b338777e1b6ffddecbc8e5c15471d856a5cb8",
+  "game": "67:02:44",
+  "elapsed": "2:15:08",
+  "game_change_seconds": 0,
+  "real_change_seconds": -1571.1639215946198,
+  "model_fits": 0,
+  "matching_game_clocks": 34,
+  "decision_pairs": 949,
+  "matching_decision_and_cost": 949,
+  "matching_menu_indices": 934,
+  "external_continuations": 0,
+  "uninterrupted": true,
+  "observations": 1,
+  "gameplay_costs": {
+    "actions": 182486,
+    "cash_debits": 289432,
+    "decisions": 949,
+    "frames": 14512008,
+    "heals": 165,
+    "seconds": 8085.850527192641
+  },
+  "receipted_actions": {
+    "action_types": {
+      "acquire_species": 16,
+      "advance_story": 740,
+      "develop_team": 27,
+      "manage_storage": 2,
+      "recover_control": 23,
+      "restore_team": 91,
+      "resupply": 50
+    },
+    "explicit_battle_outcomes": {
+      "lost": 14,
+      "won": 78
+    },
+    "observed_cost": {
+      "actions": 182308,
+      "cash_spent": -39195,
+      "completed_actions": 182308,
+      "frames": 14490792
+    },
+    "reported_setbacks_and_errors": {
+      "Gen1FieldBlackoutPending": 1,
+      "RetainedTrainerBattleDecisionBudgetReached": 3,
+      "RouteExecutionError": 2,
+      "StoryBattleDecisionBudgetReached": 17,
+      "ordinary_setbacks": 46
+    },
+    "total_outcomes": 949
+  },
+  "previous_receipted_actions": {
+    "action_types": {
+      "acquire_species": 16,
+      "advance_story": 740,
+      "develop_team": 27,
+      "manage_storage": 2,
+      "recover_control": 23,
+      "restore_team": 91,
+      "resupply": 50
+    },
+    "explicit_battle_outcomes": {
+      "lost": 14,
+      "won": 78
+    },
+    "observed_cost": {
+      "actions": 182308,
+      "cash_spent": -39195,
+      "completed_actions": 182308,
+      "frames": 14490792
+    },
+    "reported_setbacks_and_errors": {
+      "Gen1FieldBlackoutPending": 1,
+      "RetainedTrainerBattleDecisionBudgetReached": 3,
+      "RouteExecutionError": 2,
+      "StoryBattleDecisionBudgetReached": 17,
+      "ordinary_setbacks": 46
+    },
+    "total_outcomes": 949
+  },
+  "trace_comparison": {
+    "action_objective_phase": {
+      "matched_positions": 935,
+      "matched_prefix": 515,
+      "positions_compared": 949
+    },
+    "exact_selected_binding": {
+      "matched_positions": 865,
+      "matched_prefix": 101,
+      "positions_compared": 949
+    },
+    "exact_terminal": {
+      "matched_positions": 882,
+      "matched_prefix": 2,
+      "positions_compared": 949
+    },
+    "same_action_and_cartridge_cost": {
+      "matched_positions": 935,
+      "matched_prefix": 515,
+      "positions_compared": 949
+    }
+  },
+  "registered": 18,
+  "splits": {
+    "private_record_sha256": "d1273d8b549dd48610c0e679cc7d5c2a839c4cbafd71ffc4965d3ca8da1877a3",
+    "record_items": 40
+  },
+  "outcome": true,
+  "projection": {
+    "private_file_sha256": "e5e8857fa358d793665c13bf88d7d678b62b2a07284351cf36c8bc0b13a6b8c6",
+    "summarized_fields": [
+      "splits"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "assessment": "Both TRAIN openings reached Silph rival victory in the matched rematch/preparation experiment. The shorter Center-to-elevator walk retained the original battle entry on both openings.",
+  "comparisons": [
+    {
+      "XP": 687,
+      "helper_XP": 1350,
+      "opening": "2047",
+      "repair_delta": -1728963,
+      "trainee": "pokemon:national:015",
+      "trainee_battle": {
+        "active_decisions": 25,
+        "attack_choices": 12,
+        "damaging_moves": 3,
+        "executed_moves": 4,
+        "opponent_faints_on_attack": 0
+      },
+      "training_delta": 27252,
+      "untrained_same_member": {
+        "active_decisions": 32,
+        "attack_choices": 16,
+        "damaging_moves": 7,
+        "executed_moves": 9,
+        "opponent_faints_on_attack": 1
+      }
+    },
+    {
+      "XP": 460,
+      "helper_XP": 1104,
+      "opening": "2153",
+      "repair_delta": 1000431,
+      "trainee": "pokemon:national:015",
+      "trainee_battle": {
+        "active_decisions": 68,
+        "attack_choices": 34,
+        "damaging_moves": 13,
+        "executed_moves": 20,
+        "opponent_faints_on_attack": 0
+      },
+      "training_delta": 4368339,
+      "untrained_same_member": {
+        "active_decisions": 1
+      }
+    }
+  ],
+  "new_fits": 0,
+  "partition": "development",
+  "session": "silph-rematch-speed-20261119-01",
+  "solo_parked": true,
+  "status": "closed_native_comparison"
+}

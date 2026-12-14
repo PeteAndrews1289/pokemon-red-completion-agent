@@ -1,0 +1,35 @@
+{
+  "session": "open-ended-red-hof-0c2726897e0e",
+  "summary": "One fresh same-seed run on 0c2726897e0e reached the Hall of Fame in 81:32:44 in-game and 1:54:50 elapsed real time with 0 external continuations. The three reference finishes each took 74:44:22 on the cartridge and 2:39:01 to 2:39:14 in real time.",
+  "seed": 202611161702301,
+  "recipe": "0c2726897e0e777d05f6a02b7f1aecedae008e666c791c6102f3422ad18b8949",
+  "goal": "Six hours in-game to the first Hall of Fame.",
+  "baseline": [
+    {
+      "game": "74:44:22",
+      "real": "2:39:01"
+    },
+    {
+      "game": "74:44:22",
+      "real": "2:39:08"
+    },
+    {
+      "game": "74:44:22",
+      "real": "2:39:14"
+    }
+  ],
+  "splits": {
+    "private_record_sha256": "db6696b701269a4d8a1eb8af22870cb377d80c70a4d8e8403f39fa71c31dce97",
+    "record_items": 34
+  },
+  "operator_continuations": 0,
+  "weights_fitted": false,
+  "new_independent_seeds": 0,
+  "projection": {
+    "private_file_sha256": "5d885454301400806b441b3a3244e57c9769e2501eb226ba3818bf36d030ae37",
+    "summarized_fields": [
+      "splits"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

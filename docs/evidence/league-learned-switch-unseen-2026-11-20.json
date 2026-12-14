@@ -1,0 +1,203 @@
+{
+  "checkpoint_partition": "train",
+  "findings": [
+    {
+      "boot": "3217",
+      "choice": {
+        "active": "pokemon.red.gb.us.rev0:species:028",
+        "active_hp": 23,
+        "control": [
+          0.1312003145548654,
+          0.8687996854451346
+        ],
+        "legal_moves": [
+          1,
+          2
+        ],
+        "legal_reserves": [
+          2,
+          3
+        ],
+        "move_slot": 1,
+        "moves": [
+          {
+            "move_ref": "pokemon.red.gb.us.rev0:move:070",
+            "pp": 12,
+            "slot_index": 0
+          },
+          {
+            "move_ref": "pokemon.red.gb.us.rev0:move:039",
+            "pp": 30,
+            "slot_index": 1
+          },
+          {
+            "move_ref": "pokemon.red.gb.us.rev0:move:091",
+            "pp": 0,
+            "slot_index": 2
+          },
+          {
+            "move_ref": "pokemon.red.gb.us.rev0:move:057",
+            "pp": 0,
+            "slot_index": 3
+          }
+        ],
+        "reserve": "pokemon.red.gb.us.rev0:species:114",
+        "state": "cf9040c75e1cc41dc66fc808af7d4f991b68627390c86c044429434e1fc02773",
+        "target": 2,
+        "ticks": 12725333
+      },
+      "completed": [
+        true,
+        true
+      ],
+      "context": {
+        "active_level": 65,
+        "attack": {
+          "move_ref": "pokemon.red.gb.us.rev0:move:070",
+          "pp": 12,
+          "slot_index": 0
+        },
+        "known_prior_contests": 2,
+        "opponent_hp": 52,
+        "opponent_species_id": 22,
+        "reserve_level": 24
+      },
+      "feature_shape": [
+        288,
+        288
+      ],
+      "first_champion_blastoise": [
+        {
+          "damaging_pp": {
+            "057": 0,
+            "070": 0,
+            "091": 0
+          },
+          "hp": 0,
+          "level": 73,
+          "usable_pp": 0
+        },
+        {
+          "damaging_pp": {
+            "057": 0,
+            "070": 12,
+            "091": 0
+          },
+          "hp": 153,
+          "level": 71,
+          "usable_pp": 12
+        }
+      ],
+      "observed_attack_ticks": 2473713,
+      "observed_switch_ticks": 3438124,
+      "retries": [
+        12,
+        10
+      ],
+      "scope": "Single native decision, all later model-owned decisions and ordinary setbacks included.",
+      "switch_minus_attack_ticks": 964411
+    },
+    {
+      "boot": "3373",
+      "choice": {
+        "active": "pokemon.red.gb.us.rev0:species:005",
+        "active_hp": 25,
+        "control": [
+          0.0032816913749929393,
+          0.996718308625007
+        ],
+        "legal_moves": [
+          2,
+          3,
+          4
+        ],
+        "legal_reserves": [
+          2,
+          6
+        ],
+        "move_slot": 4,
+        "moves": [
+          {
+            "move_ref": "pokemon.red.gb.us.rev0:move:064",
+            "pp": 35,
+            "slot_index": 0
+          },
+          {
+            "move_ref": "pokemon.red.gb.us.rev0:move:045",
+            "pp": 40,
+            "slot_index": 1
+          },
+          {
+            "move_ref": "pokemon.red.gb.us.rev0:move:043",
+            "pp": 30,
+            "slot_index": 2
+          },
+          {
+            "move_ref": "pokemon.red.gb.us.rev0:move:019",
+            "pp": 13,
+            "slot_index": 3
+          }
+        ],
+        "reserve": "pokemon.red.gb.us.rev0:species:038",
+        "state": "ae0eba4cff30bfb290d58d82ca9fedf695cdd22c1fb5cd18ace4a168a7dfec88",
+        "target": 6,
+        "ticks": 9825326
+      },
+      "completed": [
+        false,
+        false
+      ],
+      "context": {
+        "active_level": 21,
+        "attack": {
+          "move_ref": "pokemon.red.gb.us.rev0:move:019",
+          "pp": 13,
+          "slot_index": 3
+        },
+        "known_prior_contests": 14,
+        "opponent_hp": 63,
+        "opponent_species_id": 171,
+        "reserve_level": 29
+      },
+      "feature_shape": [
+        288,
+        288
+      ],
+      "first_champion_blastoise": [
+        {
+          "damaging_pp": {
+            "057": 0,
+            "070": 8,
+            "091": 0
+          },
+          "hp": 115,
+          "level": 73,
+          "usable_pp": 8
+        },
+        {
+          "damaging_pp": {
+            "057": 4,
+            "070": 13,
+            "091": 10
+          },
+          "hp": 39,
+          "level": 72,
+          "usable_pp": 27
+        }
+      ],
+      "observed_attack_ticks": 1660414,
+      "observed_switch_ticks": 2560991,
+      "retries": [
+        6,
+        5
+      ],
+      "scope": "Single native decision, all later model-owned decisions and ordinary setbacks included.",
+      "switch_minus_attack_ticks": null
+    }
+  ],
+  "fit_calls": 0,
+  "partition": "development",
+  "session": "league-learned-switch-unseen-20261120-01",
+  "status": "closed_matched_train_study",
+  "summary": "On opening 3217, attacking was faster by 4:27:54. On opening 3373, both branches stopped before victory."
+}

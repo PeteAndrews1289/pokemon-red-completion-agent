@@ -1,0 +1,484 @@
+{
+  "study": "bruno-last-revive-20261124-01",
+  "original_seed": 202611161702301,
+  "unit": "60 cartridge ticks per second; compare earned milestone timestamps; worker wall includes startup and all costs",
+  "matched_hall": "68:02:21",
+  "matched_ticks": 14696486,
+  "reference_hall": "55:36:58",
+  "unrestricted_fresh_wall": "1:57:23",
+  "giovanni_reference": "63:00:37",
+  "same_seed_checkpoint": {
+    "private_record_sha256": "0970963f25c067a7c23bc155f7647fa876985a223e7299444f60a3000e438bdc",
+    "record_items": 18
+  },
+  "receipt_summary": {
+    "private_record_sha256": "ada069f2b50dc439bc7ec206cff4038b67cb312b08f5e0881d53a093c9bd7979",
+    "record_items": 24
+  },
+  "new_seed": {
+    "private_record_sha256": "09946f475c1f74f4a974f2f33a268fdb4afdd82a48cbc3f67e0adf0504efe2ef",
+    "record_items": 27
+  },
+  "original_fresh": {
+    "private_record_sha256": "21819b75b5435ec9277519e1fb307518127ab28be239d59704cadbb05f3de539",
+    "record_items": 29
+  },
+  "historical_revives": {
+    "private_record_sha256": "f134911ecc5123cd8ef83483b2214100693f995c3e01b8faa47365bcbaf5e49d",
+    "record_items": 3
+  },
+  "workers": {
+    "private_record_sha256": "6810317618cb5276ba4f421354b9eb1e5c247ee8170abf43d46dd0c745a9488b",
+    "record_items": 7
+  },
+  "worker_wall_by_type": {
+    "power_on": 11506.621668338776,
+    "checkpoint": 2006.028130531311
+  },
+  "total_worker_wall_seconds": 13512.649798870087,
+  "parked_solo_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "ledger": "b00f1280a7d8b3124c66afc08af94f97511b25df7a2c97bc2c70d5d7dc0fe2ec",
+  "fits": 0,
+  "held_out_or_official_runs": 0,
+  "new_seed_diagnosis": {
+    "cold": "75c2155ab6211af1b04cbd7e5171cbaf135db6f03e082da7411e40523e0a8280",
+    "step": "27fc44859269cba257f4cfc2a8fbc7a4a13df6d80c9015caeef2ea0ed8262443",
+    "original_implementation": "25cec0effde6f39fc8284594bc2e05633da1be605b0194356aa3dd4160958d62",
+    "before": "27b00bec6fca4157a3d04feae96ae6f9443f4ab471ab61b279f99fa8ec3773a6",
+    "stopped": "eae06f4046ca293e2c80be38f854a26327e0ffe904c34e4dc3863a93852eeda5",
+    "earlier_success": "3653d6eac71665c8cbf603987c3448bf49b2f5d99db2136971571616e6fa4f12",
+    "observations": "57b313043c15cc83359b7744125e9dee93328f1879e26db0e2ee489450a1ad1d",
+    "map": 194,
+    "yx": [
+      16,
+      22
+    ],
+    "unchanged_boulder_positions": true,
+    "party_and_cash_preserved": true,
+    "before_dialogue": false,
+    "after_dialogue": true,
+    "terminal_text": [
+      "This requires",
+      "STRENGTH to move"
+    ],
+    "strength_active_after": true,
+    "actions": 26,
+    "frames": 2412,
+    "normal_movement_ready_flags": {
+      "joy_ignore": 0,
+      "simulated_joypad_index": 0,
+      "npc_movement_script_table": 0,
+      "player_moving_direction": 0,
+      "status_flags_5": 0,
+      "movement_flags": 0,
+      "walk_counter": 0
+    },
+    "failure": "walk step 1 down from (16, 22) exhausted its acknowledgement budget",
+    "cause": "The Strength flag and movement-readiness flags were set while the adjacent boulder text was on screen. Downward inputs did not move the character.",
+    "fits": 0,
+    "scope": "Unchanged cold result. Repair is tested on a separate copy."
+  },
+  "repair_verified": {
+    "case": "switch-replay",
+    "passed": true,
+    "plan": "0b252704d7bd2e8aa8f4b91b3d2360cefe43c645091ad0008b377ba3a672dbf3",
+    "old": "27fc44859269cba257f4cfc2a8fbc7a4a13df6d80c9015caeef2ea0ed8262443",
+    "first": "43f9a12bf60a66985478de7a1889d929d183f232e7ce3d6f975a798428b22556",
+    "receipt": "dca1f17322b9566064d91cb99cdc0d67aa5d3beec2e9536f2878ccff90609063",
+    "cost": "bc19a405f5a073f4d565be9f3f6c47d52c66943787bb38342a2ff6e83fccf723",
+    "copy": "27b00bec6fca4157a3d04feae96ae6f9443f4ab471ab61b279f99fa8ec3773a6",
+    "recipe": "55e9db87294a5824c761d59d7e79e42d08103934f9f4f5602041cfb81d9adad5",
+    "old_cold": "75c2155ab6211af1b04cbd7e5171cbaf135db6f03e082da7411e40523e0a8280",
+    "worker_wall": 336.1640090942383,
+    "fits": 0,
+    "state_loads": 1,
+    "decisions": 10,
+    "paid": {
+      "actions": 1605,
+      "cash_spent": 2700,
+      "completed_actions": 1605,
+      "frames": 149616
+    },
+    "opening_clock": "29:16:46",
+    "error": null,
+    "native_stop": "cartridge_comparison_bound",
+    "first_clock": "29:18:34",
+    "final_clock": "29:58:17",
+    "first_cost": {
+      "actions": 82,
+      "cash_spent": 0,
+      "completed_actions": 82,
+      "frames": 6504
+    },
+    "terminal": "d5505b627543533c1e534d9edbfc553b88e3a62238ddd86fff903d4195ffb2cb",
+    "seed": 113928734130507170,
+    "source": "c44157fcd7d645acbd9ef6099c02c22b373b98816c99d380efd259076dcb4091",
+    "fixtures": "f9f63e37d42ee6f63a2c638898442563146a10d373702690f4d48daa57ab1a6e",
+    "model": "c04c5a0112e1c5b2e83354d56f26ab02ef05e87f66837ba26cd8f4bd2dbd3516",
+    "binding": "pokemon.red:victory-road:final-switch:27b00bec6fca4157a3d04feae96ae6f9443f4ab471ab61b279f99fa8ec3773a6",
+    "model_index": 4,
+    "identical_public_menu": false,
+    "public_field_difference": "budget.seconds",
+    "budget_seconds_feature": [
+      0.9993115516965433,
+      0.9993357975831411
+    ],
+    "all_other_public_fields_equal": true,
+    "max_score_delta": 2.5545118544023637e-05,
+    "strength_trace": "6bc61ac4a5cf2610b4bf52c3f7eda3b84db8998839344f6489955377ab9c02af",
+    "samples": [
+      {
+        "visible": [
+          true,
+          false
+        ],
+        "closed": true,
+        "outcome": "completed",
+        "confirmations": 3
+      }
+    ],
+    "badges": 8,
+    "registrations": 15,
+    "switch_result": {
+      "contract": {
+        "at": [
+          16,
+          9
+        ],
+        "changed_block": 29,
+        "changed_block_at": [
+          7,
+          11
+        ],
+        "event": 1343,
+        "map_id": 194
+      },
+      "explored_states": 15,
+      "facing_adjustments": 0,
+      "pushes": 14,
+      "steps": 31,
+      "verified_wild_hp_loss": 0,
+      "wild_escapes": 0
+    },
+    "crossing": "497bddda76150aac3fc79a8f82567bdb9922c2dc32df106c85354d6272a5d797",
+    "crossing_clock": "29:21:06",
+    "destination_map": 9,
+    "display": "An earned copy of the eight-badge seed cleared the final switch at 29:18:34 and crossed Victory Road at 29:21:06 in-game. The copy used 0:05:36 of worker time. The original power-on attempt stopped at 29:17:26."
+  },
+  "cold_state_match": {
+    "seed": 202611161702301,
+    "origin": "82aa15051e695e29c4cbe575e34d6dd911feb94106ce02ba85d5c0ad1c8095bb",
+    "record": "82aa15051e695e29c4cbe575e34d6dd911feb94106ce02ba85d5c0ad1c8095bb",
+    "giovanni": "82aa15051e695e29c4cbe575e34d6dd911feb94106ce02ba85d5c0ad1c8095bb",
+    "matched_physical_origin": true,
+    "state_loads_allowed": 0,
+    "fit_allowed": false,
+    "recipe": "e514a842f134da8c362886434c5aac435c1e408bb3ddce7955714067ec62a44b",
+    "speed_checkpoint": "04ce8ec0389819cc86218834d5fa741fc182c2b49d1ca6caef32c917cf46ecaa",
+    "transfer_repair_in_frozen_speed_build": false
+  },
+  "switch_checkout": {
+    "case": "switch-replay",
+    "applied": [
+      "c44157fcd7d645acbd9ef6099c02c22b373b98816c99d380efd259076dcb4091",
+      "0521a6ceb682dcca57886d1b4902ce7eea12d8eec95c2c7d6645031aeea438cb"
+    ],
+    "proof": "b46458733ec85459b4f5a69d838c2f83d32f03ea0b56e360179570f8caa21e35",
+    "native_and_source": "947e6b6b5f2e039e504f7208e61792d690d4283712df20de2bfe1a534f489ca6",
+    "tests": "578b978c308c9b142cc83864d078334a3d1ee00c264603dccaff26fee4907773",
+    "targeted_tests": 294,
+    "original_regressions": 3,
+    "ruff_new_findings": 0,
+    "ruff_existing_test_findings": 1
+  },
+  "fresh_split_comparison": {
+    "current": "a3ac26d0826d8e3ab7a8b473abeb9eb04879db37aeae2f9051218b426ff58a2c",
+    "duration": "1:50:12",
+    "record": {
+      "case": "fresh-capture",
+      "same_origin": true,
+      "matching_paid_prefix": 154,
+      "historical_steps": 937,
+      "first_divergence": {
+        "current": {
+          "step": "a7ba3bd90d1a65b56c6f5db62c13fb22d4433309d22ec505baecfc01c7e7cbe0",
+          "start": "7:59:02",
+          "end": "8:00:10",
+          "kind": "restore_team",
+          "selector": "model_greedy",
+          "status": "succeeded",
+          "objective": null,
+          "map_before": 36,
+          "map_after": 64,
+          "cartridge_before": "b55e000ed7de1368728c487a45ce0203bc68f14013a4abcbd3a18b98f2a84544",
+          "cartridge_after": "a05cd1ccb7dd2eb1aca2afd7eede83689a86188dff3676b23a134dd27cb4b717"
+        },
+        "past": {
+          "step": "9b217f3aa0d676ad8f8b6932c6ed4650a0d3eea372cbac0548606a46d073642f",
+          "start": "7:59:02",
+          "end": "8:00:47",
+          "kind": "advance_story",
+          "selector": "model_greedy",
+          "status": "succeeded",
+          "objective": "help_bill",
+          "map_before": 36,
+          "map_after": 36,
+          "cartridge_before": "b55e000ed7de1368728c487a45ce0203bc68f14013a4abcbd3a18b98f2a84544",
+          "cartridge_after": "b267e6d3998f0d5cddfdfe28b7951ac343c277a3730c59fa94a7e45c82e7a023"
+        }
+      },
+      "hall_previous": "55:36:58",
+      "wall_to_hall": 7043.44916510582,
+      "wall_display": "1:57:23",
+      "whole_worker": 7045.6233768463135,
+      "wall_gain": 431.4746015071869,
+      "matched_splits": {
+        "defeat_brock": {
+          "previous": "1:57:44",
+          "current": "1:57:44",
+          "gain_ticks": 0
+        },
+        "defeat_misty": {
+          "previous": "6:08:52",
+          "current": "6:08:52",
+          "gain_ticks": 0
+        },
+        "defeat_surge": {
+          "previous": "9:46:47",
+          "current": "9:54:22",
+          "gain_ticks": -27285
+        },
+        "defeat_erika": {
+          "previous": "14:43:27",
+          "current": "14:48:40",
+          "gain_ticks": -18759
+        },
+        "defeat_koga": {
+          "previous": "33:44:55",
+          "current": "28:33:19",
+          "gain_ticks": 1121764
+        },
+        "defeat_blaine": {
+          "previous": "34:24:50",
+          "current": "29:26:38",
+          "gain_ticks": 1073533
+        },
+        "defeat_sabrina": {
+          "previous": "30:54:38",
+          "current": "25:39:49",
+          "gain_ticks": 1133336
+        },
+        "defeat_giovanni": {
+          "previous": "34:50:11",
+          "current": "29:52:22",
+          "gain_ticks": 1072116
+        },
+        "cross_victory_road": {
+          "previous": "36:20:07",
+          "current": "31:26:40",
+          "gain_ticks": 1056428
+        },
+        "defeat_lorelei": {
+          "previous": "41:37:36",
+          "current": "46:06:44",
+          "gain_ticks": -968849
+        },
+        "defeat_lance": {
+          "previous": "48:14:13",
+          "current": "52:54:15",
+          "gain_ticks": -1008134
+        },
+        "enter_hall_of_fame": {
+          "previous": "55:36:58",
+          "current": "61:38:19",
+          "gain_ticks": -1300887
+        }
+      }
+    },
+    "giovanni": {
+      "case": "same-seed",
+      "same_origin": true,
+      "matching_paid_prefix": 539,
+      "historical_steps": 856,
+      "first_divergence": {
+        "current": {
+          "step": "17d74ff63bdee3a73b9cb2944b1819ccb165adda29892086f355da6a960866a9",
+          "start": "25:26:46",
+          "end": "25:27:09",
+          "kind": "advance_story",
+          "selector": "model_exploration",
+          "status": "succeeded",
+          "objective": "defeat_sabrina",
+          "map_before": 23,
+          "map_after": 10,
+          "cartridge_before": "7c0e78ffbbc203d747f68cf00392634541ab99a7781fb3d3533d19939891d579",
+          "cartridge_after": "284a9215583eacd6d6be77024f3be831e00148fa8e8d43193c8c6f8bf45a403e"
+        },
+        "past": {
+          "step": "a839594ca247c58894b65b7383ab866821529dfafa3457bb32f438b09f18ff91",
+          "start": "25:26:46",
+          "end": "29:20:24",
+          "kind": "develop_team",
+          "selector": "model_greedy",
+          "status": "failed",
+          "objective": null,
+          "map_before": 23,
+          "map_after": 133,
+          "cartridge_before": "7c0e78ffbbc203d747f68cf00392634541ab99a7781fb3d3533d19939891d579",
+          "cartridge_after": "69713ea93b04786928bf1860e2ed37700bfe7a12f35be2b7a254269b67cd458f"
+        }
+      },
+      "hall_previous": "63:00:37",
+      "wall_to_hall": 7285.464328527451,
+      "wall_display": "2:01:25",
+      "whole_worker": 7287.245962142944,
+      "wall_gain": 673.4897649288177,
+      "matched_splits": {
+        "defeat_brock": {
+          "previous": "1:57:44",
+          "current": "1:57:44",
+          "gain_ticks": 0
+        },
+        "defeat_misty": {
+          "previous": "6:08:52",
+          "current": "6:08:52",
+          "gain_ticks": 0
+        },
+        "defeat_surge": {
+          "previous": "9:54:22",
+          "current": "9:54:22",
+          "gain_ticks": 0
+        },
+        "defeat_erika": {
+          "previous": "14:48:40",
+          "current": "14:48:40",
+          "gain_ticks": 0
+        },
+        "defeat_koga": {
+          "previous": "32:26:27",
+          "current": "28:33:19",
+          "gain_ticks": 839305
+        },
+        "defeat_blaine": {
+          "previous": "33:57:03",
+          "current": "29:26:38",
+          "gain_ticks": 973509
+        },
+        "defeat_sabrina": {
+          "previous": "29:49:01",
+          "current": "25:39:49",
+          "gain_ticks": 897075
+        },
+        "defeat_giovanni": {
+          "previous": "34:22:55",
+          "current": "29:52:22",
+          "gain_ticks": 973983
+        },
+        "cross_victory_road": {
+          "previous": "37:06:05",
+          "current": "31:26:40",
+          "gain_ticks": 1221880
+        },
+        "defeat_lorelei": {
+          "previous": "48:53:04",
+          "current": "46:06:44",
+          "gain_ticks": 598792
+        },
+        "defeat_lance": {
+          "previous": "59:24:12",
+          "current": "52:54:15",
+          "gain_ticks": 1403804
+        },
+        "enter_hall_of_fame": {
+          "previous": "63:00:37",
+          "current": "61:38:19",
+          "gain_ticks": 296261
+        }
+      }
+    },
+    "intervention_receipts": {
+      "ASSIGNED-SABRINA.json": "9dd19b1037174400868b0ff56071ed642de655485683d614daf8eaed3f706cd4",
+      "LAST-REVIVE-DECISION.json": "e7e53fb7e7cac7fbaa843a39c095246a13d52790e7e22befe32729bd13475c2e"
+    },
+    "resource_menu_occurrences": [
+      "11eceab8896fdd98717acbfeb054c214aae5c857f5c68fdff1d27af606572a45"
+    ],
+    "enrolled_state_hash": "a341dc5cedbab2f652b0c0dccdeb1ea888d83e2335143f177d2900f2f76fde7e",
+    "checkpoint_comparison": {
+      "checkpoint": "61:38:19",
+      "fresh": "61:38:19",
+      "gain_ticks": 0
+    },
+    "original_seed_fresh_hall": true,
+    "matched_paid_suffix": {
+      "checkpoint_steps": 112,
+      "fresh_steps": 112,
+      "matching_paid_steps": 112,
+      "first_difference": null,
+      "terminal_cartridge_match": true,
+      "identical_full_suffix": true
+    }
+  },
+  "fresh_sabrina_prefix": {
+    "first_checkpoint_trigger": "Sabrina",
+    "pre": "7c0e78ffbbc203d747f68cf00392634541ab99a7781fb3d3533d19939891d579",
+    "clock": "25:26:46",
+    "parent": "a839594ca247c58894b65b7383ab866821529dfafa3457bb32f438b09f18ff91",
+    "fresh": "17d74ff63bdee3a73b9cb2944b1819ccb165adda29892086f355da6a960866a9",
+    "old_choice": "develop_team",
+    "new_choice": "advance_story",
+    "receipt": "9dd19b1037174400868b0ff56071ed642de655485683d614daf8eaed3f706cd4",
+    "metadata": "defer the second post-Silph training trip once"
+  },
+  "three_hour_review": {
+    "utc": "2026-11-25T03:17:37.166800+00:00",
+    "hours_since_open": 3.015855136944445,
+    "active_case": "fresh-reserve",
+    "worker": "a07d0dadf716d8f61820a5dd991c7e39f2ddca13992d9011538beacf6bd2f73b",
+    "worker_seconds": 3923.669085741043,
+    "in_game": "31:16:53",
+    "badges": 8,
+    "registered": 17,
+    "step": "33b4608d71ae32de7690a6b46b247927ef6787ca639ddee1e583655076e0dd25",
+    "qualifying_gate": "04ce8ec0389819cc86218834d5fa741fc182c2b49d1ca6caef32c917cf46ecaa",
+    "decision": "The three-hour investigation window has elapsed. Finish the already-qualified original-seed power-on attempt and close the session with all costs. Keep additional gameplay for the next session."
+  },
+  "fresh_choice_earned": {
+    "origin": "82aa15051e695e29c4cbe575e34d6dd911feb94106ce02ba85d5c0ad1c8095bb",
+    "case": "11eceab8896fdd98717acbfeb054c214aae5c857f5c68fdff1d27af606572a45",
+    "checkpoint": "4b8cc911fa0230d35f72b8f5708d57a54f17f5bf08598e474aa164b8bbc6173f",
+    "decision": "e7e53fb7e7cac7fbaa843a39c095246a13d52790e7e22befe32729bd13475c2e",
+    "pre": "a341dc5cedbab2f652b0c0dccdeb1ea888d83e2335143f177d2900f2f76fde7e",
+    "post": "6063876ff79eb1d626b7bb860c2bb63e856b7f81592d5da324ed777393496132",
+    "paid": {
+      "actions": 421,
+      "cash_spent": 3387,
+      "completed_actions": 421,
+      "frames": 40188
+    },
+    "before_cash": 6773,
+    "after_cash": 3386,
+    "before": "50:20:45",
+    "after": "50:31:55",
+    "selected_index": 0,
+    "mode": "model_greedy",
+    "applied_objective": "defeat_bruno",
+    "same_before": true,
+    "same_after": true,
+    "offered_bindings_equal": true,
+    "source_menus_exact": true,
+    "score_max_absolute_delta": 0.0
+  },
+  "projection": {
+    "private_file_sha256": "6976eac56931a8e93c12738f0c4fc4dee50713c58663fddf12bf9c20b2cf8713",
+    "summarized_fields": [
+      "same_seed_checkpoint",
+      "receipt_summary",
+      "new_seed",
+      "original_fresh",
+      "historical_revives",
+      "workers"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

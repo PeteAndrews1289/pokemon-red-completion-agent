@@ -1,0 +1,129 @@
+{
+  "study": "hof-speed-comparisons-20261120-02",
+  "scope": "Timed Hall of Fame copies",
+  "conclusions": "Closed 12 new timed comparison branches. Shorter early preparation regressed by 2:10:21 on the held-out opening. The alternate League opener saved 2:38:31 and 0:23:42 through victory on two TRAIN parties. The reference reached the Route 12 gate 22 times.",
+  "measurements": [
+    {
+      "case": "course-3217-league-final",
+      "endpoint": "enter_hall_of_fame",
+      "cartridge": "14:45:37",
+      "guarded_minutes": 12.5,
+      "losses": {
+        "defeat_agatha": 3,
+        "defeat_champion": 3,
+        "defeat_lance": 3,
+        "defeat_lorelei": 1
+      }
+    },
+    {
+      "case": "course-3373-league-final-cont1",
+      "endpoint": "enter_hall_of_fame",
+      "cartridge": "14:10:34",
+      "guarded_minutes": 28.3,
+      "losses": {
+        "defeat_agatha": 2,
+        "defeat_champion": 4,
+        "defeat_lance": 7
+      }
+    },
+    {
+      "case": "early-2153-base-cont1",
+      "endpoint": "defeat_surge",
+      "cartridge": "11:51:32",
+      "guarded_minutes": 18.8,
+      "losses": {
+        "defeat_misty": 2,
+        "defeat_surge": 5
+      }
+    },
+    {
+      "case": "gym-2047-after-badge",
+      "endpoint": "cross_victory_road",
+      "cartridge": "3:28:15",
+      "guarded_minutes": 18.5,
+      "losses": {
+        "cross_victory_road": 6
+      }
+    },
+    {
+      "case": "gym-2047-model-cont1",
+      "endpoint": "defeat_giovanni",
+      "cartridge": "8:02:52",
+      "guarded_minutes": 9.6,
+      "losses": {}
+    },
+    {
+      "case": "gym-2047-model-from-entry",
+      "endpoint": "cross_victory_road",
+      "cartridge": "15:50:29",
+      "guarded_minutes": 23.0,
+      "losses": {
+        "cross_victory_road": 4
+      }
+    },
+    {
+      "case": "heldout-3217-base",
+      "endpoint": "defeat_surge",
+      "cartridge": "7:46:02",
+      "guarded_minutes": 12.8,
+      "losses": {
+        "defeat_misty": 1
+      }
+    },
+    {
+      "case": "heldout-3217-combined-cont1",
+      "endpoint": "defeat_surge",
+      "cartridge": "9:56:23",
+      "guarded_minutes": 16.5,
+      "losses": {
+        "defeat_misty": 2,
+        "defeat_surge": 5
+      }
+    },
+    {
+      "case": "lance-3373-alternate",
+      "endpoint": "enter_hall_of_fame",
+      "cartridge": "14:10:34",
+      "guarded_minutes": 27.5,
+      "losses": {
+        "defeat_agatha": 2,
+        "defeat_champion": 4,
+        "defeat_lance": 7
+      }
+    },
+    {
+      "case": "lance-3373-normal",
+      "endpoint": "enter_hall_of_fame",
+      "cartridge": "14:34:16",
+      "guarded_minutes": 13.2,
+      "losses": {
+        "defeat_champion": 3,
+        "defeat_lance": 5
+      }
+    },
+    {
+      "case": "silph-2047-fuchsia-gate-cont1",
+      "endpoint": "cross_victory_road",
+      "cartridge": "14:59:23",
+      "guarded_minutes": 78.7,
+      "losses": {
+        "cross_victory_road": 2,
+        "defeat_blaine": 1,
+        "liberate_silph": 6
+      }
+    },
+    {
+      "case": "silph-2047-organic",
+      "endpoint": "cross_victory_road",
+      "cartridge": "22:31:43",
+      "guarded_minutes": 85.1,
+      "losses": {
+        "cross_victory_road": 22,
+        "liberate_silph": 19
+      }
+    }
+  ],
+  "campaigns_started": 0,
+  "weights_fitted": false,
+  "roadmap_delta_percentage_points": 0
+}

@@ -1,0 +1,22 @@
+{
+  "checkpoint_partition": "train",
+  "findings": {
+    "B": {
+      "steps": 9,
+      "time": "0:12:19"
+    },
+    "D": {
+      "steps": 8,
+      "time": "0:09:13"
+    },
+    "approach": {
+      "steps": 9,
+      "time": "0:18:17"
+    }
+  },
+  "fit_calls": 0,
+  "partition": "development",
+  "session": "victory-road-2047-ready-20261120-01",
+  "status": "closed_matched_train_study",
+  "summary": "Ready for a same-seed timed development run on 7a1ee220a5b3. Both stopped 2047 copies escaped and reached Indigo Plateau, and the normal player completed both actions that used to stop. Physical power-on and same-save resume passed. The split dashboard is in standby."
+}

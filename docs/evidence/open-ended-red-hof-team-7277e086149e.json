@@ -1,0 +1,514 @@
+{
+  "session": "open-ended-red-hof-team-7277e086149e",
+  "seed": 202611161702301,
+  "build": "7277e086149ec14c35a412577d745e8e750979fbfe24700b7f2704d69c992233",
+  "game": "62:56:14",
+  "wall": "1:53:25",
+  "previous_game": "67:02:44",
+  "previous_wall": "2:15:08",
+  "game_delta_seconds": -14790,
+  "wall_delta_seconds": -1302.6398041248322,
+  "uninterrupted": true,
+  "continuations": 0,
+  "receipted_actions": {
+    "action_types": {
+      "acquire_species": 16,
+      "advance_story": 726,
+      "develop_team": 23,
+      "manage_storage": 2,
+      "recover_control": 22,
+      "restore_team": 98,
+      "resupply": 52
+    },
+    "explicit_battle_outcomes": {
+      "lost": 11,
+      "won": 82
+    },
+    "observed_cost": {
+      "actions": 171826,
+      "cash_spent": -30362,
+      "completed_actions": 171826,
+      "frames": 13602432
+    },
+    "reported_setbacks_and_errors": {
+      "Gen1FieldBlackoutPending": 1,
+      "RetainedTrainerBattleDecisionBudgetReached": 1,
+      "RouteExecutionError": 2,
+      "StoryBattleDecisionBudgetReached": 18,
+      "ordinary_setbacks": 39
+    },
+    "total_outcomes": 939
+  },
+  "spend": {
+    "actions": 172004,
+    "cash_debits": 256883,
+    "decisions": 939,
+    "frames": 13623648,
+    "heals": 168,
+    "seconds": 6733.2686359699
+  },
+  "previous_spend": {
+    "actions": 182486,
+    "cash_debits": 289432,
+    "decisions": 949,
+    "frames": 14512008,
+    "heals": 165,
+    "seconds": 8085.850527192641
+  },
+  "previous_preparation": {
+    "selection_count": 27,
+    "frames": 3579588,
+    "plateau_actions": 6,
+    "plateau_frames": 741420,
+    "plateau_wild_battles": 35
+  },
+  "preparation": {
+    "selection_count": 23,
+    "frames": 3330384,
+    "plateau_actions": 2,
+    "plateau_frames": 492216,
+    "plateau_wild_battles": 22
+  },
+  "registered": 18,
+  "fits": 0,
+  "splits": {
+    "private_record_sha256": "167f35f4ad40ec09dd8a9e927e25c03ed5aa2ce04efebbba706bc06b315faa54",
+    "record_items": 40
+  },
+  "study_worker_seconds": {
+    "plateau-control": 2469.9944548606873,
+    "plateau-reserves": 1194.0342726707458,
+    "qualification-finish": 68.04412937164307,
+    "qualification-opening": 60.75515389442444,
+    "qualification-resume": 55.34642004966736
+  },
+  "league_reliance": {
+    "historical": {
+      "duplicate_endpoints": 0,
+      "workload": {
+        "records": 91,
+        "attack_choices": 2411,
+        "ace_attack_choices": 551,
+        "opponent_faints_on_attack": 197,
+        "ace_opponent_faints_on_attack": 149,
+        "saw_ace_down": 35,
+        "backup_attack_ace_down": 548,
+        "recorded_win": 38,
+        "win_with_ace_down": 4
+      },
+      "by_boss": {
+        "lorelei": {
+          "records": 36,
+          "attack_choices": 1238,
+          "ace_attack_choices": 331,
+          "opponent_faints_on_attack": 73,
+          "ace_opponent_faints_on_attack": 55,
+          "saw_ace_down": 7,
+          "backup_attack_ace_down": 7,
+          "recorded_win": 13,
+          "win_with_ace_down": 0
+        },
+        "agatha": {
+          "records": 13,
+          "attack_choices": 211,
+          "ace_attack_choices": 81,
+          "opponent_faints_on_attack": 42,
+          "ace_opponent_faints_on_attack": 33,
+          "backup_attack_ace_down": 51,
+          "saw_ace_down": 6,
+          "recorded_win": 7,
+          "win_with_ace_down": 0
+        },
+        "bruno": {
+          "records": 13,
+          "attack_choices": 94,
+          "opponent_faints_on_attack": 52,
+          "ace_attack_choices": 58,
+          "ace_opponent_faints_on_attack": 37,
+          "backup_attack_ace_down": 2,
+          "saw_ace_down": 1,
+          "recorded_win": 13,
+          "win_with_ace_down": 1
+        },
+        "lance": {
+          "records": 25,
+          "attack_choices": 822,
+          "opponent_faints_on_attack": 22,
+          "ace_attack_choices": 54,
+          "ace_opponent_faints_on_attack": 16,
+          "backup_attack_ace_down": 481,
+          "saw_ace_down": 18,
+          "recorded_win": 4,
+          "win_with_ace_down": 3
+        },
+        "champion": {
+          "records": 4,
+          "attack_choices": 46,
+          "backup_attack_ace_down": 7,
+          "opponent_faints_on_attack": 8,
+          "saw_ace_down": 3,
+          "ace_attack_choices": 27,
+          "ace_opponent_faints_on_attack": 8,
+          "recorded_win": 1,
+          "win_with_ace_down": 0
+        }
+      },
+      "end_reasons": {
+        "decision_budget": 34,
+        "party_defeated": 19,
+        "battle_won": 38
+      },
+      "observed_strongest_species": {
+        "28": 212
+      },
+      "entry": {
+        "levels": [
+          50,
+          21,
+          32,
+          26,
+          21,
+          24
+        ],
+        "species": [
+          28,
+          166,
+          38,
+          186,
+          108,
+          35
+        ],
+        "receipt": "runs/segment-117/native/episode/step-005/outcome.json"
+      },
+      "hall": {
+        "levels": [
+          77,
+          26,
+          45,
+          36,
+          34,
+          26
+        ],
+        "species": [
+          28,
+          166,
+          38,
+          186,
+          45,
+          35
+        ],
+        "receipt": "runs/segment-165/native/episode/step-005/outcome.json"
+      }
+    },
+    "previous": {
+      "duplicate_endpoints": 0,
+      "workload": {
+        "records": 85,
+        "attack_choices": 1923,
+        "ace_attack_choices": 665,
+        "opponent_faints_on_attack": 252,
+        "ace_opponent_faints_on_attack": 224,
+        "saw_ace_down": 24,
+        "backup_attack_ace_down": 91,
+        "recorded_win": 43,
+        "win_with_ace_down": 1
+      },
+      "by_boss": {
+        "lorelei": {
+          "records": 43,
+          "attack_choices": 1340,
+          "ace_attack_choices": 324,
+          "opponent_faints_on_attack": 96,
+          "ace_opponent_faints_on_attack": 78,
+          "saw_ace_down": 10,
+          "backup_attack_ace_down": 3,
+          "recorded_win": 14,
+          "win_with_ace_down": 0
+        },
+        "bruno": {
+          "records": 14,
+          "attack_choices": 89,
+          "ace_attack_choices": 85,
+          "opponent_faints_on_attack": 56,
+          "ace_opponent_faints_on_attack": 56,
+          "saw_ace_down": 1,
+          "recorded_win": 14,
+          "win_with_ace_down": 1,
+          "backup_attack_ace_down": 4
+        },
+        "agatha": {
+          "records": 14,
+          "attack_choices": 163,
+          "ace_attack_choices": 105,
+          "opponent_faints_on_attack": 52,
+          "ace_opponent_faints_on_attack": 49,
+          "saw_ace_down": 4,
+          "recorded_win": 10,
+          "win_with_ace_down": 0,
+          "backup_attack_ace_down": 11
+        },
+        "lance": {
+          "records": 10,
+          "attack_choices": 244,
+          "opponent_faints_on_attack": 31,
+          "ace_attack_choices": 86,
+          "ace_opponent_faints_on_attack": 25,
+          "backup_attack_ace_down": 67,
+          "saw_ace_down": 6,
+          "recorded_win": 4,
+          "win_with_ace_down": 0
+        },
+        "champion": {
+          "records": 4,
+          "attack_choices": 87,
+          "ace_attack_choices": 65,
+          "opponent_faints_on_attack": 17,
+          "ace_opponent_faints_on_attack": 16,
+          "saw_ace_down": 3,
+          "backup_attack_ace_down": 6,
+          "recorded_win": 1,
+          "win_with_ace_down": 0
+        }
+      },
+      "end_reasons": {
+        "decision_budget": 19,
+        "party_defeated": 23,
+        "battle_won": 43
+      },
+      "observed_strongest_species": {
+        "28": 172
+      },
+      "entry": {
+        "levels": [
+          52,
+          20,
+          18,
+          18,
+          26,
+          27
+        ],
+        "species": [
+          28,
+          108,
+          5,
+          165,
+          38,
+          186
+        ],
+        "receipt": "runs/segment-111/native/episode/step-003/outcome.json"
+      },
+      "hall": {
+        "levels": [
+          86,
+          32,
+          19,
+          26,
+          32,
+          35
+        ],
+        "species": [
+          28,
+          45,
+          5,
+          166,
+          38,
+          186
+        ],
+        "receipt": "runs/segment-146/native/episode/step-002/outcome.json"
+      }
+    },
+    "candidate": {
+      "duplicate_endpoints": 0,
+      "workload": {
+        "records": 70,
+        "attack_choices": 1662,
+        "ace_attack_choices": 465,
+        "opponent_faints_on_attack": 193,
+        "ace_opponent_faints_on_attack": 171,
+        "saw_ace_down": 18,
+        "backup_attack_ace_down": 237,
+        "recorded_win": 36,
+        "win_with_ace_down": 0
+      },
+      "by_boss": {
+        "lorelei": {
+          "records": 33,
+          "attack_choices": 1119,
+          "ace_attack_choices": 211,
+          "opponent_faints_on_attack": 68,
+          "ace_opponent_faints_on_attack": 51,
+          "saw_ace_down": 4,
+          "backup_attack_ace_down": 2,
+          "recorded_win": 13,
+          "win_with_ace_down": 0
+        },
+        "bruno": {
+          "records": 13,
+          "attack_choices": 86,
+          "ace_attack_choices": 86,
+          "opponent_faints_on_attack": 52,
+          "ace_opponent_faints_on_attack": 52,
+          "saw_ace_down": 0,
+          "recorded_win": 13,
+          "win_with_ace_down": 0
+        },
+        "agatha": {
+          "records": 13,
+          "attack_choices": 151,
+          "ace_attack_choices": 95,
+          "opponent_faints_on_attack": 44,
+          "ace_opponent_faints_on_attack": 44,
+          "backup_attack_ace_down": 34,
+          "saw_ace_down": 6,
+          "recorded_win": 7,
+          "win_with_ace_down": 0
+        },
+        "lance": {
+          "records": 9,
+          "attack_choices": 273,
+          "ace_attack_choices": 58,
+          "opponent_faints_on_attack": 21,
+          "ace_opponent_faints_on_attack": 17,
+          "backup_attack_ace_down": 183,
+          "saw_ace_down": 7,
+          "recorded_win": 2,
+          "win_with_ace_down": 0
+        },
+        "champion": {
+          "records": 2,
+          "attack_choices": 33,
+          "ace_attack_choices": 15,
+          "opponent_faints_on_attack": 8,
+          "ace_opponent_faints_on_attack": 7,
+          "backup_attack_ace_down": 18,
+          "saw_ace_down": 1,
+          "recorded_win": 1,
+          "win_with_ace_down": 0
+        }
+      },
+      "end_reasons": {
+        "decision_budget": 18,
+        "party_defeated": 16,
+        "battle_won": 36
+      },
+      "observed_strongest_species": {
+        "28": 162
+      },
+      "entry": {
+        "levels": [
+          52,
+          20,
+          18,
+          18,
+          26,
+          27
+        ],
+        "species": [
+          28,
+          108,
+          5,
+          165,
+          38,
+          186
+        ],
+        "receipt": "runs/segment-111/native/episode/step-003/outcome.json"
+      },
+      "hall": {
+        "levels": [
+          81,
+          30,
+          29,
+          18,
+          21,
+          34
+        ],
+        "species": [
+          28,
+          45,
+          38,
+          165,
+          35,
+          186
+        ],
+        "receipt": "runs/segment-143/native/episode/step-002/outcome.json"
+      }
+    }
+  },
+  "paired": [
+    {
+      "start_ticks": 8490611,
+      "end_ticks": 14481871,
+      "first_step_to_last_seconds": 2419.9882616996765,
+      "preparation_costs": {
+        "actions": 10512,
+        "cash_spent": 0,
+        "completed_actions": 10512,
+        "frames": 741420
+      },
+      "counters": {
+        "actions": 67877,
+        "cash_debits": 220715,
+        "decisions": 175,
+        "frames": 5996220,
+        "heals": 60,
+        "seconds": 2400.87788845913
+      },
+      "setbacks": {
+        "StoryBattleDecisionBudgetReached": 16,
+        "ordinary_setbacks": 23,
+        "explicit_battle_losses": 8,
+        "RetainedTrainerBattleDecisionBudgetReached": 3
+      },
+      "phase_seconds": {
+        "execution": 607.2294034650549,
+        "menu_and_boundary_observation": 1724.1187174111838,
+        "outcome_diagnostics": 0.46312049677362666,
+        "selection_and_receipt": 15.950630656559952,
+        "selection_diagnostics": 0.00029293104307726026,
+        "terminal_observation": 3.204704495787155,
+        "verification": 0.7154416070552543
+      }
+    },
+    {
+      "start_ticks": 8490611,
+      "end_ticks": 13594440,
+      "first_step_to_last_seconds": 1139.788813829422,
+      "preparation_costs": {
+        "actions": 6966,
+        "cash_spent": 0,
+        "completed_actions": 6966,
+        "frames": 492216
+      },
+      "counters": {
+        "actions": 57395,
+        "cash_debits": 188166,
+        "decisions": 165,
+        "frames": 5107860,
+        "heals": 63,
+        "seconds": 1095.6952016999712
+      },
+      "setbacks": {
+        "StoryBattleDecisionBudgetReached": 17,
+        "ordinary_setbacks": 16,
+        "explicit_battle_losses": 5,
+        "RetainedTrainerBattleDecisionBudgetReached": 1
+      },
+      "phase_seconds": {
+        "execution": 508.1083105719299,
+        "menu_and_boundary_observation": 542.3766274070367,
+        "outcome_diagnostics": 0.4396932701347396,
+        "selection_and_receipt": 9.468198932416271,
+        "selection_diagnostics": 0.00022473977878689766,
+        "terminal_observation": 3.010581915616058,
+        "verification": 0.5916421525762416
+      }
+    }
+  ],
+  "projection": {
+    "private_file_sha256": "b9cc453e7638178bd53cbcc567081e339e0c65c30fa4fef430749bf7b7fb1c1d",
+    "summarized_fields": [
+      "splits"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

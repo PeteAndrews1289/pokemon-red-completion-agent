@@ -1,0 +1,813 @@
+{
+  "session": "team-balance-audit-20261122-01",
+  "seed": 202611161702301,
+  "scope": "same-seed paid diagnostic copies",
+  "result": "The ace-focused copy reached the Hall at 59:54:29 on the cartridge, 3:01:44 earlier than the two-evolution copy from the identical save. The ace-focused allocation is the fastest tested League finish on this opening. It is eligible for fresh same-seed qualification. The fresh benchmark is 62:56:14 cartridge and 1:53:25 wall.",
+  "next": "From the same 39:18:30 save, allow only Ekans to train toward Arbok. Use the Spearow-only comparison to isolate the other evolution if needed. On a fixed resulting party, compare ordinary switches with keeping Blastoise in while it can legally fight. Include every heal, swap, loss and rematch through the Hall. Compare the winner with the ace-focused result, then qualify the fastest option and run it from fresh power-on on seed 202611161702301 for the dashboard.",
+  "fresh": {
+    "game": "62:56:14",
+    "wall": "1:53:25",
+    "previous_game": "67:02:44",
+    "previous_wall": "2:15:08",
+    "uninterrupted": true,
+    "continuations": 0,
+    "fits": 0,
+    "training": 0,
+    "seed": 202611161702301,
+    "registrations": 18,
+    "run_id": "open-ended-red-hof-team-7277e086149e/campaign-1"
+  },
+  "roles": {
+    "by_species": {
+      "Blastoise": {
+        "attack": 465,
+        "attacks_with_faint_count": 429,
+        "opponent_faints_on_attack": 171,
+        "status_changed_on_attack": 23,
+        "switch_prompt": 171,
+        "voluntary_switch": 47,
+        "forced_switch": 12
+      },
+      "Spearow": {
+        "forced_switch": 1
+      },
+      "Gloom": {
+        "attack": 626,
+        "attacks_with_faint_count": 626,
+        "opponent_faints_on_attack": 5,
+        "status_changed_on_attack": 20,
+        "voluntary_switch": 352,
+        "forced_switch": 17,
+        "switch_prompt": 6,
+        "forced_struggle": 9
+      },
+      "Rattata": {
+        "attack": 49,
+        "attacks_with_faint_count": 49,
+        "opponent_faints_on_attack": 0,
+        "voluntary_switch": 12,
+        "forced_switch": 22,
+        "status_changed_on_attack": 2
+      },
+      "Ekans": {
+        "attack": 39,
+        "attacks_with_faint_count": 39,
+        "opponent_faints_on_attack": 1,
+        "voluntary_switch": 38,
+        "switch_prompt": 1,
+        "forced_switch": 2
+      },
+      "Kadabra": {
+        "voluntary_switch": 14,
+        "attack": 34,
+        "attacks_with_faint_count": 34,
+        "opponent_faints_on_attack": 1,
+        "forced_switch": 23,
+        "switch_prompt": 1
+      },
+      "Fearow": {
+        "attack": 75,
+        "attacks_with_faint_count": 75,
+        "opponent_faints_on_attack": 0,
+        "forced_switch": 22,
+        "voluntary_switch": 10
+      },
+      "Arbok": {
+        "attack": 374,
+        "attacks_with_faint_count": 374,
+        "opponent_faints_on_attack": 15,
+        "voluntary_switch": 303,
+        "forced_switch": 18,
+        "switch_prompt": 15,
+        "status_changed_on_attack": 3
+      }
+    },
+    "by_boss": {
+      "lorelei": {
+        "decision_budget": 16,
+        "party_defeated": 4,
+        "battle_won": 13
+      },
+      "bruno": {
+        "battle_won": 13
+      },
+      "agatha": {
+        "party_defeated": 6,
+        "battle_won": 7
+      },
+      "lance": {
+        "party_defeated": 5,
+        "decision_budget": 2,
+        "battle_won": 2
+      },
+      "champion": {
+        "party_defeated": 1,
+        "battle_won": 1
+      }
+    },
+    "boss_species": {
+      "lorelei": {
+        "Blastoise": {
+          "attack": 211,
+          "attacks_with_faint_count": 198,
+          "opponent_faints_on_attack": 51,
+          "status_changed_on_attack": 23,
+          "switch_prompt": 51,
+          "voluntary_switch": 38,
+          "forced_switch": 2
+        },
+        "Spearow": {
+          "forced_switch": 1
+        },
+        "Gloom": {
+          "attack": 502,
+          "attacks_with_faint_count": 502,
+          "opponent_faints_on_attack": 5,
+          "status_changed_on_attack": 17,
+          "voluntary_switch": 315,
+          "forced_switch": 13,
+          "switch_prompt": 5
+        },
+        "Rattata": {
+          "attack": 30,
+          "attacks_with_faint_count": 30,
+          "opponent_faints_on_attack": 0,
+          "voluntary_switch": 10,
+          "forced_switch": 17
+        },
+        "Ekans": {
+          "attack": 39,
+          "attacks_with_faint_count": 39,
+          "opponent_faints_on_attack": 1,
+          "voluntary_switch": 38,
+          "switch_prompt": 1,
+          "forced_switch": 2
+        },
+        "Kadabra": {
+          "voluntary_switch": 6,
+          "attack": 5,
+          "attacks_with_faint_count": 5,
+          "opponent_faints_on_attack": 0,
+          "forced_switch": 11
+        },
+        "Fearow": {
+          "attack": 67,
+          "attacks_with_faint_count": 67,
+          "opponent_faints_on_attack": 0,
+          "forced_switch": 16,
+          "voluntary_switch": 10
+        },
+        "Arbok": {
+          "attack": 265,
+          "attacks_with_faint_count": 265,
+          "opponent_faints_on_attack": 11,
+          "voluntary_switch": 257,
+          "forced_switch": 11,
+          "switch_prompt": 11,
+          "status_changed_on_attack": 1
+        }
+      },
+      "bruno": {
+        "Blastoise": {
+          "attack": 86,
+          "attacks_with_faint_count": 73,
+          "opponent_faints_on_attack": 52,
+          "switch_prompt": 52
+        }
+      },
+      "agatha": {
+        "Blastoise": {
+          "attack": 95,
+          "attacks_with_faint_count": 88,
+          "opponent_faints_on_attack": 44,
+          "switch_prompt": 44,
+          "forced_switch": 4,
+          "voluntary_switch": 3
+        },
+        "Gloom": {
+          "attack": 4,
+          "attacks_with_faint_count": 4,
+          "opponent_faints_on_attack": 0,
+          "forced_switch": 2
+        },
+        "Fearow": {
+          "attack": 3,
+          "attacks_with_faint_count": 3,
+          "opponent_faints_on_attack": 0,
+          "forced_switch": 2
+        },
+        "Rattata": {
+          "attack": 8,
+          "attacks_with_faint_count": 8,
+          "opponent_faints_on_attack": 0,
+          "status_changed_on_attack": 1,
+          "voluntary_switch": 2,
+          "forced_switch": 3
+        },
+        "Kadabra": {
+          "attack": 15,
+          "attacks_with_faint_count": 15,
+          "opponent_faints_on_attack": 0,
+          "forced_switch": 6,
+          "voluntary_switch": 1
+        },
+        "Arbok": {
+          "voluntary_switch": 10,
+          "attack": 26,
+          "attacks_with_faint_count": 26,
+          "opponent_faints_on_attack": 0,
+          "forced_switch": 2
+        }
+      },
+      "lance": {
+        "Blastoise": {
+          "attack": 58,
+          "attacks_with_faint_count": 56,
+          "opponent_faints_on_attack": 17,
+          "switch_prompt": 17,
+          "voluntary_switch": 6,
+          "forced_switch": 5
+        },
+        "Arbok": {
+          "attack": 79,
+          "attacks_with_faint_count": 79,
+          "opponent_faints_on_attack": 4,
+          "voluntary_switch": 32,
+          "status_changed_on_attack": 2,
+          "switch_prompt": 4,
+          "forced_switch": 5
+        },
+        "Kadabra": {
+          "voluntary_switch": 2,
+          "attack": 6,
+          "attacks_with_faint_count": 6,
+          "opponent_faints_on_attack": 0,
+          "forced_switch": 5
+        },
+        "Fearow": {
+          "attack": 4,
+          "attacks_with_faint_count": 4,
+          "opponent_faints_on_attack": 0,
+          "forced_switch": 3
+        },
+        "Gloom": {
+          "attack": 120,
+          "attacks_with_faint_count": 120,
+          "opponent_faints_on_attack": 0,
+          "forced_switch": 1,
+          "status_changed_on_attack": 3,
+          "voluntary_switch": 37,
+          "forced_struggle": 9,
+          "switch_prompt": 1
+        },
+        "Rattata": {
+          "attack": 6,
+          "attacks_with_faint_count": 6,
+          "opponent_faints_on_attack": 0,
+          "status_changed_on_attack": 1,
+          "forced_switch": 1
+        }
+      },
+      "champion": {
+        "Blastoise": {
+          "attack": 15,
+          "attacks_with_faint_count": 14,
+          "opponent_faints_on_attack": 7,
+          "switch_prompt": 7,
+          "forced_switch": 1
+        },
+        "Kadabra": {
+          "voluntary_switch": 5,
+          "attack": 8,
+          "attacks_with_faint_count": 8,
+          "opponent_faints_on_attack": 1,
+          "switch_prompt": 1,
+          "forced_switch": 1
+        },
+        "Fearow": {
+          "attack": 1,
+          "attacks_with_faint_count": 1,
+          "opponent_faints_on_attack": 0,
+          "forced_switch": 1
+        },
+        "Rattata": {
+          "attack": 5,
+          "attacks_with_faint_count": 5,
+          "opponent_faints_on_attack": 0,
+          "forced_switch": 1
+        },
+        "Arbok": {
+          "attack": 4,
+          "attacks_with_faint_count": 4,
+          "opponent_faints_on_attack": 0,
+          "voluntary_switch": 4
+        },
+        "Gloom": {
+          "forced_switch": 1
+        }
+      }
+    },
+    "closing": {
+      "decision_budget": 18,
+      "party_defeated": 16,
+      "battle_won": 36
+    },
+    "records": 70,
+    "wins_ending_ace_fainted": 0
+  },
+  "attack_observations": {
+    "Blastoise": {
+      "same_opponent_attacks": 256,
+      "gained_status_without_hp_drop": 17,
+      "hp_fell": 169
+    },
+    "Gloom": {
+      "same_opponent_attacks": 621,
+      "hp_fell": 465,
+      "gained_status_without_hp_drop": 20
+    },
+    "Rattata": {
+      "same_opponent_attacks": 49,
+      "hp_fell": 38
+    },
+    "Ekans": {
+      "same_opponent_attacks": 38,
+      "hp_fell": 36
+    },
+    "Kadabra": {
+      "same_opponent_attacks": 33,
+      "hp_fell": 17
+    },
+    "Fearow": {
+      "same_opponent_attacks": 75,
+      "hp_fell": 58
+    },
+    "Arbok": {
+      "same_opponent_attacks": 359,
+      "hp_fell": 323
+    }
+  },
+  "opening_losses": {
+    "lorelei": {
+      "receipt": {
+        "artifact": "outcome.json",
+        "sha256": "601b9d17059de6577c3eeb6bb03cc1539d5310b50a5f3b698908d46511b448b2"
+      },
+      "party": [
+        {
+          "species": "pokemon.red.gb.us.rev0:species:028",
+          "level": 52,
+          "hp": 48
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:108",
+          "level": 20,
+          "hp": 47
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:005",
+          "level": 18,
+          "hp": 0
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:165",
+          "level": 18,
+          "hp": 0
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:038",
+          "level": 26,
+          "hp": 67
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:186",
+          "level": 27,
+          "hp": 73
+        }
+      ],
+      "first": "voluntary_switch",
+      "opponent_faints": 2,
+      "last_opponent_id": 19,
+      "last_opponent_hp": 220
+    },
+    "agatha": {
+      "receipt": {
+        "artifact": "outcome.json",
+        "sha256": "6ccf885fd90c2265f6786404e404c49de5ea665dfb71418ea67edbdb55db02bb"
+      },
+      "party": [
+        {
+          "species": "pokemon.red.gb.us.rev0:species:028",
+          "level": 55,
+          "hp": 173
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:045",
+          "level": 22,
+          "hp": 31
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:038",
+          "level": 28,
+          "hp": 35
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:165",
+          "level": 18,
+          "hp": 20
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:035",
+          "level": 21,
+          "hp": 30
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:186",
+          "level": 29,
+          "hp": 39
+        }
+      ],
+      "first": "attack",
+      "opponent_faints": 4,
+      "last_opponent_id": 14,
+      "last_opponent_hp": 82
+    },
+    "lance": {
+      "receipt": {
+        "artifact": "outcome.json",
+        "sha256": "047105b5482cd55822400da4f5e6daa7f2e623edae12a7fa631b60400014f647"
+      },
+      "party": [
+        {
+          "species": "pokemon.red.gb.us.rev0:species:028",
+          "level": 63,
+          "hp": 142
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:045",
+          "level": 24,
+          "hp": 33
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:038",
+          "level": 28,
+          "hp": 0
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:165",
+          "level": 18,
+          "hp": 0
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:035",
+          "level": 21,
+          "hp": 0
+        },
+        {
+          "species": "pokemon.red.gb.us.rev0:species:186",
+          "level": 30,
+          "hp": 0
+        }
+      ],
+      "first": "attack",
+      "opponent_faints": 3,
+      "last_opponent_id": 171,
+      "last_opponent_hp": 175
+    }
+  },
+  "fresh_splits": {
+    "rescue_fuji": {
+      "game": "17:30:47",
+      "game_seconds": 63047,
+      "wall_seconds": 1953.259865283966
+    },
+    "obtain_surf": {
+      "game": "33:40:10",
+      "game_seconds": 121210,
+      "wall_seconds": 3990.449496269226
+    },
+    "cross_victory_road": {
+      "game": "39:19:06",
+      "game_seconds": 141546,
+      "wall_seconds": 5723.684279918671
+    },
+    "defeat_lorelei": {
+      "game": "44:43:03",
+      "game_seconds": 160983,
+      "wall_seconds": 5970.332987070084
+    },
+    "defeat_bruno": {
+      "game": "44:52:05",
+      "game_seconds": 161525,
+      "wall_seconds": 5987.795157432556
+    },
+    "defeat_agatha": {
+      "game": "50:01:45",
+      "game_seconds": 180105,
+      "wall_seconds": 6220.692198514938
+    },
+    "defeat_lance": {
+      "game": "61:20:04",
+      "game_seconds": 220804,
+      "wall_seconds": 6716.236076116562
+    },
+    "defeat_champion": {
+      "game": "62:56:14",
+      "game_seconds": 226574,
+      "wall_seconds": 6805.040256738663
+    },
+    "enter_hall_of_fame": {
+      "game": "62:56:14",
+      "game_seconds": 226574,
+      "wall_seconds": 6805.040256738663
+    }
+  },
+  "fuji_to_surf_training_frames": 1670844,
+  "preparation": {
+    "private_record_sha256": "56766204f1a07087a379edc5ac091b56c4635602476c3d81872bb1f8001f8ace",
+    "record_items": 5
+  },
+  "lead": {
+    "ordinary": {
+      "shared": {
+        "before_sha256": "1cf9e5b1646e48e392edf87782b50cc21a270e45a024bb2c177ccd52a6e86304",
+        "species": [
+          28,
+          45,
+          38,
+          165,
+          35,
+          186
+        ],
+        "levels": [
+          67,
+          26,
+          28,
+          18,
+          21,
+          31
+        ],
+        "hp": [
+          179,
+          71,
+          71,
+          41,
+          30,
+          83
+        ],
+        "pp": [
+          [
+            15,
+            30,
+            0,
+            0
+          ],
+          [
+            20,
+            30,
+            35,
+            12
+          ],
+          [
+            20,
+            25,
+            20,
+            20
+          ],
+          [
+            35,
+            30,
+            30,
+            15
+          ],
+          [
+            35,
+            40,
+            30,
+            14
+          ],
+          [
+            0,
+            35,
+            17,
+            29
+          ]
+        ],
+        "ordinary": 3,
+        "ace": 1,
+        "permitted": [
+          1,
+          3,
+          6
+        ]
+      },
+      "slot": 3,
+      "start_ticks": 11324378,
+      "end_ticks": 11364942,
+      "elapsed_ticks": 40564,
+      "worker_seconds": 80.27056336402893,
+      "decision_count": 25,
+      "finish": "party_defeated",
+      "native_lost": true,
+      "first_action": "voluntary_switch",
+      "first_party_before": [
+        71,
+        71,
+        179,
+        41,
+        30,
+        83
+      ],
+      "first_party_after": [
+        71,
+        71,
+        123,
+        41,
+        30,
+        83
+      ],
+      "opponent_faints": 3,
+      "last_opponent_index": 3,
+      "last_opponent_hp": 118,
+      "cash_lost": 9353,
+      "selected_cost": {
+        "actions": 427,
+        "cash_spent": 9353,
+        "completed_actions": 427,
+        "frames": 40596
+      },
+      "native": {
+        "artifact": "outcome.json",
+        "sha256": "a9365a3ce93bd3ac957dca7a6925c9a6ae13f8317b30196022478f1ca480743f"
+      },
+      "fight": {
+        "artifact": "outcome.json",
+        "sha256": "9956b5e277331f8b6fca3225269f2aa4bdd8dbc48d285d3cb8cdb592f642277f"
+      },
+      "endpoint": {
+        "artifact": "endpoint.json",
+        "sha256": "84dca91a8b92b9cbc30674499cc963e63eaecf56deb75f98782988aaa1fcbc06"
+      },
+      "state": {
+        "artifact": "terminal.state",
+        "sha256": "1acb69d39998ccc73481c5c0561c60d3f04f99d9ae6905243975f844b859f540"
+      },
+      "result": {
+        "artifact": "RESULT.json",
+        "sha256": "4c809c4ebba9eeb945d5be2689028b589e36f164c01c7f6fa73064ccbb5b6eb3"
+      },
+      "cost": {
+        "artifact": "COST.json",
+        "sha256": "482ca8eb50ca1159bc439c828f5fc314631cf2d8028340e749a0f81512796f4f"
+      },
+      "matched_fresh_before_after_and_cost": {
+        "artifact": "outcome.json",
+        "sha256": "4dda05eb119b38b5977c7b534d4f43805edd165e7176173d7591778bcf3a5b30"
+      }
+    },
+    "ace": {
+      "shared": {
+        "before_sha256": "1cf9e5b1646e48e392edf87782b50cc21a270e45a024bb2c177ccd52a6e86304",
+        "species": [
+          28,
+          45,
+          38,
+          165,
+          35,
+          186
+        ],
+        "levels": [
+          67,
+          26,
+          28,
+          18,
+          21,
+          31
+        ],
+        "hp": [
+          179,
+          71,
+          71,
+          41,
+          30,
+          83
+        ],
+        "pp": [
+          [
+            15,
+            30,
+            0,
+            0
+          ],
+          [
+            20,
+            30,
+            35,
+            12
+          ],
+          [
+            20,
+            25,
+            20,
+            20
+          ],
+          [
+            35,
+            30,
+            30,
+            15
+          ],
+          [
+            35,
+            40,
+            30,
+            14
+          ],
+          [
+            0,
+            35,
+            17,
+            29
+          ]
+        ],
+        "ordinary": 3,
+        "ace": 1,
+        "permitted": [
+          1,
+          3,
+          6
+        ]
+      },
+      "slot": 1,
+      "start_ticks": 11324378,
+      "end_ticks": 11359465,
+      "elapsed_ticks": 35087,
+      "worker_seconds": 77.95918488502502,
+      "decision_count": 25,
+      "finish": "party_defeated",
+      "native_lost": true,
+      "first_action": "attack",
+      "first_party_before": [
+        179,
+        71,
+        71,
+        41,
+        30,
+        83
+      ],
+      "first_party_after": [
+        179,
+        71,
+        71,
+        41,
+        30,
+        83
+      ],
+      "opponent_faints": 3,
+      "last_opponent_index": 3,
+      "last_opponent_hp": 70,
+      "cash_lost": 9353,
+      "selected_cost": {
+        "actions": 367,
+        "cash_spent": 9353,
+        "completed_actions": 367,
+        "frames": 35112
+      },
+      "native": {
+        "artifact": "outcome.json",
+        "sha256": "d844d97a1cbd7e54e4f56002e7e80d99acca59e0ff1224a35d16e84cf0872013"
+      },
+      "fight": {
+        "artifact": "outcome.json",
+        "sha256": "985797249ac8bb5e458e8713ac74549bcecfc845fad2bf6d014677bcca17db41"
+      },
+      "endpoint": {
+        "artifact": "endpoint.json",
+        "sha256": "0c7abc786cefd761b54c8349881a658a55f8b7615f8e7710ecb41c2875989e54"
+      },
+      "state": {
+        "artifact": "terminal.state",
+        "sha256": "d3afd666297601b151c8af293f44131c026447e01056f9c93373d0451825920a"
+      },
+      "result": {
+        "artifact": "RESULT.json",
+        "sha256": "66f17bc76feb1be94ce2fc54c5b3ebf802725800ac84a6c5f72f2b5ea90ef9cf"
+      },
+      "cost": {
+        "artifact": "COST.json",
+        "sha256": "b970247b8a04a88b13cac360dbaf61cf927238f89d0b67fe92053cdf463ea2f2"
+      }
+    },
+    "saved_ticks": 5477
+  },
+  "parked_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "model_fits": 0,
+  "registration_delta_in_official_campaign": 0,
+  "projection": {
+    "private_file_sha256": "c432bee2dc52298171993c277a2c6321750e117a0b614984a0ed87987fafc324",
+    "summarized_fields": [
+      "preparation"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

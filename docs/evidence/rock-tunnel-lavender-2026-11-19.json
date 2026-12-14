@@ -1,0 +1,29 @@
+{
+  "assessment": "From the same Rock Tunnel TRAIN entrance save, the baseline reached Lavender in 2:36:58 and the sight-first route in 2:12:00 on the cartridge clock. The paired difference was 0:24:58 (faster for sight-first).",
+  "checkpoint_partition": "train",
+  "fit_calls": 0,
+  "partition": "development",
+  "session": "lavender-route-pair-20261119-01",
+  "solo_parked": true,
+  "status": "closed_native_comparison",
+  "study": [
+    {
+      "arm": "baseline",
+      "blackouts": 1,
+      "center_visits": 3,
+      "ticks": 565109,
+      "trainer_losses": 1,
+      "trainer_wins": 6,
+      "wild": 63
+    },
+    {
+      "arm": "candidate",
+      "blackouts": 1,
+      "center_visits": 2,
+      "ticks": 475222,
+      "trainer_losses": 1,
+      "trainer_wins": 6,
+      "wild": 43
+    }
+  ]
+}
