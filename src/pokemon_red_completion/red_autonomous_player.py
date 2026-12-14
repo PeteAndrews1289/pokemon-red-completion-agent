@@ -881,6 +881,8 @@ def run_autonomous_options(
         try:
             sequence_context = None
             menu_started = monotonic()
+            from .fresh_trainer_readiness import clear_native_measurements
+            clear_native_measurements()
             options = observe(ordinal)
             after_menu = snapshot()
             menu_seconds = monotonic() - menu_started
@@ -1246,6 +1248,8 @@ def run_autonomous_options(
                 and not (kind_receipt and kind_receipt.get("overridden") is True)
             ),
         )
+        from .fresh_trainer_readiness import choose as choose_trainer_readiness
+        choice = choose_trainer_readiness(step, choice, before, _record, deterministic=deterministic_story_branch)
         _record(step / "decision.json", choice.public_dict())
         selection_seconds = monotonic() - selection_started
         diagnostic_started = monotonic()
@@ -1551,6 +1555,8 @@ def run_autonomous_options(
             outcome_phase_seconds["outcome_diagnostics"] = monotonic() - outcome_diagnostic_started
             outcome["elapsed_seconds"] = monotonic() - execution_started
             _record(step / "outcome.json", outcome)
+            from .fresh_trainer_readiness import observe_outcome as observe_trainer_readiness
+            observe_trainer_readiness(step, outcome, _record)
             from .starter_only_campaign import observe_outcome
             observe_outcome(step, outcome)
             outcomes.append(outcome)

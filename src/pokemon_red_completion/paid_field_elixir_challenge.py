@@ -104,3 +104,15 @@ def verify_executed(step, intent, decision, execution):
     }:
         raise ValueError("A different native route executed")
     return original
+
+
+
+_PREVIOUS_DECLARED_VERIFY = verify_executed
+
+
+def verify_executed(step, intent, decision, execution):
+    from .fresh_trainer_readiness import POLICY_ID, verify_executed as verify_trainer_readiness
+
+    if decision.get("policy_id") == POLICY_ID:
+        return verify_trainer_readiness(step, intent, decision, execution)
+    return _PREVIOUS_DECLARED_VERIFY(step, intent, decision, execution)

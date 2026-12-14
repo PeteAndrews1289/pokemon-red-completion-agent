@@ -295,4 +295,6 @@ def project_current_trainer_matchups(*, boundary, bindings, supplements, members
         )
         descriptors[witness.binding_ref] = descriptor
         receipts[witness.binding_ref] = proof
+    from .fresh_trainer_readiness import offer_native_measurements
+    offer_native_measurements(state_sha, receipts)
     return descriptors, receipts

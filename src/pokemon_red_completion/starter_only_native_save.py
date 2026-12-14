@@ -327,13 +327,56 @@ class NativeSaveRecovery:
         if observed != frames:
             raise SaveRecoveryError("metered reset did not execute the requested frames")
 
+    def _record_native_reset_boundary(self, phase):
+        """Read and record the public reset boundary without sending controls."""
+        frame = self.emulator.frame_count
+        buttons = sorted(self.emulator.pressed_buttons)
+        details = dict(phase=phase, frame=frame, pressed_buttons=buttons)
+        try:
+            raw = self.reader.read()
+            cursor = self._cursor()
+            readiness = self.reader.read_input_readiness()
+            details.update(
+                game_started=raw.game_started, battle_state=raw.battle_state,
+                battle_result=raw.battle_result, map_id=raw.map_id,
+                position_yx=(raw.player_y, raw.player_x), party_hp=raw.party_hp,
+                party_status=raw.party_status, active_party_index=raw.active_party_index,
+                active_party_level=raw.active_party_level,
+                active_party_hp=raw.active_party_hp, active_party_status=raw.active_party_status,
+                enemy_species_id=raw.enemy_species_id, enemy_hp=raw.enemy_hp,
+                enemy_status=raw.enemy_status, player_confused=raw.player_confused,
+                enemy_confused=raw.enemy_confused, player_disable_turns=raw.player_disable_turns,
+                player_disabled_move_slot=raw.player_disabled_move_slot,
+                enemy_using_trapping_move=raw.enemy_using_trapping_move,
+                cursor=None if cursor is None else asdict(cursor),
+                visible_menu_cursor=_menu_cursor_active(self.emulator),
+                released_input_ready=readiness.ready,
+                joy_ignore=self.emulator.read_u8(RamAddress.JOY_IGNORE),
+                bottom_dialogue_visible=self.reader.read_bottom_dialogue_box_visible(),
+                native_clock_ticks=self._clock(), screen_text_rows=self._rows(),
+            )
+        except Exception as error:
+            # A transient boot/fade can make a read incomplete. The existing
+            # Continue path still owns all control and error decisions.
+            details["observer_read_error"] = type(error).__name__
+        details["controller_boundary_unchanged"] = (
+            frame == self.emulator.frame_count and buttons == sorted(self.emulator.pressed_buttons)
+        )
+        try:
+            self.record("native-reset-boundary-observation", details)
+        except OSError:
+            # A diagnostic write must never interfere with normal recovery.
+            pass
+
     def _chord(self):
+        self._record_native_reset_boundary("pre_chord")
         try:
             for name in CHORD:
                 self._button_event("down", name)
             if self.emulator.pressed_buttons != frozenset(CHORD):
                 raise SaveRecoveryError("native four-button chord did not arm")
             self._reset_tick(CHORD_HOLD_FRAMES)
+            self._record_native_reset_boundary("end_held")
         finally:
             errors = []
             for name in reversed(CHORD):
@@ -352,6 +395,7 @@ class NativeSaveRecovery:
                 raise SaveRecoveryError("native reset chord release reporting failed") from errors[0]
         self._assert_shared_controller()
         self._reset_tick(CHORD_RELEASE_FRAMES)
+        self._record_native_reset_boundary("end_released")
 
     def _continue(self):
         phase = "boot"
