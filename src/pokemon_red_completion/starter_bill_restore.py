@@ -104,53 +104,31 @@ def prefer_progress(active, options, before):
     return support
 
 
-# Scope this one comparison to the actual cartridge rescue offer.
-# Never loosen starter-only recovery, PP, safety or state custody.
-_prior_fuji_progress = prefer_progress
-
-def prefer_progress(active, options, before):
-    from .red_player_tower import fuji_phase
-    from .red_live_option_menu import RedLiveOptionSet
-    from .observation import EventFlag, event_flag_is_set
-    if active.workshop.target is not None or not isinstance(options,RedLiveOptionSet):
-        return _prior_fuji_progress(active,options,before)
+# One observed, local restoration only. Preserve the exact R13 decision elsewhere.
+_prior_refill=prefer_progress
+def prefer_progress(active,options,before):
+    if active.workshop.target is not None or isinstance(options,RedPlayerSupport):
+        return options
     raw=active.runtime.reader.read()
-    if raw.map_id!=int(MapId.POKEMON_TOWER_7F):
-        return _prior_fuji_progress(active,options,before)
-    tag=("direct_fuji_rescue",int(raw.map_id))
+    if raw.map_id!=154:
+        return _prior_refill(active,options,before)
     facts=before.facts
-    if (tag in active.bill_progress_quotes or not before.safe or not facts.get("input_ready")
-            or not facts.get("buttons_released") or raw.battle_state!=0
-            or list(facts.get("combat_specimen_refs",()))!=[active.workshop.starter_ref]
-            or "rescue_fuji" in facts.get("completed_objectives",())
-            or fuji_phase(raw)!=("rescue",4,int(MapId.MR_FUJIS_HOUSE))
-            or event_flag_is_set(raw.event_flags,EventFlag.RESCUED_MR_FUJI_WORLD)
-            or dict(raw.bag_items).get(73) or len(raw.bag_items)>=20
-            or raw.first_party_status!=0 or not raw.first_party_hp
-            or not raw.first_party_max_hp or 10*raw.first_party_hp<9*raw.first_party_max_hp):
+    key=('nurse-after-field-lessons',154)
+    if (key in active.bill_progress_quotes or raw.battle_state!=0 or (raw.player_y,raw.player_x)!=(3,3)
+            or raw.badge_bits!=31 or raw.party_status[0] or not 0<2*raw.first_party_hp<raw.first_party_max_hp
+            or not facts.get('input_ready') or not facts.get('buttons_released')
+            or facts['combat_specimen_refs'][0]!=active.workshop.starter_ref):
         return options
-    attacks=[]
-    for slot in decode_red_party_pp(raw.party_moves[0],raw.party_pp[0]).moves:
-        if not slot.move_id:
-            continue
-        move=RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(slot.move_id))
-        if move.category in ("physical","special") and move.power>=2 and "self_destruct" not in move.effect_flags:
-            attacks.append((slot.move_id,slot.current_pp,slot.maximum_pp))
-    if len(attacks)<3 or any(pp<5 or 2*pp<cap for _,pp,cap in attacks):
+    goals=set(facts['completed_objectives'])
+    if not {'obtain_surf','obtain_strength','defeat_koga'}.issubset(goals) or goals.intersection({'liberate_silph','reach_cinnabar'}):
         return options
-    pairs=[(options.menu.candidates[i],options.binding(i)) for i in options.menu.available_indices]
-    if len(pairs)!=2 or {b.kind for _,b in pairs}!={GoalKind.RESTORE_TEAM,GoalKind.ADVANCE_STORY}:
+    pairs=[(options.menu.candidates[i],options.binding(i))for i in options.menu.available_indices]
+    nurses=[(r,b) for r,b in pairs if b.kind==GoalKind.RESTORE_TEAM and b.binding_ref.startswith('pokemon.red:routed-restoration:') and 0<b.estimated_effort<=0.02]
+    if len(pairs)!=2 or len(nurses)!=1 or not any(b.kind==GoalKind.ADVANCE_STORY and b.binding_ref.startswith('pokemon.red:story-travel:') for r,b in pairs):
         return options
-    story,binding=next((row,b) for row,b in pairs if b.kind==GoalKind.ADVANCE_STORY)
-    nurse=next(b for row,b in pairs if b.kind==GoalKind.RESTORE_TEAM)
-    if (binding.binding_ref!="pokemon.red:fuji:"+before.sha256 or binding.estimated_risk!=.02
-            or binding.estimated_effort!=.05 or story.readiness is None
-            or not nurse.binding_ref.startswith("pokemon.red:recovery:dig:")):
-        return options
-    answer=StarterWorkshop._singleton(options,binding,story.readiness)
-    active.bill_progress_quotes.add(tag)
-    active.record("starter-direct-fuji-rescue",dict(binding=binding.binding_ref,phase="rescue",hp=raw.first_party_hp,
-        maximum=raw.first_party_max_hp,attacks=attacks,original_available=[b.binding_ref for _,b in pairs],
-        supplied=True,learned=False,alternate=nurse.binding_ref))
-    return answer
-
+    row,selected=nurses[0]
+    if row.readiness is None:return options
+    support=StarterWorkshop._singleton(options,selected,row.readiness)
+    active.bill_progress_quotes.add(key)
+    active.record('fuchsia-native-low-health-offer',dict(map=int(raw.map_id),starter_hp=raw.first_party_hp,level=raw.party_levels[0],choice=selected.kind.value,binding=selected.binding_ref,original_available=[b.binding_ref for _,b in pairs],supplied=True,learned=False))
+    return support
