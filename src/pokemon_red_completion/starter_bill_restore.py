@@ -55,7 +55,7 @@ def prefer_progress(active,options,before):
                   available=["advance_story","restore_team"],optional_nurse_deferred=True))
     return answer
 
-FOCUS_MAP=45
+FOCUS_MAP=33
 
 # This development arm quotes an already available native option once.
 _base_progress=prefer_progress
