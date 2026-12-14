@@ -158,7 +158,7 @@ class NativeSaveRecovery:
         # Bank 1 is the cartridge's main save, distinct from emulator savestates
         # and safe to inspect through the restricted read-only SRAM interface.
         frame = self.emulator.frame_count
-        saved = self.emulator.read_cartridge_ram(1, 0xA000, 0x2000)
+        saved = self.controller.read_cartridge_ram(1, 0xA000, 0x2000)
         if not isinstance(saved, bytes) or len(saved) != 0x2000 or self.emulator.frame_count != frame:
             raise SaveRecoveryError("native save bank observation differs")
         return sha256(saved).hexdigest()

@@ -93,6 +93,19 @@ def constrain_menu(options,before,step):
     return active.workshop.protect_menu(options,before.facts,readiness=readiness,record=active.record)
 
 
+def allowed_field_capture_holdings(observation, capture_species):
+    active = _ACTIVE.get()
+    if active is None:
+        return None
+    from .observation import ItemId
+    oddish = "pokemon:national:043"
+    if oddish in observation.owned_species or (capture_species is not None and oddish not in capture_species):
+        return {}
+    if active.runtime is None or int(ItemId.HM01_CUT) not in dict(active.runtime.reader.read().bag_items or ()):
+        return {}
+    return {oddish: 1}
+
+
 def native_registration_tasks_stop_campaign():
     return _ACTIVE.get() is None
 

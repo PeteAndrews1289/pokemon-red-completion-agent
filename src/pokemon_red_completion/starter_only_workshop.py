@@ -32,7 +32,7 @@ def _trainer_completion(evidence):
         return evidence.get("objective"), phase.get("battle")
     if evidence.get("support") == "cartridge_rival_gate_and_dialogue":
         return evidence.get("objective"), evidence.get("battle")
-    if evidence.get("support") == "native_trainer_completion":
+    if evidence.get("support") in ("native_trainer_completion", "cartridge_route_and_dialogue"):
         return evidence.get("objective"), evidence.get("battle")
     return None, None
 

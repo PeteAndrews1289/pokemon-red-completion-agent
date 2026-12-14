@@ -290,6 +290,10 @@ class RedAcquisitionCatalog:
         capture_species: tuple[str, ...] | None = None,
     ) -> dict[str, int]:
         """Marginal capture options, recomputed after each actual acquisition."""
+        from .starter_only_campaign import allowed_field_capture_holdings
+        scoped = allowed_field_capture_holdings(observation, capture_species)
+        if scoped is not None:
+            return scoped
         from .collection_acquisition_demand import (
             useful_capture_counts,
             useful_registered_capture_counts,
