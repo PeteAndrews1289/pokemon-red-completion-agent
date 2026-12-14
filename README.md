@@ -1,4 +1,4 @@
-# Earlier 13 · dec11 primary starter ready field and safe league
+# Earlier 14 · dec11 primary starter native fast options
 
 Launch plan on file. This retrospective source snapshot shows the experimental overrides for one development candidate. Its position in the archive gives the order of review. The previous commit may describe a different control.
 

@@ -1,6 +1,6 @@
 {
   "attack": null,
-  "case": "fresh-dec11-primary-starter-ready-field-and-safe-league",
+  "case": "fresh-dec11-primary-starter-native-fast-options",
   "control": null,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
@@ -118,6 +118,10 @@
     "src/pokemon_red_completion/observation.py": {
       "original_sha256": "d413b7fee689c7f605d9f65047167406fd7342132f665d2b88cd0543b442a0ed",
       "public_sha256": "d413b7fee689c7f605d9f65047167406fd7342132f665d2b88cd0543b442a0ed"
+    },
+    "src/pokemon_red_completion/opening.py": {
+      "original_sha256": "5567e8d154bbf50af376bd5160db94ff69096296fef83233dc00a7e2938a18fe",
+      "public_sha256": "5567e8d154bbf50af376bd5160db94ff69096296fef83233dc00a7e2938a18fe"
     },
     "src/pokemon_red_completion/paid_field_elixir_challenge.py": {
       "original_sha256": "bbc0b8294eab7a45aab6c16d991b52945e314f3419fddf2c5aab2a79bb3d2ab0",
@@ -522,6 +526,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "a3f27f3bc3d3ca890ad3ee27166964b1ab9e6670a4e918dd23d26cfc9811164d",
-  "snapshot": "Earlier 13"
+  "recipe": "ae805695fc3ee4813c6ebfca26b8f08a0cb4fe2f4a1b9352f108a31959cd09b7",
+  "snapshot": "Earlier 14"
 }

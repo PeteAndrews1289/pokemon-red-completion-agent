@@ -162,6 +162,7 @@ class OpeningChapterReport:
     frames_executed: int
     actions_executed: int
     controller_released: bool
+    native_options: dict[str, object] | None = None
 
     @property
     def passed(self) -> bool:
@@ -227,7 +228,145 @@ class OpeningChapterReport:
             "frames_executed": self.frames_executed,
             "actions_executed": self.actions_executed,
             "controller_released": self.controller_released,
+            "native_options": self.native_options,
         }
+
+
+
+_RED_US_REV0 = "5ca7ba01642a3b27b0cc0b5349b52792795b62d3ed977e98a09390659af96b7b"
+_NATIVE_OPTIONS_ADDRESS = 0xD355
+_DEFAULT_OPTIONS = 0x03
+_FAST_OFF_SHIFT = 0x81
+_MENU_CURSOR = 0xCC30
+_TOP_MENU_Y = 0xCC24
+_SCREEN = 0xC3A0
+
+
+def _native_game_options(emulator):
+    return emulator.read_u8(_NATIVE_OPTIONS_ADDRESS)
+
+
+def _native_names(emulator):
+    # Player name precedes party count D163. Rival follows the money BCD D347.
+    return tuple(
+        bytes(emulator.read_u8(start + offset) for offset in range(11))
+        for start in (0xD158, 0xD34A)
+    )
+
+
+def _live_cursor_at(emulator, row, column):
+    cursor = emulator.read_u8(_MENU_CURSOR) | (emulator.read_u8(_MENU_CURSOR + 1) << 8)
+    shown = _SCREEN + 20 * row + column
+    return cursor == shown and emulator.read_u8(shown) == 0xED
+
+
+def _bedroom_start_menu_index(reader, emulator):
+    # The native start screen has six rows before Oak issues the Pokédex.
+    try:
+        cursor = reader.read_menu_cursor_state()
+    except ValueError:
+        return None
+    if (
+        (cursor.top_y, cursor.top_x, cursor.maximum_visible_index) != (2, 11, 6)
+        or not 0 <= cursor.selected_visible_index < 6
+    ):
+        return None
+    rows = reader.read_screen_text_rows()
+    expected = {4: "ITEM", 8: "SAVE", 10: "OPTION", 12: "EXIT"}
+    for row, label in expected.items():
+        if rows[row][12:].strip() != label:
+            return None
+    index = cursor.selected_visible_index
+    return index if _live_cursor_at(emulator, 2 + 2 * index, 11) else None
+
+
+def _options_cursor_visible(reader, emulator, row, column, options):
+    if (emulator.read_u8(_TOP_MENU_Y), emulator.read_u8(_TOP_MENU_Y + 1)) != (row, column):
+        return False
+    rows = reader.read_screen_text_rows()
+    if tuple(rows[i].strip() for i in (1, 6, 11, 16)) != (
+        "TEXT SPEED", "BATTLE ANIMATION", "BATTLE STYLE", "CANCEL",
+    ):
+        return False
+    return _native_game_options(emulator) == options and _live_cursor_at(emulator, row, column)
+
+
+def _wait_for_options_witness(executor, predicate, label):
+    for attempt in range(9):
+        if predicate():
+            return
+        if attempt < 8:
+            _wait(executor, 8)
+    raise OpeningChapterError(f"Native Options did not expose {label} within its declared bound")
+
+
+def _apply_native_fast_options(executor, reader, emulator, bedroom):
+    def bedroom_ready(raw):
+        return (
+            is_bedroom_input_ready(raw, reader.read_bedroom_input_state())
+            and reader.read_opening_control_state(raw).phase is OpeningPhase.BEDROOM_READY
+            and reader.read_input_readiness().ready
+            and not reader.read_bottom_dialogue_box_visible()
+            and not emulator.pressed_buttons
+        )
+
+    if (
+        emulator.fingerprint.sha256 != _RED_US_REV0
+        or (bedroom.map_id, bedroom.player_x, bedroom.player_y, bedroom.party_count)
+            != (int(MapId.REDS_HOUSE_2F), 3, 6, 0)
+        or not bedroom_ready(bedroom)
+        or _native_game_options(emulator) != _DEFAULT_OPTIONS
+    ):
+        raise OpeningChapterError("Native Options requires the authenticated fresh bedroom and default settings")
+
+    options_start_frame = emulator.frame_count
+    options_start_actions = executor.actions_executed
+    names = _native_names(emulator)
+
+    executor.execute(MacroAction(MacroActionKind.OPEN_MENU))
+    _wait_for_options_witness(executor, lambda: _bedroom_start_menu_index(reader, emulator) == 0, "the pre-Pokédex START menu")
+    for index in range(1, 5):
+        executor.execute(MacroAction(MacroActionKind.MOVE, "down"))
+        _wait_for_options_witness(executor, lambda: _bedroom_start_menu_index(reader, emulator) == index, "the next START cursor")
+    executor.execute(MacroAction(MacroActionKind.CONFIRM))
+    _wait_for_options_witness(executor, lambda: _options_cursor_visible(reader, emulator, 3, 7, 0x03), "TEXT SPEED MEDIUM with default options")
+
+    for direction, row, column, options, label in (
+        ("left", 3, 1, 0x01, "TEXT SPEED FAST"),
+        ("down", 8, 1, 0x01, "BATTLE ANIMATION ON"),
+        ("right", 8, 10, _FAST_OFF_SHIFT, "BATTLE ANIMATION OFF with SHIFT preserved"),
+    ):
+        executor.execute(MacroAction(MacroActionKind.MOVE, direction))
+        _wait_for_options_witness(executor, lambda: _options_cursor_visible(reader, emulator, row, column, options), label)
+
+    executor.execute(MacroAction(MacroActionKind.CANCEL))
+    _wait_for_options_witness(executor, lambda: _bedroom_start_menu_index(reader, emulator) == 4, "the returning START menu")
+    # Restore the same remembered START cursor the stock opening would leave.
+    for index in range(3, -1, -1):
+        executor.execute(MacroAction(MacroActionKind.MOVE, "up"))
+        _wait_for_options_witness(executor, lambda: _bedroom_start_menu_index(reader, emulator) == index, "the previous START cursor")
+    executor.execute(MacroAction(MacroActionKind.CANCEL))
+    _wait_for_options_witness(executor, lambda: bedroom_ready(reader.read()), "the original ready bedroom")
+
+    if (
+        reader.read() != bedroom
+        or _native_names(emulator) != names
+        or _native_game_options(emulator) != _FAST_OFF_SHIFT
+    ):
+        raise OpeningChapterError("Native Options changed the bedroom facts or failed to persist")
+    return {
+        "authority": "declared_ordinary_cartridge_options",
+        "input_only": True,
+        "before": _DEFAULT_OPTIONS,
+        "after": _FAST_OFF_SHIFT,
+        "map_id": bedroom.map_id,
+        "player_x": bedroom.player_x,
+        "player_y": bedroom.player_y,
+        "names_preserved": True,
+        "starter_combat_choice_authority_unchanged": True,
+        "controller_actions": executor.actions_executed - options_start_actions,
+        "controller_frames": emulator.frame_count - options_start_frame,
+    }
 
 
 class OpeningExecutor(Protocol):
@@ -265,6 +404,8 @@ def run_opening_chapter(
             opening_timing,
         )
         _emit(progress, emulator, "bedroom_ready", "Bedroom input ready", 1)
+
+        native_options = _apply_native_fast_options(executor, reader, emulator, bedroom)
 
         downstairs = _follow_corridor(
             executor,
@@ -365,6 +506,8 @@ def run_opening_chapter(
         )
         if starter_control.first_party_species != SQUIRTLE_SPECIES_ID:
             raise OpeningChapterError("The verified starter is not Squirtle.")
+        if _native_game_options(emulator) != _FAST_OFF_SHIFT:
+            raise OpeningChapterError("Native Options did not persist through the Squirtle opening")
         state = tracker.observe(starter)
         _emit(progress, emulator, "starter_obtained", "Selected and verified Squirtle", 6)
 
@@ -396,6 +539,7 @@ def run_opening_chapter(
             frames_executed=emulator.frame_count,
             actions_executed=executor.actions_executed,
             controller_released=not emulator.pressed_buttons,
+            native_options=native_options,
         )
         if not report.passed:
             raise OpeningChapterError("Opening chapter evidence failed its public contract.")
