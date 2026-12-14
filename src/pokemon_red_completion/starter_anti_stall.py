@@ -28,6 +28,24 @@ def choose(observation, prepared, catalog, ordinary, available, history, memory)
     accuracy = battle.get("player_accuracy_stage")
     if (starter_only_runtime.starter_only_enabled() and observation.get("mode")=="battle"
             and features.get("menu",{}).get("kind")=="battle_main"
+            and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:lances_room"
+            and party.get("active_index")==0 and party.get("count")==1
+            and (lead.get("hp") or 0)>0 and lead.get("status",False) is None
+            and battle.get("active") is True and battle.get("kind")=="trainer"
+            and status.get("player_confused") is False and accuracy==0
+            and battle.get("opponent_using_trapping_move") is False
+            and battle.get("player_disable_turns")==0 and battle.get("player_disabled_move_slot",0) is None
+            and len(stages)==6 and stages[5]==0 and battle.get("opponent_defense_stage")==0):
+        ids={k:int(m["move_ref"].split(":")[-1]) for k,m in moves.items()}
+        foe=int(battle["opponent_species_ref"].split(":")[-1])
+        if ids=={1:34,2:91,3:57,4:70} and foe==89 and ids[slot]==91 and moves[1]["pp"]>=7 and moves[4]["pp"]>=10 and battle.get("opponent_level")==56:
+            native={idx+1 for idx,legal,supported,pp in zip(prepared.features.slot_indices,
+                prepared.features.legal_mask,prepared.supported_candidate_mask,prepared.features.current_pp,strict=True)
+                if legal and supported and pp>0 and idx+1 in available and moves.get(idx+1,{}).get("pp")==pp}
+            if slot in native and 1 in native:
+                return BattleAction.move(1),{"schema":"pokemon.red.lance-pp.v1","authority":"supplied_rule","original_slot":slot,"selected_slot":1,"opponent_hp":hp}
+    if (starter_only_runtime.starter_only_enabled() and observation.get("mode")=="battle"
+            and features.get("menu",{}).get("kind")=="battle_main"
             and features.get("world",{}).get("area_ref")=="pokemon.red.gb.us.rev0:area:champions_room"
             and party.get("active_index")==0 and party.get("count")==1
             and (lead.get("hp") or 0)>0 and lead.get("status",False) is None
