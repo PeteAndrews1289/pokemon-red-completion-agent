@@ -663,6 +663,11 @@ class NativeStoryBranchInventory:
                 if len(refs) != len(set(refs)) or runtime.emulator.save_state_bytes() != state:
                     raise ValueError("Viridian stock observer changed native inventory or state")
                 extra += stock
+        from . import starter_only_runtime as _solo
+        if _solo.starter_only_enabled() and observation.input_ready and not runtime.emulator.pressed_buttons:
+            from .starter_only_campaign import _ACTIVE
+            ordinary,extra=_defer_optional_course(ordinary,extra,observation.raw,_ACTIVE.get())
+            ordinary,extra=_ready_indigo(ordinary,extra,observation.raw,_ACTIVE.get())
         self._observed = (
             runtime,
             state,
@@ -889,3 +894,37 @@ def _plural_bindings(base, branches, situation, kind, label):
         )
         supplements.append(supplemental_live_option(binding, candidate))
     return ordinary, tuple(supplements)
+
+def _defer_optional_course(ordinary,extra,raw,active):
+    if (active is None or active.workshop.target is not None or raw.battle_state
+        or raw.map_id!=45 or raw.badge_bits!=127 or raw.party_species_ids[0]!=28
+        or raw.party_levels[0]!=48 or raw.party_status[0]!=0
+        or raw.party_hp[0]!=raw.party_max_hp[0] or raw.party_moves[0]!=(34,91,57,61)
+        or raw.party_pp[0]!=(15,10,15,20)):
+        return ordinary,extra
+    group=ordinary.bindings+tuple(x.binding for x in extra)
+    if (len(group)!=3 or sum(b.kind==GoalKind.DEVELOP_TEAM and b.binding_ref.startswith('pokemon.red:member-preparation:')for b in group)!=2
+        or not any(b.kind==GoalKind.ADVANCE_STORY and b.binding_ref.startswith('pokemon.red:story-battle:')for b in ordinary.bindings)):
+        return ordinary,extra
+    test=SafeStopSuppression()
+    test.hold(GoalKind.DEVELOP_TEAM,1)
+    return test.apply(ordinary,extra)
+
+
+def _ready_indigo(ordinary,extra,raw,active):
+    if (active is None or active.workshop.target is not None or raw.battle_state
+        or not getattr(active,'indigo_boxed_helper',False)
+        or raw.map_id!=174 or raw.badge_bits!=255 or raw.party_species_ids!=(28,)
+        or not 51<=raw.party_levels[0]<54 or raw.party_status[0]!=0
+        or raw.party_hp[0]!=raw.party_max_hp[0] or raw.party_moves[0]!=(34,91,57,70)
+        or any(x<10 for x in raw.party_pp[0])
+        or dict(raw.bag_items).get(16,0)<4 or dict(raw.bag_items).get(82,0)<1):
+        return ordinary,extra
+    group=ordinary.bindings+tuple(x.binding for x in extra)
+    if not any(b.binding_ref.startswith('league-model-choice:') for b in group):
+        return ordinary,extra
+    if not any(b.kind is GoalKind.DEVELOP_TEAM and b.binding_ref.startswith('pokemon.red:member-preparation:') for b in group):
+        return ordinary,extra
+    guard=SafeStopSuppression()
+    guard.hold(GoalKind.DEVELOP_TEAM,1)
+    return guard.apply(ordinary,extra)
