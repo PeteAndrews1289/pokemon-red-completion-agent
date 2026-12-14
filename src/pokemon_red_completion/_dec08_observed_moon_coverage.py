@@ -26,6 +26,29 @@ def at(raw):
     return raw.map_id, raw.player_y, raw.player_x
 
 
+
+from pokemon_red_completion.observation import PokemonRedStateReader
+from pokemon_red_completion.encounters import is_wild_encounter
+from pokemon_red_completion.red_collection import red_internal_species_number
+
+def _wild_number(raw):
+    if not is_wild_encounter(raw) or raw.map_id not in (JUNCTION[0], ITEM_STANCE[0]):
+        return None
+    return red_internal_species_number(raw.enemy_species_id)
+
+def _verified_stock(before, after, witnessed):
+    boxes, dex, items = before
+    other_boxes, other_dex, other_items = after
+    if other_boxes != boxes or other_items != items:
+        return False
+    if dex.owned_species != other_dex.owned_species:
+        return False
+    # Only the observed Mt Moon wild encounters can add seen flags.
+    # Checking full equality after substituting the proved additions retains other invariants.
+    expected = dex.seen_species | frozenset(witnessed)
+    return replace(dex, seen_species=expected) == other_dex
+
+
 def strategy_option(runtime, actions, rom):
     reader, emulator = runtime.reader, runtime.emulator
     baseline = reader.read()
@@ -46,8 +69,19 @@ def strategy_option(runtime, actions, rom):
     terminal = report = None
     attempted = False
 
+    witnessed = set()
+
+    class WalkingReader(PokemonRedStateReader):
+        def read(self):
+            raw = reader.read()
+            species = _wild_number(raw)
+            if species is not None:
+                witnessed.add(species)
+            return raw
+
+    walk_reader = WalkingReader(emulator)
     def travel(to):
-        replace(route, destination_map=int(to[0]), destination_at=to[1:])(actions, reader, emulator)
+        replace(route, destination_map=int(to[0]), destination_at=to[1:])(actions, walk_reader, emulator)
         if not _field_ready(runtime) or at(reader.read()) != to:
             raise ValueError("The native TM01 route did not settle at its quoted tile")
 
@@ -70,14 +104,14 @@ def strategy_option(runtime, actions, rom):
             raw.party_moves != (NEW,) or raw.party_pp != (expected_pp,)
             or field_item_is_available(rom, reader, item)
             or any(getattr(raw, name) != getattr(baseline, name) for name in PROTECTED)
-            or (reader.read_all_box_states(), reader.read_pokedex_state(), reader.read_pc_items()) != stock
+            or not _verified_stock(stock, (reader.read_all_box_states(), reader.read_pokedex_state(), reader.read_pc_items()), witnessed)
         ):
             raise ValueError("The earned TM01 lesson changed protected cartridge resources")
         terminal = emulator.save_state_bytes()
         report = GoalExecutionReport(
             actions.actions_executed - start_actions, emulator.frame_count - start_frames,
             dict(source="mt_moon_field_item", earned_item=ITEM, lesson=5, replace_slot=2, replaced_move=39,
-                 new_pp=20, start_level=baseline.party_levels[0], field=[int(JUNCTION[0]), *JUNCTION[1:]],
+                 new_pp=20, witnessed_wild_dex=sorted(witnessed), added_seen_dex=sorted(witnessed-stock[1].seen_species), start_level=baseline.party_levels[0], field=[int(JUNCTION[0]), *JUNCTION[1:]],
                  source_sha256=sha256(opening).hexdigest(), terminal_sha256=sha256(terminal).hexdigest()),
         )
         return report
