@@ -536,6 +536,16 @@ class RedTrainerPracticeOutcomePolicy:
                                                   mechanically_available, history, self._anti_stall_history)
             if anti_stall is not None:
                 self.last_decision_diagnostics["supplied_two_turn_anti_stall"] = anti_stall
+        if (_starter_only.starter_only_enabled() and not matchup_release and not boosted_special
+                and silph_gyarados_admission is None and not finishing_quotes
+                and not any(tag in self.last_decision_diagnostics for tag in (
+                    "observed_closing_hit", "tactical_comparison", "portable_public_tactical_move",
+                    "supplied_two_turn_anti_stall"))):
+            from .starter_accurate_end import choose as choose_supported_finish
+
+            action, direct = choose_supported_finish(observation,prepared,self.catalog,action,mechanically_available)
+            if direct is not None:
+                self.last_decision_diagnostics["starter_public_accuracy_finish"] = direct
         self.history.advance(action, observation)
         if silph_gyarados_admission is not None:
             self.last_decision_diagnostics["starter_silph_gyarados_admission"] = silph_gyarados_admission

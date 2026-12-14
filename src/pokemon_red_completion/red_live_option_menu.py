@@ -684,8 +684,6 @@ class RedLiveOptionChoice:
             result["branch_recovery"] = self.branch_recovery.document()
         if self.mode is RedLiveOptionSelectionMode.DECLARED_PAID_OPTION:
             from .paid_field_elixir_challenge import MODE, POLICY
-            if self.selected_binding.binding_ref.startswith("pokemon.red:field-resupply:") and self.selected_binding.binding_ref.endswith(":82"):
-                from .paid_field_elixir_challenge import TOWER_POLICY as POLICY
             result.pop("resource_authority", None)
             result.update(policy_id=POLICY, selection_authority=MODE, training_admission=False)
         if self.mode is RedLiveOptionSelectionMode.LEARNED_RESTORE_POLICY:
