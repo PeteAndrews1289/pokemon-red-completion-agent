@@ -155,6 +155,7 @@ def candidate(active, before, *, rom=None):
                      indigo_singleton_pc_saved=True, separate_pc_custody=transfer, starter_ref=refs[0],
                      saved_at_native_clock=bank["cartridge_ticks"], sram_persisted_clock=bank["persisted_ticks"],
                      verified_bank_sha256=bank["main_bank_sha256"], state_sha256=report_state)
+        commit_party_storage(active, runtime, proof)
         active.record("fresh-indigo-singleton-pc-and-save-verified", proof)
         return GoalExecutionReport(active.actions.actions_executed-start_actions,
                                    active.controller.frame_count-frame, proof)
@@ -168,3 +169,38 @@ def candidate(active, before, *, rom=None):
 
     return ExecutableGoalBinding("starter-only-native-indigo-singleton:"+before.sha256,
                                  GoalKind.RECOVER_CONTROL, 1.0, 0.0, execute, verify, maximum_cash_debit=0)
+
+def commit_party_storage(active, runtime, proof):
+    """Apply the already-proven native exchange to the current retained scope."""
+    from dataclasses import replace
+    from .red_player_party_guard import RedPlayerPartyGuard
+    from .starter_only_campaign import _ACTIVE
+    guard = runtime.adapter.party_guard
+    transfer = proof['separate_pc_custody']
+    primary = active.workshop.starter_ref
+    stored = active.indigo_boxed_helper
+    if (_ACTIVE.get() is not active or runtime is not active.runtime or not active.indigo_singleton_enabled
+            or not isinstance(guard, RedPlayerPartyGuard) or not stored or not proof['native_save']
+            or not proof['indigo_singleton_pc_saved'] or not proof['starter_only']
+            or not proof['required_league_lobby_save'] or proof['starter_ref'] != primary
+            or proof['state_sha256'] != sha256(active.controller.save_state_bytes()).hexdigest()
+            or transfer['before_refs'] != [primary,stored[0]] or transfer['after_refs'] != [primary]
+            or transfer['stored_ref'] != stored[0] or guard.refs != (primary,stored[0])
+            or guard.storage_reader is None or guard.field_carrier is not None or not guard.loanable_refs <= {primary}):
+        raise SaveRecoveryError("Indigo commitment needs the enrolled party and exact native deposit")
+    bank = observe_serialized_state(active.controller.save_state_bytes())
+    if (not bank['checksum_valid'] or proof['verified_bank_sha256'] != bank['main_bank_sha256']
+            or proof['sram_persisted_clock'] != bank['persisted_ticks']
+            or proof['saved_at_native_clock'] != bank['cartridge_ticks']):
+        raise SaveRecoveryError("Indigo commitment must match the same native SAVE")
+    guard.verify_active_roster_restored()
+    # Keep the original starter baseline. The campaign checks the helper in
+    # storage on every later observation, including after guest renewal.
+    solo = replace(guard, before=replace(guard.before, members=guard.before.members[:1]),
+                   refs=(primary,), loanable_refs=frozenset(), retained_story_origin=None)
+    solo.verify_active_roster_restored()
+    runtime.adapter.party_guard = solo
+    active.record('indigo-permanent-storage-committed',
+                  dict(active_ref=primary, stored_ref=stored[0], storage_level=stored[2],
+                       storage_xp=stored[3], native_state=proof['state_sha256']))
+

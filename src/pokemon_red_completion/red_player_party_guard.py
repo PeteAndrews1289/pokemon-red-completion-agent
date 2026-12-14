@@ -160,6 +160,35 @@ class RedPlayerPartyGuard:
         guard.verify()
         return guard
 
+    def _indigo_commitment(self):
+        """Only the native deposit plus verified SAVE can establish this commitment."""
+        from .starter_only_campaign import _ACTIVE
+        active = _ACTIVE.get()
+        sealed = getattr(active, "indigo_boxed_helper", None)
+        if sealed is None or not getattr(active, "indigo_singleton_enabled", False):
+            return frozenset()
+        starter = active.workshop.starter_ref
+        ref, species, level, xp = sealed
+        if (not ref or ref == starter or species != 185 or self.field_carrier is not None
+                or not self.loanable_refs <= {starter} or self.refs not in ((starter,), (starter, ref))
+                or self.reader.preparation_specimen_refs() != (starter,)):
+            raise ValueError("Indigo deposit does not match this starter and helper")
+        if self.storage_reader is None:
+            if self.refs == (starter,):
+                return frozenset()
+            raise ValueError("Indigo custody needs the original storage reader")
+        observed = [m for m in self.storage_reader.read_box_specimen_identities()
+                    if m.preparation_ref in (starter, ref)]
+        if len(observed) != 1 or (observed[0].preparation_ref, observed[0].species_id,
+                observed[0].level, observed[0].experience) != sealed:
+            raise ValueError("Indigo storage identity or earned experience changed")
+        if self.refs == (starter, ref):
+            old = self.before.members[1]
+            if (old.species_id, old.level, old.experience) != (species, level, xp):
+                raise ValueError("Indigo deposit changed the original helper")
+        return frozenset((ref,))
+
+
     def verify(self):
         # A retained player segment can span several earned evolutions. Reuse
         # its existing continuation matcher without changing the strictly
@@ -168,7 +197,7 @@ class RedPlayerPartyGuard:
         from .red_trainer_evolution import retained_level_evolution_matches
 
         party, refs = self.reader.read(), self.reader.preparation_specimen_refs()
-        displaced = frozenset()
+        displaced = self._indigo_commitment()
         if self.field_carrier is not None:
             from .red_field_carrier_custody import FieldCarrierCustody
             if not isinstance(self.field_carrier, FieldCarrierCustody):
@@ -240,7 +269,7 @@ class RedPlayerPartyGuard:
     def verify_active_roster_restored(self):
         """Temporary loans must be repaid before a continuation is exported."""
         self.verify()
-        if not set(self.refs) <= set(self.reader.preparation_specimen_refs()):
+        if not (set(self.refs) - self._indigo_commitment()) <= set(self.reader.preparation_specimen_refs()):
             raise ValueError("retained active party has not been restored")
 
     def continuation_evidence(self, collection, *, include_unreserved_additions=False):
