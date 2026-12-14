@@ -1,6 +1,6 @@
 {
-  "attack": "secondbody",
-  "case": "fresh-dec14-primary-starter-under12-secondbody-r118",
+  "attack": "dragonfinishbody",
+  "case": "fresh-dec14-primary-starter-under12-dragonfinishbody-r119",
   "control": 115,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
@@ -88,16 +88,16 @@
       "public_sha256": "4532ef6d2e13726e68655542c01a15910db685097eb8ec302c6256812aff7af8"
     },
     "src/pokemon_red_completion/fresh_final_dragonite_port.py": {
-      "original_sha256": "2c62c883c9cdb990c5378d0044f273181e8ae98ec2b91d02157a479a0e6015c1",
-      "public_sha256": "2c62c883c9cdb990c5378d0044f273181e8ae98ec2b91d02157a479a0e6015c1"
+      "original_sha256": "5a12e5a792cc2d6b59e1ebdadd0b9b2b2d947faabaef643187a4d6a2fa2bcf41",
+      "public_sha256": "5a12e5a792cc2d6b59e1ebdadd0b9b2b2d947faabaef643187a4d6a2fa2bcf41"
     },
     "src/pokemon_red_completion/fresh_indigo_singleton.py": {
       "original_sha256": "903a6a88a2a2e80f65cf98f78baaaa8072818cba3d52d5beb82f20e71a345070",
       "public_sha256": "903a6a88a2a2e80f65cf98f78baaaa8072818cba3d52d5beb82f20e71a345070"
     },
     "src/pokemon_red_completion/fresh_trainer_readiness.py": {
-      "original_sha256": "6b920cc1ba4790546b79e942838462e9315968790ac1207e9321669562553706",
-      "public_sha256": "6b920cc1ba4790546b79e942838462e9315968790ac1207e9321669562553706"
+      "original_sha256": "836a64f3c09cc9506bb741d747cd01803004d1ddbc45e3496535fea9098b60d1",
+      "public_sha256": "836a64f3c09cc9506bb741d747cd01803004d1ddbc45e3496535fea9098b60d1"
     },
     "src/pokemon_red_completion/fuchsia.py": {
       "original_sha256": "91cdd1b797ba4d092600470818aabe90560930e9c4bafd6f1e62d14e7c3391c1",
@@ -144,8 +144,8 @@
       "public_sha256": "bf4afbe4cc37d9cff76e36fad76ab29513081472c7f3eea394dbe2c49be48fa7"
     },
     "src/pokemon_red_completion/lance_fitted_history_receipt.py": {
-      "original_sha256": "edceadc24a5e789e971c29aa35954dee468e81744e5ba2fe768805eb4786c26c",
-      "public_sha256": "edceadc24a5e789e971c29aa35954dee468e81744e5ba2fe768805eb4786c26c"
+      "original_sha256": "d229f10fce5610f5f39fca6f4255ce27f10724ea83006965ebd3aec18c30a8d4",
+      "public_sha256": "d229f10fce5610f5f39fca6f4255ce27f10724ea83006965ebd3aec18c30a8d4"
     },
     "src/pokemon_red_completion/lance_last_dragonite_threat.py": {
       "original_sha256": "26f62bd4f5cbcc213ddda496988157ea0d7b426e68e340fd3871e607fa5310f0",
@@ -560,8 +560,8 @@
       "public_sha256": "b3be2083d82453187bb25d9dd63175df3a0af19aec2f2b046a69317db5f2961c"
     },
     "src/pokemon_red_completion/starter_anti_stall.py": {
-      "original_sha256": "4532de5177123a38a6824759d0384c66b67cddcfc529fa5b2e578fdae1e0aa90",
-      "public_sha256": "4532de5177123a38a6824759d0384c66b67cddcfc529fa5b2e578fdae1e0aa90"
+      "original_sha256": "e8a31770729e4e31acaae1e7bfbe091a4952a3a0e7ce93d376e61235a368e1a7",
+      "public_sha256": "e8a31770729e4e31acaae1e7bfbe091a4952a3a0e7ce93d376e61235a368e1a7"
     },
     "src/pokemon_red_completion/starter_battery_recovery.py": {
       "original_sha256": "cd77117eef5b4a0aca4bfffa60d821826fea31a0f43cd6c5f5c90f5586c9df2b",
@@ -670,6 +670,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "1811947b0d457a594e3e34cd4a2f7a4604fb7e3a8f300620f29efb0962ead4f4",
-  "snapshot": "R118"
+  "recipe": "857d278267f88e7c34a31948885d44afa9fd1f863c28388e0eed1e63227a410c",
+  "snapshot": "R119"
 }
