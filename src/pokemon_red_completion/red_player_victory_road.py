@@ -957,7 +957,7 @@ def victory_road_story_option(
         # A model-selected preparation excursion can finish at another Center.
         # Reuse the same observed route from that earned endpoint, one map at
         # a time, instead of assuming the party is still in Viridian.
-        return _route_option(
+        approach = _route_option(
             runtime,
             actions,
             route,
@@ -967,6 +967,10 @@ def victory_road_story_option(
             record=record,
             objective_ref=objective_ref,
         )
+        if (approach is not None or raw.map_id != int(MapId.ROUTE_11)
+                or objective_ref != OBJECTIVE or access_objective_ref is not None):
+            return approach
+        return _route11_sight_option(runtime, actions, route, battler, preparation_plan)
     if raw.map_id == int(MapId.ROUTE_23):
         # After the northern cave exit, prefer actual Indigo feasibility over
         # walking south through the badge corridor again. Before that exit,
@@ -1088,3 +1092,61 @@ def victory_road_story_option(
             objective_ref=objective_ref,
         )
     return None
+
+def _route11_sight_candidate(runtime, route):
+    """Return a single observed, approachable trainer only when it opens the rival route."""
+    from .gen1_trainer_sight import trainer_headers, trainer_sight_zones, map_object_events
+    from .red_story_battle import StoryTrainerContract
+    from .red_player_story_obstruction import blocking_story_trainers
+    raw = runtime.reader.read()
+    if (raw.map_id != int(MapId.ROUTE_11) or raw.badge_bits != 255 or raw.battle_state != 0
+            or event_flag_is_set(raw.event_flags, 1318) or not raw.party_hp or raw.party_hp[0] <= 0
+            or not _field_ready(runtime)):
+        return None
+    world = route.route_world.with_current_observation(runtime.reader)
+    start = Gen1TraversalObserver(runtime.reader, hazard_projector=Gen1TrainerSightProjector(
+        route.rom, runtime.reader, full_event_offsets=True),
+        capability_projector=lambda r: gen1_field_capabilities(runtime.emulator, r)).observe()
+    zones = trainer_sight_zones(
+        trainer_headers(route.rom, {raw.map_id}, full_event_offsets=True),
+        map_object_events(route.rom, {raw.map_id}), raw, runtime.reader.read_current_map_objects())
+    choices = blocking_story_trainers(
+        route.rom, world, start, zones, int(MapId.ROUTE_22), allow_sequence=True)
+    if len(choices) != 1:
+        return None
+    target = choices[0].trainer
+    if not target.visible or not target.active or event_flag_is_set(raw.event_flags, target.event_flag):
+        return None
+    # A sequential search can find a first step that still leaves a second block.
+    # Require a single sufficient defeat. No projected steps are ever executed.
+    other = {at for z in zones if z.active and z != target for at in z.lane}
+    sole = set(target.lane) - other
+    forecast = replace(start, hazards=tuple(h for h in start.hazards
+        if h.kind != "trainer_sight" or h.at not in sole))
+    try:
+        world.plan_feasible_to_map(forecast, int(MapId.ROUTE_22))
+    except RoutePlanningError:
+        return None
+    contract = StoryTrainerContract.from_cartridge(
+        route.rom, raw, objective_id=OBJECTIVE, battle_plan_id="observed-story-obstruction",
+        map_id=raw.map_id, defeated_event=target.event_flag)
+    if (contract.trainer_identity != (target.trainer_class, target.trainer_class-200, target.trainer_set)
+            or contract.victory_items or contract.victory_badge_bits):
+        return None
+    return contract
+
+def _route11_sight_option(runtime, actions, route, battler, preparation_plan):
+    from .red_player_story_battle import story_battle_binding
+    contract = _route11_sight_candidate(runtime, route)
+    if contract is None:
+        return None
+    binding = story_battle_binding(runtime, actions, contract=contract, route=route,
+                                   battler=battler, completes_objective=False)
+    if binding is None:
+        return None
+    quote = trainer_party_quote(route.rom, contract.trainer_identity[0], contract.trainer_identity[2])
+    members = observe_preparation_members(runtime.emulator, preparation_plan)
+    return binding, OptionChallenge.from_levels(
+        combat_levels=tuple(m.observation.level for m in members if m.purpose is PreparationPurpose.COMBAT),
+        opponent_levels=tuple(m.level for m in quote.party))
+
