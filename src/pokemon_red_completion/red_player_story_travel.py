@@ -92,6 +92,21 @@ class StoryIntermediateBoundaryUnavailable(ValueError):
     reason_code = "story_intermediate_boundary_off_corridor"
 
 
+def _cabin_tm_slot(moves):
+    if len(moves)!=4 or 34 in moves or 0 in moves:
+        return None
+    if moves[0]==33:
+        return 1
+    if tuple(moves)==(91,5,145,61):
+        return 2
+    return None
+
+def _cabin_expected(moves):
+    slot=_cabin_tm_slot(moves)
+    if slot is None:
+        raise ValueError('No qualified cabin replacement')
+    return tuple(34 if i==slot else m for i,m in enumerate(moves,1))
+
 def _post_rival_cabin_route(runtime, route, raw, start):
     """Qualify the new native route from the exact settled S.S. Anne 2F field."""
     if (
@@ -460,7 +475,8 @@ def story_travel_binding(
     if (not _offer_cabin_detour or objective_id != 'obtain_cut' or raw.map_id not in (95, 96)
             or not raw.party_hp or not raw.party_hp[0]
             or runtime.reader.read_ss_anne_rival_script() != 4 or not raw.party_moves
-            or raw.party_moves[0][0] != 33 or 34 in raw.party_moves[0] or 0 in raw.party_moves[0]
+            or _cabin_tm_slot(raw.party_moves[0]) is None
+            or (_cabin_tm_slot(raw.party_moves[0])==2 and (raw.map_id!=96 or raw.party_species_ids!=(179,)))
             or not raw.bag_items or len(raw.bag_items) >= 20 or dict(raw.bag_items).get(208)):
         return original_binding
     from .red_battle_practice_cartridge import RedPracticeCartridge
@@ -489,7 +505,7 @@ def story_travel_binding(
                     or not event_flag_is_set(returned.event_flags, trainer_event)
                     or field_item_is_available(route.rom, runtime.reader, pickups[0])
                     or dict(returned.bag_items).get(208, 0)
-                    or tuple(returned.party_moves[0]) != (34, *raw.party_moves[0][1:])):
+                    or tuple(returned.party_moves[0]) != _cabin_expected(raw.party_moves[0])):
                 raise ValueError('Post-Rival cabin did not settle at the original ready field')
         inner = story_travel_binding(runtime,actions,objective_id=objective_id,route=route,
             intermediate_map=intermediate_map,stop_at_map_boundary=stop_at_map_boundary,
@@ -505,7 +521,7 @@ def story_travel_binding(
             evidence['declared_post_rival_cabin_detour'] = dict(
                 original_map=96, original_y=8, original_x=36, trainer_class=201,
                 trainer_set=8, trainer_event=trainer_event, native_tm_item=208,
-                starter_replace_slot=1, preserved_move_ids=list(raw.party_moves[0][1:]),
+                starter_replace_slot=_cabin_tm_slot(raw.party_moves[0]), preserved_move_ids=[m for i,m in enumerate(raw.party_moves[0],1) if i!=_cabin_tm_slot(raw.party_moves[0])],
                 model_kept_combat=True)
         final_report = GoalExecutionReport(actions.actions_executed-start_actions,
                                           runtime.emulator.frame_count-start_frames,evidence)
@@ -513,7 +529,7 @@ def story_travel_binding(
 
     def verify_cabin(report):
         if (report is not final_report or inner is None or inner_report is None
-                or tuple(runtime.reader.read().party_moves[0])!=(34,*raw.party_moves[0][1:])):
+                or tuple(runtime.reader.read().party_moves[0])!=_cabin_expected(raw.party_moves[0])):
             return GoalVerification.failed(GoalFailureReason.OUTCOME_NOT_VERIFIED)
         return inner.verify(inner_report)
 
@@ -574,9 +590,12 @@ def _cabin_detour(runtime, actions, route):
             raise ValueError('TM08 pickup unverified')
         record('TM08 collected')
         phase = 'machine lesson'
-        lesson = plan_machine_lesson(rom,reader,item_id=208,party_slot=1,replace_slot=1)
+        slot = _cabin_tm_slot(initial.party_moves[0])
+        if slot is None or tuple(reader.read().party_moves[0])!=tuple(initial.party_moves[0]):
+            raise ValueError('Cabin move set changed before lesson')
+        lesson = plan_machine_lesson(rom,reader,item_id=208,party_slot=1,replace_slot=slot)
         execute_machine_lesson(emulator,actions,reader,lesson,rom=rom)
-        if tuple(reader.read().party_moves[0])!=(34,*initial.party_moves[0][1:]):
+        if tuple(reader.read().party_moves[0])!=_cabin_expected(initial.party_moves[0]):
             raise ValueError('Body Slam lesson unverified')
         record('Body Slam learned')
         phase = 'return to corridor'
