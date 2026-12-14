@@ -663,6 +663,9 @@ class NativeStoryBranchInventory:
                 if len(refs) != len(set(refs)) or runtime.emulator.save_state_bytes() != state:
                     raise ValueError("Viridian stock observer changed native inventory or state")
                 extra += stock
+        from . import starter_only_runtime as _solo
+        if _solo.starter_only_enabled() and observation.input_ready and not runtime.emulator.pressed_buttons:
+            ordinary,extra=_pewter_ready(ordinary,extra,observation.raw)
         self._observed = (
             runtime,
             state,
@@ -889,3 +892,20 @@ def _plural_bindings(base, branches, situation, kind, label):
         )
         supplements.append(supplemental_live_option(binding, candidate))
     return ordinary, tuple(supplements)
+
+def _pewter_ready(ordinary,extra,raw):
+    # Development comparison. Existing travel only when healthy and the other offers are optional courses.
+    if (raw.map_id != 13 or raw.battle_state or raw.party_species_ids != (177,)
+            or raw.party_levels != (12,) or raw.party_hp != raw.party_max_hp or raw.party_status != (0,)
+            or raw.party_moves[0][:3] != (33,39,145) or not (raw.party_pp[0][2] & 63)):
+        return ordinary,extra
+    bindings=ordinary.bindings+tuple(row.binding for row in extra)
+    routes=[b for b in bindings if b.kind==GoalKind.ADVANCE_STORY and b.binding_ref.startswith("pokemon.red:story-travel:")]
+    drills=[b for b in bindings if b.kind==GoalKind.DEVELOP_TEAM and b.binding_ref.startswith("pokemon.red:member-preparation:")]
+    if len(bindings)!=3 or len(routes)!=1 or len(drills)!=2:
+        return ordinary,extra
+    go=routes[0]
+    other=tuple(GoalOpportunity("pewter-test:"+kind.value,kind,GoalAvailability.UNAVAILABLE,
+         unavailable_reason=GoalUnavailableReason.TEMPORARILY_BLOCKED) for kind in sorted(
+         set(x.kind for x in ordinary.opportunities)-{go.kind},key=lambda k:k.value))
+    return GoalBindingSet((go.opportunity,)+other,(go,)),()
