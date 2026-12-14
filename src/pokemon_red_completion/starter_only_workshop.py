@@ -39,24 +39,6 @@ def _trainer_completion(evidence):
     return None, None
 
 
-def _same_tile_blackout(episode, before, completion):
-    """Confirm the trainer did defeat the whole party at a stationary respawn."""
-    decisions = episode.get("decisions") or ()
-    if not decisions or before.get("battle_state") != 0:
-        return False
-    last = decisions[-1].get("state_after") or {}
-    fainted = last.get("party_hp")
-    opponent_hp = last.get("opponent_hp")
-    return (
-        last.get("battle_state") == 2
-        and last.get("active_hp") == 0
-        and isinstance(fainted, (tuple, list))
-        and tuple(fainted) == (0,) * len(completion["final_party_hp"])
-        and type(opponent_hp) is int
-        and opponent_hp > 0
-    )
-
-
 class StarterWorkshop:
     """Retain one earned XP target until the same starter is ready at that level."""
 
@@ -110,11 +92,8 @@ class StarterWorkshop:
             and raw1.get("party_status") == [0] * len(hp)
             and raw0.get("party_species_ids") == raw1.get("party_species_ids")
             and raw1.get("map_id") == completion.get("final_map")
-            and (
-                (raw0.get("map_id"), raw0.get("player_y"), raw0.get("player_x"))
-                    != (raw1.get("map_id"), raw1.get("player_y"), raw1.get("player_x"))
-                or _same_tile_blackout(episode, before, completion)
-            )
+            and (raw0.get("map_id"), raw0.get("player_y"), raw0.get("player_x"))
+                != (raw1.get("map_id"), raw1.get("player_y"), raw1.get("player_x"))
             and type(old_cash) is type(cash) is int and old_cash >= 0 and cash == old_cash // 2
             and completion.get("money_delta") == cash - old_cash
             and before.get("completed_objectives") == after.get("completed_objectives")
