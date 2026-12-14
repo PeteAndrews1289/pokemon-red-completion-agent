@@ -1,6 +1,6 @@
 {
   "attack": null,
-  "case": "fresh-dec11-primary-starter-tactical-body-slam",
+  "case": "fresh-dec11-primary-starter-tactical-wild-pp",
   "control": null,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
@@ -472,8 +472,8 @@
       "public_sha256": "2596b8ddc4610f65868ce794fb585ef5f717a6b98459b7ff0a7f73aa1e9c76a6"
     },
     "src/pokemon_red_completion/red_wild_preparation.py": {
-      "original_sha256": "49c84826601f3e74ef9407af89e2084b249c9620cd3f44d69de8dbe93c2c4fce",
-      "public_sha256": "49c84826601f3e74ef9407af89e2084b249c9620cd3f44d69de8dbe93c2c4fce"
+      "original_sha256": "40d43baa0edcb17f70fe85725343e60d2913d4199ebf759f7f632694a86b1a05",
+      "public_sha256": "40d43baa0edcb17f70fe85725343e60d2913d4199ebf759f7f632694a86b1a05"
     },
     "src/pokemon_red_completion/route_1_wild.py": {
       "original_sha256": "9a5b7dc3a8616df44a0a790e1df655bbcdd2450d22bf0ab7f88eeab82a391c41",
@@ -555,6 +555,10 @@
       "original_sha256": "bc97487fa6ef72d911f52d930c845096ce91b63dffe1c8765b85df5053807083",
       "public_sha256": "bc97487fa6ef72d911f52d930c845096ce91b63dffe1c8765b85df5053807083"
     },
+    "src/pokemon_red_completion/starter_wild_matchup_pp.py": {
+      "original_sha256": "5b970a3a657cc0ea4bc6d8ed85e868f8831be8abb927f209736f2d09f4f426e4",
+      "public_sha256": "5b970a3a657cc0ea4bc6d8ed85e868f8831be8abb927f209736f2d09f4f426e4"
+    },
     "src/pokemon_red_completion/strategic_navigation_scenario_runtime.py": {
       "original_sha256": "3a0de068efae534095f8e68d18e624f264307df62e53e4fb399db736e647d78f",
       "public_sha256": "3a0de068efae534095f8e68d18e624f264307df62e53e4fb399db736e647d78f"
@@ -570,6 +574,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "55df2b64a1044fa1f7383f890536049739614ae85f7def857c79466e05870837",
-  "snapshot": "Earlier 24"
+  "recipe": "efeb57622f84cf9cbbf9f121b339bca0be54a648faa58845287e518c439c0330",
+  "snapshot": "Earlier 25"
 }
