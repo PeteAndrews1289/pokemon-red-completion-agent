@@ -39,40 +39,17 @@ def direct_attack_capacity(species_id, moves, pp):
     Status/fixed/OHKO/self-destruct attacks are unexpressible by this proxy.
     This does not claim they lack value in the actual battler.
     """
-    total = 0.0
-    for move, charges, stab in _direct_attacks(species_id, moves, pp):
-        total += charges * move.power * move.accuracy * stab
-    return total
-
-
-def _direct_attacks(species_id, moves, pp):
     types = RED_BATTLE_CATALOG.resolve_species(pokemon_red_species_ref(species_id)).types
+    total = 0.0
     for slot in decode_red_party_pp(moves, pp).moves:
         if not slot.move_id:
             continue
         move = RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(slot.move_id))
         if move.power <= 0 or move.effect_flags & {"ohko", "self_destruct", "fixed_damage"}:
             continue
-        yield move, slot.current_pp, 1.5 if move.type_name in types else 1.0
-
-
-def _strongest_usable_attack_by_type(species_id, moves, pp):
-    strengths = {}
-    for move, charges, stab in _direct_attacks(species_id, moves, pp):
-        if charges > 0:
-            power = move.power * move.accuracy * stab
-            strengths[move.type_name] = max(strengths.get(move.type_name, 0.0), power)
-    return strengths
-
-
-def attack_type_loss_risk(species_id, before_moves, before_pp, after_moves, after_pp):
-    """Quote the largest relative drop in usable attack strength for an existing type."""
-    before = _strongest_usable_attack_by_type(species_id, before_moves, before_pp)
-    after = _strongest_usable_attack_by_type(species_id, after_moves, after_pp)
-    return max(
-        (max(0.0, 1.0 - after.get(kind, 0.0) / strength) for kind, strength in before.items()),
-        default=0.0,
-    )
+        stab = 1.5 if move.type_name in types else 1.0
+        total += slot.current_pp * move.power * move.accuracy * stab
+    return total
 
 
 def owned_machine_options(
@@ -84,15 +61,11 @@ def owned_machine_options(
     include_cut_lesson=False,
     include_attack_lessons=True,
     include_move_change_facts=False,
-    include_attack_type_risk=False,
 ):
     """Read-only finite inventory; selection stays in the ordinary model port."""
     if any(
         type(v) is not bool
-        for v in (
-            include_fly_lesson, include_cut_lesson, include_attack_lessons,
-            include_move_change_facts, include_attack_type_risk,
-        )
+        for v in (include_fly_lesson, include_cut_lesson, include_attack_lessons, include_move_change_facts)
     ):
         raise ValueError("machine lesson permissions must be boolean")
     if not _field_ready(runtime):
@@ -110,6 +83,16 @@ def owned_machine_options(
     ):
         return ()
     state = runtime.emulator.save_state_bytes()
+    from .gen1_field_moves import GEN1_FIELD_MOVE_IDS
+    from .starter_only_runtime import starter_ref
+
+    starter_slot = None
+    enrolled_starter = starter_ref()
+    if enrolled_starter is not None:
+        refs = PokemonRedPartyReader(runtime.emulator).preparation_specimen_refs()
+        if len(refs) != len(raw.party_species_ids) or refs.count(enrolled_starter) != 1:
+            raise ValueError("owned-machine options require the enrolled starter in the observed party")
+        starter_slot = refs.index(enrolled_starter) + 1
     rows = []
     for item, quantity in sorted(raw.bag_items):
         field_lesson = (
@@ -140,6 +123,12 @@ def owned_machine_options(
                     )
                 except ValueError:
                     continue  # incompatible, redundant, HM or a wrong empty slot
+                if (
+                    starter_slot is not None
+                    and party_slot != starter_slot
+                    and lesson.move_id not in GEN1_FIELD_MOVE_IDS
+                ):
+                    continue
                 move = RED_BATTLE_CATALOG.resolve_move(pokemon_red_move_ref(lesson.move_id))
                 if not field_lesson and (
                     move.power <= 0 or move.effect_flags & {"ohko", "self_destruct", "fixed_damage"}
@@ -191,13 +180,6 @@ def owned_machine_options(
                     after,
                     field_lesson=field_lesson,
                 )
-                party_risk = (
-                    attack_type_loss_risk(
-                        species, raw.party_moves[index], raw.party_pp[index], tuple(moves), tuple(pp),
-                    )
-                    if include_attack_type_risk and not field_lesson
-                    else 0.0
-                )
                 candidate = LivingDexOptionCandidate(
                     binding_ref=binding.binding_ref,
                     availability=LivingDexOptionAvailability.AVAILABLE,
@@ -209,7 +191,7 @@ def owned_machine_options(
                         0.04,
                         0.05,
                         0.0,
-                        party_risk,
+                        0.0,
                         0.2,
                         0.5,
                     ),

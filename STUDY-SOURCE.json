@@ -1,6 +1,6 @@
 {
   "attack": null,
-  "case": "fresh-dec11-primary-starter-safe-venue-and-lobby",
+  "case": "fresh-dec11-primary-starter-safe-roles",
   "control": null,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
@@ -303,6 +303,10 @@
       "original_sha256": "dd86812e6c8b04cefc456333097caea7b6f09fbc82306223f90c60a6511cc333",
       "public_sha256": "dd86812e6c8b04cefc456333097caea7b6f09fbc82306223f90c60a6511cc333"
     },
+    "src/pokemon_red_completion/red_player_owned_machines.py": {
+      "original_sha256": "c1da51145d3b0384633f540b242facaa16ac7a9c84aa95b0953c0ec0a5bb766a",
+      "public_sha256": "c1da51145d3b0384633f540b242facaa16ac7a9c84aa95b0953c0ec0a5bb766a"
+    },
     "src/pokemon_red_completion/red_player_party_guard.py": {
       "original_sha256": "e1ef1db9e3d9203377e8d4bf8aee924335f702a2a1d1c674dabcf60dcf362d2c",
       "public_sha256": "e1ef1db9e3d9203377e8d4bf8aee924335f702a2a1d1c674dabcf60dcf362d2c"
@@ -314,6 +318,10 @@
     "src/pokemon_red_completion/red_player_preparation_binding.py": {
       "original_sha256": "29f01d91c0de3b91ca862b2cd43b144e8646145b9fd795ae02ffe1c76325acbf",
       "public_sha256": "29f01d91c0de3b91ca862b2cd43b144e8646145b9fd795ae02ffe1c76325acbf"
+    },
+    "src/pokemon_red_completion/red_player_safari_rewards.py": {
+      "original_sha256": "62d12d77b09a4b035b0e6b3477fb850c0116ec2b89afb30e7c2e1d911decf336",
+      "public_sha256": "62d12d77b09a4b035b0e6b3477fb850c0116ec2b89afb30e7c2e1d911decf336"
     },
     "src/pokemon_red_completion/red_player_silph.py": {
       "original_sha256": "7a9fee4dd00093186bc4a23cb230c1fbc2fb5a5321f082b39bd1ded13015e93f",
@@ -354,6 +362,10 @@
     "src/pokemon_red_completion/red_routed_trainer_funding.py": {
       "original_sha256": "5d07d1e9e1c10bf5c00dbc24bbd22d4a30c8d2a19645ee1030026a9ba952cc96",
       "public_sha256": "5d07d1e9e1c10bf5c00dbc24bbd22d4a30c8d2a19645ee1030026a9ba952cc96"
+    },
+    "src/pokemon_red_completion/red_safari_objective_route.py": {
+      "original_sha256": "4e2bb874602ca10abf7e209653b59e955599e311000868fec12e1c3c34ab9a65",
+      "public_sha256": "4e2bb874602ca10abf7e209653b59e955599e311000868fec12e1c3c34ab9a65"
     },
     "src/pokemon_red_completion/red_sequence_native_audit.py": {
       "original_sha256": "8e4ece057dd29cfcbcf9a3a62c68c0abf726cdc05b4d52540f84c36349e7663f",
@@ -430,6 +442,10 @@
     "src/pokemon_red_completion/red_trainer_practice_episode.py": {
       "original_sha256": "7b6e65417c691e99c2d52400394737f574d8f149ddc8704ecd99ff6179299bf1",
       "public_sha256": "7b6e65417c691e99c2d52400394737f574d8f149ddc8704ecd99ff6179299bf1"
+    },
+    "src/pokemon_red_completion/red_trainer_practice_log.py": {
+      "original_sha256": "339e0fc71a5525170b5f4a3ffcfcaaa737ea9415df9ae6940c31cdb9f3462368",
+      "public_sha256": "339e0fc71a5525170b5f4a3ffcfcaaa737ea9415df9ae6940c31cdb9f3462368"
     },
     "src/pokemon_red_completion/red_trainer_practice_outcome_policy.py": {
       "original_sha256": "7c8ea771baf1685193c839ff30493d7dd02dc1e7b09935353c81106bcfed08b0",
@@ -515,6 +531,10 @@
       "original_sha256": "64469c83eec692050801f4e061bdb86c2e79ebfc4e72a1eff14be5b017d3a3ab",
       "public_sha256": "64469c83eec692050801f4e061bdb86c2e79ebfc4e72a1eff14be5b017d3a3ab"
     },
+    "src/pokemon_red_completion/starter_safari_poison_preflight.py": {
+      "original_sha256": "82c767ecb8c7bc20028e0966908a447be375e7abe0e15874b84338587b8ea68d",
+      "public_sha256": "82c767ecb8c7bc20028e0966908a447be375e7abe0e15874b84338587b8ea68d"
+    },
     "src/pokemon_red_completion/starter_viridian_poison_return.py": {
       "original_sha256": "f6db9a57c98164632ea99861f9af71cee5122bb6a40d68c5adae243f9ac578d2",
       "public_sha256": "f6db9a57c98164632ea99861f9af71cee5122bb6a40d68c5adae243f9ac578d2"
@@ -542,6 +562,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "abaa3bc4bc94b7a509b9e12778b513acbddaa028a2f1ec92542322508ea38393",
-  "snapshot": "Earlier 17"
+  "recipe": "1770ce0edacf7c7aec94ebce0398d4ecf2e60701b3be71bd66af3fdaf0a9fae9",
+  "snapshot": "Earlier 18"
 }

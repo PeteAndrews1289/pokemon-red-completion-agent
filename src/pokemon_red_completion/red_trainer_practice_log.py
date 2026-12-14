@@ -7,9 +7,11 @@ last decision boundary and (when available) the selected action.
 
 from __future__ import annotations
 
+import errno
 import json
 import os
 from collections.abc import Mapping
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 from pokemon_red_completion.battle_runtime_diagnostics import BattleRuntimeDiagnostic
@@ -65,12 +67,28 @@ class TrainerPracticeEventLog:
         self.closed = True
 
 
+def _event_paths(directory: Path) -> list[Path]:
+    """Expose scan errors and retry one explicitly retryable same-path failure."""
+    for attempt in range(2):
+        try:
+            return sorted(path for path in directory.iterdir()
+                          if fnmatchcase(path.name, "event-*.json"))
+        except OSError as error:
+            if attempt == 0 and error.errno in (errno.EAGAIN, errno.EINTR):
+                continue
+            raise ValueError(
+                f"cannot enumerate trainer practice event log {directory} "
+                f"(errno {error.errno}): {error.strerror}"
+            ) from error
+    raise AssertionError("unreachable event directory enumeration")
+
+
 def verify_trainer_practice_event_log(directory: Path | str) -> dict[str, object]:
     """Check ordered file continuity and every hash link before consuming a log."""
     directory = Path(directory)
-    paths = sorted(directory.glob("event-*.json"))
+    paths = _event_paths(directory)
     if not paths:
-        raise ValueError("trainer practice event log is empty")
+        raise ValueError(f"trainer practice event log is empty: {directory}")
     previous: str | None = None
     final_event: str | None = None
     event_counts: dict[str, int] = {}
