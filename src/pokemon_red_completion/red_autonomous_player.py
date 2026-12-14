@@ -1007,6 +1007,8 @@ def run_autonomous_options(
                     exploration_mix=sequence_policy.exploration_mix,
                 )
         except Exception as error:
+            import traceback
+            traceback.print_exc()
             admission_failure = {
                 "error_type": type(error).__name__,
                 "error": str(error),
@@ -1699,6 +1701,11 @@ def run_autonomous_options(
         if (timed_hall_of_fame_finish and continuous_player and terminal.safe
                 and outcome.get("verification") == "succeeded" and timed_hall_of_fame_reached(terminal.facts)):
             stop = "declared_consequence_complete"
+            break
+        if (outcome.get("evidence") or {}).get("native_starter_faint_recovered") is True:
+            if stop_after_outcome is not None:
+                stop_after_outcome()
+            stop = "starter_native_reset_ready"
             break
         if stop_after_outcome is not None and stop_after_outcome():
             stop = "declared_consequence_complete"

@@ -141,6 +141,8 @@ class StarterWorkshop:
         remaining = 0 if self.target is None else self.target.level - runtime.reader.read().party_levels[0]
         if remaining <= 0:
             return provider(runtime, actions, record=record, **kwargs)
+        dose = min(3, remaining)
+        offered_level = self.target.level - remaining + dose
         selected = {}
 
         def capture(event, evidence):
@@ -148,7 +150,7 @@ class StarterWorkshop:
             if event != "ordinary-preparation-venue-choice":
                 return
             targets = tuple(tuple(row) for row in evidence["member_target"])
-            if targets != ((self.starter_ref, self.target.level),):
+            if targets != ((self.starter_ref, offered_level),):
                 return
             refs = evidence["binding_refs"]
             choice = evidence["selected_index"]
@@ -157,13 +159,13 @@ class StarterWorkshop:
             selected[refs[choice]] = evidence
 
         options = provider(runtime, actions, record=capture, **(kwargs | dict(
-            maximum_level_gains=(remaining,), observed_defeat=self.target.aftermath,
+            maximum_level_gains=(dose,), observed_defeat=self.target.aftermath,
             allow_above_reference=True, minimum_ready_members=1,
             maximum_recoveries=max(kwargs.get("maximum_recoveries",0),1),
             prepare_transport_escort=False, restore_completed_target=True,
             restore_exhausted_partial=True)))
         result = tuple((binding, facts) for binding, facts in options
-                       if binding.binding_ref in selected and facts.target_level == self.target.level)
+                       if binding.binding_ref in selected and facts.target_level == offered_level)
         if len(result) > 1:
             raise StarterWorkshopUnavailable("The same starter target has ambiguous venue bindings.")
         if result:
@@ -188,7 +190,7 @@ class StarterWorkshop:
         )
         return RedPlayerSupport(GoalBindingSet((binding.opportunity, *candidates), (binding,)), readiness)
 
-    def protect_menu(self, options, facts, *, readiness=None, record):
+    def protect_menu(self, options, facts, *, readiness=None, record, needs_pp=False):
         """Use native recovery or the authenticated workshop while the target remains open."""
         self.observe_boundary(facts, record)
         if self.target is None or isinstance(options, PlayerBudgetStop):
@@ -205,7 +207,7 @@ class StarterWorkshop:
         if target is not None:
             return self._singleton(options, target, readiness)
         starter = self._starter(facts)
-        if starter["hp"] < starter["max_hp"] or starter.get("status") not in (None, "healthy"):
+        if needs_pp or starter["hp"] < starter["max_hp"] or starter.get("status") not in (None, "healthy"):
             healing = [b for b in admitted if b.kind is GoalKind.RESTORE_TEAM]
             if len(healing) == 1:
                 return self._singleton(options, healing[0], readiness)

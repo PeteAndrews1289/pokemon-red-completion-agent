@@ -968,7 +968,7 @@ def without_warp_transit(
     if not warps:
         return graph
     if not graph.edges:
-        raise ValueError("max() iterable argument is empty")
+        return graph
 
     # Edge tuples are immutable: copy the mapping, not every unaffected tuple.
     # Never add absent coordinates or mutate the caller's graph. The projection

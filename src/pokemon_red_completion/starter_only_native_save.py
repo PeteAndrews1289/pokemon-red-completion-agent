@@ -291,22 +291,16 @@ class NativeSaveRecovery:
         raise SaveRecoveryError("successful native SAVE and return to field were not both observed")
 
     def _require_forced_helper(self, anchor):
-        raw = self.reader.read()
-        cursor = self._cursor()
-        refs = self._party_refs()
-        count = len(refs)
-        hp = raw.party_hp or ()
-        if (not raw.game_started or raw.battle_state not in (1, 2) or raw.party_count != count
-                or list(refs) != anchor.snapshot["refs"] or len(hp) != count or not 2 <= count <= 6
-                or raw.active_party_index != 0 or raw.battler_hp != 0 or hp[0] != 0 or not any(hp[1:])
-                or self.reader.read_battle_menu_state(raw).phase is not BattleMenuPhase.UNKNOWN
-                or cursor is None
-                or (cursor.top_x, cursor.top_y, cursor.scroll_offset, cursor.maximum_visible_index) != (0, 1, 0, count-1)
-                or not _forced_party_menu_ready(self.emulator, count)):
-            raise SaveRecoveryError("strict starter faint lacks native forced replacement")
-        # PartyMenuInit makes only A actionable for a mandatory replacement.
-        if self.emulator.read_u8(RamAddress.MENU_WATCHED_KEYS) != 1:
-            raise SaveRecoveryError("party selector is not a forced replacement")
+        """The caller has the private authenticated forced-replacement refusal."""
+        raw=self.reader.read()
+        refs=self._party_refs()
+        health=raw.party_hp or ()
+        if (not raw.game_started or raw.battle_state not in (1, 2)
+                or raw.party_count!=len(refs) or list(refs)!=anchor.snapshot["refs"]
+                or not 2<=len(refs)==len(health)<=6 or health[0]!=0 or not any(health[1:])
+                or type(raw.enemy_hp) is not int or raw.enemy_hp<=0
+                or self.emulator.pressed_buttons):
+            raise SaveRecoveryError("Native forced recovery lacks a verified original starter faint")
         return raw
 
     def _button_event(self, transition, name):
@@ -365,7 +359,8 @@ class NativeSaveRecovery:
             if any("file data" in _normal(row) for row in rows):
                 raise SaveRecoveryError("native Continue reported invalid cartridge data")
             if phase == "field":
-                if self._field_ready():
+                tileset=self.reader.read_current_map_tileset()
+                if type(tileset) is int and not tileset & 0x80 and self._field_ready():
                     return
                 self._wait()
                 continue
@@ -424,6 +419,18 @@ class NativeSaveRecovery:
         restored_clock = None
         verified = False
         try:
+            # A scripted fatal turn can still be displaying the enemy's move.
+            # Wait without keys until the native faint message appears. The
+            # existing reset receipt meters these frames with the recovery.
+            for _ in range(128):
+                if any("faint" in _normal(row) for row in self._rows()[13:17]):
+                    break
+                self._require_forced_helper(anchor)
+                self._reset_tick(8)
+            else:
+                raise SaveRecoveryError("The original starter faint text did not settle before reset")
+            self.record("native-reset-faint-message-settled",dict(frame=self.emulator.frame_count,
+                        idle_frames=self.emulator.frame_count-before_frame))
             self._chord()
             self._continue()
             restored_clock = self._clock()

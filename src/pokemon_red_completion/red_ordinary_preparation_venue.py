@@ -117,9 +117,11 @@ def build_ordinary_preparation_venue_menu(observation, *, rom, trainee, target_l
     tables = []
     areas = []
     for venue_index, venue in enumerate(venues):
-        slots = _ordinary_grass_slots(decoded, venue.corridor.map_id)
-        tables.append(slots)
-        levels = tuple(level for level, _ in slots)
+        blocks = tuple(t for t in decoded.get(venue.corridor.map_id, ()) if t.medium == "grass")
+        if len(blocks) != 1 or len(blocks[0].slots) != len(_RED_ENCOUNTER_SLOT_WEIGHTS):
+            raise ValueError("ordinary venue requires a complete native grass table")
+        tables.append(blocks[0].slots)
+        levels = tuple(level for level, _ in blocks[0].slots)
         # Existing coarse healer capability is asserted only when the canonical
         # native return is actually quotable. Its distance is a separate feature.
         geometry = None if geometry_quotes is None else geometry_quotes[venue_index]

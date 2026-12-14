@@ -2284,7 +2284,20 @@ def _field_dig(
     # raised "Diglett no longer exposes Dig in field slot zero" on a live run.
     dig_index, dig_row = _field_move_menu_indices(emulator, DIG, "Dig")
     before_pp = emulator.read_u8(member_field_address(dig_index, PP_OFFSET + dig_row))
-    _pulse(actions, MacroActionKind.OPEN_MENU, frames=DEFAULT_HIDEOUT_TIMING.wait_frames)
+    from .starter_only_runtime import starter_only_enabled
+    if not starter_only_enabled():
+        _pulse(actions,MacroActionKind.OPEN_MENU,frames=DEFAULT_HIDEOUT_TIMING.wait_frames)
+    else:
+        for _ in range(5):
+            if reader.read_overworld_start_menu_visible():
+                break
+            if reader.read_input_readiness().ready and not reader.read_bottom_dialogue_box_visible():
+                _pulse(actions,MacroActionKind.OPEN_MENU,frames=DEFAULT_HIDEOUT_TIMING.wait_frames)
+            else:
+                actions.execute(MacroAction(MacroActionKind.WAIT,repeat=12))
+        else:
+            if not reader.read_overworld_start_menu_visible():
+                raise BlaineChapterError("Field Dig could not verify a live START menu")
     _select_cursor(actions, emulator, 1, DEFAULT_HIDEOUT_TIMING)
     _pulse(actions, MacroActionKind.CONFIRM, frames=DEFAULT_HIDEOUT_TIMING.wait_frames)
     _select_cursor(actions, emulator, dig_index, DEFAULT_HIDEOUT_TIMING)

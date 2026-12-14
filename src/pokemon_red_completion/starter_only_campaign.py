@@ -1,7 +1,7 @@
 """Run scoped starter-only combat and post-defeat venue selection."""
 from contextlib import contextmanager
 from contextvars import ContextVar
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from hashlib import sha256
 import json
 
@@ -21,6 +21,10 @@ class Campaign:
     controller: object
     actions: object = None
     recovery: object = None
+    loss_enemy_level: int | None = None
+    deferred_native_save_map: int | None = None
+    recovered_battle_boundaries: dict = field(default_factory=dict)
+    last_workshop_save_xp: int | None = None
 
     def battle_event(self, row):
         self.log.write(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
@@ -58,7 +62,7 @@ def preparation_options(provider,runtime,actions,*,record,**kwargs):
     active=_ACTIVE.get()
     if active is None:
         return provider(runtime,actions,record=record,**kwargs)
-    kwargs=dict(kwargs,prepare_transport_escort=False)
+    kwargs=dict(kwargs,prepare_transport_escort=False,prefer_highest_encounter_level=True)
     starter_bindings=set()
     def reflect(event,detail):
         record(event,detail)
@@ -69,7 +73,8 @@ def preparation_options(provider,runtime,actions,*,record,**kwargs):
         if event.startswith("starter-workshop-"):
             active.record(event,detail)
     def venue(runtime,actions,*,record,**selection):
-        if active.workshop.target is not None and active.workshop.target.aftermath is None:
+        if (active.workshop.target is not None and active.workshop.target.aftermath is None
+                and not scoped_native_faint_workshop()):
             selection=dict(selection,allow_above_reference=False,observed_defeat=None)
         return provider(runtime,actions,record=record,**selection)
     offers=active.workshop.preparation_options(venue,runtime,actions,record=reflect,**kwargs)
@@ -90,8 +95,24 @@ def constrain_menu(options,before,step):
         return options
     readiness = options.readiness if isinstance(options,RedPlayerSupport) else next(
         (row.readiness for row in options.menu.candidates if row.readiness is not None),None)
-    return active.workshop.protect_menu(options,before.facts,readiness=readiness,record=active.record)
-
+    from .observation import MapId
+    raw=active.runtime.reader.read()
+    if (scoped_native_faint_workshop()
+            and raw.map_id in {int(value) for name,value in MapId.__members__.items() if name.endswith("POKECENTER")}):
+        from .red_party import PokemonRedPartyReader
+        current_xp=PokemonRedPartyReader(active.runtime.emulator).read().members[0].experience
+        if (active.last_workshop_save_xp==current_xp and active.recovery is not None
+                and active.recovery.last_save is not None):
+            current_xp=None
+        if current_xp is not None:
+            checkpoint=_native_save_binding(active,before,pending_workshop=True)
+            if checkpoint is not None:
+                return _support_options(options,checkpoint)
+    from .red_party_pp import decode_red_party_pp
+    starter_pp=decode_red_party_pp(raw.party_moves[0],raw.party_pp[0]).moves
+    needs_pp=any(slot.current_pp<slot.maximum_pp for slot in starter_pp)
+    return active.workshop.protect_menu(options,before.facts,readiness=readiness,
+                                        record=active.record,needs_pp=needs_pp)
 
 def allowed_field_capture_holdings(observation, capture_species):
     active = _ACTIVE.get()
@@ -217,15 +238,25 @@ def _support_options(options,binding):
     return RedPlayerSupport(GoalBindingSet((binding.opportunity,blocked),(binding,)),readiness)
 
 
-def _native_save_binding(active,before):
+def _native_save_binding(active,before,*,pending_workshop=False):
     from .goal_manager import GoalKind
     from .goal_manager_runtime import ExecutableGoalBinding, GoalExecutionReport, GoalVerification
-    from .starter_only_native_save import NativeSaveRecovery
-    health=before.facts.get("diagnostics",{}).get("party_hp") or []
+    from .starter_only_native_save import NativeSaveRecovery, SaveRecoveryError
+    diagnostics=before.facts.get("diagnostics",{})
+    current_map=diagnostics.get("map_id")
+    from .observation import MapId
+    if current_map in (MapId.LORELEIS_ROOM,MapId.BRUNOS_ROOM,MapId.AGATHAS_ROOM,
+                       MapId.LANCES_ROOM,MapId.CHAMPIONS_ROOM):
+        return None
+    if active.deferred_native_save_map is not None:
+        if current_map==active.deferred_native_save_map:
+            return None
+        active.deferred_native_save_map=None
+    health=diagnostics.get("party_hp") or []
     if len(health)<2 or not any(health[1:]) or not health[0] or active.actions is None or active.runtime is None:
         return None
     if (before.facts.get("battle_state")!=0 or not before.facts.get("buttons_released")
-            or not before.facts.get("input_ready") or active.workshop.target is not None):
+            or not before.facts.get("input_ready") or (active.workshop.target is not None and not pending_workshop)):
         return None
     if active.recovery is None:
         active.recovery=NativeSaveRecovery(active.runtime,active.actions,active.controller,
@@ -234,6 +265,15 @@ def _native_save_binding(active,before):
     current=active.recovery.last_save
     if current is not None and state==current.snapshot:
         return None
+    if current is not None and not pending_workshop:
+        center_maps={value for name,value in MapId.__members__.items()
+                     if name.endswith("POKECENTER")} | {MapId.INDIGO_PLATEAU_LOBBY}
+        unchanged=all(value==current.snapshot[key] for key,value in state.items() if key!="field")
+        since_save=read_clock(active.controller)-current.clock_after_save
+        if unchanged and current_map not in center_maps and 0<=since_save<2700:
+            active.record("native-save-deferred-unchanged-travel",dict(
+                map_id=current_map,anchor_sha256=current.digest,paid_ticks_since_save=since_save))
+            return None
     frame=active.controller.frame_count
     used=False
 
@@ -243,12 +283,32 @@ def _native_save_binding(active,before):
             raise ValueError("Starter-only native SAVE opportunity is stale")
         used=True
         start=active.actions.actions_executed
-        anchor=active.recovery.save(starter_ref=active.workshop.starter_ref)
-        return GoalExecutionReport(active.actions.actions_executed-start,active.controller.frame_count-frame,
-            dict(checkpoint=anchor.digest,native_save=True,starter_only=True))
+        bank=active.recovery._save_bank()
+        try:
+            anchor=active.recovery.save(starter_ref=active.workshop.starter_ref)
+        except SaveRecoveryError:
+            if (not active.recovery._field_ready() or active.runtime.reader.read_overworld_start_menu_visible()
+                    or active.recovery._snapshot()!=state or active.recovery._save_bank()!=bank):
+                raise
+            active.recovery.last_save=current
+            active.recovery._last_save_digest=current.digest if current is not None else None
+            active.deferred_native_save_map=current_map
+            active.record("native-save-deferred",dict(map_id=current_map,retained_bank=bank))
+            evidence=dict(native_save_deferred=True,starter_only=True)
+        else:
+            if pending_workshop:
+                from .red_party import PokemonRedPartyReader
+                active.last_workshop_save_xp=PokemonRedPartyReader(active.runtime.emulator).read().members[0].experience
+            evidence=dict(checkpoint=anchor.digest,native_save=True,starter_only=True)
+        return GoalExecutionReport(active.actions.actions_executed-start,
+                                   active.controller.frame_count-frame,evidence)
 
     def verify(report):
         anchor=active.recovery.last_save
+        if report.evidence.get("native_save_deferred") is True:
+            if not used or anchor is not current or active.recovery._snapshot()!=state:
+                raise ValueError("Deferred native SAVE did not preserve custody")
+            return GoalVerification.succeeded()
         if (not used or anchor is None or report.evidence["checkpoint"]!=anchor.digest or anchor.snapshot!=state
                 or active.recovery._snapshot()!=state):
             raise ValueError("Starter-only native SAVE did not preserve field custody")
@@ -274,14 +334,21 @@ def recover_forced_helper(error):
         return None
     origin=active.controller.frame_count
     actions=active.actions.actions_executed
+    faint=active.runtime.reader.read()
+    active.loss_enemy_level=faint.enemy_level
+    loss_level=faint.party_levels[0]
+    before_reset=sha256(active.runtime.emulator.save_state_bytes()).hexdigest()
     result=active.recovery.reset_forced_helper()
     assert result["verified"] is True
+    after_reset=sha256(active.runtime.emulator.save_state_bytes()).hexdigest()
+    active.recovered_battle_boundaries[before_reset]=dict(
+        after=after_reset,anchor=result["anchor_sha256"],reset=result,logged=False)
     raw=active.runtime.reader.read()
-    if raw.party_levels[0]<100:
+    if loss_level<100:
         from .red_party import PokemonRedPartyReader
         saved_experience=PokemonRedPartyReader(active.runtime.emulator).read().members[0].experience
         active.workshop.target=WorkshopTarget(specimen_ref=active.workshop.starter_ref,
-            level=min(100, raw.party_levels[0] + 3),source_sha256=result["anchor_sha256"],
+            level=min(100, loss_level + 3),source_sha256=result["anchor_sha256"],
             trainer_objective="starter_fainted_with_field_helper",
             starting_experience=saved_experience,aftermath=None)
         active.record("starter-workshop-assigned",active.workshop.public_dict())
@@ -290,4 +357,239 @@ def recover_forced_helper(error):
     return (GoalExecutionReport(active.actions.actions_executed-actions,
             active.controller.frame_count-origin,evidence),
             GoalVerification.failed(GoalFailureReason.RECOVERY_REQUIRED))
+
+def scoped_native_faint_workshop():
+    active = _ACTIVE.get()
+    if active is None or active.workshop.target is None:
+        return False
+    target = active.workshop.target
+    return (target.aftermath is None and target.specimen_ref == active.workshop.starter_ref
+            and target.trainer_objective in {"starter_fainted_with_field_helper", "native_wild_blackout"})
+
+
+@contextmanager
+def enter_battery_campaign(reader, ref, root, controller, restored, failed_boundary):
+    from .red_party import PokemonRedPartyReader
+    from .starter_only_workshop import WorkshopTarget
+    if _ACTIVE.get() is not None:
+        raise ValueError("A second starter campaign cannot attach")
+    refs=list(PokemonRedPartyReader(reader._memory).preparation_specimen_refs())
+    if not restored["verified"] or refs != restored["refs"] or refs[0] != ref:
+        raise ValueError("The original starter and field helper do not match the native Continue receipt")
+    with (root/"STARTER-ONLY-EVENTS.jsonl").open("x",encoding="utf-8") as log:
+        session=Campaign(StarterWorkshop(ref),log,None,controller)
+        session.loss_enemy_level=restored["observed_faint_enemy_level"]
+        session.deferred_native_save_map=restored.get("recovery_save_deferred_map")
+        if type(restored["required_level"]) is int:
+            session.workshop.target=WorkshopTarget(ref,restored["required_level"],failed_boundary,
+                "starter_fainted_with_field_helper",restored["starting_experience"],None)
+        token=_ACTIVE.set(session)
+        try:
+            with starter_only_scope(ref,audit=session.battle_event):
+                session.record("campaign_enrolled",dict(initial_specimen=ref,starter_only=True,
+                    official_acceptance=False,native_battery_continuation=True,earned_levels_after_verified_faint=3))
+                if session.workshop.target is not None:
+                    session.record("starter-workshop-assigned",session.workshop.public_dict())
+                yield session
+        finally:
+            _ACTIVE.reset(token)
+
+def scoped_starter_opposition_levels():
+    if not scoped_native_faint_workshop():
+        return None
+    level=_ACTIVE.get().loss_enemy_level
+    if type(level) is int and 1<=level<=100:
+        return (level,)
+    return None
+
+def scoped_workshop_dig_binding(runtime, actions, world):
+    from .gen1_route_runtime import Gen1TraversalObserver
+    from .goal_manager import GoalKind
+    from .goal_manager_runtime import ExecutableGoalBinding, GoalExecutionReport, GoalVerification
+    from .observation import MapId
+    from .red_dig_recovery import plan_dig_escape, execute_dig_escape
+    from .red_player_field_goals import _field_ready
+
+    if not scoped_native_faint_workshop():
+        return None
+    raw=runtime.reader.read()
+    if raw.map_id not in (int(MapId.ROCK_TUNNEL_1F), int(MapId.ROCK_TUNNEL_B1F)) or not _field_ready(runtime):
+        return None
+    start=Gen1TraversalObserver(runtime.reader).observe()
+    plan=plan_dig_escape(world,runtime.reader,raw,start)
+    if plan is None or plan.holder != 0:
+        return None
+    origin=runtime.emulator.save_state_bytes()
+    terminal=None
+
+    def execute():
+        nonlocal terminal
+        if terminal is not None or runtime.emulator.save_state_bytes()!=origin:
+            raise ValueError("Starter workshop Dig is no longer at its declared origin")
+        action_start=actions.actions_executed
+        frame_start=runtime.emulator.frame_count
+        receipt=execute_dig_escape(world,runtime.reader,runtime.emulator,actions,plan)
+        terminal=runtime.emulator.save_state_bytes()
+        return GoalExecutionReport(actions.actions_executed-action_start,runtime.emulator.frame_count-frame_start,
+            dict(starter_workshop_relocation=True,native_dig=receipt))
+
+    def verify(report):
+        if (terminal is None or not _field_ready(runtime) or runtime.emulator.save_state_bytes()!=terminal
+                or report.evidence["native_dig"]["verified_escape"] is not True):
+            raise ValueError("Starter workshop Dig did not preserve the verified landing")
+        return GoalVerification.succeeded()
+
+    return ExecutableGoalBinding("starter-only-workshop-dig:"+sha256(origin).hexdigest(),
+        GoalKind.RECOVER_CONTROL,0.1,0.0,execute,verify,maximum_cash_debit=0)
+
+def scoped_workshop_walk_out_binding(runtime, actions, route):
+    from dataclasses import replace
+    from .actions import MacroAction, MacroActionKind
+    from .gen1_field_moves import Gen1FieldMovePort
+    from .gen1_route_runtime import Gen1TraversalObserver
+    from .gen1_trainer_sight import Gen1TrainerSightProjector
+    from .gen1_traversal import cut_capabilities
+    from .goal_manager import GoalKind
+    from .goal_manager_runtime import ExecutableGoalBinding, GoalExecutionReport, GoalVerification
+    from .observation import MapId
+    from .red_indoor_departure_plan import bounded_indoor_departure
+    from .red_party import PokemonRedPartyReader
+    from .red_player_cash_exposure import certified_cash_safe_transition, encounter_free_maps
+    from .route_plan import RoutePlanningError
+    from .red_player_field_goals import _field_ready
+
+    if not scoped_native_faint_workshop():
+        return None
+    raw=runtime.reader.read()
+    if raw.map_id!=int(MapId.CELADON_GYM) or not _field_ready(runtime):
+        return None
+    observer=Gen1TraversalObserver(runtime.reader,capability_projector=cut_capabilities,
+        hazard_projector=Gen1TrainerSightProjector(route.rom,runtime.reader,full_event_offsets=True))
+    world=route.route_world.with_current_observation(runtime.reader)
+    start=observer.observe()
+    graph=world.local_graphs[start.map_id]
+    target=(8,5)
+    # The cartridge regrows the shrub under the original saved position.
+    # This one outgoing move has a signed native replay. All later movement
+    # needs a new legal quote from its actually observed destination.
+    step_off_shrub=(start.at==(7,5) and start.at not in graph.edges and target in graph.edges
+                    and target not in start.occupied and not any(h.at==target for h in start.hazards))
+    exit_plan=bounded_indoor_departure(start,world)
+    needs_cut=start.at==(6,5) and exit_plan is None
+    if not step_off_shrub and not needs_cut and exit_plan is None:
+        return None
+    cut_step=None
+    if needs_cut:
+        try:
+            candidate=world.plan_feasible_to_map(start,int(MapId.CELADON_CITY))
+        except RoutePlanningError:
+            return None
+        if (not candidate.steps or len(candidate.steps)>30
+                or not set(candidate.macro_path.maps)<=encounter_free_maps(route.rom)
+                or not raw.party_status or any(status & 8 for status in raw.party_status)):
+            return None
+        first,*walk=candidate.steps
+        if (first.source_map!=start.map_id or first.source_at!=start.at
+                or first.kind!="cut_mutation" or first.action_kind is not MacroActionKind.FIELD_MOVE
+                or first.action!="cut:down" or not walk
+                or any(step.kind not in {"walk","warp","return"} for step in walk)):
+            return None
+        cut_step=first
+    origin=runtime.emulator.save_state_bytes()
+    reader=PokemonRedPartyReader(runtime.emulator)
+    party=reader.read()
+    refs=reader.preparation_specimen_refs()
+    terminal=None
+
+    def execute():
+        nonlocal terminal
+        if terminal is not None or runtime.emulator.save_state_bytes()!=origin:
+            raise ValueError("Starter workshop exit is no longer at its authenticated Gym position")
+        action_start=actions.actions_executed
+        frame_start=runtime.emulator.frame_count
+        cut=None
+        if cut_step is not None:
+            from dataclasses import asdict
+            port=Gen1FieldMovePort(actions,runtime.reader,runtime.emulator,
+                cut_block_swaps={swap.before:swap.after for swap in world.rules.cut_block_swaps})
+            cut=port.execute(MacroAction(cut_step.action_kind,cut_step.action))
+            if (cut.source_map!=start.map_id or cut.source_at!=start.at
+                    or cut.target_at!=(7,5) or cut.party_index!=1
+                    or cut.block_before!=0x3f or cut.block_after!=0x35):
+                raise ValueError("Gym Cut did not match the authorized shrub and field helper")
+            _ACTIVE.get().record("starter-workshop-native-cut",asdict(cut))
+        if step_off_shrub:
+            for _ in range(4):
+                now=observer.observe()
+                if now.map_id==start.map_id and now.at==target and now.ready:
+                    break
+                if now.map_id!=start.map_id or now.at!=start.at or not now.ready:
+                    raise ValueError("The one-tile native shrub exit diverged")
+                actions.execute(MacroAction(MacroActionKind.MOVE,"down"))
+                actions.execute(MacroAction(MacroActionKind.WAIT,repeat=32))
+            else:
+                raise ValueError("The native shrub exit did not settle")
+        live_world=route.route_world.with_current_observation(runtime.reader)
+        fresh=runtime.reader.read()
+        plan=bounded_indoor_departure(observer.observe(),live_world)
+        safe=certified_cash_safe_transition(route,fresh,plan) if plan is not None else None
+        if safe is None or plan.terminal_map!=int(MapId.CELADON_CITY):
+            raise ValueError("No trainer-safe walking exit from the observed gym field")
+        replace(safe,route_world=live_world,destination_map=plan.terminal_map,
+                destination_at=plan.terminal_at)(actions,runtime.reader,runtime.emulator)
+        after=runtime.reader.read()
+        if (not _field_ready(runtime) or after.map_id!=int(MapId.CELADON_CITY)
+                or reader.read()!=party or reader.preparation_specimen_refs()!=refs
+                or after.player_money!=raw.player_money or after.bag_items!=raw.bag_items
+                or after.badge_bits!=raw.badge_bits):
+            raise ValueError("Starter workshop exit did not settle with unchanged party and earned badges")
+        terminal=runtime.emulator.save_state_bytes()
+        return GoalExecutionReport(actions.actions_executed-action_start,runtime.emulator.frame_count-frame_start,
+            dict(starter_workshop_relocation=True,verified_gym_walk_out=True,
+                 departed_restored_shrub=step_off_shrub,used_native_oddish_cut=cut is not None,
+                 destination=int(MapId.CELADON_CITY)))
+
+    def verify(report):
+        if terminal is None or runtime.emulator.save_state_bytes()!=terminal:
+            raise ValueError("Starter workshop exit lost the new native boundary")
+        return GoalVerification.succeeded()
+
+    return ExecutableGoalBinding("starter-only-workshop-walk-out:"+sha256(origin).hexdigest(),
+        GoalKind.RECOVER_CONTROL,0.1,0.0,execute,verify,maximum_cash_debit=0)
+
+def scoped_censored_battle_history(history, error):
+    from pathlib import Path
+    active=_ACTIVE.get()
+    if active is None or not active.recovered_battle_boundaries or not error.filename:
+        raise error
+    battler=history.battler
+    directory=battler.output/f"battle-{battler.calls:04d}"
+    if Path(error.filename).resolve()!=(directory/"outcome.json").resolve():
+        raise error
+    endpoint=json.loads((directory/"endpoint.json").read_text())
+    boundary=endpoint.get("final_state_sha256")
+    evidence=active.recovered_battle_boundaries.get(boundary)
+    if evidence is None or evidence["reset"].get("verified") is not True:
+        raise error
+    latest,censored=history._checkpoint_after_closed_failure(
+        terminal_state_sha256=boundary,error_type="StarterOnlyForcedReplacement")
+    if not evidence["logged"]:
+        active.record("starter-reset-interrupted-battle",dict(receipt=censored,post_reset_state=evidence["after"],
+            anchor=evidence["anchor"]))
+        evidence["logged"]=True
+    return latest
+
+
+def scoped_post_rival_departure_binding(runtime, actions, route):
+    from .observation import EventFlag, MapId
+    from .red_indoor_departure_plan import indoor_departure_binding
+    active=_ACTIVE.get()
+    if active is None or active.deferred_native_save_map != int(MapId.SILPH_CO_7F):
+        return None
+    raw=runtime.reader.read()
+    bit=int(EventFlag.BEAT_SILPH_CO_RIVAL)
+    if (raw.map_id!=int(MapId.SILPH_CO_7F) or not raw.event_flags
+            or not raw.event_flags[bit//8] & (1 << (bit%8))):
+        return None
+    return indoor_departure_binding(runtime,actions,route=route)
 

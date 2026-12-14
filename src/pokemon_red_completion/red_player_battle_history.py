@@ -51,7 +51,11 @@ class NativeBattlerHistory:
         )
 
     def __call__(self):
-        return self._completed_history(self.battler.calls)
+        try:
+            return self._completed_history(self.battler.calls)
+        except FileNotFoundError as error:
+            from .starter_only_campaign import scoped_censored_battle_history
+            return scoped_censored_battle_history(self,error)
 
     def checkpoint_after_budget_stop(self, *, terminal_state_sha256, error_type, error=None):
         """Authenticate a completed prefix plus ONE explicitly censored attempt.

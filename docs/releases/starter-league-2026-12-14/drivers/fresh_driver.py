@@ -635,6 +635,11 @@ def run(plan_path):
                         "state_sha256"
                     ],
                 )
+                if (episode.get("stop_reason")=="starter_native_reset_ready"
+                        and row.get("field_ready") is True and row.get("released") is True
+                        and row.get("paired_context_authenticated") is True and row.get("error") is None
+                        and ((episode.get("outcomes") or [])[-1].get("evidence") or {}).get("native_starter_faint_recovered") is True):
+                    reason="automatic_chunk_renewal"
                 if declared_automatic_renewal(plan) and reason == "declared_consequence_complete":
                     task_handoff = qualified_registration_task_handoff(
                         row, plan=plan, runtime=holder["runtime"], output=output)

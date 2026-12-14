@@ -200,6 +200,10 @@ class RedTrainerPracticeOutcomePolicy:
             legal_moves, productive_reserves, mechanically_removed = immunity_choices(
                 observation, prepared, self.catalog, legal_moves
             )
+        elif _starter_only.starter_only_enabled():
+            admitted, reserves, removed = immunity_choices(observation, prepared, self.catalog, legal_moves)
+            if not reserves:
+                legal_moves, mechanically_removed = admitted, removed
         capped_removed = ()
         if self.screen_capped_status_moves:
             legal_moves, capped_removed = capped_stat_choices(

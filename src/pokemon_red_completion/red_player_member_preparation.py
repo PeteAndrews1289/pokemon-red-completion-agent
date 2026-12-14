@@ -83,8 +83,10 @@ def member_preparation_plans(
     The caller authenticates the loss and source ancestry. Roles and the actual
     opposition quote are never edited to manufacture a target.
     """
+    from .starter_only_campaign import scoped_native_faint_workshop
     if type(allow_above_reference) is not bool or (
         allow_above_reference
+        and not scoped_native_faint_workshop()
         and (
             not isinstance(observed_defeat, BattleAftermath)
             or observed_defeat.result is not BattleResult.LOST
@@ -232,7 +234,7 @@ def _ordinary_learned_member_preparation_options(
     runtime, actions, *, plan, opponent_levels, forecast_ref, route,
     venues, battler_for_map, venue_policy, maximum_level_gains=(1, 3),
     reference_mode="strongest", allow_above_reference=False, observed_defeat=None,
-    record, **kwargs,
+    record, prefer_highest_encounter_level=False, **kwargs,
 ):
     """One venue-model choice per unchanged member/target goal option.
 
@@ -245,8 +247,10 @@ def _ordinary_learned_member_preparation_options(
     from .party_development_rank import PARTY_DEVELOPMENT_MATCHUP_FEATURE_SCHEMA_ID
     from .red_ordinary_preparation_venue import (
         OrdinaryPreparationVenue, OrdinaryPreparationVenuePolicy,
-        build_ordinary_preparation_venue_menu,
+        build_ordinary_preparation_venue_menu, ordinary_venue_level_totals,
     )
+    if type(prefer_highest_encounter_level) is not bool:
+        raise ValueError("highest encounter level preference must be explicit")
     if type(venue_policy) is not OrdinaryPreparationVenuePolicy:
         raise ValueError("ordinary preparation requires its separate typed venue policy")
     if venue_policy.model.feature_schema_id != PARTY_DEVELOPMENT_MATCHUP_FEATURE_SCHEMA_ID:
@@ -268,6 +272,7 @@ def _ordinary_learned_member_preparation_options(
     from .red_native_venue_geometry import quote_ordinary_preparation_venue_geometry
     geometry_quotes = quote_ordinary_preparation_venue_geometry(runtime, route, venues)
     geometry_by_source = {v.source_id: q for v, q in zip(venues, geometry_quotes, strict=True)}
+    level_totals = {} if prefer_highest_encounter_level else None
     before_frames = runtime.emulator.frame_count
     before_actions = actions.actions_executed
     members = observe_preparation_members(runtime.emulator, plan)
@@ -316,6 +321,25 @@ def _ordinary_learned_member_preparation_options(
             available.append(venue)
         if not siblings:
             continue
+        level_evidence = {}
+        if level_totals is not None:
+            missing = {venue.corridor.map_id for venue in available} - level_totals.keys()
+            if missing:
+                level_totals.update(ordinary_venue_level_totals(route.rom, missing))
+            legal_levels = [level_totals[venue.corridor.map_id] for venue in available]
+            highest = max(legal_levels)
+            level_evidence = {"highest_encounter_level": {
+                "denominator": 256,
+                "legal_venues": [
+                    dict(source=venue.source_id, map_id=venue.corridor.map_id,
+                         home=venue.home_map, weighted_level=level)
+                    for venue, level in zip(available, legal_levels, strict=True)
+                ],
+                "selected_weighted_level": highest,
+            }}
+            top = tuple(i for i, level in enumerate(legal_levels) if level == highest)
+            siblings = [siblings[i] for i in top]
+            available = [available[i] for i in top]
         menu = build_ordinary_preparation_venue_menu(observation, rom=route.rom,
             trainee=trainee, target_level=target_level, venues=tuple(available),
             geometry_quotes=tuple(geometry_by_source[v.source_id] for v in available))
@@ -333,7 +357,7 @@ def _ordinary_learned_member_preparation_options(
             venues=[dict(source=v.source_id, map_id=v.corridor.map_id, home=v.home_map) for v in available],
             member_target=intent.targets, target_xp=descriptor.remaining_xp,
             nominal_or_expected_xp_promised=False, evolution_qualification_transferred=False,
-            optimizer_admission=False,
+            optimizer_admission=False, **level_evidence,
             **({"task_contract": venue_policy.task_contract} if fixed_ready else {})))
         result.append((siblings[selected], descriptor))
     if (runtime.emulator.save_state_bytes() != source or runtime.emulator.frame_count != before_frames

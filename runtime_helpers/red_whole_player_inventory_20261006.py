@@ -3014,6 +3014,16 @@ def assembly(
     def base(rt, actions, observation):
         nonlocal route
         holder["progression_capture_option"] = None
+        from pokemon_red_completion.starter_only_campaign import scoped_workshop_dig_binding, scoped_workshop_walk_out_binding
+        from pokemon_red_completion.starter_only_campaign import scoped_post_rival_departure_binding
+        post_rival_exit=scoped_post_rival_departure_binding(rt,actions,route)
+        if post_rival_exit is not None:
+            return control_inventory(post_rival_exit)
+        workshop_exit=scoped_workshop_dig_binding(rt,actions,route.route_world)
+        if workshop_exit is None:
+            workshop_exit=scoped_workshop_walk_out_binding(rt,actions,route)
+        if workshop_exit is not None:
+            return control_inventory(workshop_exit)
         safari_exit = retained_safari_exit_binding(rt, actions)
         if safari_exit is not None:
             return control_inventory(safari_exit)
@@ -3770,6 +3780,7 @@ def assembly(
             )
             if reward is not None:
                 preview = reward.contract(rom, raw)
+        from pokemon_red_completion.starter_only_campaign import scoped_starter_opposition_levels
         if preview is not None:
             quote = trainer_party_quote(
                 rom,
@@ -3780,6 +3791,8 @@ def assembly(
             opponent_levels = tuple(m.level for m in quote.party)
         elif lost is not None:
             opponent_levels = lost.opponent_levels
+        elif (scoped_levels := scoped_starter_opposition_levels()) is not None:
+            opponent_levels = scoped_levels
         else:
             from pokemon_red_completion.red_income_preparation import qualified_income_preparation_levels
             opponent_levels = qualified_income_preparation_levels(
@@ -3837,6 +3850,7 @@ def assembly(
         early_venues = (
             "wild:Route1:grass",
             "wild:Route2:grass",
+            "wild:ViridianForest:grass",
             "wild:Route3:grass",
             "wild:Route4:grass",
             "wild:Route24:grass",
@@ -3849,6 +3863,7 @@ def assembly(
             "wild:Route13:grass",
             "wild:Route14:grass",
             "wild:Route15:grass",
+            "wild:Route16:grass",
             "wild:Route21:grass",
         )
         completed = set(rt.adapter.graph.completed_ids(observation.game_state))
@@ -3861,8 +3876,13 @@ def assembly(
             # Pewter's native east-exit guide blocks Route3 until Brock, even
             # though bare map topology quotes it. This is an access constraint,
             # not a supplied decision to fight him or train another member.
-            early_venues, later_venues = early_venues[:2], ()
+            early_venues, later_venues = early_venues[:3], ()
         sources = (early_venues if include_early_preparation else ()) + later_venues
+        from pokemon_red_completion.observation import ItemId
+        if dict(raw.bag_items or ()).get(ItemId.SILPH_SCOPE,0) and "rescue_fuji" in completed:
+            sources=(*sources,*(f"wild:PokemonTower{floor}F:grass" for floor in range(3,8)))
+        if scoped_starter_opposition_levels() is not None:
+            sources = (*sources, "wild:Route9:grass")
         quote_world = preparation_quote_world(
             rom,
             route.route_world,
@@ -3882,7 +3902,6 @@ def assembly(
                     excluded=route.route_world.object_blockers.get(map_id, frozenset()),
                     cartridge=rom,
                 )
-                travel = quote_world.plan_feasible_to_map(start, map_id, goal_at=corridor.origin_at)
                 levels = tuple(level for level, _ in tables[map_id])
                 if include_early_preparation and not preparation_venue_within_party_band(
                     levels, raw.party_levels
@@ -3899,16 +3918,24 @@ def assembly(
                     {
                         c.MapId.ROUTE_1: c.MapId.VIRIDIAN_POKECENTER,
                         c.MapId.ROUTE_2: c.MapId.VIRIDIAN_POKECENTER,
+                        c.MapId.VIRIDIAN_FOREST: c.MapId.VIRIDIAN_POKECENTER,
                         c.MapId.ROUTE_3: c.MapId.PEWTER_POKECENTER,
                         c.MapId.ROUTE_4: c.MapId.CERULEAN_POKECENTER,
                         c.MapId.ROUTE_24: c.MapId.CERULEAN_POKECENTER,
                         c.MapId.ROUTE_25: c.MapId.CERULEAN_POKECENTER,
                         c.MapId.ROUTE_7: c.MapId.CELADON_POKECENTER,
                         c.MapId.ROUTE_8: c.MapId.LAVENDER_POKECENTER,
+                        c.MapId.ROUTE_9: c.MapId.ROCK_TUNNEL_POKECENTER,
                         c.MapId.ROUTE_11: c.MapId.VERMILION_POKECENTER,
                         c.MapId.ROUTE_13: c.MapId.FUCHSIA_POKECENTER,
                         c.MapId.ROUTE_14: c.MapId.FUCHSIA_POKECENTER,
                         c.MapId.ROUTE_15: c.MapId.FUCHSIA_POKECENTER,
+                        c.MapId.ROUTE_16: c.MapId.CELADON_POKECENTER,
+                        c.MapId.POKEMON_TOWER_3F: c.MapId.LAVENDER_POKECENTER,
+                        c.MapId.POKEMON_TOWER_4F: c.MapId.LAVENDER_POKECENTER,
+                        c.MapId.POKEMON_TOWER_5F: c.MapId.LAVENDER_POKECENTER,
+                        c.MapId.POKEMON_TOWER_6F: c.MapId.LAVENDER_POKECENTER,
+                        c.MapId.POKEMON_TOWER_7F: c.MapId.LAVENDER_POKECENTER,
                         # The northern grass is approached from Pallet, not by
                         # traversing the full sea route to the Cinnabar nurse.
                         c.MapId.ROUTE_21: c.MapId.VIRIDIAN_POKECENTER,
@@ -3917,10 +3944,20 @@ def assembly(
                 # Quote the actual approach to this service, not a fictional
                 # source teleported into the grass. Its future return is still
                 # independently verified by the existing preparation executor.
-                quote_world.plan_feasible_to_map(start, venue_home, goal_at=(3, 3))
+                home_travel=quote_world.plan_feasible_to_map(start,venue_home,goal_at=(3,3))
+                if ordinary_preparation_venue_policy is None:
+                    travel=quote_world.plan_feasible_to_map(start,map_id,goal_at=corridor.origin_at)
+                    effort=travel.cost
+                else:
+                    from pokemon_red_completion.red_player_preparation_binding import preparation_route_from_home
+                    travel=preparation_route_from_home(quote_world,start,home_travel,corridor,
+                        menu_route_quote=quote_world.plan_feasible_to_map)
+                    if travel is None:
+                        continue
+                    effort=home_travel.cost+travel.cost
                 venues.append(
                     (
-                        preparation_venue_rank(levels, travel.cost),
+                        preparation_venue_rank(levels, effort),
                         map_id,
                         corridor,
                         source_id,

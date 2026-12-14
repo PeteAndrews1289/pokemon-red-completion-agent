@@ -709,6 +709,20 @@ def preparation_binding(
                     ),
                 )
                 partial_report_digest = canonical_sha256(result)
+        from .starter_only_campaign import scoped_native_faint_workshop
+        if (loss is None and recoverable_return and scoped_native_faint_workshop()
+                and result.get("stop_reason") in HEALTH_LIMITED_RETURNS):
+            valid,current=retained_boundary(members)
+            prior=next(m.observation for m in members if m.specimen_ref==trainee.specimen_ref)
+            now=next(m.observation for m in current if m.specimen_ref==trainee.specimen_ref)
+            if (valid and _raw_party_fully_restored(runtime.reader.read())
+                    and prior.experience<now.experience and now.level<target):
+                result=dict(result,restored_starter_partial=dict(
+                    target_level=target,trainee_ref=trainee.specimen_ref,
+                    initial_xp=prior.experience,terminal_xp=now.experience,
+                    target_reached=False,fully_restored=True,stop_reason=result["stop_reason"],
+                    terminal_sha256=sha256(runtime.emulator.save_state_bytes()).hexdigest()))
+                partial_report_digest=canonical_sha256(result)
         return GoalExecutionReport(
             actions.actions_executed - before_actions,
             runtime.emulator.frame_count - before_frames,
@@ -773,6 +787,16 @@ def preparation_binding(
                 and not _raw_party_fully_restored(after.raw)
             ):
                 return GoalVerification.failed(GoalFailureReason.RECOVERY_REQUIRED)
+            health_partial=report.evidence.get("restored_starter_partial")
+            if (health_partial is not None and recoverable_return
+                    and partial_report_digest is not None
+                    and canonical_sha256(dict(report.evidence))==partial_report_digest
+                    and report.actions_executed==actions.actions_executed-before_actions
+                    and report.frames_executed==runtime.emulator.frame_count-before_frames
+                    and sha256(runtime.emulator.save_state_bytes()).hexdigest()==health_partial["terminal_sha256"]
+                    and old[ref].experience<new[ref].experience and new[ref].level<target
+                    and _raw_party_fully_restored(after.raw)):
+                return GoalVerification.failed(GoalFailureReason.RECOVERY_REQUIRED)
             if (
                 partial_report_digest is not None
                 and canonical_sha256(dict(report.evidence)) == partial_report_digest
@@ -821,4 +845,13 @@ def preparation_binding(
         execute,
         verify,
     )
+
+
+def preparation_route_from_home(world, start, home_route, corridor, *, menu_route_quote):
+    """Quote the venue leg from the route's projected nurse arrival."""
+    from .red_living_dex_provider_plan import red_living_dex_route_terminal_snapshot
+
+    home = red_living_dex_route_terminal_snapshot(world, start, home_route)
+    return menu_route_quote(home, corridor.map_id, goal_at=corridor.origin_at)
+
 
