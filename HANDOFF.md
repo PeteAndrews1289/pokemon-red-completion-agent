@@ -1,5 +1,9 @@
 # Current public handoff
 
+## December 14 morning update
+
+The starter-only record is **13:51:57.87** from R115. [League decisions and recovery costs](docs/releases/starter-league-2026-12-14/MATCHUPS.md). The earlier reports below retain their original clocks.
+
 November 19, 2026. Four same-seed development saves reached Champion, the Hall of Fame and all 124 required registrations. All four used external continuations. The fastest active completion took 8h 12m 59s. The sealed reference save remains at 97/124 and ₽8.
 
 The subsequent solo crossed the Hall of Fame at 83:23:08 on Red’s clock and 2:22:09 of active wall time. After an earlier externally repaired poison blackout, it continued on its own save and earned all eight badges. A Windows memory stop after the Hall of Fame left it parked at 26/124 and 86:28:57 in-game.

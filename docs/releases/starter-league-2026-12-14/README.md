@@ -1,8 +1,10 @@
 # What one battle can cost
 
-**R108 reached the Hall in 14:27:28.37.** This is the fastest verified starter-only power-on in the study. The fastest paid continuation took 14:34:51.05, including 13:02:51.95 inherited from its save. The two clocks have separate rankings.
+[Slowbro and the League clock](MATCHUPS.md) · [Rebuild the player source](BUILD.md)
 
-[Browse all 157 versions](SOURCE-INDEX.md) · [Read the latest results](../../work-sessions/starter-sub12-six-2026-12-14.md) · [See the timing study](../../starter-speed-study.md)
+**R115 reached the Hall in 13:51:57.87.** This is the fastest verified starter-only power-on in the study. The fastest paid continuation took 14:34:51.05, including 13:02:51.95 inherited from its save. The two clocks have separate rankings.
+
+[Browse all 163 versions](SOURCE-INDEX.md) · [Read the latest results](MATCHUPS.md) · [See the timing study](../../starter-speed-study.md)
 
 ![Charged power-on finishes in the starter-only study](../../assets/starter-history.svg)
 
@@ -41,7 +43,11 @@ R108 matched R97 for 757 actions before choosing Surf. It still lost that attemp
 
 R110 could challenge the League again at level 66 with full HP, full PP and four Full Restores. Instead it fought 448 more wild battles. The seven courses took **4:23:32.62**. Compare [the level-66 decision](https://github.com/PeteAndrews1289/pokemon-red-completion-agent/compare/29ff5d71abe11473bdebd6643b086edac0d11c02..1dd732a3e75f87b4fa8770c69b4a5e348e1340af) and [the level-60 decision](https://github.com/PeteAndrews1289/pokemon-red-completion-agent/compare/d8e3f850b1ed9f73a6f041359401c607e430498b..d1ad4b132998b4959f3f67f8f479302ead4c576a). A shorter training session only helps if the rematch and every later attempt fit inside the time saved.
 
-[December 14 controls](../../work-sessions/starter-sub12-six-2026-12-14.md) · [Latest experiment report](../../work-sessions/starter-sub12-six-2026-12-14.md)
+[December 14 controls](../../work-sessions/starter-sub12-six-2026-12-14.md) · [Latest experiment report](MATCHUPS.md)
+
+## Watch the first win over Lorelei
+
+R115 used Body Slam when Slowbro raised its Special stat. The player beat Lorelei at 11:29:35.45, lost to Lance twice, then beat the Champion on its first attempt. [Follow the two losses through 127 wild battles](MATCHUPS.md).
 
 ## How to read this archive
 
