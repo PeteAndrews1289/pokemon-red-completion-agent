@@ -1514,6 +1514,19 @@ def assemble_configured_player(
         from .red_player_owned_machines import connect_move_change_inventory
 
         connect_move_change_inventory(menu, rom=backend.c.ROM.read_bytes())
+    from ._dec08_observed_moon_option import observed_moon_option
+    from .observation import MapId
+
+    ordinary_machine_options = menu.enumerate_owned_machines
+
+    def machine_options_with_moon_lesson(runtime, actions, observation):
+        existing = ordinary_machine_options(runtime, actions, observation) if ordinary_machine_options else ()
+        if observation.raw.map_id != MapId.MT_MOON_B1F:
+            return existing
+        proposal = observed_moon_option(runtime, actions, rom=backend.c.ROM.read_bytes())
+        return existing + (proposal,) if proposal is not None else existing
+
+    menu.enumerate_owned_machines = machine_options_with_moon_lesson
     connect_retained_route22_recovery(backend, holder)
     if (
         training_admission is None

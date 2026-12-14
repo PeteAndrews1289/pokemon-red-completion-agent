@@ -112,8 +112,8 @@ from pathlib import Path
 from .starter_only_runtime import starter_ref
 from .provenance import canonical_sha256
 
-FOREST_SCOPE = Path('private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-primary-level12-to-brock-full-r3-canonical/DECLARATION.json')
-FOREST_SCOPE_SHA = 'cb42ba7931c7e11b311884129db7adaca696c49c6040fb973575d8ea231acb63'
+FOREST_SCOPE = Path('private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/host-recovery-20261203-native/case-workspaces/dec07-record-slowbro-d12-tactical/dec11-fresh-starter-brock-and-moon/DECLARATION.json')
+FOREST_SCOPE_SHA = 'e24f97e89a4b895adfebcaaf4e8283f80048824c59601b6faf638103ac8429ce'
 FOREST_RECEIPT = "declared-fresh-forest-direct.json"
 FOREST_COUNTERFACTUAL = "unexecuted-ordinary-forest-course-choice.json"
 FOREST_MARKER = "DECLARED-FRESH-FOREST-DIRECT-USED.json"
