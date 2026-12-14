@@ -1,0 +1,70 @@
+{
+  "primary_seed": 202611161702301,
+  "shared_koga_test": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/paid-evolution-during-route-recurrence/PAID-KOGA-SPLIT.json",
+    "sha256": "f73e5dcff3e734c3ff4da31404396c4928f402e280b5b784cd5629d4045b7cce"
+  },
+  "indigo_shop": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/indigo-recovery-shortfall/MISSION.json",
+    "sha256": "8d8e64f587349f04387c23798e164ec7ea0ff7c1bffb38067fef223ddb0663ea"
+  },
+  "bruno_checkpoint": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/bruno-earned-checkpoint-phase/MISSION.json",
+    "sha256": "92d26de5f913ee3e49e18e75a1a8c79c4ee9f040b8fcecf4a5e5425fea1e42ed"
+  },
+  "dashboard": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/sampled_capture/SIX-DEC02-2003.json",
+    "sha256": "e04caf8fcf3a63d7a2485e885e1318115d631eaf018297d2eb11820e2bfb3572"
+  },
+  "browser_verification": {
+    "six_active_streams": true,
+    "decoded_width_each": 160,
+    "default_sample_ceiling": 24,
+    "last_observed_decision_visible": true
+  },
+  "normal_queue": {
+    "wrap-early-indigo-nugget-through-hall": {
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-early-indigo-nugget-through-hall/PLAN.json",
+        "sha256": "b20bf41a0773c2b7d911c12dd6526b6980b168f3ba4a3834820427d40830f527"
+      },
+      "queue": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-early-indigo-nugget-through-hall/QUEUED.json",
+        "sha256": "a41a33e6f5b5533701e37484f0b794b8730ed778d3e5723fc7611a920b445fb4"
+      },
+      "pid": 625751,
+      "lane": 4,
+      "status": "Queued"
+    },
+    "wrap-earned-phase-elixir-through-hall": {
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-earned-phase-elixir-through-hall/PLAN.json",
+        "sha256": "220d5268e67d7c187a6f5d1eb48b45be8878edfddaa2bf134064ca9dfbba4a41"
+      },
+      "queue": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-earned-phase-elixir-through-hall/QUEUED.json",
+        "sha256": "ca9cc6752e9af0c069f0871021ef374cd2f8a1673faf04d17c675f1b56ff55ab"
+      },
+      "pid": 644417,
+      "lane": 3,
+      "status": "Queued"
+    },
+    "paid-training-alternative-koga-through-hall": {
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/paid-training-alternative-koga-through-hall/PLAN.json",
+        "sha256": "629c4879f96fcfae0aa25d432e8f6c7291196efac0b1fde701b8d1d01be16049"
+      },
+      "queue": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/paid-training-alternative-koga-through-hall/QUEUED.json",
+        "sha256": "2edc1b7a8bc468b6c60967a3e78e1145714f30bfaa6278cb3294733f880cd097"
+      },
+      "pid": 653105,
+      "lane": 5,
+      "status": "Queued"
+    }
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  }
+}

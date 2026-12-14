@@ -1,0 +1,140 @@
+{
+  "incumbent": "37:38:57",
+  "seed": 202611161702301,
+  "private_receipt_digests": {
+    "first_training_action": "4c7fa120c8d31180285c06dcc1beab45d81c924ec653db2408159049d947a78b",
+    "cinnabar_replay_costs": "586d4b9ce3d10cdc640ed3ff4f1be14a577d3a819ccfe688015f9d5314b86b93",
+    "first_lance": "92b3892355515f2df4c55455a5551b1be25cc6d4f50526af0afaa44c78ec8ba2",
+    "silph_training_score": "344c9435504619535ef8bd74b5f0234fdb806484a1bcbe0f9fc02c5cb46576f3",
+    "quick_reproduction": "ae194b8b968ed1ab47ff3163c2a49d0ed949209b424ca46c187d3c348f5cf9e5",
+    "walk_score": "d5adadfcbc59e5a56cf0a928b5aef12efc4f1640c52a163e55d2e914065120c4",
+    "field_offspring": "1d546a06b159505a653b10dd080036a7d69a3f695dbab7c58a6684d60000e392",
+    "fuji_phase": "3938330adff62f10645c4c4868cebb2fe2cb11d1a52200382a2c314980217a19",
+    "route22_damage": "eff5120ff0bae0c603e1d419aaebd4ebc77c42aac321dde5189faba04c11feb5",
+    "prior": "bec475e8baadfb4475b427f132702fedfa4b1bf08d0ba5365b981b2d4d4710ed",
+    "parked": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "giovanni_costs": {
+    "paid_candidate_display": "29:14:53",
+    "including_restarted_gameplay": "29:21:33",
+    "including_also_diagnostic_replay": "29:28:13",
+    "incumbent": "29:24:26"
+  },
+  "rival_damage_shortlist": {
+    "6a7c806ca4ed68fe2369ce6e14943ed6b5583a13b480305d52a4342326a44ef6": {
+      "matching": 107,
+      "total": 157
+    },
+    "81b2adc8238972b71421a397b78c1f911c296ea6d84f1d05daec8cf40f94f91a": {
+      "matching": 157,
+      "total": 157
+    }
+  },
+  "route22_parent": {
+    "losses": 8,
+    "loss_clock": "1:39:48",
+    "first_entry_level": 50,
+    "winning_entry_level": 56
+  },
+  "first_training_comparison": [
+    {
+      "start": "19:59:31",
+      "end": "22:53:39",
+      "encounters": 46,
+      "battles": 41,
+      "trainee_xp": 4083,
+      "objective": 41,
+      "verdict": "succeeded",
+      "ordinary_setback": false
+    },
+    {
+      "start": "19:59:31",
+      "end": "20:21:28",
+      "encounters": 8,
+      "battles": 6,
+      "trainee_xp": 848,
+      "objective": 41,
+      "verdict": "failed",
+      "ordinary_setback": true
+    }
+  ],
+  "silph_training_giovanni": "43:05:21",
+  "fresh_new_record": false,
+  "replacement_screen": {
+    "matched": 40,
+    "changed": 31,
+    "weights_changed": 32,
+    "first_candidate_slots": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "first_probabilities": [
+      0.10719427024673815,
+      0.6199619821537191,
+      0.1104178029032489,
+      0.16242594413800374,
+      5.582901471571938e-10
+    ],
+    "new_probabilities": [
+      0.0011556937416508384,
+      1.2880492156094279e-05,
+      0.0005472654919760405,
+      0.0006960530966483396,
+      0.9975881071775687
+    ],
+    "first_six": [
+      {
+        "lead": 26,
+        "highest": 51,
+        "highest_hp": 159,
+        "highest_max": 159,
+        "prior_decisions": 32,
+        "won": false
+      },
+      {
+        "lead": 26,
+        "highest": 51,
+        "highest_hp": 159,
+        "highest_max": 159,
+        "prior_decisions": 40,
+        "won": false
+      },
+      {
+        "lead": 26,
+        "highest": 52,
+        "highest_hp": 162,
+        "highest_max": 162,
+        "prior_decisions": 18,
+        "won": false
+      },
+      {
+        "lead": 26,
+        "highest": 52,
+        "highest_hp": 162,
+        "highest_max": 162,
+        "prior_decisions": 20,
+        "won": false
+      },
+      {
+        "lead": 26,
+        "highest": 52,
+        "highest_hp": 162,
+        "highest_max": 162,
+        "prior_decisions": 29,
+        "won": false
+      },
+      {
+        "lead": 26,
+        "highest": 53,
+        "highest_hp": 165,
+        "highest_max": 165,
+        "prior_decisions": 18,
+        "won": false
+      }
+    ],
+    "sha256": "1623706451b41fc26ac2d1ab18b1dbbff2f79e5a2640e3dd0066e50eeb275d98"
+  }
+}

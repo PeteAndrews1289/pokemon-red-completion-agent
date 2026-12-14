@@ -1,0 +1,76 @@
+{
+  "primary_seed": 202611161702301,
+  "matched_streets": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/saffron-observed-streets/ROUTE-AND-BATTLE-PANEL.json",
+    "sha256": "7ebab40e283580c0aa5e59f45927079cd93bb155a3b27397f75f2f2f6c324fc7"
+  },
+  "normal_campaign": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-observed-saffron-streets-through-hall/PLAN.json",
+    "sha256": "5d01481e2dff95764e4bc579778a5b2c39f6372c3aa7024f8c7e9acfd2995900"
+  },
+  "dispatcher": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-observed-saffron-streets-through-hall/QUEUED.json",
+    "sha256": "62442f6bf2557c28ae49ef4b6e458a994ce27418f77d6bea9ff5b605a832c658"
+  },
+  "all_matched_test_spend": "11:27:46",
+  "fresh_hall": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-champion-hp-only/PRIMARY-SCORE.json",
+    "sha256": "83e98acbac69b63e33f32b86f7ff85c9aba0b7705b9c4092055ace60144103ab"
+  },
+  "other_trials": [
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-owned-restore-before-bruno-through-hall/PAID-HALL.json",
+      "sha256": "71839b66f7ae101a52ea8b4eba4ddb5034a69c7e3aff113d8ca8768115ca6713"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/mansion-blizzard-earned-to-hall/CENSORED-CARTRIDGE.json",
+      "sha256": "139649e880c168d8d65aff6dcc857321c283875e287f208a9f65965bf7bc569a"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/mansion-blizzard-earned-to-hall/BLIZZARD-RETENTION.json",
+      "sha256": "3defbe4a44f9fa99ba78872a0f591b316fa3b5d296e229fc22074cea4ff3492f"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-postloss-candy-through-koga/RESULT.json",
+      "sha256": "996500e28321ac31309fd7067a51bac34cf5a9921cff6199be51939a00e57ab1"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-retain-one-point-elixir-through-hall/COST.json",
+      "sha256": "240eb8e0e95cce10ccc5bd300775d2c3e05ee34e51949aab4433348ef30da10a"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-agatha-restore-through-hall/COST.json",
+      "sha256": "d40588e1f0fde0c822e71348dd96bab9cac67ba8396c0ee6e30ee26acac35d68"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-retain-one-point-elixir-through-hall-dispatch-retry/RESULT.json",
+      "sha256": "3b93909b58528553d39c8e02839e0cda7dabc1911dca7586927a809086db5c22"
+    }
+  ],
+  "display": [
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/sampled_capture/native-authorized.json",
+      "sha256": "6340df2e0c3090a30bf27453a0a8e083839e1d1d6c5e4b2e44980a9237fc05b2"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/sampled_capture/MATCHED-CAPTURE-QUALIFICATION.json",
+      "sha256": "aca958ac05658baffca3a9bea54d80d1660f72877bec3a595a0538a11ccf01bf"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/sampled_capture/passive-native-check.json",
+      "sha256": "1e4b8312689414de4c64e6766316d05353772956b94073bcb19ac1ea711b4ccc"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/sampled_capture/SIX-LIVE-BROWSER.json",
+      "sha256": "451d2ded22c734ad806b5f971d64379441a115cdd16895b0441b72ab9a0cef1c"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/sampled_capture/SIX-LIVE-FINAL.json",
+      "sha256": "aa92efe23033728ceebb549ddb898b1100c413869db20cafd766f52eb7712022"
+    }
+  ],
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  }
+}

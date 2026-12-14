@@ -1,0 +1,74 @@
+{
+  "paid_koga": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/body-slam-access-capture/retained-paralysis/PAID-SILPH-KOGA.json",
+    "sha256": "b8bf7edb9af43fc2341297e7e7dce212597e9c51d46e5131defe0d9384ef34c6"
+  },
+  "split_budget": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/SUB24-PAID-KOGA-LATE-BUDGET.json",
+    "sha256": "d7eb88ec9323eb4a616330c806cc921637084fecb6ccef2cc7e2d430b8ab353d"
+  },
+  "matched_route_battler": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/healthy-lead-route-switch/PAID-NINE-ROUTE-OPENINGS.json",
+    "sha256": "784cb24fea5b95055e587218c0e1f5f2b7bc5a14c4001b3d8668fd9abc5ec060"
+  },
+  "bounded_defeat_recovery": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/last-turn-party-defeat/RECOVERY-MISSION.json",
+    "sha256": "3213872b61802389a4ae1b424dc15c0928b3bf860185508eae5c7830e2bc65ec"
+  },
+  "paid_agatha_hall": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-agatha-restore-through-hall-dispatch-retry/PAID-HALL.json",
+    "sha256": "dd4a56a7810e4aa18fca4679d7b66d57e789c641f5772cccace258d89ffab7ba"
+  },
+  "queue": {
+    "wrap-healthy-route-lead-through-fuji": {
+      "lane": 1,
+      "receipt": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-healthy-route-lead-through-fuji/QUEUED.json",
+        "sha256": "1d56f02f7246c6e7327b1e6bbfe4831b49850e2f9f66c03d1884ef5a8fbf4426"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/wrap-healthy-route-lead-through-fuji/PLAN.json",
+        "sha256": "7b1974cf0e6a4e4e3dcc5def32dda72db5bdc78e5ccdf17094a3f345df4f3745"
+      }
+    },
+    "paid-snorlax-access-koga-through-hall": {
+      "lane": 3,
+      "receipt": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/paid-snorlax-access-koga-through-hall/QUEUED.json",
+        "sha256": "0bca84383054b689943ee7fada15340951bbc3276ec5d3d617189819b1bfb6e8"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/paid-snorlax-access-koga-through-hall/PLAN.json",
+        "sha256": "d24b8fd081f3bc2a15957f75d4226ad89e6c2cc79da24254c7ebc8490266dec6"
+      }
+    },
+    "single-pair-earned-phase-agatha-through-hall": {
+      "lane": 2,
+      "receipt": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-earned-phase-agatha-through-hall/QUEUED.json",
+        "sha256": "d23ad448dd79febef765a82f47444e9560a8e25967afc3bf5940129a9d49bbdf"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-earned-phase-agatha-through-hall/PLAN.json",
+        "sha256": "e560490e0d1fffec21ae6c536ffe090f55780f49841ff8e8f51e5f3cef9f8f1b"
+      }
+    },
+    "paid-rematch-turn-80-settlement": {
+      "lane": 4,
+      "receipt": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/paid-rematch-turn-80-settlement/QUEUED.json",
+        "sha256": "28e9b712a7e7ba5e0629bc2ff34a1f476262235b8dce6247fbf43eb028d9868e"
+      },
+      "plan": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/paid-rematch-turn-80-settlement/PLAN.json",
+        "sha256": "dccf6e637e9439851fc72218ed9b6be4838de1c1e455be8f2a1cb593413667f5"
+      }
+    }
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "hourly_sent_eastern": "20:25",
+  "next_hourly_eastern": "21:25"
+}

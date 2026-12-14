@@ -1,0 +1,55 @@
+{
+  "parent_fuji_cross": {
+    "raw_hall": "47:33:08",
+    "paid_hall": "47:39:48",
+    "experimental_total_with_separate_diagnostic": "47:46:28",
+    "proof_sha256": "9f63f030b9a71640aa1b9626a5282a647558e15e4b62a939e5b8ad24de8f9a2c"
+  },
+  "league": {
+    "new": {
+      "battle_segments": 6,
+      "observed_switches": 5,
+      "following_attacks": 193,
+      "would_retain_starter": 2
+    },
+    "record": {
+      "battle_segments": 31,
+      "observed_switches": 14,
+      "following_attacks": 304,
+      "would_retain_starter": 11
+    }
+  },
+  "control_readback": "c123970e338d077ea0e5bde697b4d424661294f68d7bcb95c8311aa1acf209f2",
+  "fresh_fast_options": {
+    "surge": "7:40:47",
+    "misty": "3:54:10",
+    "paid_stop": "13:29:20",
+    "reason": "scripted dialogue entered a battle",
+    "training": {
+      "start": "8:12:06",
+      "end": "12:13:44",
+      "raw_duration": "4:01:37",
+      "doses": 26,
+      "battles": 29,
+      "trainee_xp": 1300,
+      "target": 14
+    },
+    "adjudication": "cb99f6346e9ac72ea8a4d8dd5aaee58a91aae9019f06e6db0c8a6b549eb62db8"
+  },
+  "wrap_failures": [
+    {
+      "arm": "silph-owned-candy",
+      "paid": "38:39:03",
+      "replayed_suffix": "0:34:38",
+      "diagnostic_sha256": "8ee2962a95ad17f98438a9db61cfd789b93c75b946a646776839fc89c135fe9b"
+    },
+    {
+      "arm": "move-120-dose-eight",
+      "paid": "41:59:01",
+      "replayed_suffix": "0:10:46",
+      "diagnostic_sha256": "1324256681d7c063c3327704cc5ef8ac1e1aa239a6861115a1d3fb50da0a785e"
+    }
+  ],
+  "conditional_pp_checks": 16,
+  "study_scope": "Paid cartridge observations and prospective model checks. The League control probabilities and conditional PP fixtures do not establish downstream time savings."
+}

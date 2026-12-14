@@ -1,0 +1,22 @@
+{
+  "middle_game": {
+    "path": "private-workspace/Code/docs/evidence/sub24-surge-erika-silph-koga-20261202.json",
+    "sha256": "de8d51507d25dd31082a30c859ec1405289a3c5a8fdbcfb43d54b608f67b0230"
+  },
+  "fight": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/replacement-level-control/FIRST-NATIVE-BATTLE.json",
+    "sha256": "28035a0ba74c42dda40c49e73e0006dd07e171a1a8f3eb63c8dc2bec9eece8ab"
+  },
+  "trainers": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/NATIVE-TRAINER-DETAIL.json",
+    "sha256": "67da60b51d4794c04eeca43f35771b54b7a5c964f7fbccd6fb8934cc8092c4e4"
+  },
+  "screen": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/replacement-level-control/SCREEN.json",
+    "sha256": "d0b18f08efe6e16affe5e445aba44b61ebd9e03e68c7ed09fef254522b5c222a"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  }
+}

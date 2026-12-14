@@ -1,0 +1,67 @@
+{
+  "previous": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/SUB24-1605-PICKUP.json",
+    "sha256": "1eddb9f1e49ba70aaa4542ab3bea68eb131e1a6d331dc745fdb74bd64027ff18"
+  },
+  "display_browser": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/browser-live-six-recent-1611.json",
+    "sha256": "bd310752b928d5f096fde458df8bbe257e60246a631e345b57ecfd866659dab1"
+  },
+  "viewer_sources": [
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/native_screen.py",
+      "sha256": "2ee9a60a1d41656f57c2748d12af9866c0caea4df9fb645863aee0cdd903b70f"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/feeds.py",
+      "sha256": "3c5f0873881cc573442294f1b105875e4bc3a6396f5d5f43725a01967b07a6d6"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/server.py",
+      "sha256": "f505785ae515e6e03564bfb16dcdd195e96c7cbd96905e922c6d3e1ebdd13f89"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/live.js",
+      "sha256": "29f08da213b558f61344e26ba706bf475bdf87e00270852889fa546deccea8f1"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/live.css",
+      "sha256": "7506a06cacd9e171d20ac8932b6afd1ac3cb99107a676c6f5b53ffb562c623b1"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/index.html",
+      "sha256": "662a7bb08e2bb6a79d5f90fc0bd726925ec1a1c7552e876c71126a9503a88aa0"
+    }
+  ],
+  "paid_erika": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/vermillion-repel/paid-expiry/REBUY-THROUGH-ERIKA.json",
+    "sha256": "afe4475e973108b46a78c97ec98cbba79db5c5bee41fcba130be913a461cf59e"
+  },
+  "paid_fuji": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/vermillion-repel/paid-expiry/REBUY-THROUGH-FUJI.json",
+    "sha256": "f144e4f2d1e7c597cbd535d7216e628f7e04934892a024c8cd56c60fbb2c0878"
+  },
+  "cost": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/vermilion-two-repels-paid-expiry-through-fuji/COST.json",
+    "sha256": "362bcac5ba92f6b19b3265f879a8daea0b415bd7ebc40017e4ead6d3b27e0a8c"
+  },
+  "single_pair": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/vermillion-repel/two-only/MISSION.json",
+    "sha256": "6974f29cf5f1f16eb0b373c8d79ba53c962721e1fe8a4be960fea22933e7d6a0"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "workers": {
+    "private_record_sha256": "3fa0d0b38d56c723b6c28724e2e99201ecae5933ea99811e08028b0d5777f58d",
+    "record_items": 6
+  },
+  "projection": {
+    "private_file_sha256": "4439c352e07649ced1f024990ee7a40647dac8cdfa30327d50b4d7578204be41",
+    "summarized_fields": [
+      "workers"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

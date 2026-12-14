@@ -1,0 +1,27 @@
+{
+  "flight": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/FIRST-NATIVE-FLIGHT.json",
+    "sha256": "5ed0e6a07ee45f6d53967ccbe03fd2559bd8953520e811c42683a6865dbba0e0"
+  },
+  "rival": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/FIRST-RIVAL-WIN.json",
+    "sha256": "8350ae28148b9d75a0dbd453d4646d5c2a5226694685ec49f8b27daa4df55b3d"
+  },
+  "paid": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-earned-fly-test/SUB24-SCORE.json",
+    "sha256": "4e279211ce3cacfc60821781e360a37f66e94eda6c0d30c51fc890d719cc8952"
+  },
+  "hall_continuation": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/continued/ENROLLMENT.json",
+    "sha256": "65326444b3c6b6550a9dab236c8a0bdcf7bf53086819498700fb780e775db8f7"
+  },
+  "fresh_repeat": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training-repeat/PLAN.json",
+    "sha256": "944dbe7eef9195e33519bd0575cf29db94e6e8ad38488b009a98e06aa5959d9e"
+  },
+  "repeat_worker": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training-repeat/WORKER.json",
+    "sha256": "ce07aaad18ed65ef047fd6b739d91d560491a52ed2b42b00b0d8829bdff4ac49"
+  },
+  "scope": "Actual cartridge flight and matched first rival wins. The full paid flight continuation and independent fresh Fuji repeat are separate experiments."
+}

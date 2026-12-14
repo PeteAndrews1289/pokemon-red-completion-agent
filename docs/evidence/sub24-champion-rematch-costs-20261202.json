@@ -1,0 +1,14 @@
+{
+  "ledger": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-early-strength/CHAMPION-REMATCH-COST.json",
+    "sha256": "7bd39743221c618db42ae76618e76361df25dd1e35fc22c527525e9e3eed2dc8"
+  },
+  "battles": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/early-strength-champion-surf/CHAMPION-NINE.json",
+    "sha256": "ef4accf622bccd3572c2123dc61de18d4b5bb6feeceeb25f7e315248995989b2"
+  },
+  "dashboard": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-early-strength/DASHBOARD-HALL-AND-POWERON.json",
+    "sha256": "666fd500d1146cd50c74439d176c65be4c346ded42ee976679eba741318105f4"
+  }
+}

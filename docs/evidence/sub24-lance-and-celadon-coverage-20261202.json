@@ -1,0 +1,23 @@
+{
+  "agatha_to_lance": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/PAID-LANCE.json",
+    "sha256": "0ee2c09d706caa8016119396d083cfc2cec2f373c1561535ea9dd97b26e761bb"
+  },
+  "physical_records": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/PHYSICAL-LANCE-COUNT.json",
+    "sha256": "206ac0949c300871109d8ef21dc3f77ade344c87dbbd5d74ce23a675e9df3268"
+  },
+  "move_counts": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/LANCE-FIRST-SEVEN.json",
+    "sha256": "792ab97288d7231cdcbc8a6aba23077763289172dd3d4272edfdc7d037fce390"
+  },
+  "coverage": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/celadon-ice-coverage/EARNED-ROOF-AND-LEAGUE-COVERAGE.json",
+    "sha256": "0eaec7258edc7f4a3da1f4a0af6c7683c0e5c576fa010a78ff337097aba4841f"
+  },
+  "cave_lesson": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-cave-strength/NATIVE-LESSON.json",
+    "sha256": "27cf289f87e343a57591cee2efe60a5c6a2151c0896a9e57911d3c6395aef375"
+  },
+  "scope": "Inputs, prior actor decisions and actual League costs. Ice Beam has a legal acquisition opportunity. No saved time or successful lesson is inferred for it."
+}

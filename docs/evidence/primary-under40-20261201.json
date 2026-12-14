@@ -1,0 +1,60 @@
+{
+  "study": "primary-under40-20261201",
+  "partition": "DEVELOPMENT",
+  "seed": 202611161702301,
+  "extra_boot_frames": 0,
+  "primary_target": "fresh Champion and Hall strictly below 40:00:00 cartridge time",
+  "original": {
+    "clock": "45:26:08",
+    "registrations": 15,
+    "origin": "82aa15051e695e29c4cbe575e34d6dd911feb94106ce02ba85d5c0ad1c8095bb",
+    "adjudication": "7654bdc2cc9c2ade24791e20fc0ddcbd3dd820ffc63a9b35d4fca4d251445004"
+  },
+  "confirmed": {
+    "clock": "37:38:57",
+    "repeat": "37:38:57",
+    "native": "cb7806ac24c4b9bc9b61fb0799b8d54312a164b85153df71ddf3f683eaabe06d",
+    "record": "3b2046677c9ba5945dd7bf741ea8edd1e80d291a2e6111d9bc8396d5a4b336d1"
+  },
+  "league_replay": {
+    "clock": "39:28:39",
+    "registrations": 14,
+    "state_loads_per_replay": 1,
+    "two_processes": true,
+    "matching_cartridge_transitions": 65,
+    "native": "78261a3dfb25114c35b1df4c514e4dc5509bf9a2fedfd8c68336ecb43d1059b4",
+    "cost": "6f614e3de4b693b48a874690a409347a1273ef1dfa9f4ac32455034113d9278c",
+    "repeat": "dbd4bae66db3453c851cd2f95eddbff049662b09ba32ca5b1c5b0294f8bfaa21",
+    "repeat_cost": "effbba32f89c87e9771df61913aef5e35b77edde4bc709fc153c47f3664361d2"
+  },
+  "counterfactual": {
+    "field_choices": 787,
+    "without_sequence": 20,
+    "compared": "d9a0a7e172acf1183b40509b360ed70456d16181882026f6e9fbe8883d06193f",
+    "wall_feature": "3134fed463a2ac0f8706d19ac00a247a0e95aff6e3506bb925cacc16d72c44c8"
+  },
+  "receipts": {
+    "private_record_sha256": "c08ebf312f1264add5c754b6227c9f099d5a01a2a10ec48ca692dad3c97cd50a",
+    "record_items": 10
+  },
+  "focus_tests": {
+    "passed": 793,
+    "skipped": 13,
+    "log": "3dd7d034832e74b73d6803c2e93cf1a08b21343534f7a0db68cc8f9f3c9aa929"
+  },
+  "new_fits": 0,
+  "new_training_examples": 0,
+  "parked": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "cases": {
+    "private_record_sha256": "416acb3a2dd9b6e95710e3393affb5cbb322973b0b7f25c4c5113a12a21d85ce",
+    "record_items": 30
+  },
+  "projection": {
+    "private_file_sha256": "81494f24a5d05ed2c99273c10ba9a1c58019336fc2f65841370415349c885ce6",
+    "summarized_fields": [
+      "receipts",
+      "cases"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

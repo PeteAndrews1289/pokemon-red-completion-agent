@@ -1,0 +1,58 @@
+{
+  "seed": 202611161702301,
+  "clock": "native cartridge, elapsed ticks retained before display rounding",
+  "candy": {
+    "rival": "27:47:47",
+    "rival_losses_since_release": 6,
+    "silph": "28:59:34",
+    "normal_allowance_silph": "33:13:13",
+    "gain": "4:13:38",
+    "behind_record_silph": "2:22:43",
+    "first_time_saved": "2:50:44",
+    "other_training_time": "4:53:55",
+    "switches_in_64_openings": 42,
+    "voluntary_decisions": 159
+  },
+  "capped": {
+    "sabrina_time": "34:04:39",
+    "normal_sabrina_time": "33:59:26",
+    "behind_at_sabrina": "0:05:12",
+    "distinct_optional_evolution": "2:42:08",
+    "giovanni_time": "38:00:08"
+  },
+  "damage_ranker": {
+    "rival_win": "32:48:01",
+    "control_rival_win": "31:32:34",
+    "losses": 12,
+    "control_losses": 8,
+    "charged_deficit": "1:15:26"
+  },
+  "cost_model": {
+    "develop_team": {
+      "fit": 30,
+      "held_out": 11,
+      "fitted_minutes_per_xp": 0.007838851266616504,
+      "intercept_minutes": 21.74505129169802,
+      "training_median_minutes": 31.171527777777776,
+      "xp_model_held_out_mae_minutes": 92.78969995667738,
+      "constant_held_out_mae_minutes": 105.40607323232324
+    },
+    "evolve_species": {
+      "fit": 4,
+      "held_out": 3,
+      "fitted_minutes_per_xp": 0,
+      "intercept_minutes": 328.6452777777778,
+      "training_median_minutes": 328.6452777777778,
+      "xp_model_held_out_mae_minutes": 107.84425925925923,
+      "constant_held_out_mae_minutes": 107.84425925925923
+    }
+  },
+  "source_hashes": {
+    "CANDY-RIVAL-COMPARISON.json": "36efb493fc59f782ce12428ee47d1a2cc6f12cd81b839422b87cfaf686809acb",
+    "DOSE-THROUGH-GIOVANNI.json": "aab20189917ea45e2e923b05a85e9eae02bce1d05cb7eadfc8070159dbe26163",
+    "WILD-SWITCH-COSTS.json": "c9b3c1bffc7a06a8d27f4ffbcf027aafd6c2786992c8cc564427baedffec3252",
+    "ROUTE22-DAMAGE-OUTCOME.json": "fecfc6489d3aaa1a5089cfa5309e3af659a5c8be390fe4d68815ec63b6522228",
+    "RESULT.json": "db27d1d5d22f673402d0dbf7cdea3eee3db44e7af235ffbd33c5b79b10dff64c",
+    "PRIMARY-TRANSFER.json": "38eb9917bc5252867116cf468a76786016defd5e3398244f5ca5f27827f94c01"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "benchmark": "37:38:57",
+  "silph": {
+    "splits": {
+      "silph-option-success-three-worker": {
+        "ticks": 5883142,
+        "clock": "27:14:12",
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-option-success-three-worker/runs/segment-101/native/episode/step-003/outcome.json",
+          "sha256": "ad4798228003641ce9758d9f161b34a51d8417ef0eac6c21bc10c15c2308538b"
+        }
+      },
+      "silph-quest-eight-transfer": {
+        "ticks": 12839917,
+        "clock": "59:26:38",
+        "receipt": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-quest-eight-transfer/runs/segment-101/native/episode/step-007/outcome.json",
+          "sha256": "13d3db4c73fe276ef393bd0ad725c8927d91f6d2a2de17a27b0c510d2ddd7570"
+        }
+      }
+    },
+    "saved_ticks": 6956775,
+    "saved": "32:12:26",
+    "first_pair": [
+      {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-quest-eight-transfer/runs/segment-088/native/episode/step-007/outcome.json",
+        "sha256": "dc8107da784361e2c435994d61f541c0ea2feaad10f556a596990b0b403591df"
+      },
+      {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-option-success-three-worker/runs/segment-088/native/episode/step-007/outcome.json",
+        "sha256": "4b6c628892b36304ebcd34d9cd4018a7da2490846e5b15cda521aad2e9f16569"
+      }
+    ],
+    "record": {
+      "clock": "26:36:51",
+      "ticks": 5748688,
+      "proof": {
+        "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-088/native/episode/step-003/outcome.json",
+        "sha256": "b93473f173fecb67a81731be0afa5bff1d9fae5abbcc673e62e8767324b49684"
+      }
+    },
+    "seed": 202611161702301
+  },
+  "fresh_stop": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-preparation-value/ADJUDICATED.json",
+    "sha256": "d3d3d416d172a2a01a86f86cbb9f2b55797996eb148a3698e67d45aba20c48bf"
+  },
+  "failure": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-preparation-value/runs/segment-088/native/episode/step-004/outcome.json",
+    "sha256": "3ac58265b4a274bd865e006cee3b660ff61c1dbe7760d21eeed80b3202732458"
+  },
+  "diagnostic": {
+    "receipt": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fresh-preparation-dialogue-trace/runs/segment-088/native/episode/step-004/outcome.json",
+      "sha256": "c456a3e0a5437bdf6995c4112336f3ee9d13f382fd4f163980941ac9d1ed7763"
+    },
+    "message": "scripted dialogue entered a battle: pulses=2, capacity=False, handled=False, battle=1, start=(26, 8, 53), current=(26, 8, 53), allowed_flees=0, spent_flees=0"
+  },
+  "champion": {
+    "raw": "39:47:04",
+    "charged_prior_ticks": 24001,
+    "paid": "39:53:44",
+    "score": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/champion-healthy-forward/SUB24-SCORE.json",
+      "sha256": "db77c283098ed5e79c47383b99b43f0c34d5aa9da81ed4b9dbecc72ad0d8b3f9"
+    }
+  },
+  "route15": {
+    "trace": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route15-exit-frame-source/runs/segment-094/native/episode/step-007/outcome.json",
+      "sha256": "4257b128bb71545a4dfbe795e8c292aa6a9cce447843fca5e9e224ef816d2cb6"
+    },
+    "snapshots": [
+      [
+        1,
+        0,
+        0,
+        60,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        28,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        28,
+        0,
+        1
+      ],
+      [
+        0,
+        18,
+        28,
+        0,
+        0
+      ]
+    ],
+    "columns": [
+      "in_battle",
+      "enemy_move",
+      "enemy_effect",
+      "player_move",
+      "escaped"
+    ],
+    "qualification": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route15-whirlwind-qualification/PLAN.json",
+      "sha256": "a6a78ba10c006c63f80a81c65e7310849122a76456e68f4ae1e24f22bda1a5b9"
+    }
+  }
+}

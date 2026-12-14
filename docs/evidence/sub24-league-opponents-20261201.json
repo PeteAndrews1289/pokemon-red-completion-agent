@@ -1,0 +1,211 @@
+{
+  "grouping": "Native opponent verified by the opening species and every in-battle location. Departure map is the field location before entering the room.",
+  "hall": "37:38:57",
+  "groups": {
+    "defeat_lorelei": {
+      "losses": 2,
+      "ticks": 155788,
+      "starter_xp": 13540,
+      "levels": 1,
+      "low_with_restore": 0,
+      "loss_time": "0:43:16"
+    },
+    "defeat_bruno": {
+      "losses": 3,
+      "ticks": 99569,
+      "starter_xp": 1837,
+      "levels": 0,
+      "low_with_restore": 1,
+      "loss_time": "0:27:39"
+    },
+    "defeat_agatha": {
+      "losses": 3,
+      "ticks": 117943,
+      "starter_xp": 13063,
+      "levels": 1,
+      "low_with_restore": 2,
+      "loss_time": "0:32:45"
+    },
+    "defeat_lance": {
+      "losses": 2,
+      "ticks": 54330,
+      "starter_xp": 0,
+      "levels": 0,
+      "low_with_restore": 2,
+      "loss_time": "0:15:05"
+    }
+  },
+  "actions": [
+    {
+      "selected_objective": "defeat_lorelei",
+      "opponent": "defeat_lorelei",
+      "opening_species": 120,
+      "arena": 245,
+      "starter_xp": 6608,
+      "loss_duration": "0:25:22",
+      "owned_full_restores": 0,
+      "strongest_hp": [
+        178,
+        178
+      ],
+      "departure_map": 174,
+      "combat_observation_area": "pokemon.red.gb.us.rev0:area:loreleis_room",
+      "turns_verified": 77,
+      "outcome_sha256": "0aea46f9317064b215b2c9d4d54ef1a888ea4d7169b6df5be9075816696e6d61"
+    },
+    {
+      "selected_objective": "defeat_bruno",
+      "opponent": "defeat_bruno",
+      "opening_species": 34,
+      "arena": 246,
+      "starter_xp": 0,
+      "loss_duration": "0:08:03",
+      "owned_full_restores": 0,
+      "strongest_hp": [
+        14,
+        185
+      ],
+      "departure_map": 245,
+      "combat_observation_area": "pokemon.red.gb.us.rev0:area:brunos_room",
+      "turns_verified": 21,
+      "outcome_sha256": "17e9c3be7593c79bb3a8f27bf20373ddfffceed4281f9265c3c0b87d117ae2fa"
+    },
+    {
+      "selected_objective": "defeat_agatha",
+      "opponent": "defeat_agatha",
+      "opening_species": 14,
+      "arena": 247,
+      "starter_xp": 7644,
+      "loss_duration": "0:05:25",
+      "owned_full_restores": 0,
+      "strongest_hp": [
+        21,
+        188
+      ],
+      "departure_map": 246,
+      "combat_observation_area": "pokemon.red.gb.us.rev0:area:agathas_room",
+      "turns_verified": 17,
+      "outcome_sha256": "2f622fda30fab060ff83f4ed6dd93c47e1fec34a3ca632c756e1dacbe2239a72"
+    },
+    {
+      "selected_objective": "defeat_agatha",
+      "opponent": "defeat_lorelei",
+      "opening_species": 120,
+      "arena": 245,
+      "starter_xp": 6932,
+      "loss_duration": "0:17:54",
+      "owned_full_restores": 1,
+      "strongest_hp": [
+        191,
+        191
+      ],
+      "departure_map": 174,
+      "combat_observation_area": "pokemon.red.gb.us.rev0:area:loreleis_room",
+      "turns_verified": 76,
+      "outcome_sha256": "8d11ed2c61ae80c1cd5f2e4f1c53413813ea4e9d16be7bc16def97c1ce2c23bc"
+    },
+    {
+      "selected_objective": "defeat_lance",
+      "opponent": "defeat_lance",
+      "opening_species": 22,
+      "arena": 113,
+      "starter_xp": 0,
+      "loss_duration": "0:08:20",
+      "owned_full_restores": 1,
+      "strongest_hp": [
+        73,
+        198
+      ],
+      "departure_map": 247,
+      "combat_observation_area": "pokemon.red.gb.us.rev0:area:lances_room",
+      "turns_verified": 29,
+      "outcome_sha256": "0aeb47e00e4af7f993608afb65c1ea81ebdb66b1940e892d03925f2974ebfc51"
+    },
+    {
+      "selected_objective": "defeat_lance",
+      "opponent": "defeat_bruno",
+      "opening_species": 34,
+      "arena": 246,
+      "starter_xp": 612,
+      "loss_duration": "0:09:53",
+      "owned_full_restores": 1,
+      "strongest_hp": [
+        54,
+        201
+      ],
+      "departure_map": 245,
+      "combat_observation_area": "pokemon.red.gb.us.rev0:area:brunos_room",
+      "turns_verified": 28,
+      "outcome_sha256": "faa26465987f067d0f2a3c8118d4345b17f24de190a193c81f391bfe11f22a71"
+    },
+    {
+      "selected_objective": "defeat_lance",
+      "opponent": "defeat_agatha",
+      "opening_species": 14,
+      "arena": 247,
+      "starter_xp": 4677,
+      "loss_duration": "0:13:04",
+      "owned_full_restores": 2,
+      "strongest_hp": [
+        92,
+        208
+      ],
+      "departure_map": 246,
+      "combat_observation_area": "pokemon.red.gb.us.rev0:area:agathas_room",
+      "turns_verified": 40,
+      "outcome_sha256": "0bbf998d9a656eca499d2ce08e103e2e0aaf409cd1fa2904d7e71cd9717d43b1"
+    },
+    {
+      "selected_objective": "defeat_lance",
+      "opponent": "defeat_agatha",
+      "opening_species": 14,
+      "arena": 247,
+      "starter_xp": 742,
+      "loss_duration": "0:14:16",
+      "owned_full_restores": 4,
+      "strongest_hp": [
+        51,
+        211
+      ],
+      "departure_map": 246,
+      "combat_observation_area": "pokemon.red.gb.us.rev0:area:agathas_room",
+      "turns_verified": 44,
+      "outcome_sha256": "b9222e9cf50ca0e3e9e6d45c742a4e112a994f864cc36ed0eef64d9a5c58f479"
+    },
+    {
+      "selected_objective": "defeat_lance",
+      "opponent": "defeat_bruno",
+      "opening_species": 34,
+      "arena": 246,
+      "starter_xp": 1225,
+      "loss_duration": "0:09:42",
+      "owned_full_restores": 4,
+      "strongest_hp": [
+        152,
+        214
+      ],
+      "departure_map": 245,
+      "combat_observation_area": "pokemon.red.gb.us.rev0:area:brunos_room",
+      "turns_verified": 39,
+      "outcome_sha256": "24053648d35df735e891940a41f73697cfd85ca163daef03aa5210ca0732e5ea"
+    },
+    {
+      "selected_objective": "defeat_lance",
+      "opponent": "defeat_lance",
+      "opening_species": 22,
+      "arena": 113,
+      "starter_xp": 0,
+      "loss_duration": "0:06:45",
+      "owned_full_restores": 4,
+      "strongest_hp": [
+        79,
+        221
+      ],
+      "departure_map": 247,
+      "combat_observation_area": "pokemon.red.gb.us.rev0:area:lances_room",
+      "turns_verified": 18,
+      "outcome_sha256": "dbccad886fbe7dea7ff46d609801973022c3aea51b92987689cce78c1876e6ae"
+    }
+  ],
+  "source_sha256": "fa91dbc54508ed35116d36136a555d8b751dba89262f86f51823f5cf401dac24"
+}

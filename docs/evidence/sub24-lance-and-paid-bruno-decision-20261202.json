@@ -1,0 +1,31 @@
+{
+  "earned_lance": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/PAID-LANCE.json",
+    "sha256": "0ee2c09d706caa8016119396d083cfc2cec2f373c1561535ea9dd97b26e761bb"
+  },
+  "gaps": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/GAP-THROUGH-LANCE.json",
+    "sha256": "203647b00a52d3f51472b5de0a60075075ede27b5b6aad10b9ddab9e4e5dc652"
+  },
+  "bruno_trial": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-fourfold-pp/CLOSED.json",
+    "sha256": "87bb486bf245f217229ebad85763a0eb56165c7b66f89987592a7c6d9621cb36"
+  },
+  "strength_crossing": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-cave-strength/PAID-CROSSING.json",
+    "sha256": "34361def620c360e0c99ee65768e5b37b820ccc740534a7e09a92dc7f6476a6f"
+  },
+  "roof": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/celadon-ice-coverage/EARNED-ROOF-AND-LEAGUE-COVERAGE.json",
+    "sha256": "0eaec7258edc7f4a3da1f4a0af6c7683c0e5c576fa010a78ff337097aba4841f"
+  },
+  "host": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/host-continuation/HOST-BOUND.json",
+    "sha256": "b5d0a7db30f6fef95801114b9069ef6d0538d6ee7b92f82eca9fd526d49241fb"
+  },
+  "continuation": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/host-continuation/ENROLLMENT.json",
+    "sha256": "6620b93e0aac783009b3a91c3c5baedf22974401702f31508905f870c29dc6b4"
+  },
+  "scope": "Updated speed decisions using earned costs through Lance, complete Bruno experiment, and carried debt from the interrupted suffix."
+}

@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-02",
+  "monitor": "http://127.0.0.1:8840/",
+  "service": "pokemon-red-campaign-monitor.service",
+  "source": "Read-only emulator copies accept journaled inputs. The replay must reproduce both the recorded memory observation and tile map before its LCD samples are published. Checkpoint fallback is explicit.",
+  "simultaneous_replay": {
+    "distinct_frames_per_run": [
+      79,
+      79,
+      79,
+      79,
+      79,
+      79
+    ],
+    "seconds": 10.0359652400075,
+    "one_core_percent": 7.98,
+    "receipt": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/six-feed-intermediate-measure.json",
+      "sha256": "3986a5d530a7e7b3329b36b463437407e1c5f803f35a8fedfefdb50af28bf38b"
+    }
+  },
+  "production": {
+    "active": 5,
+    "polls": 240,
+    "seconds": 30.07968979998259,
+    "errors": 0,
+    "one_core_percent": 4.35,
+    "changed_frames": {
+      "fresh-sub24-silph-early-strength": 1,
+      "fresh-sub24-silph-earned-fly": 179,
+      "fresh-sub24-early-strength-champion-surf": 10,
+      "trial-sub24-fuji-1201/rock-tunnel-nearby-nurse-to-fuji": 118,
+      "trial-sub24-fuji-1201/road-silph-damage-through-hall": 55
+    },
+    "receipt": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/production-intermediate-measure.json",
+      "sha256": "1453254e2d941e3e6a50267f54bf2ba77b3dad328800180b56296c484895ec99"
+    }
+  },
+  "performance_limit": "Measurements cover the spectator service and do not isolate campaign slowdown. Recorded inputs can arrive in bursts, and native subcontrollers may provide checkpoints only.",
+  "files": [
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/server.py",
+      "sha256": "2a926724791dd99f02ad678554979f3323f9c1a2b892da13993197bcf01a87a0"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/feeds.py",
+      "sha256": "37532916e725b21443339dace735b0b905a401b1593504985ba09c990dcb4714"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/live.js",
+      "sha256": "7208f7dbbefbf98905e8466af7bea855b7a25f8383e0bd8532d79ec4ebc58884"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/live.css",
+      "sha256": "6a1f6169658e4dbd928d131a8e0441a428e3f260842832dc874c81d15f3227bd"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/index.html",
+      "sha256": "563c515fee382add6a0d97074643295a21b6e4a17dee29fe391b2f7ededa7677"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/six_feed_check.py",
+      "sha256": "a8e484cbe4ef744223935f194e668da66f41c7f57e5516a9d03613f1aaa466fb"
+    }
+  ],
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  }
+}

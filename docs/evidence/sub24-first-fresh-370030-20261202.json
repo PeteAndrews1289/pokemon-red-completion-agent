@@ -1,0 +1,50 @@
+{
+  "source": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training/PRIMARY-SCORE.json",
+    "sha256": "30b4edb41e48ef02b269284db6a1da1d36165fe79e7a9d692b514ec274e5fa14"
+  },
+  "adjudication": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training/ADJUDICATED.json",
+    "sha256": "7df105ee4bed42f9055cdc284acf7337e429b72823677e553659c9e668dafdaf"
+  },
+  "cost": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training/COST.json",
+    "sha256": "00cba3fad730157baf92f74cf6e271e7329fea4915daa040fc3f7d5dbc5ad57a"
+  },
+  "earned_source": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/quick-fuji-learned-training/RESULT.json",
+    "sha256": "0b641d9937d0a28746d90ae14eea9f28d0d0539732569d8ed9cd052a22804e99"
+  },
+  "matching_terminal_sha256": "5e6a0310e70fa27e11e06aafa3ab41dab85c0ecf62bae9d54c966e165d0c756b",
+  "incumbent": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned-CONFIRMED-RECORD.json",
+    "sha256": "3b2046677c9ba5945dd7bf741ea8edd1e80d291a2e6111d9bc8396d5a4b336d1"
+  },
+  "saved_ticks": 138375,
+  "gap_to_under24_ticks": 2809857,
+  "ticks": 7993856,
+  "display": "37:00:30",
+  "independent_repeat": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training-repeat/PLAN.json",
+    "sha256": "944dbe7eef9195e33519bd0575cf29db94e6e8ad38488b009a98e06aa5959d9e"
+  },
+  "broker": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training-repeat/QUEUED.json",
+    "sha256": "c616691f64e26e95f18a66a2c89a5a1bb35c6600b1ae6c1a06d4c18daa76a8c4"
+  },
+  "fresh_badges": 8,
+  "fits": 0,
+  "loads": 0,
+  "ledger_counts": {
+    "succeeded": 690,
+    "failed": 46,
+    "null": 6
+  },
+  "field_decisions": 742,
+  "paid_frames": 7994668,
+  "lance": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/LANCE-FIRST-SEVEN.json",
+    "sha256": "792ab97288d7231cdcbc8a6aba23077763289172dd3d4272edfdc7d037fce390"
+  },
+  "scope": "One faster verified fresh Hall. Reproduction from an earned checkpoint is distinct from the new independent fresh repeat."
+}

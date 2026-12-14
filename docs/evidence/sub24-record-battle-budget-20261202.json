@@ -1,0 +1,66 @@
+{
+  "benchmark": "37:38:57",
+  "physical_battles": 290,
+  "trainer_battles": 137,
+  "wild_battles": 153,
+  "recorded_battle": "18:25:47",
+  "trainer": "16:41:24",
+  "wild": "1:44:22",
+  "outside_recorded_battle": "19:13:09",
+  "parts": [
+    {
+      "begin": "start",
+      "end": "defeat_surge",
+      "cart": "7:42:40",
+      "trainer": "2:02:00",
+      "wild": "1:11:38",
+      "other": "4:29:01",
+      "ticks": 1665651,
+      "other_ticks": 968486
+    },
+    {
+      "begin": "defeat_surge",
+      "end": "rescue_fuji",
+      "cart": "9:09:42",
+      "trainer": "5:27:34",
+      "wild": "0:18:54",
+      "other": "3:23:13",
+      "ticks": 1978922,
+      "other_ticks": 731584
+    },
+    {
+      "begin": "rescue_fuji",
+      "end": "liberate_silph",
+      "cart": "9:44:28",
+      "trainer": "2:04:21",
+      "wild": "0:13:49",
+      "other": "7:26:17",
+      "ticks": 2104115,
+      "other_ticks": 1606627
+    },
+    {
+      "begin": "liberate_silph",
+      "end": "cross_victory_road",
+      "cart": "5:24:20",
+      "trainer": "2:41:15",
+      "wild": "0:00:00",
+      "other": "2:43:04",
+      "ticks": 1167605,
+      "other_ticks": 587049
+    },
+    {
+      "begin": "cross_victory_road",
+      "end": "enter_hall_of_fame",
+      "cart": "5:37:45",
+      "trainer": "4:26:11",
+      "wild": "0:00:00",
+      "other": "1:11:33",
+      "ticks": 1215938,
+      "other_ticks": 257634
+    }
+  ],
+  "silph_story_actions": "8:22:58",
+  "silph_story_outside_battles": "6:24:19",
+  "capture_scope": "All 290 authenticated native battle start/end saves on the completed record campaign. Their cartridge intervals do not overlap. Outside recorded battles includes travel, menus, healing, encounter setup, closure and any battles lacking dedicated initial/final snapshots.",
+  "hash": "eefa53b843f95ebdb4ef17edd6e249735a26db34e40a8252e1b1bef1c381fe7f"
+}

@@ -1,0 +1,55 @@
+{
+  "fuji": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training/PRIMARY-SCORE.json",
+    "sha256": "30b4edb41e48ef02b269284db6a1da1d36165fe79e7a9d692b514ec274e5fa14"
+  },
+  "fresh_repeat": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fuji-training-repeat/WORKER.json",
+    "sha256": "ce07aaad18ed65ef047fd6b739d91d560491a52ed2b42b00b0d8829bdff4ac49"
+  },
+  "host_hall": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/host-continuation/PAID-HALL.json",
+    "sha256": "32db3e870f3cbfc6d4e295e51b669726d1a1af84363edecad6dad43d2a142f4c"
+  },
+  "uninterrupted": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/host-continuation/UNINTERRUPTED-POWERON.json",
+    "sha256": "8606bfa162d06204bd325fa5151f625db6400968ac3dd18e733aa50c19a18353"
+  },
+  "silph_worker": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-silph-matchup/WORKER.json",
+    "sha256": "cb13787e9e5f8f9e213d3416177764bf6e492cef2a18c0c0f4627f01c2ae2cca"
+  },
+  "roof_control": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/primary-fresh-observe-celadon-roof/SUB24-SCORE.json",
+    "sha256": "1d03488fed93bfa5cfc36e6a56dbe553534c169f534626263d7940691c65492d"
+  },
+  "physical_exchange": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/celadon-ice-coverage/price-trial/RESULT.json",
+    "sha256": "e76dd512563307465474d6f3209998a2835199a1c1a77e42b8e88dbe1ac5040a"
+  },
+  "exchange_cost": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/celadon-ice-coverage/price-trial/COST.json",
+    "sha256": "629f06cda660496b665ea8f71ee5558ba1556be5760e945a9217845a3951563e"
+  },
+  "price_preboot": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/celadon-ice-coverage/PRICE-RETRY.json",
+    "sha256": "836af4a29199f1572c0650a837202da0938dd0653a0fd70d0643dacac1a08902"
+  },
+  "legal_lessons": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/celadon-ice-coverage/OWNED-NATIVE-LESSONS.json",
+    "sha256": "1188b66114e757e7635b6e6396e9234a63712fbfdbea937c7b572163d3876467"
+  },
+  "coverage": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/celadon-ice-coverage/EARNED-ROOF-AND-LEAGUE-COVERAGE.json",
+    "sha256": "0eaec7258edc7f4a3da1f4a0af6c7683c0e5c576fa010a78ff337097aba4841f"
+  },
+  "cave": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-cave-strength/PAID-FIRST-BRUNO.json",
+    "sha256": "a4aa7924fdb535d4a65abb8856d5f19bf161c62b8789be746e5a99e8c9e8db7a"
+  },
+  "standing": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned-CONFIRMED-RECORD.json",
+    "sha256": "3b2046677c9ba5945dd7bf741ea8edd1e80d291a2e6111d9bc8396d5a4b336d1"
+  },
+  "scope": "One fresh Hall, two current power-ons, scored interrupted and recovered Silph Hall, actual cartridge acquisition of TM13, and paid cave-only Strength splits."
+}

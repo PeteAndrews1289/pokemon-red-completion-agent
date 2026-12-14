@@ -1,0 +1,12 @@
+{
+  "milestone": "cross_victory_road",
+  "charged_ticks": 24001,
+  "raw": "30:50:50",
+  "paid": "30:57:30",
+  "primary": "32:01:11",
+  "paid_lead": "1:03:41",
+  "paid_with_diagnostic": "31:04:10",
+  "league_time_to_tie": "6:41:26",
+  "source_sha256": "b42a0edb8c7ac94a712e092ae13f2039773c7e435015631388c921dfef4a7b43",
+  "stage_policy": "f436c56427a7c156d94b30e805a3fed738695927604df0799df95c6fb78ea398"
+}

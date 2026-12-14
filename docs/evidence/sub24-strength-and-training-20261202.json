@@ -1,0 +1,231 @@
+{
+  "record": "37:38:57",
+  "training": {
+    "silph-move-120": {
+      "duration": "2:54:08",
+      "battles": 41,
+      "trainee_xp": 4083,
+      "party_xp": 8036,
+      "opening": {
+        "attack": 16,
+        "voluntary_switch": 30
+      },
+      "captured": 46,
+      "verification": "succeeded"
+    },
+    "silph-learned-trainee-control": {
+      "duration": "2:15:56",
+      "battles": 31,
+      "trainee_xp": 4103,
+      "party_xp": 6050,
+      "opening": {
+        "attack": 20,
+        "voluntary_switch": 12
+      },
+      "captured": 32,
+      "verification": "succeeded"
+    }
+  },
+  "training_saving": "0:38:11",
+  "first_changed_decision": {
+    "observation": "84c56abda06ae2ffcecb94f3e5ad6877e9f4f908f552ee04a943ef8415eefacc",
+    "turn": 1,
+    "old": "voluntary_switch",
+    "new": "attack",
+    "old_level": 40
+  },
+  "paid_halls": {
+    "league-reserve-level-control-launch2": {
+      "raw": "41:02:06",
+      "paid": "41:08:46",
+      "prior_ticks": 24001,
+      "cost_reason": "Discarded Cinnabar suffix"
+    },
+    "move-120-dose-eight-earned-wrap": {
+      "raw": "55:15:32",
+      "paid": "55:26:19",
+      "prior_ticks": 38808,
+      "cost_reason": "Discarded Agatha suffix"
+    }
+  },
+  "candy_eight_hall": "74:43:42",
+  "strength_examples": {
+    "fresh-lorelei-earned": {
+      "parent": {
+        "item_id": 199,
+        "party_slot": 1,
+        "replace_slot": 1,
+        "species_id": 28,
+        "before_moves": [
+          33,
+          39,
+          91,
+          57
+        ],
+        "move_id": 70
+      },
+      "child": {
+        "item_id": 199,
+        "party_slot": 1,
+        "replace_slot": 1,
+        "species_id": 28,
+        "before_moves": [
+          33,
+          39,
+          91,
+          57
+        ],
+        "move_id": 70
+      },
+      "levels": [
+        57,
+        14,
+        17,
+        15,
+        27,
+        19
+      ]
+    },
+    "silph-earned-rival-walk": {
+      "parent": {
+        "item_id": 199,
+        "party_slot": 3,
+        "replace_slot": 4,
+        "species_id": 108,
+        "before_moves": [
+          35,
+          43,
+          40,
+          0
+        ],
+        "move_id": 70
+      },
+      "child": {
+        "item_id": 199,
+        "party_slot": 1,
+        "replace_slot": 1,
+        "species_id": 28,
+        "before_moves": [
+          33,
+          39,
+          91,
+          57
+        ],
+        "move_id": 70
+      },
+      "levels": [
+        57,
+        15,
+        16,
+        14,
+        28,
+        21
+      ]
+    }
+  },
+  "league_splits": {
+    "fresh-lorelei-earned": {
+      "cross_victory_road": {
+        "clock": "32:01:11",
+        "duration": null,
+        "setbacks": {}
+      },
+      "defeat_lorelei": {
+        "clock": "32:56:30",
+        "duration": "0:55:18",
+        "setbacks": {
+          "defeat_lorelei": 1
+        }
+      },
+      "defeat_bruno": {
+        "clock": "33:30:53",
+        "duration": "0:34:23",
+        "setbacks": {
+          "defeat_bruno": 1
+        }
+      },
+      "defeat_agatha": {
+        "clock": "34:25:33",
+        "duration": "0:54:39",
+        "setbacks": {
+          "defeat_agatha": 1,
+          "defeat_lorelei": 1
+        }
+      },
+      "defeat_lance": {
+        "clock": "37:26:43",
+        "duration": "3:01:10",
+        "setbacks": {
+          "defeat_lance": 2,
+          "defeat_bruno": 2,
+          "defeat_agatha": 2
+        }
+      }
+    },
+    "silph-earned-rival-walk": {
+      "cross_victory_road": {
+        "clock": "31:20:40",
+        "duration": null,
+        "setbacks": {}
+      },
+      "defeat_lorelei": {
+        "clock": "32:59:45",
+        "duration": "1:39:04",
+        "setbacks": {
+          "defeat_lorelei": 3
+        }
+      },
+      "defeat_bruno": {
+        "clock": "36:30:01",
+        "duration": "3:30:16",
+        "setbacks": {
+          "defeat_bruno": 7,
+          "defeat_lorelei": 3
+        }
+      },
+      "defeat_agatha": {
+        "clock": "36:37:39",
+        "duration": "0:07:38",
+        "setbacks": {}
+      },
+      "defeat_lance": {
+        "clock": "37:59:18",
+        "duration": "1:21:39",
+        "setbacks": {
+          "defeat_lance": 1
+        }
+      }
+    }
+  },
+  "fresh_policy_screen": [
+    {
+      "original_cost": "2:06:34",
+      "alternative": "advance_story",
+      "other_member_training": null
+    },
+    {
+      "original_cost": "0:35:55",
+      "alternative": "advance_story",
+      "other_member_training": null
+    },
+    {
+      "original_cost": "0:54:27",
+      "alternative": "advance_story",
+      "other_member_training": null
+    },
+    {
+      "original_cost": "1:17:15",
+      "alternative": "develop_team",
+      "other_member_training": false
+    }
+  ],
+  "fresh_name": "fresh-sub24-preparation-value",
+  "source_sha256": {
+    "strength-holder-study/NATIVE-LESSON-CHECK.json": "61a35f19ba8277a8fa839e8f4fa5cbd5d0c7eac0d1e348fb6cce2514861e593f",
+    "training-control-head/PAID-TRAINING.json": "2d0a4de17be2d76a1bf255bfcac55f522f839942b2ac625feac5fa543080ddc0",
+    "last-league-elixir/PAID-HALLS.json": "04b0d5b1c04dd69d89c9c1e28f5313492e182906d98001f90a2ce32e76797c63",
+    "preparation-quest-value/FRESH-ENTRY.json": "da5e7d75358bf6155f7a641c19ea513ea54fd75b9693bfdb4830f2e5a2c9d345",
+    "silph-after-rival/LEAGUE-SPLITS-THROUGH-LANCE.json": "4a698471cbcf2683069681c81bf2263b33d8b344a980c78872f737967fdd3cf1",
+    "silph-candy-eight/SUB24-SCORE.json": "a55bc6abc422879ce2b58df63cc06d272f3480ad6e445887eaee365273b46f1a"
+  }
+}

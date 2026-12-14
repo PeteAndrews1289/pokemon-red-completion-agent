@@ -1,0 +1,57 @@
+{
+  "session": "silph-rival-level42-20261201",
+  "partition": "DEVELOPMENT",
+  "seed": 202611161702301,
+  "boot_offset_frames": 0,
+  "parent_clock": "37:38:57",
+  "parent_score": "c870468728bdb860fb1c932b62260ad1405ce6b04eed68a88a40098922a24335",
+  "frozen_field": "7b7ec73febb2cb5b43b9bc01416419ae7f41bb540c779a83d2728d472f3dd9ea",
+  "first_loss": "9c0275f1ecc1b3ade291f30ec2fd823bfd3db491a464663e71bf0a48129a0cf9",
+  "common_cartridge": "fef8d6984fd38c83dd2919920ebb419f0899f95d37d16ea695ca3e27b2f341bf",
+  "common_clock": "19:36:09",
+  "common_context": "7896abd0b274eed859c4c5f287c80da3f5a1394d19ef67435b80052eac0b8193",
+  "first_loss_comparison": "fcc81f3338ebbf6e2d7b9986275edd79f5d663634e70ffa09e25339616c75c25",
+  "continuous_comparison": "1c1d57425c0ee4d6ce3d9b753aa79226006e241316ad8d208ca393ca297e6bdc",
+  "level42_turn_comparison": {
+    "private_record_sha256": "997170832fa4208ad81f5d3226a66797dd78c6b7d16ef5ac7f7800dcb3381bcb",
+    "record_items": 2
+  },
+  "score_method": "Absolute native cartridge time at first verified Silph liberation and first Viridian Gym Giovanni win. Count the original loss once. A stopped player has no later split. One anchor and one external recovery are itemized separately.",
+  "arms": {
+    "private_record_sha256": "573af8bb9dc81461aa7e45f8c3780d4f500cebb3134a72533ac0fa6f630b6510",
+    "record_items": 9
+  },
+  "auxiliary": {
+    "anchor": {
+      "plan": "689a600fd518298a8606fd88c77fd4b17dc28285c60c9986b6c3480d58211263",
+      "result": "6dd09e7b075e38cc4e9b9d6b38ba7fb7c3c7584dbeae902971f4410f366e8af4",
+      "cost": "47c4b33903860c4aa2c05a66e489a9262c0399f1345990a4b1cf381314a862eb",
+      "terminal": "fef8d6984fd38c83dd2919920ebb419f0899f95d37d16ea695ca3e27b2f341bf",
+      "clock": "19:36:09",
+      "reason": "cartridge_comparison_bound",
+      "error": null,
+      "worker_seconds": 69.34399271011353
+    },
+    "accuracy-resume": {
+      "plan": "8e881f0e3c3dfef9d2173c9bf613ca831fa8d6c816be79c517f089b67742a7e9",
+      "result": "43ebec8da5749d278ecd0795bb061faca80a0abd6dc159e144204ab51fc0f4cb",
+      "cost": "054cab054b252cd2fe0ee9d349ba9cd55cabf36e288aaaf8bc1c5da515baf72f",
+      "terminal": "b7a4eea1e42fe0ce476bba9f5ce2e36406cfc442091b8dd401dbd404b6f35204",
+      "clock": "39:24:05",
+      "reason": "chunk_failed_without_continuation",
+      "error": "retained trainer battle did not settle",
+      "worker_seconds": 56.34815859794617
+    }
+  },
+  "parked_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "active_record_sha256": "3b2046677c9ba5945dd7bf741ea8edd1e80d291a2e6111d9bc8396d5a4b336d1",
+  "new_fits": 0,
+  "projection": {
+    "private_file_sha256": "c432d9c53084ef0270974d55dfa85986413f003f48128c4092bc651818d62c22",
+    "summarized_fields": [
+      "level42_turn_comparison",
+      "arms"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

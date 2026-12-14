@@ -1,0 +1,239 @@
+{
+  "earlier_gym": {
+    "source": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-041/native/episode/step-002/outcome.json",
+      "sha256": "e790b5f89da0bc0de89c8181866ebc9f1bba94502623a027d8e4345a17f6c7b3"
+    },
+    "child": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-switch-surge/runs/segment-041/native/episode/step-002/outcome.json",
+      "sha256": "74a560dae6fdedd3a26a5ac91c986b8bd319a7366721fd753c7362516dda761a"
+    },
+    "same_before": true,
+    "original_clock": "6:53:39",
+    "child_clock": "6:50:55",
+    "delta_ticks": -9862,
+    "child_decisions": 14,
+    "original_decisions": 22,
+    "same_seed": true,
+    "endpoint": "defeat_surge"
+  },
+  "giovanni": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/gym-forced-switch-level/GIOVANNI.json",
+    "sha256": "8611975aa95ed32123b7c96770a8c31c92b6ac0bba239bb8cd62475b5c55b2a2"
+  },
+  "route22_paid": {
+    "six": [
+      {
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-forced-switch/runs/segment-092/native/episode/step-002/outcome.json",
+          "sha256": "2ba4d2647a3e3b164305661c231113a59b6d7651360851e86832f2d93104d394"
+        },
+        "begin": "24:02:30",
+        "ticks": 61085,
+        "level": 47,
+        "starter_xp": 4680,
+        "enemy_slot": 5,
+        "enemy_species_id": 149,
+        "enemy_hp": 76,
+        "starter_moves": [
+          [
+            33,
+            35
+          ],
+          [
+            39,
+            30
+          ],
+          [
+            91,
+            10
+          ],
+          [
+            57,
+            15
+          ]
+        ]
+      },
+      {
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-forced-switch/runs/segment-092/native/episode/step-004/outcome.json",
+          "sha256": "372625ec59511d1abbc23944ca4c2d6818d5ea6a49a6e6b368cc9dbb50c5b50d"
+        },
+        "begin": "24:19:44",
+        "ticks": 76863,
+        "level": 47,
+        "starter_xp": 7135,
+        "enemy_slot": 6,
+        "enemy_species_id": 154,
+        "enemy_hp": 140,
+        "starter_moves": [
+          [
+            33,
+            35
+          ],
+          [
+            39,
+            30
+          ],
+          [
+            91,
+            10
+          ],
+          [
+            57,
+            15
+          ]
+        ]
+      },
+      {
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-forced-switch/runs/segment-093/native/episode/step-001/outcome.json",
+          "sha256": "19e4fbc0fd6ed85fbb1d0ce356c54579951443ce19ba8e379eb6c099cbda5d22"
+        },
+        "begin": "24:41:20",
+        "ticks": 54885,
+        "level": 48,
+        "starter_xp": 2165,
+        "enemy_slot": 3,
+        "enemy_species_id": 22,
+        "enemy_hp": 73,
+        "starter_moves": [
+          [
+            33,
+            35
+          ],
+          [
+            39,
+            30
+          ],
+          [
+            91,
+            10
+          ],
+          [
+            57,
+            15
+          ]
+        ]
+      },
+      {
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-forced-switch/runs/segment-093/native/episode/step-003/outcome.json",
+          "sha256": "387f1915ef3bf1b78c583b4e228d589f5d5b0929c5c1fbde072cbcd80b819f0f"
+        },
+        "begin": "24:56:50",
+        "ticks": 55909,
+        "level": 49,
+        "starter_xp": 2165,
+        "enemy_slot": 3,
+        "enemy_species_id": 22,
+        "enemy_hp": 105,
+        "starter_moves": [
+          [
+            33,
+            35
+          ],
+          [
+            39,
+            30
+          ],
+          [
+            91,
+            10
+          ],
+          [
+            57,
+            15
+          ]
+        ]
+      },
+      {
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-forced-switch/runs/segment-094/native/episode/step-001/outcome.json",
+          "sha256": "97829090ee3e01b2f430c98621569c2420c6d3818406c20be35236466b9fb642"
+        },
+        "begin": "25:12:37",
+        "ticks": 65287,
+        "level": 49,
+        "starter_xp": 5143,
+        "enemy_slot": 5,
+        "enemy_species_id": 149,
+        "enemy_hp": 30,
+        "starter_moves": [
+          [
+            33,
+            35
+          ],
+          [
+            39,
+            30
+          ],
+          [
+            91,
+            10
+          ],
+          [
+            57,
+            15
+          ]
+        ]
+      },
+      {
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-forced-switch/runs/segment-094/native/episode/step-003/outcome.json",
+          "sha256": "ae77eb4b6dcf391d2a368bbc09376e21c5aa62759e7305fdad0376d8ff03a00e"
+        },
+        "begin": "25:31:00",
+        "ticks": 63823,
+        "level": 50,
+        "starter_xp": 5143,
+        "enemy_slot": 5,
+        "enemy_species_id": 149,
+        "enemy_hp": 72,
+        "starter_moves": [
+          [
+            33,
+            35
+          ],
+          [
+            39,
+            30
+          ],
+          [
+            91,
+            10
+          ],
+          [
+            57,
+            15
+          ]
+        ]
+      }
+    ],
+    "charged": "1:44:57",
+    "starter_xp": 26431,
+    "study": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-route22-forced-switch/PLAN.json",
+      "sha256": "f79d6fd14a1544d7017a512f9e1dbf1f95c3c87a3e50c167c1444ed2acab0c3a"
+    }
+  },
+  "route22_plan": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-route22-forced-switch/PLAN.json",
+    "sha256": "f79d6fd14a1544d7017a512f9e1dbf1f95c3c87a3e50c167c1444ed2acab0c3a"
+  },
+  "league_screen": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/league-forced-switch-level/SCREEN.json",
+    "sha256": "3046f403900cafff5325069fbfd20f7daf3191b6f07da3707939384bafd5d644"
+  },
+  "league_battles": 31,
+  "league_losses": 11,
+  "changed_losses": 9,
+  "league_plan": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/record-league-forced-switch/PLAN.json",
+    "sha256": "40f64b1c63d662bc806b35fdd9005bb70d14cd3e9a82acb7095e4677d9d728e9"
+  },
+  "rival_plan": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/quick-fuji-silph-forced-switch/PLAN.json",
+    "sha256": "8f8d34b418d95a14f3d3d92b4445d167e76c7859ce05c3345e64338545c42a9b"
+  }
+}

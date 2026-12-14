@@ -1,0 +1,106 @@
+{
+  "scope": "All distinct native trainer defeat actions, replacing the ten losing League actions with the interval from the first League loss action start to the last League loss action end. That interval includes intervening paid victories, travel and inventory actions.",
+  "loss_actions": "9:54:09",
+  "nonleague_loss_actions": "7:55:22",
+  "league_interval": [
+    "32:08:14",
+    "36:44:04"
+  ],
+  "league_retry_window": "4:35:49",
+  "nonoverlapping_union": "12:31:12",
+  "hypothetical_clock": "25:07:44",
+  "further_saving_to_235959": "1:07:45",
+  "by_nonleague_goal": {
+    "defeat_misty": "0:04:26",
+    "reach_lavender": "0:36:44",
+    "defeat_erika": "1:12:02",
+    "rescue_fuji": "0:09:57",
+    "liberate_silph": "4:12:23",
+    "cross_victory_road": "1:39:48"
+  },
+  "warning": "A counterfactual subtraction, not a time prediction. Lost battles also provide experience and resources and can alter later eligibility.",
+  "paid_trainer_losses_by_goal": {
+    "defeat_misty": 1,
+    "reach_lavender": 2,
+    "defeat_erika": 7,
+    "rescue_fuji": 1,
+    "liberate_silph": 10,
+    "cross_victory_road": 8,
+    "defeat_lorelei": 1,
+    "defeat_bruno": 1,
+    "defeat_agatha": 2,
+    "defeat_lance": 6
+  },
+  "private_audit_sha256": "a4ebaec5c8a518ae7c26113f6b6473f759435289fca60afd22e1adc272d28819",
+  "incumbent_sha256": "c870468728bdb860fb1c932b62260ad1405ce6b04eed68a88a40098922a24335",
+  "source_cartridge": "37:38:57",
+  "xp_on_defeat_actions": {
+    "defeat_misty": {
+      "battles": 1,
+      "starter_xp": 408,
+      "all_xp": 408,
+      "starter_level_gains": 0
+    },
+    "reach_lavender": {
+      "battles": 2,
+      "starter_xp": 345,
+      "all_xp": 914,
+      "starter_level_gains": 0
+    },
+    "defeat_erika": {
+      "battles": 7,
+      "starter_xp": 1612,
+      "all_xp": 2038,
+      "starter_level_gains": 0
+    },
+    "rescue_fuji": {
+      "battles": 1,
+      "starter_xp": 2708,
+      "all_xp": 2708,
+      "starter_level_gains": 1
+    },
+    "liberate_silph": {
+      "battles": 10,
+      "starter_xp": 18476,
+      "all_xp": 20217,
+      "starter_level_gains": 3
+    },
+    "cross_victory_road": {
+      "battles": 8,
+      "starter_xp": 56749,
+      "all_xp": 59974,
+      "starter_level_gains": 6
+    },
+    "defeat_lorelei": {
+      "battles": 1,
+      "starter_xp": 6608,
+      "all_xp": 7856,
+      "starter_level_gains": 1
+    },
+    "defeat_bruno": {
+      "battles": 1,
+      "starter_xp": 0,
+      "all_xp": 2875,
+      "starter_level_gains": 0
+    },
+    "defeat_agatha": {
+      "battles": 2,
+      "starter_xp": 14576,
+      "all_xp": 15524,
+      "starter_level_gains": 1
+    },
+    "defeat_lance": {
+      "battles": 6,
+      "starter_xp": 7256,
+      "all_xp": 15102,
+      "starter_level_gains": 0
+    }
+  },
+  "total_xp_on_defeat_actions": {
+    "battles": 39,
+    "starter_xp": 108738,
+    "all_xp": 127616,
+    "starter_level_gains": 12
+  },
+  "defeat_xp_sha256": "9f4fa2a4a2cf503ad7558d5d61bd950da48395e8ebaf052bcc3b678f1809eca3"
+}

@@ -1,0 +1,294 @@
+{
+  "seed": 202611161702301,
+  "incumbent_hall": "37:38:57",
+  "incumbent_receipt_sha256": "c870468728bdb860fb1c932b62260ad1405ce6b04eed68a88a40098922a24335",
+  "cartridge_at_origin": "17:00:25",
+  "origin_sha256": "2e017c98329b7987118679b55120412244b12f276384efe4e58ef609f9b52f52",
+  "original_silph_recipe_sha256": "9f753d993b3075e461f3f94fd8d0650ac2e09e6a786cf2a3bce9360286200f2c",
+  "direct_recipe_sha256": "77eb749776bb315e07c049c5d6052602e644a6e58de567ce14b876434a13ddaa",
+  "shop_audit_recipe_sha256": "6ad3e5e23bc946e172c6ad70102e10481bd4938ea376e095ab0da8c3c50fed66",
+  "parked_solo_verified_sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa",
+  "mission_sha256": "14a1a7720581e9025c92b56bff206125b15754fea0acace84cd04845a5329f70",
+  "item_audit_plan_sha256": "625c9ca2e7b55011e03491fac1e370f05d191a43950de6ddda97a999fb2a184e",
+  "cases": {
+    "private_record_sha256": "156f9c36efc373dc98daf899fe7a73d13580c946e1c05f4d11fbadcd847ab912",
+    "record_items": 4
+  },
+  "authority": {
+    "incumbent_rival_attempts": [
+      {
+        "step": "runs/segment-074/native/episode/step-000/outcome.json",
+        "outcome": "lost",
+        "decision_count": 26,
+        "opening_cash": 7973,
+        "opening_accuracy_boosts": 0,
+        "receipt_sha256": "9c0275f1ecc1b3ade291f30ec2fd823bfd3db491a464663e71bf0a48129a0cf9"
+      },
+      {
+        "step": "runs/segment-074/native/episode/step-006/outcome.json",
+        "outcome": "lost",
+        "decision_count": 23,
+        "opening_cash": 3986,
+        "opening_accuracy_boosts": 0,
+        "receipt_sha256": "ef6dce46f2b47a38beb119f67785dd75d6a001e62a3d649e77abfb59aa9501af"
+      },
+      {
+        "step": "runs/segment-075/native/episode/step-004/outcome.json",
+        "outcome": "lost",
+        "decision_count": 25,
+        "opening_cash": 1993,
+        "opening_accuracy_boosts": 0,
+        "receipt_sha256": "25420d81823d9ff9626bb013368986f72428647e2ac19d48e9b46ac3b614160f"
+      },
+      {
+        "step": "runs/segment-076/native/episode/step-002/outcome.json",
+        "outcome": "lost",
+        "decision_count": 26,
+        "opening_cash": 996,
+        "opening_accuracy_boosts": 0,
+        "receipt_sha256": "782b5f63243d6a80f214418ba84b09e05f0d9c631939dcbd37baf4ec8696d107"
+      },
+      {
+        "step": "runs/segment-076/native/episode/step-004/outcome.json",
+        "outcome": "lost",
+        "decision_count": 25,
+        "opening_cash": 498,
+        "opening_accuracy_boosts": 0,
+        "receipt_sha256": "7feb27fda9608a27c02fdc10b80df4d56dc39f6ff98d3e9a48770f7efd4fb3fa"
+      },
+      {
+        "step": "runs/segment-076/native/episode/step-006/outcome.json",
+        "outcome": "lost",
+        "decision_count": 29,
+        "opening_cash": 249,
+        "opening_accuracy_boosts": 0,
+        "receipt_sha256": "81776a9e900ae2a1f713bfbc6b828ec02b99d8395dfe3142060e2174cb6a3c7f"
+      },
+      {
+        "step": "runs/segment-080/native/episode/step-007/outcome.json",
+        "outcome": "lost",
+        "decision_count": 22,
+        "opening_cash": 124,
+        "opening_accuracy_boosts": 0,
+        "receipt_sha256": "35180fe91afa1217c9220a4b345ea4de1d086259e90716fa0ff2a2702a9e4972"
+      },
+      {
+        "step": "runs/segment-081/native/episode/step-005/outcome.json",
+        "outcome": "lost",
+        "decision_count": 22,
+        "opening_cash": 62,
+        "opening_accuracy_boosts": 0,
+        "receipt_sha256": "15d1662808ae51d63654d65f3fa8bfd5d3bcc375d8ee3aac43e88c698a4b086c"
+      },
+      {
+        "step": "runs/segment-082/native/episode/step-003/outcome.json",
+        "outcome": "lost",
+        "decision_count": 35,
+        "opening_cash": 31,
+        "opening_accuracy_boosts": 0,
+        "receipt_sha256": "e62cf064bb17f582c90b9e8430125decb1d4500fc9707627191b05441efecaa4"
+      },
+      {
+        "step": "runs/segment-082/native/episode/step-005/outcome.json",
+        "outcome": "lost",
+        "decision_count": 21,
+        "opening_cash": 15,
+        "opening_accuracy_boosts": 0,
+        "receipt_sha256": "583816f32985e31e5664dc5fa6e069f298adf6aec68843643b2d578682f6a4e3"
+      },
+      {
+        "step": "runs/segment-082/native/episode/step-007/outcome.json",
+        "outcome": "won",
+        "decision_count": 29,
+        "opening_cash": 7,
+        "opening_accuracy_boosts": 0,
+        "receipt_sha256": "d1bcd8e7c203a70602bdb43af508d8e27b58a2a5d7c4c624340e1ada62dfef5d"
+      }
+    ],
+    "decisions_by_kind": {
+      "attack": 188,
+      "switch_prompt": 19,
+      "forced_switch": 54,
+      "voluntary_switch": 22
+    },
+    "accuracy_boost_stock_at_decisions": {
+      "0": 283
+    },
+    "control_candidate_counts_at_recorded_ranks": {
+      "2": 179,
+      "0": 49
+    },
+    "verified_compiled_source_sha256": {
+      "pokemon_red_completion.red_player_economy": "b5ce1312cd7029edb5a82591e186b166e70a276e5c7d7569925f192050e573df",
+      "pokemon_red_completion.red_player_silph": "9b6f71f1a7e959ba0594ead540f4e7542689924bb325b9159897da726804054d",
+      "pokemon_red_completion.red_silph_continuation": "bfea493b3a3a01a3a7ba6eeba52f0f4f32de40723905695fb7d40f1198cbb31e",
+      "pokemon_red_completion.red_trainer_practice_outcome_policy": "74e64845ba0f51b8b6f2391cd3623aae59dcd50eeab63ecf17f03fea3cc911d1",
+      "pokemon_red_completion.red_resource_goal_router": "48f561430271a2f4dc84f26252219f48489877f30be998a326c321d4f193045c",
+      "pokemon_red_completion.red_live_option_menu": "b266ce62338dd5156435550082cb5796c7a3537750a388d98ede8c1dc7ce58a8"
+    }
+  },
+  "incumbent_league_entries": [
+    {
+      "rooms": [
+        "defeat_lorelei"
+      ],
+      "last": "defeat_lorelei",
+      "from": "32:08:14",
+      "to": "32:33:36",
+      "duration": "0:25:22",
+      "loss": true,
+      "exit_sha256": "0aea46f9317064b215b2c9d4d54ef1a888ea4d7169b6df5be9075816696e6d61"
+    },
+    {
+      "rooms": [
+        "defeat_lorelei",
+        "defeat_bruno"
+      ],
+      "last": "defeat_bruno",
+      "from": "32:33:36",
+      "to": "33:04:33",
+      "duration": "0:30:56",
+      "loss": true,
+      "exit_sha256": "17e9c3be7593c79bb3a8f27bf20373ddfffceed4281f9265c3c0b87d117ae2fa"
+    },
+    {
+      "rooms": [
+        "defeat_lorelei",
+        "defeat_bruno",
+        "defeat_agatha"
+      ],
+      "last": "defeat_agatha",
+      "from": "33:04:33",
+      "to": "33:36:19",
+      "duration": "0:31:45",
+      "loss": true,
+      "exit_sha256": "2f622fda30fab060ff83f4ed6dd93c47e1fec34a3ca632c756e1dacbe2239a72"
+    },
+    {
+      "rooms": [
+        "defeat_lorelei"
+      ],
+      "last": "defeat_lorelei",
+      "from": "33:36:19",
+      "to": "33:56:52",
+      "duration": "0:20:33",
+      "loss": true,
+      "exit_sha256": "8d11ed2c61ae80c1cd5f2e4f1c53413813ea4e9d16be7bc16def97c1ce2c23bc"
+    },
+    {
+      "rooms": [
+        "defeat_bruno",
+        "defeat_agatha",
+        "defeat_lance"
+      ],
+      "last": "defeat_lance",
+      "from": "33:56:52",
+      "to": "34:33:53",
+      "duration": "0:37:01",
+      "loss": true,
+      "exit_sha256": "0aeb47e00e4af7f993608afb65c1ea81ebdb66b1940e892d03925f2974ebfc51"
+    },
+    {
+      "rooms": [
+        "defeat_lorelei",
+        "defeat_bruno"
+      ],
+      "last": "defeat_bruno",
+      "from": "34:33:53",
+      "to": "34:55:00",
+      "duration": "0:21:06",
+      "loss": true,
+      "exit_sha256": "faa26465987f067d0f2a3c8118d4345b17f24de190a193c81f391bfe11f22a71"
+    },
+    {
+      "rooms": [
+        "defeat_lorelei",
+        "defeat_bruno",
+        "defeat_agatha"
+      ],
+      "last": "defeat_agatha",
+      "from": "34:55:00",
+      "to": "35:27:38",
+      "duration": "0:32:37",
+      "loss": true,
+      "exit_sha256": "0bbf998d9a656eca499d2ce08e103e2e0aaf409cd1fa2904d7e71cd9717d43b1"
+    },
+    {
+      "rooms": [
+        "defeat_lorelei",
+        "defeat_bruno",
+        "defeat_agatha"
+      ],
+      "last": "defeat_agatha",
+      "from": "35:27:38",
+      "to": "35:55:25",
+      "duration": "0:27:47",
+      "loss": true,
+      "exit_sha256": "b9222e9cf50ca0e3e9e6d45c742a4e112a994f864cc36ed0eef64d9a5c58f479"
+    },
+    {
+      "rooms": [
+        "defeat_lorelei",
+        "defeat_bruno"
+      ],
+      "last": "defeat_bruno",
+      "from": "35:55:25",
+      "to": "36:20:22",
+      "duration": "0:24:56",
+      "loss": true,
+      "exit_sha256": "24053648d35df735e891940a41f73697cfd85ca163daef03aa5210ca0732e5ea"
+    },
+    {
+      "rooms": [
+        "defeat_lorelei",
+        "defeat_bruno",
+        "defeat_agatha",
+        "defeat_lance"
+      ],
+      "last": "defeat_lance",
+      "from": "36:20:22",
+      "to": "36:44:04",
+      "duration": "0:23:42",
+      "loss": true,
+      "exit_sha256": "dbccad886fbe7dea7ff46d609801973022c3aea51b92987689cce78c1876e6ae"
+    },
+    {
+      "rooms": [
+        "defeat_lorelei",
+        "defeat_bruno",
+        "defeat_agatha",
+        "defeat_lance",
+        "defeat_champion"
+      ],
+      "last": "defeat_champion",
+      "from": "36:44:04",
+      "to": "37:38:57",
+      "duration": "0:54:52",
+      "loss": false,
+      "exit_sha256": "3eb1b31b0984dbb476351b6138de48f835b2a22dfedb73af8546102b8bc634e7"
+    }
+  ],
+  "first_rival_decision": {
+    "control": {
+      "observation_sha256": "c950d8dc465bb7e91653bf759c61ee483963b212f3eb21152efd29bff7130db3",
+      "kind": "attack",
+      "move_slot": 4,
+      "opponent_hp_before": 114,
+      "opponent_hp_after": 67
+    },
+    "direct": {
+      "observation_sha256": "c950d8dc465bb7e91653bf759c61ee483963b212f3eb21152efd29bff7130db3",
+      "kind": "attack",
+      "move_slot": 4,
+      "opponent_hp_before": 114,
+      "opponent_hp_after": 72
+    }
+  },
+  "projection": {
+    "private_file_sha256": "e22e158987a0b3f73d50c50482f8023d0573b4f401536815f4f857e488b17040",
+    "summarized_fields": [
+      "cases"
+    ],
+    "scope": "Public results only. Nested private records are represented by their item counts and canonical SHA-256 digests."
+  }
+}

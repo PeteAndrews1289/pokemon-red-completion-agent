@@ -1,0 +1,88 @@
+{
+  "damage_ranker": {
+    "hall": "40:23:52",
+    "matched_hall": "37:38:57",
+    "slower": "2:44:54",
+    "league": {
+      "route22-incumbent-control": {
+        "fight_counts": {
+          "lost": 10,
+          "won": 20
+        },
+        "elapsed": "5:37:45"
+      },
+      "route22-interaction-damage": {
+        "fight_counts": {
+          "lost": 10,
+          "won": 29
+        },
+        "elapsed": "7:07:12"
+      }
+    }
+  },
+  "replacement_ranker": {
+    "rival": {
+      "mansion-fast-replacement": {
+        "clock": "34:44:34",
+        "previous_losses": 18,
+        "party_levels": [
+          26,
+          30,
+          13,
+          15,
+          13,
+          61
+        ]
+      },
+      "route22-replacement-levels": {
+        "clock": "30:17:55",
+        "previous_losses": 3,
+        "party_levels": [
+          27,
+          20,
+          11,
+          15,
+          13,
+          52
+        ]
+      }
+    },
+    "matched_gain": "4:26:38",
+    "including_failed_fork": "30:24:35",
+    "including_additional_diagnostic": "30:31:15",
+    "lead_over_primary": "1:07:59"
+  },
+  "secondary_evolutions": {
+    "combined_gameplay": "7:39:48",
+    "decisions": [
+      {
+        "duration": "4:27:59",
+        "won_registration": [
+          "pokemon:national:024"
+        ],
+        "training_battles": 77,
+        "heals": 20
+      },
+      {
+        "duration": "3:11:48",
+        "won_registration": [
+          "pokemon:national:020"
+        ],
+        "training_battles": 56,
+        "heals": 13
+      }
+    ]
+  },
+  "fresh_misty": "3:54:10",
+  "paid_failed_eight_encounter_hall": "41:59:01",
+  "source_hashes": {
+    "RIVAL-GATE.json": "3f3b929a60ffeabeeeea7a3a06933a266a4d1cc667bf5b96dae8d961c9ce8ec3",
+    "BATTLE-BANK-CHECK.json": "6d49c465a755abc10726b237f6599de57534d11db4a52601d265d058d3e01472",
+    "DAMAGE-HEAD-HALL.json": "a17ea430adbb4c4197dd6ea4cddbbb853d136598a5a4a80e8d72db9036711b5d",
+    "LEAGUE-REPLAY-COST.json": "02b00e0994f91eee709559bf0958fe76796c21d4fa9d616beeee5cad93a98664",
+    "TWO-EVOLUTION-COSTS.json": "7f01582df6f60d06dbd45f919b90c68efd9b79a4fe580b13747da77d8a1d1418",
+    "VALIDATION.json": "6e23e81c9d3a68a65eff5e39ca148f368dc3d6376cf619f3d5336372d71828e6",
+    "DOSE-PAID-STOP.json": "ebe81cc57a79a7c1b4f1fe576fbd6ce0f7be82a4e937860be270c24667bca7d4",
+    "MISTY-PROGRESS.json": "054bab786c4d8c251c74ee96c6b7bc78b9e2ead37a042365b2196e67afd07d63"
+  }
+}

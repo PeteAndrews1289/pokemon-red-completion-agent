@@ -1,0 +1,33 @@
+{
+  "candidate": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-early-strength/PAID-HALL.json",
+    "sha256": "ed989bedc54659417cf7a868fb0f000232263eadb103ee32280130bfe6a7e416"
+  },
+  "power_on_qualification": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-early-strength/FRESH-POWERON.json",
+    "sha256": "5f970fbd3753b782e20dae0b51803f2ee43c8cec09d35a9a6049e6fa3ee8dd2d"
+  },
+  "dashboard": "http://127.0.0.1:8840/under-40.html",
+  "row": [
+    "fresh-sub24-silph-early-strength",
+    "Silph opening and early Strength · power-on qualification",
+    "fresh"
+  ],
+  "lance": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-early-strength/PAID-LANCE-BATTLES.json",
+    "sha256": "6be30007c638d1ab49d0741abbb28ddea8a9ec49d5dd470c31b6b5653eaf0807"
+  },
+  "native_damage_rank": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/silph-damage-ranking/FIRST-NATIVE-RIVAL.json",
+    "sha256": "a33087af0c89fca2089d2cc4cddc6f5a5e10f3387b56ea74da16426e462cbc74"
+  },
+  "normal_silph_fresh_victory_road": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/FRESH-VICTORY-ROAD.json",
+    "sha256": "8beee76d33d79250492d81a4c621de5e95fef705b4a47384603f19512cc3cbb7"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "scope": "Earned Hall and an enrolled zero-load qualification. Declare a new primary record only after power-on evidence and independent repeat."
+}

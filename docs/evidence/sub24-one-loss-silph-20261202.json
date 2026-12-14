@@ -1,0 +1,47 @@
+{
+  "primary_seed": 202611161702301,
+  "benchmark": "37:38:57",
+  "scope": "Earned checkpoint timing for the new one-loss Silph team. Independent power-on in progress belongs to the earlier 37:00:30 replay. All native attempts charged.",
+  "proofs": [
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/PAID-SILPH.json",
+      "sha256": "62ea95e9bc970db669f3e6a641855591a7a851fb6766d29dee95054b1e7ed945"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/PAID-GIOVANNI.json",
+      "sha256": "ef0bb959fb7772a2cf9946f590bd35d8c76666c5368874fc145b3903eeb1fd5d"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/WINNING-RIVAL-ENDGAME.json",
+      "sha256": "7586b5b779289341751e5b2363db95e1033d70e312dfa85f94aed8eec2433dac"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-early-strength/PAID-VICTORY-ROAD.json",
+      "sha256": "68e7c23c4480a9956cc397adf76884ad1f854efe630e9e5ef5be9dca9c5b279f"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-lead-early-strength/ENROLLMENT.json",
+      "sha256": "693cfe4b98f93d4f1df5806f98bbd8ff92d9d474eee720b66bfcfbb76ca8996d"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-opening-matchup/explicit-binding/QUALIFICATION.json",
+      "sha256": "5898b143b2cfe7347c767c9113f7211b7d273cfb794d05390a30fad570f5703a"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-opening-matchup/explicit-binding/STRENGTH-ENROLLMENT.json",
+      "sha256": "59bb51a4b48c66f9959083adb0fb56463ace1c4bdf8e3a6350a896f61ac67ca2"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/WALK-OBSERVATIONS-1.json",
+      "sha256": "07e02c44d4c563af17630036dc528030b6bb20bbf5bbe5a163dce1e39103db34"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route22-fainted-fly/ENROLLMENT.json",
+      "sha256": "0f1b46fc3ede069280aa51721a34b3858530ea48618b222324c05bc4c82aa18b"
+    },
+    {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/fuji-learned-training-pace/FRESH-MATCH-liberate_silph.json",
+      "sha256": "c49a45c5b8c7733cc452a66c20b398bacdbf8c238f8b6cad3d4fdf5fb4f9db40"
+    }
+  ]
+}

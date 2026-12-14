@@ -1,0 +1,172 @@
+{
+  "giovanni": {
+    "proof": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-forced-switch/runs/segment-091/native/episode/step-001/outcome.json",
+      "sha256": "a211d787b8c9d646dee31010f0f44bdc2df2e765311f5be6bd84d15806f19dc2"
+    },
+    "ticks": 5139585,
+    "clock": "23:47:39",
+    "comparators": {
+      "fresh-lorelei-earned": {
+        "clock": "29:24:26",
+        "ticks": 6351970,
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-lorelei-earned/runs/segment-102/native/episode/step-005/outcome.json",
+          "sha256": "fa088c3250b1f44b43d21a73b1b474776d6f9dea8181ec1febd12202adbdeec2"
+        }
+      },
+      "fresh-sub24-route-trainer": {
+        "clock": "30:18:18",
+        "ticks": 6545913,
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-093/native/episode/step-001/outcome.json",
+          "sha256": "3c5a15690248840b16a8a85f6bf091cb24e36d4679c10d5600695f064d8401c9"
+        }
+      },
+      "route-trainer-after-surf-quest": {
+        "ticks": 6348964,
+        "clock": "29:23:36",
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-after-surf-quest/runs/segment-093/native/episode/step-003/outcome.json",
+          "sha256": "7093964af0828f8e9c156ca904480c90a86d37405ebb21946cd89f5b73bcce5a"
+        }
+      }
+    },
+    "lead": {
+      "fresh-lorelei-earned": "5:36:46",
+      "fresh-sub24-route-trainer": "6:30:38",
+      "route-trainer-after-surf-quest": "5:35:56"
+    },
+    "koga": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/gym-forced-switch-level/KOGA.json",
+      "sha256": "6b9e8c5d54bef081df79e5a7ae6be9f32dc00f3c16853b82bc8a7506b6b69f0e"
+    },
+    "scope": "Charged same-seed earned suffix. Hall and fresh confirmation pending."
+  },
+  "forced_win": {
+    "original": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-after-surf-quest/runs/segment-086/native/episode/step-004/outcome.json",
+      "sha256": "581576025299dc261fa39752d5956e9d54823bc7c3748cec604471744db60207"
+    },
+    "child": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-forced-switch/runs/segment-086/native/episode/step-004/outcome.json",
+      "sha256": "93a9c8c45f4e73cef0eee06de97837ef171e27df84a5bf9d0cd789dbbe8fe572"
+    },
+    "same_field_state": "b3ef1fe77f64a01a7c7a600d4a9601580b8dc9d1acb3705220fa66850e2889bf",
+    "same_first_switch_observation": "089d1f97e6f7b48b20af2d43a8305f465db14b55c0ed7a2aa2583b64a202e84b",
+    "prefix_actions": 4,
+    "first_turn_same": true,
+    "probabilities": [
+      {
+        "decision": 2,
+        "legal": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "scores": [
+          7.312299233099706e-08,
+          0.4088132792745717,
+          0.4534361211908053,
+          0.0481460942557845,
+          0.08960443215584622
+        ],
+        "chosen": 4,
+        "weight": 0
+      },
+      {
+        "decision": 2,
+        "legal": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "scores": [
+          0.813623765980426,
+          0.011002519424898393,
+          0.15786183139047488,
+          0.00883839926878196,
+          0.008673483935418735
+        ],
+        "chosen": 2,
+        "weight": 64.0
+      }
+    ],
+    "original_decisions": 16,
+    "child_decisions": 4,
+    "original_result": "failed",
+    "child_result": "succeeded",
+    "clock": "22:27:26",
+    "elapsed": "0:02:14",
+    "winning_moves": [
+      {
+        "slot": 4,
+        "opponent_hp_after": 73
+      },
+      {
+        "slot": 4,
+        "opponent_hp_after": 0
+      }
+    ],
+    "downstream": "Measure Koga, Giovanni and Hall. Local victory does not prove later speed."
+  },
+  "koga": {
+    "mark": "defeat_koga",
+    "campaigns": {
+      "fresh-sub24-route-trainer": {
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-route-trainer/runs/segment-087/native/episode/step-005/outcome.json",
+          "sha256": "1392e1c092b3611513d01117eb0de0067373d895cd01c91f553cfc75b545596a"
+        },
+        "ticks": 5514728,
+        "clock": "25:31:52"
+      },
+      "route-trainer-after-surf-quest": {
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-after-surf-quest/runs/segment-088/native/episode/step-000/outcome.json",
+          "sha256": "6a8e62ae65f012f6d61ffdaabfb59197241f43b1eb34810aef6f103cad789797"
+        },
+        "ticks": 5842753,
+        "clock": "27:02:59"
+      },
+      "route-trainer-gym-forced-switch": {
+        "proof": {
+          "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-forced-switch/runs/segment-087/native/episode/step-003/outcome.json",
+          "sha256": "fd610e86f3924bc6cee4cd5b72a9e35f6b0c75f1ac4aafedcebfe1a209de25b8"
+        },
+        "ticks": 4960789,
+        "clock": "22:57:59"
+      }
+    },
+    "vs_field_parent": "4:04:59",
+    "vs_original_poweron": "2:33:52",
+    "source": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/gym-forced-switch-level/NATIVE-WIN.json",
+      "sha256": "24d236e6ed79d1331d2c73a399d3f7e0ac8c8f3355f9fe392e650ff00e1e308e"
+    },
+    "transfer": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/gym-forced-switch-level/FIELD-GYM-TRANSFER-SCREEN.json",
+      "sha256": "37af4f82223515a8e9ba5fccc64db23bf9ed35fb40c59f774df41f7110af5cfa"
+    },
+    "opening_test": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-switch-surge/PLAN.json",
+      "sha256": "f15c155b9208d67de49c758b925814beff482b49efdbf914cb1e7388dde2db13"
+    }
+  },
+  "transfer": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/gym-forced-switch-level/FIELD-GYM-TRANSFER-SCREEN.json",
+    "sha256": "37af4f82223515a8e9ba5fccc64db23bf9ed35fb40c59f774df41f7110af5cfa"
+  },
+  "surge": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/route-trainer-gym-switch-surge/PLAN.json",
+    "sha256": "f15c155b9208d67de49c758b925814beff482b49efdbf914cb1e7388dde2db13"
+  },
+  "silph": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/quick-fuji-silph-forced-switch/PLAN.json",
+    "sha256": "8f8d34b418d95a14f3d3d92b4445d167e76c7859ce05c3345e64338545c42a9b"
+  }
+}

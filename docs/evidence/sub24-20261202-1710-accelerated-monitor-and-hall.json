@@ -1,0 +1,67 @@
+{
+  "best_fresh": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/PRIMARY-SCORE.json",
+    "sha256": "89cdf53054b11d58ab09b8dc9070af7269a646be2c8b8c871a7b21aace9afbf4"
+  },
+  "adjudication": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap/ADJUDICATED.json",
+    "sha256": "31a4b985cd4eb9d088feee06258187bceb04b07c6f11c347004302abd65bca7f"
+  },
+  "previous_best": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-silph-earned-fly/PRIMARY-SCORE.json",
+    "sha256": "8f095b96893c55709a9f5cf1b38c44edc9369434e6cb8b513d7aa1558245ba0f"
+  },
+  "delta_ticks": -877855,
+  "setbacks": 40,
+  "repeat_plan": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap-repeat/PLAN.json",
+    "sha256": "059a3065e1fdf5a22954ae24106d8fd0e989f7b8a66284c6c7af979c5edf3760"
+  },
+  "repeat_enrollment": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/fresh-sub24-fly-strength-wrap-repeat/QUEUED.json",
+    "sha256": "616faed24507f081f7a6095329b4feddd9f4a213c46feda314fd453d95fecafc"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  },
+  "display_files": {
+    "feeds.py": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/feeds.py",
+      "sha256": "fdb7a13d2057204f01058178d7378a58d3f43440f6800fab85811051ce824e2d"
+    },
+    "server.py": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/server.py",
+      "sha256": "8db3a18527139e7f78db3c705b2815051d7ec028b37c40caf605230203f85c47"
+    },
+    "native_screen.py": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/native_screen.py",
+      "sha256": "9b58bca36a8f045f0851a94860fd543ce29a673a6fb7906c94007288df72ce13"
+    },
+    "live.js": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/live.js",
+      "sha256": "e309653d00ab41c6fdb2918004c4ef062fca218f20791fd6a2f48ae17f131de7"
+    },
+    "index.html": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/index.html",
+      "sha256": "a1f05c87a735734769b591f6758946a899fe1c29f3f4ec7fb9f6fed2f3892c6b"
+    },
+    "activity.py": {
+      "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/activity.py",
+      "sha256": "e182a591e6218a0a393c19625e564843116a4f81499bcea50fe2bc28a1a6c402"
+    }
+  },
+  "native_holds": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/native-hold-observations.json",
+    "sha256": "c7d69965af1aa94e21e839fd217460778961521849f098b7e4f6ffe6ea48bea6"
+  },
+  "capture_qualification": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/accelerated_capture/native-authorized.json",
+    "sha256": "910affdd00022243d14f23693fe22cc84f74a3a8bfb0506b09d1bc3fe1371fbd"
+  },
+  "six_browser": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/live_dashboard/accelerated_capture/SIX-LIVE-BROWSER.json",
+    "sha256": "cfc92ad4220bc3c23e6f9a3b51bb0ee72f1c2a55a359f70ad6b6cf27f38443b4"
+  },
+  "rule": "Display reads current authenticated state. Active or previously dispatched campaigns keep their declared publisher. New dispatchers may request up to 15 Hz."
+}

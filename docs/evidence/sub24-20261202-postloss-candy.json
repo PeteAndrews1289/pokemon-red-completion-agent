@@ -1,0 +1,26 @@
+{
+  "negative_switch_and_move_tests": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-silph-rival-switch/FIVE-RIVAL-PAIRS.json",
+    "sha256": "1b80c3643cf05e4ede39b5d6941fa06e6a9c2a120686efdfd66b37d930ca0e79"
+  },
+  "field": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-silph-rival-switch/CANDY-POSTLOSS-ELIGIBILITY.json",
+    "sha256": "dc86d5b29aa42f164f7eabd82f13265e278f5da83f8e843e501e0ca43858b1b4"
+  },
+  "binding": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-silph-rival-switch/postloss-candy/BINDING-QUALIFICATION.json",
+    "sha256": "399a504ab2076ce1c2633058e805766843bec3292c100dfcf20572785204b98a"
+  },
+  "mission": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-silph-rival-switch/postloss-candy/MISSION.json",
+    "sha256": "bf373af612284fcfaa6378571d240b859f7981d06862fb0943a914af5461a6ca"
+  },
+  "queue": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/single-pair-postloss-candy-through-koga/QUEUED.json",
+    "sha256": "4bc68bd89a73dc0512977a5dcb8f985f4717a2fa893b0bd58fc5863861cf7580"
+  },
+  "parked": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/open-ended-red-union-f4488e2d661e/continuation-1/campaign-1/runs/segment-166/terminal.state",
+    "sha256": "4c014ceeb667ce3d381a2bb3c97d1660349ee3d34aea592573e08a17f37111fa"
+  }
+}

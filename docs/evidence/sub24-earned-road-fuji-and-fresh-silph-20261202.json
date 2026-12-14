@@ -1,0 +1,43 @@
+{
+  "audit": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/AUDIT.json",
+    "sha256": "1eaa719b204b63e7ea7c201c3413a2da60f602d8bf7e6006dcad75a4e865ce23"
+  },
+  "paid_fight": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/replacement-level-control/FIRST-NATIVE-BATTLE.json",
+    "sha256": "28035a0ba74c42dda40c49e73e0006dd07e171a1a8f3eb63c8dc2bec9eece8ab"
+  },
+  "paid_lavender": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/replacement-level-control/PAID-LAVENDER.json",
+    "sha256": "933f10c98453e8041202341eb416de18936aa466c67a970f633c2b0367cd5064"
+  },
+  "paid_erika": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/replacement-level-control/PAID-ERIKA.json",
+    "sha256": "16c451e33bc57f4a3a684f65586f4531b7438be9ae67bdd9230442843612ba99"
+  },
+  "paid_fuji": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/replacement-level-control/PAID-FUJI.json",
+    "sha256": "52705cf56579df2c4088ce8b4d585c65d4218fef18ae780ff281e9a4a59ce5e2"
+  },
+  "combined_checkpoint": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/replacement-level-control/continued/ENROLLMENT.json",
+    "sha256": "ee647aaeaa28ee9445808d66a824b95184e910d38d1cdc2290c60edc8889451b"
+  },
+  "gym_alternate": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/surge-erika-silph-koga-audit/celadon-replacement-control/ENROLLED.json",
+    "sha256": "fd4d729a3ae324d30bfa0255728609174b32803392c94cf7890c8c525af50850"
+  },
+  "fresh_rival": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/FRESH-ONE-LOSS-RIVAL.json",
+    "sha256": "4f8d3e6c2fb31c87ee4b3f4d9dbb9c6ca84fdcf7bd3c258bda3d19d69e1d32b4"
+  },
+  "fresh_liberation": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/silph-opening-matchup/FRESH-ONE-LOSS-LIBERATION.json",
+    "sha256": "fd459ea45252be6c7e4c229ccc265f3aa5eee2694beb90b0040538fb020bacfd"
+  },
+  "wild_fight": {
+    "path": "private-workspace/windows-seven-goal-implementation-20261017/repeated-switch-20261126-01/primary-under40-20261201/trial-sub24-fuji-1201/celadon-ice-choice/retry1/WILD-PREPARATION-STOP.json",
+    "sha256": "348b7044c4c408efb516e6f8458fbc153a849acecbbb5d13e1e3f79f326438e8"
+  },
+  "scope": "Separate fresh Silph campaign and post-Surge checkpoint improvement. Combining the savings requires a native playthrough."
+}
