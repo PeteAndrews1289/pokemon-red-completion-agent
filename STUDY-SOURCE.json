@@ -1,6 +1,6 @@
 {
-  "attack": "lapras",
-  "case": "fresh-dec13-primary-starter-under12-lapras-care-r52",
+  "attack": "pewter",
+  "case": "fresh-dec13-primary-starter-under12-pewter-12-r53",
   "control": 45,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
@@ -88,16 +88,16 @@
       "public_sha256": "4532ef6d2e13726e68655542c01a15910db685097eb8ec302c6256812aff7af8"
     },
     "src/pokemon_red_completion/fresh_final_dragonite_port.py": {
-      "original_sha256": "e5df566233bd654afd4899f5932404c1ba966f1b04c623dc583a57fcd55a9639",
-      "public_sha256": "e5df566233bd654afd4899f5932404c1ba966f1b04c623dc583a57fcd55a9639"
+      "original_sha256": "0d57c34106e90450ee00fa20dd0ba1df8209214db5c513d97791cc59d03d1230",
+      "public_sha256": "0d57c34106e90450ee00fa20dd0ba1df8209214db5c513d97791cc59d03d1230"
     },
     "src/pokemon_red_completion/fresh_indigo_singleton.py": {
       "original_sha256": "903a6a88a2a2e80f65cf98f78baaaa8072818cba3d52d5beb82f20e71a345070",
       "public_sha256": "903a6a88a2a2e80f65cf98f78baaaa8072818cba3d52d5beb82f20e71a345070"
     },
     "src/pokemon_red_completion/fresh_trainer_readiness.py": {
-      "original_sha256": "b77350be38def72f37b9aa75234531f46dafaefdb184aece7828ad9cca91d055",
-      "public_sha256": "b77350be38def72f37b9aa75234531f46dafaefdb184aece7828ad9cca91d055"
+      "original_sha256": "4baa818582c5070198e290192674f175a05ad854c89040c2dad31b0dbc7b874f",
+      "public_sha256": "4baa818582c5070198e290192674f175a05ad854c89040c2dad31b0dbc7b874f"
     },
     "src/pokemon_red_completion/fuchsia.py": {
       "original_sha256": "91cdd1b797ba4d092600470818aabe90560930e9c4bafd6f1e62d14e7c3391c1",
@@ -144,8 +144,8 @@
       "public_sha256": "bf4afbe4cc37d9cff76e36fad76ab29513081472c7f3eea394dbe2c49be48fa7"
     },
     "src/pokemon_red_completion/lance_fitted_history_receipt.py": {
-      "original_sha256": "5d2cad002ead56d11af29a25ab6e9d7c2add326b558f5660f4f6b1711c6116cb",
-      "public_sha256": "5d2cad002ead56d11af29a25ab6e9d7c2add326b558f5660f4f6b1711c6116cb"
+      "original_sha256": "ff261865976b9f0226246d67c669b7989fea0db4be108daf34e20b5159354978",
+      "public_sha256": "ff261865976b9f0226246d67c669b7989fea0db4be108daf34e20b5159354978"
     },
     "src/pokemon_red_completion/lance_last_dragonite_threat.py": {
       "original_sha256": "26f62bd4f5cbcc213ddda496988157ea0d7b426e68e340fd3871e607fa5310f0",
@@ -352,8 +352,8 @@
       "public_sha256": "c39873f14d13b95ec6e6e3eb416cd49a08e4189b72ded4c5b3ad74ff3ac12c68"
     },
     "src/pokemon_red_completion/red_player_league_options.py": {
-      "original_sha256": "d46fd361997f3a73a0f343d1bb78b5d1ffc1fbcec0b6c39a2ad8e0100c618aba",
-      "public_sha256": "d46fd361997f3a73a0f343d1bb78b5d1ffc1fbcec0b6c39a2ad8e0100c618aba"
+      "original_sha256": "c907aa0b44d00eba9f7e662b0d3883970c6fdffa9d2653cc924c00aae97bf1ac",
+      "public_sha256": "c907aa0b44d00eba9f7e662b0d3883970c6fdffa9d2653cc924c00aae97bf1ac"
     },
     "src/pokemon_red_completion/red_player_matchup.py": {
       "original_sha256": "edda4863ed0f486ddd1bd3fdda73b776fbb9cdc58c6022a1294ad96ebb0eeeae",
@@ -396,8 +396,8 @@
       "public_sha256": "dfb93e242d48254877ac09ceec026031cac26ed0df50534bf3c7b764e4bc348c"
     },
     "src/pokemon_red_completion/red_player_story_menu.py": {
-      "original_sha256": "cb3262383562d4c3eb1db09a23a015f1a398a7f04f2677a58bf61541603392d5",
-      "public_sha256": "7b1f9dd9c35383033942e11f7940bc6bb66ad2f21a730ffc93539a71a8b8937f"
+      "original_sha256": "914ed7ea60f5741db9305566588b11562784f1d06571b9ad985673a4232df08c",
+      "public_sha256": "cb8326a326a6fe2cd582622fd04995d616fc23070ab63565b17c7baaaf09144b"
     },
     "src/pokemon_red_completion/red_player_story_travel.py": {
       "original_sha256": "ae27971dce0cdf70a4440ee53b4a454bbe5ab30e651c9d8220c0e528be5e6480",
@@ -670,6 +670,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "3ad7ea03d8e44f06f731ee3dbbe15ffd21cecac4b6bbb3aca9a13f2611cb346a",
-  "snapshot": "R52"
+  "recipe": "2d39bff79bb9d2ffe631982ff410766fe96ee675b34652d7c0da51afd0a3911b",
+  "snapshot": "R53"
 }
