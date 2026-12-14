@@ -8,6 +8,7 @@ import json
 from .starter_only_runtime import bind_observed_starter, starter_only_scope
 from .starter_only_workshop import StarterWorkshop, _trainer_completion
 from .red_post_battle_strategy import red_battle_aftermath
+from .red_player_curriculum import PlayerCurriculumCompletion
 
 _ACTIVE=ContextVar("fresh_starter_experiment",default=None)
 
@@ -67,7 +68,11 @@ def preparation_options(provider,runtime,actions,*,record,**kwargs):
                 starter_bindings.add(detail["binding_refs"][detail["selected_index"]])
         if event.startswith("starter-workshop-"):
             active.record(event,detail)
-    offers=active.workshop.preparation_options(provider,runtime,actions,record=reflect,**kwargs)
+    def venue(runtime,actions,*,record,**selection):
+        if active.workshop.target is not None and active.workshop.target.aftermath is None:
+            selection=dict(selection,allow_above_reference=False,observed_defeat=None)
+        return provider(runtime,actions,record=record,**selection)
+    offers=active.workshop.preparation_options(venue,runtime,actions,record=reflect,**kwargs)
     return tuple((binding,facts) for binding,facts in offers if binding.binding_ref in starter_bindings)
 
 
@@ -75,7 +80,7 @@ def constrain_menu(options,before,step):
     active=_ACTIVE.get()
     if active is None:
         return options
-    from .red_player_support import PlayerBudgetStop, PlayerCurriculumCompletion, RedPlayerSupport
+    from .red_player_support import PlayerBudgetStop, RedPlayerSupport
     if isinstance(options,(PlayerBudgetStop,PlayerCurriculumCompletion)):
         return options
     if active.workshop.target is None:
@@ -202,8 +207,12 @@ def recover_forced_helper(error):
     assert result["verified"] is True
     raw=active.runtime.reader.read()
     if raw.party_levels[0]<100:
-        active.workshop.target=WorkshopTarget(active.workshop.starter_ref,raw.party_levels[0]+1,
-            result["anchor_sha256"],"starter_fainted_with_field_helper",None)
+        from .red_party import PokemonRedPartyReader
+        saved_experience=PokemonRedPartyReader(active.runtime.emulator).read().members[0].experience
+        active.workshop.target=WorkshopTarget(specimen_ref=active.workshop.starter_ref,
+            level=raw.party_levels[0]+1,source_sha256=result["anchor_sha256"],
+            trainer_objective="starter_fainted_with_field_helper",
+            starting_experience=saved_experience,aftermath=None)
         active.record("starter-workshop-assigned",active.workshop.public_dict())
     evidence=dict(native_starter_faint_recovered=True,strict_native_reset=result,
                   original_guard=type(nested).__name__,trainer_win=False)
