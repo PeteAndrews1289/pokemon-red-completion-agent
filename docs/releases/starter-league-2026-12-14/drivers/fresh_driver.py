@@ -8,7 +8,7 @@ or change. The fixed starter initialization is explicitly unlearned support.
 import argparse
 import importlib
 import json
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
@@ -423,6 +423,7 @@ def run(plan_path):
             retained_power_on(
                 c.PyBoyAdapter(c.ROM, watch=False, speed=None, **feed.adapter_options), root, result
             ) as emulator,
+            ExitStack() as starter_lifetime,
         ):
             opening_seconds = plan["chunk"]["seconds"] if open_ended else limits.seconds
             opening_frames = plan["chunk"]["frames"] if open_ended else limits.frames
@@ -478,6 +479,8 @@ def run(plan_path):
                 starter_ref=refs[0],
                 teacher_profiles=teacher_profiles,
             )
+            from pokemon_red_completion.starter_only_campaign import enter_campaign
+            starter_lifetime.enter_context(enter_campaign(runtime.reader, refs[0], root, controller))
             _record(root / "REALIZED-CONFIGURATION.json", configuration.to_dict())
             spent = dict(
                 actions=actions.delegate.attempted_actions,
@@ -586,6 +589,8 @@ def run(plan_path):
                 if source_payload != controller.save_state_bytes():
                     raise ValueError("live runtime renewal changed the retained native state")
                 factory(ReadOnlyController(controller))
+                from pokemon_red_completion.starter_only_campaign import connect_runtime
+                connect_runtime(holder["runtime"], controller)
                 if suppression is not None:
                     if not isinstance(menu, NativeStoryBranchInventory):
                         raise ValueError("safe-stop continuation requires the native story menu")

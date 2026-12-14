@@ -313,12 +313,20 @@ def plan_trainer_party(
         )
         for member in quote.party
     )
+    if _starter_only.starter_only_enabled():
+        matchups = tuple(
+            tuple(candidate for candidate in candidates if candidate.party_slot == 1)
+            for candidates in matchups
+        )
     uncovered = tuple(index + 1 for index, candidates in enumerate(matchups) if not candidates)
     if type(allow_uncovered_later) is not bool:
         raise RedTrainerPartyError("uncovered-later-matchup allowance must be boolean")
     if type(allow_forced_struggle_entry) is not bool:
         raise RedTrainerPartyError("forced Struggle entry requires a boolean")
-    living = tuple(member for member in party.members if member.hp > 0)
+    living = tuple(
+        member for member in party.members
+        if member.hp > 0 and (not _starter_only.starter_only_enabled() or member.slot == 1)
+    )
     forced_struggle = bool(
         allow_forced_struggle_entry and allow_uncovered_later and allow_fainted_reserves
         and living and not any(matchups)
@@ -359,6 +367,13 @@ def timed_league_lead_scope(memory, record, *, completed=()):
 
 def _timed_opening_lead(runtime, plan, current_quote):
     lead = plan.lead
+    if _starter_only.starter_only_enabled():
+        slot = _starter_only.verify_starter_field_entry(
+            runtime.reader,label="trainer-roster opening",
+        )
+        if slot != lead.target_index:
+            raise _starter_only.StarterOnlyBoundaryError("trainer quote did not bind the current starter")
+        return lead
     scope = _timed_league_lead.get()
     if scope is None or scope[0].reviewed_league_lead or plan.forced_struggle_entry:
         return lead
@@ -404,3 +419,5 @@ def prepare_trainer_lead(
         _timed_opening_lead(runtime, plan, current_quote),
         label="cartridge-roster matchup lead",
     )
+
+from . import starter_only_runtime as _starter_only

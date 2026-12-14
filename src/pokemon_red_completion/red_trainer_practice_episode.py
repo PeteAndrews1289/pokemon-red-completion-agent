@@ -347,6 +347,7 @@ def run_red_trainer_practice_episode(
             else PokemonRedObservationEncoder.from_state_reader(reader)
         )
         initial = reader.read()
+        _starter_only.require_native_actor(reader, initial, purpose="battle_episode_opening")
         # Keep capture authentication on its original schema, while all policy
         # observations (including switch aftermath and terminals) use one view.
         # Observing status/stages does not authorize selecting status moves.
@@ -440,6 +441,7 @@ def run_red_trainer_practice_episode(
         )
         for decision_index in range(1, max_decisions + 1):
             raw = reader.read()
+            _starter_only.require_native_actor(reader, raw, purpose="battle_episode_decision")
             if (
                 wild_training
                 and raw.battle_state == 1
@@ -708,6 +710,13 @@ def run_red_trainer_practice_episode(
                 )
                 policy_elapsed_ns = perf_counter_ns() - policy_started_ns
                 diagnostics = _policy_diagnostics(policy)
+                if _starter_only.starter_only_enabled():
+                    if forced or chosen_slot is not None:
+                        raise _starter_only.StarterOnlyForcedReplacement("a policy attempted a replacement")
+                    _starter_only.annotate_decision(event_sink, dict(
+                        decision_index=decision_index, native_legal_party_slots=list(options),
+                        accepted_party_slots=[], selected_action="decline_switch",
+                    ), mode="trainer_optional")
                 _emit(
                     event_sink,
                     {
@@ -845,6 +854,18 @@ def run_red_trainer_practice_episode(
                         treatment = 'use_surf_on_rhydon'
                     if treatment:
                         diagnostics = dict(diagnostics, champion_surf_bank=treatment)
+            if _starter_only.starter_only_enabled() and isinstance(action, BattleAction):
+                if action.kind is BattleActionKind.SWITCH:
+                    raise _starter_only.StarterOnlyBoundaryError("a policy attempted a voluntary battle switch")
+                _starter_only.annotate_decision(event_sink, dict(
+                    decision_index=decision_index, native_legal_party_slots=list(options),
+                    accepted_party_slots=[], selected_action=action.public_dict(),
+                    model_supported_move_slots=[
+                        slot+1 for slot,supported in zip(
+                            prepared.features.slot_indices,prepared.supported_candidate_mask,strict=True,
+                        ) if supported
+                    ],
+                ), mode="main")
             _emit(
                 event_sink,
                 {
@@ -1192,6 +1213,9 @@ def _complete_decision(
         }
     )
     decisions.append(decision)
+    closing_hit_observer = getattr(policy, "record_public_closing_hit", None)
+    if callable(closing_hit_observer):
+        closing_hit_observer(_project_public_closing_hit(decision))
     _emit(event_sink, {"event": "decision_completed", "decision": decision})
     transition = getattr(policy, "observe_opponent_transition", None)
     if (
@@ -1336,3 +1360,8 @@ def _episode_metrics(decisions: tuple[dict[str, object], ...]) -> dict[str, obje
         "teacher_interventions": 0,
         "invalid_action_failures": 0,
     }
+
+
+from .red_study_observed_finisher import project_public_closing_hit as _project_public_closing_hit
+
+from . import starter_only_runtime as _starter_only

@@ -228,7 +228,7 @@ def _useful_plateau_preparation(map_id, descriptor):
     return not descriptor.undecided_intent
 
 
-def learned_member_preparation_options(
+def _ordinary_learned_member_preparation_options(
     runtime, actions, *, plan, opponent_levels, forecast_ref, route,
     venues, battler_for_map, venue_policy, maximum_level_gains=(1, 3),
     reference_mode="strongest", allow_above_reference=False, observed_defeat=None,
@@ -340,3 +340,8 @@ def learned_member_preparation_options(
         or actions.actions_executed != before_actions or runtime.emulator.pressed_buttons):
         raise ValueError("ordinary venue inventory changed native state or controls")
     return tuple(result)
+
+def learned_member_preparation_options(runtime, actions, *, record, **kwargs):
+    from .starter_only_campaign import preparation_options
+    return preparation_options(_ordinary_learned_member_preparation_options,
+                               runtime, actions, record=record, **kwargs)

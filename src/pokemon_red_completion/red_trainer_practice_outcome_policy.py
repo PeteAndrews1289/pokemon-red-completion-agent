@@ -62,6 +62,7 @@ class RedTrainerPracticeOutcomePolicy:
     last_decision_diagnostics: dict[str, object] = field(default_factory=dict, init=False)
     _used_gyarados_free_blastoise: bool = field(default=False, init=False)
     _unanswered_voluntary_switch_opponent: int | None = field(default=None, init=False)
+    _closing_hits: tuple = field(default=(), init=False, repr=False)
     _immune_switch_escape_opponent: int | None = field(default=None, init=False)
     _mechanics_escape_opponent: int | None = field(default=None, init=False)
     _mechanics_escaped_members: set[int] = field(default_factory=set, init=False)
@@ -114,6 +115,9 @@ class RedTrainerPracticeOutcomePolicy:
         ):
             raise TrainerOutcomePolicyError("prompt stay requires explicit diagnostic stay")
 
+    def record_public_closing_hit(self, hit):
+        self._closing_hits = (*self._closing_hits[-1:], hit) if hit is not None else ()
+
     def observe_opponent_transition(self, before_position: int, after_position: int) -> None:
         """Consume an observed send-out event without exposing a hidden roster."""
 
@@ -157,6 +161,7 @@ class RedTrainerPracticeOutcomePolicy:
     def choose_main(
         self, observation: Mapping[str, object], prepared: PreparedRedBattleScenario
     ) -> BattleAction:
+        _starter_only.require_public_starter(observation)
         self._observe_battle_area(observation)
         history = self.history.before(self.battle_plan_id, observation)
         if self.allow_model_struggle and _semantic_struggle_available(observation):
@@ -415,6 +420,19 @@ class RedTrainerPracticeOutcomePolicy:
             if alternative is not None:
                 action, quotation = alternative
                 self.last_decision_diagnostics.update(control_choice="attack", tactical_comparison=quotation)
+        if (
+            self._closing_hits
+            and observation["features"]["world"].get("area_ref") in _observed_finish_areas
+        ):
+            closing_hit = _observed_finisher_offer(
+                observation, prepared, self.catalog, action, legal_moves,
+                self.last_decision_diagnostics.get("proposed_move_slot"), self._closing_hits,
+            )
+            if closing_hit is not None:
+                action, quotation = closing_hit
+                self.last_decision_diagnostics.update(
+                    control_choice="attack", observed_closing_hit=quotation,
+                )
         if action.kind is BattleActionKind.SELECT_MOVE:
             self._unanswered_voluntary_switch_opponent = None
         elif action.kind is BattleActionKind.SWITCH:
@@ -569,6 +587,18 @@ class RedTrainerPracticeOutcomePolicy:
     ) -> int | None:
         if forced == may_decline:
             raise TrainerOutcomePolicyError("switch mode differs")
+        if _starter_only.starter_only_enabled():
+            result = _starter_only.decline_or_refuse_replacement(
+                observation, legal_party_slots, forced=forced, may_decline=may_decline,
+            )
+            self.last_decision_diagnostics = {
+                "decision_mode": "prompt",
+                "control_choice": "decline",
+                "selection_authority": "declared_starter_only_scope",
+                "native_legal_slots": list(legal_party_slots),
+                "accepted_party_slots": [],
+            }
+            return result
         self._observe_battle_area(observation)
         history = self.history.before(self.battle_plan_id, observation)
         if not legal_party_slots:
@@ -624,6 +654,7 @@ class RedTrainerPracticeOutcomePolicy:
                 return None
         if not legal:
             raise TrainerOutcomePolicyError("no legal switch candidate remains")
+        switch_proposal = None
         if may_decline:
             control = tuple(
                 project_trainer_control_features(
@@ -649,7 +680,19 @@ class RedTrainerPracticeOutcomePolicy:
             diagnostic_stay = self.diagnostic_prompt_stay and self._productive_prompt_lead(
                 observation
             )
-            if learned_stay or diagnostic_stay:
+            fitted_decline = None
+            area = observation["features"]["world"].get("area_ref")
+            if not learned_stay and not diagnostic_stay and area in _observed_finish_areas:
+                switch_proposal = self._choose_target(candidates, legal)
+                stay_chance = _fit_stay_probability(observation, switch_proposal)
+                if stay_chance >= _fit_switch_confidence:
+                    fitted_decline = {
+                        "training_receipt": '9aeeadfb75e8f93473bd1d96b4a886327621ccbcc5d6cda06495e9ab7b5b8960',
+                        "original_slot": switch_proposal,
+                        "selected_slot": None,
+                        "stay_probability": stay_chance,
+                    }
+            if learned_stay or diagnostic_stay or fitted_decline is not None:
                 self.last_decision_diagnostics = {
                     "decision_mode": "prompt",
                     "control_choice": "decline",
@@ -657,6 +700,8 @@ class RedTrainerPracticeOutcomePolicy:
                     "control_candidate_vectors": [list(row) for row in options],
                     "control_probabilities": probabilities.tolist(),
                 }
+                if fitted_decline is not None:
+                    self.last_decision_diagnostics["fitted_optional_switch"] = fitted_decline
                 if self.diagnostic_prompt_stay:
                     self.last_decision_diagnostics["diagnostic_control"] = {
                         "schema": "pokemon.red.diagnostic-prompt-stay.v1",
@@ -692,7 +737,7 @@ class RedTrainerPracticeOutcomePolicy:
                     }
                     return 1
                 return None
-        target = self._choose_target(candidates, legal)
+        target = switch_proposal if switch_proposal is not None else self._choose_target(candidates, legal)
         self.last_decision_diagnostics.update(
             {
                 "decision_mode": "forced_switch" if forced else "prompt",
@@ -886,6 +931,8 @@ def _active_party_slot(observation: Mapping[str, object]) -> int:
 
 
 def _has_living_reserve(observation: Mapping[str, object]) -> bool:
+    if _starter_only.starter_only_enabled():
+        return False
     features = observation.get("features")
     party = features.get("party") if isinstance(features, Mapping) else None
     if not isinstance(party, Mapping):
@@ -1087,6 +1134,10 @@ class LeagueTacticalPracticePolicy(RedTrainerPracticeOutcomePolicy):
         return action
 
     def choose_switch(self, observation, legal_party_slots, *, forced, may_decline):
+        if _starter_only.starter_only_enabled():
+            return super().choose_switch(
+                observation, legal_party_slots, forced=forced, may_decline=may_decline,
+            )
         if not _pp_reentry.pp_conservation_reentry_earned or observation["features"]["world"]["area_ref"] != "pokemon.red.gb.us.rev0:area:loreleis_room":
             return super().choose_switch(observation, legal_party_slots, forced=forced, may_decline=may_decline)
         slot = self._tactical_baseline.choose_switch(
@@ -1101,3 +1152,14 @@ class LeagueTacticalPracticePolicy(RedTrainerPracticeOutcomePolicy):
         return slot
 
 RedTrainerPracticeOutcomePolicy = LeagueTacticalPracticePolicy
+
+
+from .red_study_optional_switch_fit import CONFIDENCE as _fit_switch_confidence
+from .red_study_optional_switch_fit import stay_probability as _fit_stay_probability
+
+
+from .red_study_observed_finisher import observed_finisher_offer as _observed_finisher_offer
+
+_observed_finish_areas = ('pokemon.red.gb.us.rev0:area:agathas_room', 'pokemon.red.gb.us.rev0:area:lances_room', 'pokemon.red.gb.us.rev0:area:champions_room')
+
+from . import starter_only_runtime as _starter_only

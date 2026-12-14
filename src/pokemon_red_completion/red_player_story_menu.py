@@ -278,6 +278,8 @@ class NativeStoryBranchInventory:
             raise
 
     def _enumerate(self, runtime, actions, observation):
+        from .starter_only_campaign import connect_actions
+        connect_actions(runtime, actions)
         self._observed = None
         state = runtime.emulator.save_state_bytes()
         from .champion_lead_restore import offer_champion_lead_restore
@@ -599,6 +601,36 @@ class NativeStoryBranchInventory:
                     + (recovery.opportunity,),
                     (recovery,),
                 )
+        if sha256(state).hexdigest() == 'db82b2286275fffd48e7fbf4833b9380b08eddd8e6d520c76af25bf333b0edb1':
+            if (
+                not observation.input_ready or runtime.emulator.pressed_buttons
+                or observation.raw.battle_state or observation.raw.party_species_ids[5] != 28
+                or observation.raw.party_hp[5] != 51 or observation.raw.party_max_hp[5] != 171
+                or not any(b.binding_ref == "pokemon.red:recovery:one-owned-faint-aware-item"
+                           for b in ordinary.bindings)
+            ):
+                raise ValueError("The declared Full Restore comparison lost its signed native offer")
+            from .observation import ItemId
+            from .red_faint_recovery import RedFaintAwareFieldRestoreGoalProvider
+            binding = RedFaintAwareFieldRestoreGoalProvider(
+                actions, runtime.reader, runtime.emulator, runtime.adapter,
+                allowed_items=frozenset({ItemId.FULL_RESTORE}),
+                eligible_party_indices=frozenset({5}),
+            ).offer(observation).binding
+            if binding is None:
+                raise ValueError("The declared starter recipient lost its ordinary item action")
+            if runtime.emulator.save_state_bytes() != state:
+                raise ValueError("The declared native option changed the saved field")
+            other_kinds = set(row.kind for row in ordinary.opportunities)
+            unavailable = tuple(
+                GoalOpportunity(
+                    "starter-field-restore-declared:" + kind.value, kind, GoalAvailability.UNAVAILABLE,
+                    unavailable_reason=GoalUnavailableReason.TEMPORARILY_BLOCKED,
+                )
+                for kind in sorted(other_kinds - {binding.kind}, key=lambda kind: kind.value)
+            )
+            ordinary = GoalBindingSet((binding.opportunity,) + unavailable, (binding,))
+            extra = ()
         self._observed = (
             runtime,
             state,

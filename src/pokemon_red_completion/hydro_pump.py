@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .actions import MacroAction, MacroActionKind
 
-FRESH = "fresh-dec08-primary-funded-indigo-ice-beam"
+FRESH = "fresh-dec09-primary-league-starter-restore"
 BEFORE = (34, 39, 91, 57)
 AFTER = (34, 56, 91, 57)
 FOCUS = ContextVar("fresh_native_hydro_lesson", default=None)

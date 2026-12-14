@@ -58,7 +58,7 @@ class RedTrainerTacticalBaseline:
             prepared.features,
             self.catalog,
             move_slots=legal,
-            switch_slots=living_reserve_slots(observation),
+            switch_slots=(() if _starter_only.starter_only_enabled() else living_reserve_slots(observation)),
         )
         if candidates:
             self.last_decision_diagnostics = {
@@ -69,10 +69,18 @@ class RedTrainerTacticalBaseline:
         if legal:
             self.last_decision_diagnostics = {"control_rule": "first_legal_attack"}
             return BattleAction.move(legal[0])
+        if _starter_only.starter_only_enabled():
+            raise _starter_only.StarterOnlyBoundaryError("starter has no supported ordinary tactical attack")
         self.last_decision_diagnostics = {"control_rule": "forced_switch_no_attack_pp"}
         return BattleAction.switch(first_living_switch(observation))
 
     def choose_switch(self, _observation, legal_party_slots, *, forced, may_decline):
+        if _starter_only.starter_only_enabled():
+            result = _starter_only.decline_or_refuse_replacement(
+                _observation, legal_party_slots, forced=forced, may_decline=may_decline,
+            )
+            self.last_decision_diagnostics = {"control_rule": "declared_starter_only_decline"}
+            return result
         if forced:
             self.last_decision_diagnostics = {"control_rule": "first_legal_forced"}
             return legal_party_slots[0]
@@ -81,3 +89,5 @@ class RedTrainerTacticalBaseline:
         self.last_decision_diagnostics = {"control_rule": "decline_optional"}
         return None
 
+
+from . import starter_only_runtime as _starter_only

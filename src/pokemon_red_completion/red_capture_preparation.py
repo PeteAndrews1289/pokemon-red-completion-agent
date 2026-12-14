@@ -59,6 +59,10 @@ def prepare_observed_lead(
     if before.raw.battle_state or not before.input_ready:
         raise RedCaptureLeadError("escort preparation requires settled field control")
     plan.require_current(before.party)
+    if _starter_only.starter_only_enabled():
+        slot = _starter_only.verify_starter_field_entry(runtime.reader,before.raw,label=label)
+        if slot != plan.target_index:
+            raise _starter_only.StarterOnlyBoundaryError("the planned capture escort is outside starter custody")
     if plan.target_member.is_fainted:
         raise RedCaptureLeadError("lead preparation cannot select a fainted member")
     ledger = dependency_specimen_ledger(before.collection_observation)
@@ -175,9 +179,9 @@ def status_prepared_static_offer(provider, runtime, actions, observation):
         return RedGoalBindingOffer.unavailable(provider.kind, GoalUnavailableReason.TEMPORARILY_BLOCKED)
     option = choose_capture_status(
         observation.party,
-        red_capture_status_options(
+        _starter_capture_status_options(red_capture_status_options(
             observation.party, enemy_species_id=provider.target.internal_species,
-        ),
+        )),
         target_status=StatusCondition.HEALTHY, attempts_used=0,
         maximum_attempts=provider.maximum_status_attempts, active_party_slot=1,
     )
@@ -222,9 +226,9 @@ def optional_status_static_offer(provider, runtime, actions, observation):
         return RedGoalBindingOffer.unavailable(provider.kind, GoalUnavailableReason.TEMPORARILY_BLOCKED)
     option = choose_capture_status(
         observation.party,
-        red_capture_status_options(
+        _starter_capture_status_options(red_capture_status_options(
             observation.party, enemy_species_id=provider.target.internal_species,
-        ),
+        )),
         target_status=StatusCondition.HEALTHY, attempts_used=0,
         maximum_attempts=provider.maximum_status_attempts, active_party_slot=1,
     )
@@ -293,3 +297,10 @@ class EscortPreparedCaptureProvider:
         return RedGoalBindingOffer.available(_prepared_binding(
             offer.binding, self.runtime, self.actions, observation, rebind,
         ))
+
+def _starter_capture_status_options(options):
+    if _starter_only.starter_only_enabled():
+        return tuple(option for option in options if option.party_slot == 1)
+    return options
+
+from . import starter_only_runtime as _starter_only

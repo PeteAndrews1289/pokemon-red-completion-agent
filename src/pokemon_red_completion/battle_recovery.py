@@ -79,6 +79,7 @@ def switch_active_battler(
     """Switch to one living party member through a fully observed battle-menu gate."""
 
     raw = reader.read()
+    _starter_only.guard_native_switch(reader, raw, party_index, purpose=label)
     party = raw.party_hp or _party_hp(emulator)
     if type(allow_wild_field_return) is not bool or (allow_wild_field_return and expected_battle_state != 1):
         raise ValueError("wild field return requires an explicitly declared wild switch")
@@ -181,6 +182,7 @@ def resolve_trainer_switch_prompt(
     if type(allow_closed_outcome) is not bool:
         raise TypeError("closed trainer outcome permission must be boolean")
     before = reader.read()
+    _starter_only.guard_native_optional(reader, before, target_index, purpose=label)
     if not reader.trainer_switch_prompt_visible(before):
         raise ProtectedRecoveryError(f"{label} is not at a live trainer switch prompt.")
     if target_index is not None:
@@ -285,6 +287,7 @@ def _switch_forced_fainted_battler(
     # destroy the protected encounter.
     for pulse_index in range(64):
         settled = reader.read()
+        _starter_only.guard_native_switch(reader, settled, party_index, purpose=label)
         party = settled.party_hp or _party_hp(emulator)
         if party[party_index] <= 0:
             raise ProtectedRecoveryError(f"{label} forced-switch target fainted.")
@@ -641,3 +644,5 @@ def _pulse(
 ) -> None:
     actions.execute(MacroAction(kind, value))
     actions.execute(MacroAction(MacroActionKind.WAIT, repeat=frames or wait_frames))
+
+from . import starter_only_runtime as _starter_only

@@ -882,6 +882,8 @@ def run_autonomous_options(
             sequence_context = None
             menu_started = monotonic()
             options = observe(ordinal)
+            from .starter_only_campaign import constrain_menu
+            options = constrain_menu(options, before, step)
             after_menu = snapshot()
             menu_seconds = monotonic() - menu_started
             if after_menu != before:
@@ -1425,7 +1427,13 @@ def run_autonomous_options(
             if failure_phase == "execution":
                 verification = GoalVerification.failed(GoalFailureReason.EXECUTION_BUDGET_EXHAUSTED)
         except BaseException as error:
-            execution_error = error
+            from .starter_only_campaign import recover_forced_helper
+            recovered = recover_forced_helper(error)
+            if recovered is None:
+                execution_error = error
+            else:
+                report,verification = recovered
+                failure_phase = "starter_native_recovery"
         finally:
             phase_ended = monotonic()
             if execution_seconds is None:
@@ -1455,6 +1463,8 @@ def run_autonomous_options(
                     verification,
                     execution_error,
                 )
+            if report is not None and report.evidence.get("native_starter_faint_recovered") is True:
+                ordinary_setback = bool(terminal.safe)
             route_setback = (
                 safe_route_setback(
                     selected, before, terminal, report, verification, execution_error
@@ -1544,6 +1554,8 @@ def run_autonomous_options(
             outcome_phase_seconds["outcome_diagnostics"] = monotonic() - outcome_diagnostic_started
             outcome["elapsed_seconds"] = monotonic() - execution_started
             _record(step / "outcome.json", outcome)
+            from .starter_only_campaign import observe_outcome
+            observe_outcome(step, outcome)
             outcomes.append(outcome)
             if earned_story_enabled:
                 from dataclasses import replace as replace_story
