@@ -30,6 +30,7 @@ HEALTH_LIMITED_RETURNS = frozenset(
         "party_fainted",
         "insufficient_battle_ready_members",
         "trainee_attack_pp_low",
+        "starter_attack_backup_unavailable",
         "attack_support_pp_low",
     }
 )
@@ -145,6 +146,15 @@ def wild_training_return_reason(members, trainee_ref, target_level, *, minimum_r
             return "party_hp_below_half"
     attacks = wild_training_attack_moves(trainee)
     if attacks:
+        from .starter_only_runtime import starter_ref
+        # A different usable attack can keep the sole combatant acting if the
+        # remaining move is disabled. Nursing can recover known depleted moves.
+        if (
+            starter_ref() == trainee_ref
+            and len(attacks) > 1
+            and sum(move.current_pp > 0 for move in attacks) == 1
+        ):
+            return "starter_attack_backup_unavailable"
         # Preserve the existing depletion retreat for a direct-fighting trainee.
         return "trainee_attack_pp_low" if sum(move.current_pp for move in attacks) < 5 else None
     reserves = tuple(

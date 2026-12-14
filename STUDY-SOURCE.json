@@ -1,6 +1,6 @@
 {
   "attack": null,
-  "case": "fresh-dec11-primary-starter-native-fast-options",
+  "case": "fresh-dec11-primary-starter-fast-options-pp-retreat",
   "control": null,
   "files": {
     "docs/releases/starter-league-2026-12-14/drivers/driver_base.py": {
@@ -452,8 +452,8 @@
       "public_sha256": "2596b8ddc4610f65868ce794fb585ef5f717a6b98459b7ff0a7f73aa1e9c76a6"
     },
     "src/pokemon_red_completion/red_wild_preparation.py": {
-      "original_sha256": "7c96db4405bb62db28703fb60577a7755d0258c093d696a93d535fc64fa9e235",
-      "public_sha256": "7c96db4405bb62db28703fb60577a7755d0258c093d696a93d535fc64fa9e235"
+      "original_sha256": "8d94f9b24673618d786fc214d46976c853aa8f9eaee9af16871b1bd297f5ad68",
+      "public_sha256": "8d94f9b24673618d786fc214d46976c853aa8f9eaee9af16871b1bd297f5ad68"
     },
     "src/pokemon_red_completion/route_1_wild.py": {
       "original_sha256": "9a5b7dc3a8616df44a0a790e1df655bbcdd2450d22bf0ab7f88eeab82a391c41",
@@ -526,6 +526,6 @@
   },
   "maintained_tree": "e5aea0ea6ddfda2a7d0afa43e176a52be7f701d1",
   "plan_present": true,
-  "recipe": "ae805695fc3ee4813c6ebfca26b8f08a0cb4fe2f4a1b9352f108a31959cd09b7",
-  "snapshot": "Earlier 14"
+  "recipe": "bc98880b8426df5b41c6fb2a8a0766231cdfe5cfb0acdb80a1677ce273c97a05",
+  "snapshot": "Earlier 15"
 }
